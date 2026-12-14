@@ -93,7 +93,7 @@ RSpec.describe CBGP::Dataset do
         described_class.load_from_params_and_write(params: params)
       rescue described_class::ValidationError => e
         expect(e.errors).to contain_exactly(
-          hash_including(label: 'Total funding', message: a_string_matching(/doesn't look like a valid amount/))
+          hash_including(label: 'Total funding for Personnel Projects', message: a_string_matching(/doesn't look like a valid amount/))
         )
       end
 

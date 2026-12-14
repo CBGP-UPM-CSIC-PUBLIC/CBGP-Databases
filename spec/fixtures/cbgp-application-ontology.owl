@@ -569,6 +569,49 @@
     
 
 
+    <!-- https://w3id.org/CBGP-App#alta_form_motive -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#alta_form_motive">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#answers"/>
+        <rdfs:label xml:lang="en">Motive</rdfs:label>
+        <rdfs:label xml:lang="es">Motivo</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#alta_form_motive_category_update -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#alta_form_motive_category_update">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#alta_form_motive"/>
+        <rdfs:label xml:lang="es">Cambio de Categoría</rdfs:label>
+        <rdfs:label xml:lang="en">Category Update</rdfs:label>
+        <local:answer-order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</local:answer-order>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#alta_form_motive_group_update -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#alta_form_motive_group_update">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#alta_form_motive"/>
+        <rdfs:label xml:lang="es">Cambio de Grupo</rdfs:label>
+        <rdfs:label xml:lang="en">Group Update</rdfs:label>
+        <local:answer-order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</local:answer-order>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#alta_form_motive_new_hire -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#alta_form_motive_new_hire">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#alta_form_motive"/>
+        <rdfs:label xml:lang="en">New Hire</rdfs:label>
+        <rdfs:label xml:lang="es">Nueva Incorporación</rdfs:label>
+        <local:answer-order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</local:answer-order>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/CBGP-App#andorra -->
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#andorra">
@@ -1065,6 +1108,38 @@
         <rdfs:label xml:lang="es">Sí</rdfs:label>
         <rdfs:label xml:lang="en">Yes</rdfs:label>
         <local:answer-order rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">1</local:answer-order>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#center_approval -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#center_approval">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#answers"/>
+        <rdfs:label xml:lang="es">Aprobación del centro</rdfs:label>
+        <rdfs:label xml:lang="en">Center approval</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#center_approval_-yes -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#center_approval_-yes">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#center_approval"/>
+        <rdfs:label xml:lang="es">Sí</rdfs:label>
+        <rdfs:label xml:lang="en">Yes</rdfs:label>
+        <local:answer-order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</local:answer-order>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#center_approval_no -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#center_approval_no">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#center_approval"/>
+        <rdfs:label xml:lang="en">No</rdfs:label>
+        <rdfs:label xml:lang="es">No</rdfs:label>
+        <local:answer-order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</local:answer-order>
     </owl:Class>
     
 
@@ -1984,8 +2059,8 @@
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-private-research-project-questions"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-project-questions"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#user-project-fields"/>
-        <rdfs:label xml:lang="es">Financiación total</rdfs:label>
-        <rdfs:label xml:lang="en">Total funding</rdfs:label>
+        <rdfs:label xml:lang="es">Financiación total de Proyectos de Investigación Privados y Proyectos de Investigación Públicos de la Comisión Europea</rdfs:label>
+        <rdfs:label xml:lang="en">Total funding for Private Research Projects and Public European Commision Research Projects</rdfs:label>
         <local:answer-block rdf:resource="https://w3id.org/CBGP-App#NUM"/>
         <local:is-primary-id rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</local:is-primary-id>
         <local:method>total_funding</local:method>
@@ -2027,8 +2102,8 @@
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#european_research_project">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#forms"/>
-        <rdfs:comment xml:lang="es">Proyectos de investigación financiados por la Comisión Europea. Cada uno tiene título, investigador principal y co-IP (vinculados a registros de miembros), convocatoria, financiación y costes indirectos por año, fechas y estado (Propuesto, Concedido, Rechazado o Retirado). Se almacenan junto con los demás formularios de proyecto.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Research projects funded by the European Commission. Each has a title, principal investigator and co-PI (linked to member records), call, funding and overheads per year, dates and status (Proposed, Awarded, Rejected or Withdrawn). Stored together with the other project forms.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Proyectos de investigación públicamente financiados por la Comisión Europea. Cada uno tiene título, investigador principal y co-IP (vinculados a registros de miembros), convocatoria, financiación y costes indirectos por año, fechas y estado (Propuesto, Concedido, Rechazado o Retirado). Se almacenan junto con los demás formularios de proyecto.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Research projects publicly funded by the European Commission. Each has a title, principal investigator and co-PI (linked to member records), call, funding and overheads per year, dates and status (Proposed, Awarded, Rejected or Withdrawn). Stored together with the other project forms.</rdfs:comment>
         <rdfs:label xml:lang="es">Proyectos Públicos de Investigación de la Comisión Europea</rdfs:label>
         <rdfs:label xml:lang="en">Public European Commision Research Projects</rdfs:label>
         <local:dbname xml:lang="en">project</local:dbname>
@@ -2045,6 +2120,7 @@
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_application_url"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_call_for_proposal_title"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_funding_institution"/>
+        <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_funding_type"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_internal_code"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_pi_nie"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_title"/>
@@ -2130,8 +2206,8 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
     <owl:Class rdf:about="https://w3id.org/CBGP-App#european_research_project_total_overheads">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-european-research-project-questions"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-project-questions"/>
-        <rdfs:label xml:lang="es">Total de costes indirectos</rdfs:label>
-        <rdfs:label xml:lang="en">Total overheads</rdfs:label>
+        <rdfs:label xml:lang="es">Total de costes indirectos de Proyectos de Investigación Privados de la Comisión Europea</rdfs:label>
+        <rdfs:label xml:lang="en">Total overheads for Public European Commision Research Projects</rdfs:label>
         <local:answer-block rdf:resource="https://w3id.org/CBGP-App#NUM"/>
         <local:is-primary-id rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</local:is-primary-id>
         <local:method>total_overheads</local:method>
@@ -2139,6 +2215,38 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
         <local:question-order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">8</local:question-order>
         <local:widget-cardinality>Single</local:widget-cardinality>
         <local:widget-type rdf:resource="https://w3id.org/CBGP-App#currency"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#extension_date -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#extension_date">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#answers"/>
+        <rdfs:label xml:lang="en">Extension date</rdfs:label>
+        <rdfs:label xml:lang="es">Fecha de prórroga</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#extension_date_no -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#extension_date_no">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#extension_date"/>
+        <rdfs:label xml:lang="en">No</rdfs:label>
+        <rdfs:label xml:lang="es">No</rdfs:label>
+        <local:answer-order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</local:answer-order>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#extension_date_yes -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#extension_date_yes">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#extension_date"/>
+        <rdfs:label xml:lang="es">Sí</rdfs:label>
+        <rdfs:label xml:lang="en">Yes</rdfs:label>
+        <local:answer-order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</local:answer-order>
     </owl:Class>
     
 
@@ -3125,6 +3233,25 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
     
 
 
+    <!-- https://w3id.org/CBGP-App#member_alta_form_motive -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#member_alta_form_motive">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-member-questions"/>
+        <rdfs:comment xml:lang="en">Motive because of which the Alta form is filled out (New hirings, updates of category or group...).</rdfs:comment>
+        <rdfs:comment xml:lang="es">Motivo por el cual se rellena el formulario de Alta para un miembro del personal. (Nuevas incorporaciones, cambios de grupo o categoría...).</rdfs:comment>
+        <rdfs:label xml:lang="en">Motive of the Alta form</rdfs:label>
+        <rdfs:label xml:lang="es">Motivo del formulario de Alta</rdfs:label>
+        <local:answer-block rdf:resource="https://w3id.org/CBGP-App#alta_form_motive"/>
+        <local:is-primary-id rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</local:is-primary-id>
+        <local:method>motive</local:method>
+        <local:object-class>String</local:object-class>
+        <local:question-order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">33</local:question-order>
+        <local:widget-cardinality>Single</local:widget-cardinality>
+        <local:widget-type rdf:resource="https://w3id.org/CBGP-App#radio"/>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/CBGP-App#member_birth_date -->
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#member_birth_date">
@@ -3146,6 +3273,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#member_category">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-member-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#user-member-fields"/>
         <rdfs:label xml:lang="en">Category</rdfs:label>
         <rdfs:label xml:lang="es">Categoría</rdfs:label>
         <local:answer-block rdf:resource="https://w3id.org/CBGP-App#categories"/>
@@ -3270,6 +3398,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#member_dni_nie_pas">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-member-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#user-member-fields"/>
         <rdfs:label xml:lang="en">DNI/NIE/PAS</rdfs:label>
         <rdfs:label xml:lang="es">DNI/NIE/PAS</rdfs:label>
         <local:answer-block rdf:resource="https://w3id.org/CBGP-App#FREE"/>
@@ -3304,6 +3433,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#member_estimated_end_date">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-member-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#user-member-fields"/>
         <rdfs:label xml:lang="en">Estimated end date</rdfs:label>
         <rdfs:label xml:lang="es">Fecha estimada de baja</rdfs:label>
         <local:answer-block rdf:resource="https://w3id.org/CBGP-App#DATE"/>
@@ -3321,6 +3451,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#member_funding_comments">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-member-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#user-member-fields"/>
         <rdfs:label xml:lang="es">Comentarios sobre financiación</rdfs:label>
         <rdfs:label xml:lang="en">Funding comments</rdfs:label>
         <local:answer-block rdf:resource="https://w3id.org/CBGP-App#FREE"/>
@@ -3338,6 +3469,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#member_gender">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-member-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#user-member-fields"/>
         <rdfs:label xml:lang="en">Gender</rdfs:label>
         <rdfs:label xml:lang="es">Género</rdfs:label>
         <local:answer-block rdf:resource="https://w3id.org/CBGP-App#gender"/>
@@ -3457,6 +3589,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#member_name">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-member-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#user-member-fields"/>
         <rdfs:label xml:lang="en">Name</rdfs:label>
         <rdfs:label xml:lang="es">Nombre</rdfs:label>
         <local:answer-block rdf:resource="https://w3id.org/CBGP-App#FREE"/>
@@ -3474,6 +3607,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#member_nationality">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-member-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#user-member-fields"/>
         <rdfs:label xml:lang="es">Nacionalidad</rdfs:label>
         <rdfs:label xml:lang="en">Nationality</rdfs:label>
         <local:answer-block rdf:resource="https://w3id.org/CBGP-App#country"/>
@@ -3568,6 +3702,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#member_personal_mail_address">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-member-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#user-member-fields"/>
         <rdfs:label xml:lang="es">Correo electrónico personal</rdfs:label>
         <rdfs:label xml:lang="en">Personal mail address</rdfs:label>
         <local:answer-block rdf:resource="https://w3id.org/CBGP-App#FREE"/>
@@ -3585,6 +3720,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#member_personal_phone_number">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-member-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#user-member-fields"/>
         <rdfs:label xml:lang="en">Personal phone number</rdfs:label>
         <rdfs:label xml:lang="es">Teléfono personal</rdfs:label>
         <local:answer-block rdf:resource="https://w3id.org/CBGP-App#FREE"/>
@@ -3653,6 +3789,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#member_start_date">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-member-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#user-member-fields"/>
         <rdfs:label xml:lang="es">Fecha de alta</rdfs:label>
         <rdfs:label xml:lang="en">Start date</rdfs:label>
         <local:answer-block rdf:resource="https://w3id.org/CBGP-App#DATE"/>
@@ -3687,6 +3824,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#member_surnames">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-member-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#user-member-fields"/>
         <rdfs:label xml:lang="es">Apellido(s)</rdfs:label>
         <rdfs:label xml:lang="en">Surname(s)</rdfs:label>
         <local:answer-block rdf:resource="https://w3id.org/CBGP-App#FREE"/>
@@ -3963,10 +4101,10 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#national_regional_research_project">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#forms"/>
-        <rdfs:comment xml:lang="es">Proyectos de investigación financiados por organismos nacionales o regionales. Cada uno tiene título, investigador principal y co-IP (vinculados a registros de miembros), convocatoria, financiación y costes indirectos por año, fechas y estado (Propuesto, Concedido, Rechazado o Retirado). Se almacenan junto con los demás formularios de proyecto.</rdfs:comment>
-        <rdfs:comment xml:lang="en">Research projects funded by national or regional bodies. Each has a title, principal investigator and co-PI (linked to member records), call, funding and overheads per year, dates and status (Proposed, Awarded, Rejected or Withdrawn). Stored together with the other project forms.</rdfs:comment>
-        <rdfs:label xml:lang="en">National and Regional Research Projects</rdfs:label>
-        <rdfs:label xml:lang="es">Proyectos de Investigacion Nacionales y Regionales</rdfs:label>
+        <rdfs:comment xml:lang="es">Proyectos de investigación públicamente financiados por organismos nacionales o regionales. Cada uno tiene título, investigador principal y co-IP (vinculados a registros de miembros), convocatoria, financiación y costes indirectos por año, fechas y estado (Propuesto, Concedido, Rechazado o Retirado). Se almacenan junto con los demás formularios de proyecto.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Research projects publicly funded by national or regional bodies. Each has a title, principal investigator and co-PI (linked to member records), call, funding and overheads per year, dates and status (Proposed, Awarded, Rejected or Withdrawn). Stored together with the other project forms.</rdfs:comment>
+        <rdfs:label xml:lang="es">Proyectos Públicos de Investigacion Nacionales y Regionales</rdfs:label>
+        <rdfs:label xml:lang="en">Public National and Regional Research Projects</rdfs:label>
         <local:dbname xml:lang="en">project</local:dbname>
         <local:form-category xml:lang="en">Core</local:form-category>
         <local:has-conditional-requirements rdf:resource="https://w3id.org/CBGP-App#national_regional_project_end_date_when_awarded"/>
@@ -3982,6 +4120,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_application_url"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_call_for_proposal_title"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_funding_institution"/>
+        <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_funding_type"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_internal_code"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_pi_nie"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_title"/>
@@ -4006,8 +4145,8 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
     <owl:Class rdf:about="https://w3id.org/CBGP-App#national_regional_research_project_total_funding">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-national-regional-research-project-questions"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-project-questions"/>
-        <rdfs:label xml:lang="es">Financiación total</rdfs:label>
-        <rdfs:label xml:lang="en">Total funding</rdfs:label>
+        <rdfs:label xml:lang="es">Financiación total de Proyectos de Investigación Públicos Nacionales y Regionales</rdfs:label>
+        <rdfs:label xml:lang="en">Total funding for Public National and Regional Research Projects</rdfs:label>
         <local:answer-block rdf:resource="https://w3id.org/CBGP-App#NUM"/>
         <local:is-primary-id rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</local:is-primary-id>
         <local:method>total_funding</local:method>
@@ -4592,8 +4731,8 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-personnel-project-questions"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-project-questions"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#user-project-fields"/>
-        <rdfs:label xml:lang="es">Financiación total</rdfs:label>
-        <rdfs:label xml:lang="en">Total funding</rdfs:label>
+        <rdfs:label xml:lang="es">Financiación total de Proyectos de Personal</rdfs:label>
+        <rdfs:label xml:lang="en">Total funding for Personnel Projects</rdfs:label>
         <local:answer-block rdf:resource="https://w3id.org/CBGP-App#NUM"/>
         <local:is-primary-id rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</local:is-primary-id>
         <local:method>total_funding</local:method>
@@ -4643,7 +4782,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
     <owl:Class rdf:about="https://w3id.org/CBGP-App#phytopathogenic_bacteria_pablo_emilia">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#deprecated_research_areas_groups"/>
         <rdfs:label xml:lang="es">Bacterias fitopatógenase</rdfs:label>
-        <rdfs:label xml:lang="en">Phytipathogenic bacteria</rdfs:label>
+        <rdfs:label xml:lang="en">Phytopathogenic bacteria</rdfs:label>
         <local:group-pi>Emilia López Solanilla</local:group-pi>
         <local:group-pi>Pablo Rodríguez Palenzuela</local:group-pi>
     </owl:Class>
@@ -5274,6 +5413,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_application_url"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_call_for_proposal_title"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_funding_institution"/>
+        <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_funding_type"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_internal_code"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_pi_nie"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_title"/>
@@ -5311,8 +5451,8 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
     <owl:Class rdf:about="https://w3id.org/CBGP-App#private_research_project_total_overheads">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-private-research-project-questions"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-project-questions"/>
-        <rdfs:label xml:lang="es">Total de costes indirectos</rdfs:label>
-        <rdfs:label xml:lang="en">Total overheads</rdfs:label>
+        <rdfs:label xml:lang="es">Total de costes indirectos de Proyectos de Investigación Privados</rdfs:label>
+        <rdfs:label xml:lang="en">Total overheads for Private Research Projects</rdfs:label>
         <local:answer-block rdf:resource="https://w3id.org/CBGP-App#NUM"/>
         <local:is-primary-id rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</local:is-primary-id>
         <local:method>total_overheads</local:method>
@@ -5354,6 +5494,8 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#programa_propio_research_project">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#forms"/>
+        <rdfs:comment xml:lang="es">Proyectos de investigación públicamente financiados por Programa Propio. Cada uno tiene título, investigador principal y co-IP (vinculados a registros de miembros), convocatoria, financiación total, fechas y estado (Propuesto, Concedido, Rechazado o Retirado). Se almacenan junto con los demás formularios de proyecto.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Research projects publicly funded by a Programa Propio. Each has a title, principal investigator and co-PI (linked to member records), call, total funding, dates and status (Proposed, Awarded, Rejected or Withdrawn). Stored together with the other project forms.</rdfs:comment>
         <rdfs:label xml:lang="es">Proyectos Públicos de Investigación Programa Propio</rdfs:label>
         <rdfs:label xml:lang="en">Public Programa Propio Research Projects</rdfs:label>
         <local:dbname xml:lang="en">project</local:dbname>
@@ -5368,6 +5510,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_application_url"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_call_for_proposal_title"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_funding_institution"/>
+        <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_funding_type"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_internal_code"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_pi_nie"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_title"/>
@@ -5404,8 +5547,8 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
     <owl:Class rdf:about="https://w3id.org/CBGP-App#programa_propio_research_project_total_funding">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-programa-propio-research-project-questions"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-project-questions"/>
-        <rdfs:label xml:lang="es">FInanciación total</rdfs:label>
-        <rdfs:label xml:lang="en">Total funding</rdfs:label>
+        <rdfs:label xml:lang="es">FInanciación total de Proyectos de Investigación Públicos Programa Propio</rdfs:label>
+        <rdfs:label xml:lang="en">Total funding for Public Programa Propio Research Projects</rdfs:label>
         <local:answer-block rdf:resource="https://w3id.org/CBGP-App#NUM"/>
         <local:is-primary-id rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</local:is-primary-id>
         <local:method>total_funding</local:method>
@@ -5621,6 +5764,28 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
     
 
 
+    <!-- https://w3id.org/CBGP-App#project_center_approval -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#project_center_approval">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-european-research-project-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-national-regional-research-project-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-personnel-project-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-private-research-project-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-programa-propio-research-project-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-project-questions"/>
+        <rdfs:label xml:lang="es">Aprobación del centro</rdfs:label>
+        <rdfs:label xml:lang="en">Center approval</rdfs:label>
+        <local:answer-block rdf:resource="https://w3id.org/CBGP-App#center_approval"/>
+        <local:is-primary-id rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</local:is-primary-id>
+        <local:method>center_approval</local:method>
+        <local:object-class>String</local:object-class>
+        <local:question-order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">61</local:question-order>
+        <local:widget-cardinality>Single</local:widget-cardinality>
+        <local:widget-type rdf:resource="https://w3id.org/CBGP-App#radio"/>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/CBGP-App#project_comments -->
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#project_comments">
@@ -5694,15 +5859,15 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-private-research-project-questions"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-programa-propio-research-project-questions"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-project-questions"/>
-        <rdfs:label xml:lang="en">End date of the extension</rdfs:label>
-        <rdfs:label xml:lang="es">Fecha de fin de la prórroga</rdfs:label>
-        <local:answer-block rdf:resource="https://w3id.org/CBGP-App#DATE"/>
+        <rdfs:label xml:lang="en">Extension</rdfs:label>
+        <rdfs:label xml:lang="es">Prórroga</rdfs:label>
+        <local:answer-block rdf:resource="https://w3id.org/CBGP-App#extension_date"/>
         <local:is-primary-id rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</local:is-primary-id>
         <local:method>end_date_extension</local:method>
-        <local:object-class>Date</local:object-class>
+        <local:object-class>String</local:object-class>
         <local:question-order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">34</local:question-order>
         <local:widget-cardinality>Single</local:widget-cardinality>
-        <local:widget-type rdf:resource="https://w3id.org/CBGP-App#date"/>
+        <local:widget-type rdf:resource="https://w3id.org/CBGP-App#radio"/>
     </owl:Class>
     
 
@@ -5763,11 +5928,32 @@ PERSONNEL projects</rdfs:comment>
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-project-questions"/>
         <rdfs:label xml:lang="en">Funding institution</rdfs:label>
         <rdfs:label xml:lang="es">Institución financiadora</rdfs:label>
-        <local:answer-block rdf:resource="https://w3id.org/CBGP-App#research_project_funding_institutions"/>
+        <local:answer-block rdf:resource="https://w3id.org/CBGP-App#FREE"/>
         <local:is-primary-id rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</local:is-primary-id>
         <local:method>funding_institution</local:method>
         <local:object-class>String</local:object-class>
         <local:question-order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">18</local:question-order>
+        <local:widget-cardinality>Single</local:widget-cardinality>
+        <local:widget-type rdf:resource="https://w3id.org/CBGP-App#text"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#project_funding_type -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#project_funding_type">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-european-research-project-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-national-regional-research-project-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-private-research-project-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-programa-propio-research-project-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-project-questions"/>
+        <rdfs:label xml:lang="en">Funding type</rdfs:label>
+        <rdfs:label xml:lang="es">Tipo de financiación</rdfs:label>
+        <local:answer-block rdf:resource="https://w3id.org/CBGP-App#research_project_funding_institutions"/>
+        <local:is-primary-id rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</local:is-primary-id>
+        <local:method>funding_type</local:method>
+        <local:object-class>String</local:object-class>
+        <local:question-order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">60</local:question-order>
         <local:widget-cardinality>Single</local:widget-cardinality>
         <local:widget-type rdf:resource="https://w3id.org/CBGP-App#radio"/>
     </owl:Class>
@@ -6391,6 +6577,7 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#research_areas_groups">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#answers"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#user-member-fields"/>
         <rdfs:label xml:lang="en">Research areas - Groups</rdfs:label>
         <rdfs:label xml:lang="es">Áreas de investigación - Grupos</rdfs:label>
     </owl:Class>
@@ -7805,6 +7992,16 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
         <rdfs:label xml:lang="es">Estados Unidos de América</rdfs:label>
         <rdfs:label xml:lang="en">United States of America</rdfs:label>
         <local:answer-order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">197</local:answer-order>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#user-member-fields -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#user-member-fields">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#fields"/>
+        <rdfs:label xml:lang="es">Campos de Personal (Miembro - Formulario de Alta)</rdfs:label>
+        <rdfs:label xml:lang="en">User Member Fields (Alta form)</rdfs:label>
     </owl:Class>
     
 

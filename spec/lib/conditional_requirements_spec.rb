@@ -87,7 +87,8 @@ RSpec.describe 'conditional requirements' do
     let(:params) do
       { 'database' => 'european_research_project', 'primary_id' => '',
         'project_title' => 'An Application', 'project_pi_nie' => '12345678Z',
-        'project_funding_institution' => 'placeholder', 'project_affiliation' => 'affiliation_upm',
+        'project_funding_institution' => 'placeholder', 'project_funding_type' => 'public_european_commision',
+        'project_affiliation' => 'affiliation_upm',
         'project_application_url' => 'https://example.org/call/TEST', 'project_call_for_proposal_title' => 'Call',
         'project_internal_code' => 'TEST-1' }
     end

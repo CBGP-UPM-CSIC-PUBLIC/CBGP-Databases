@@ -100,6 +100,7 @@ RSpec.describe 'per-form calculated fields' do
         'primary_id' => '',
         'project_title' => 'Chain Test Project',
         'project_funding_institution' => 'funding_institutions_european_commision',
+        'project_funding_type' => 'public_european_commision',
         'project_affiliation' => 'affiliation_upm',
         'project_application_url' => 'https://example.org/call/TEST-CODE',
         'project_call_for_proposal_title' => 'Test Call',

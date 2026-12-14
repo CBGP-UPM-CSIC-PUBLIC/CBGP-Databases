@@ -42,6 +42,7 @@ RSpec.describe 'per-form required fields' do
         'project_application_url',
         'project_call_for_proposal_title',
         'project_funding_institution',
+        'project_funding_type',
         'project_internal_code',
         'project_pi_nie',
         'project_title'
@@ -78,6 +79,7 @@ RSpec.describe 'per-form required fields' do
         'project_title' => 'A Research Project',
         'project_pi_nie' => '12345678Z',
         'project_funding_institution' => 'placeholder',
+        'project_funding_type' => 'public_national',
         'project_affiliation' => 'affiliation_upm',
         'project_application_url' => 'https://example.org/call/TEST-CODE',
         'project_call_for_proposal_title' => 'Test Call',
