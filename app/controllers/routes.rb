@@ -124,6 +124,7 @@ def set_routes
     CBGP::Triggers.clear_cache!
     CBGP::Requests.clear_cache!
     CBGP::UIText.clear_cache! # interface texts are ontology labels too
+    LABEL_LOOKUP_CACHE.clear # answer labels shown in search results and the XML feeds
     # the AI agent's own ontology cache starts empty again
     unless ENV['MCP_TOKEN'].to_s.strip.empty?
       Thread.new do

@@ -226,6 +226,22 @@ def cached_label_for_id(id:, language: current_language)
   end
 end
 
+# The two XML feeds (/cbgp/active-members, /cbgp/active-emails) print each
+# value as escaped XML text. +feed_text+ prints a stored value as it is;
+# +feed_label+ prints a controlled-vocabulary value as its label, or the
+# stored value itself when it is not an answer of the ontology (legacy data
+# kept by the personnel loader, e.g. an old research-group description) -
+# such a value is shown, never a reason to fail the whole feed.
+def feed_text(value)
+  ERB::Util.html_escape(value.to_s.strip)
+end
+
+def feed_label(value)
+  return '' if value.to_s.strip.empty?
+
+  feed_text(cached_label_for_id(id: value) || value)
+end
+
 # Resolves a single stored field value for display: currency amounts are
 # locale-formatted (see format_currency); controlled-vocabulary values (e.g.
 # "usa") are resolved to their current-language rdfs:label (e.g. "United

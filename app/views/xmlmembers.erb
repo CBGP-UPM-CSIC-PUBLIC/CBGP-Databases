@@ -2,22 +2,22 @@
  
 <% @datasets.each do |d| %>
     <intermedia>
-        <id><%= d.primary_id  %></id>
-        <nombre><%= d.name  %></nombre>
-        <apellidos><%= d.surname  %></apellidos>
-        <email1><%= d.institutional_mail  %></email1>
-        <laboratorio><%= d.lab  %></laboratorio>
-        <tlf_lab><%= d.lab_phone_number  %></tlf_lab>
-        <despacho><%= d.office  %></despacho>
-        <tlf_despacho><%= d.office  %></tlf_despacho>
-        <subcategoria><%= get_label_for_id(id: d.category).to_s.strip %></subcategoria>
-        <jefe_grupo><%= get_label_for_id(id: d.pi).to_s.strip  %></jefe_grupo>
-        <sublinea><%= get_label_for_id(id: d.research_area).to_s.strip  %></sublinea>
-        <institucion><%= get_label_for_id(id: d.institution).to_s.strip  %></institucion>
-        <code10><%= get_label_for_id(id: d.code_10).to_s.strip  %></code10>
-        <consejo><%= get_label_for_id(id: d.consejo).to_s.strip  %></consejo>
-        <genero><%= get_label_for_id(id: d.gender).to_s.strip %></genero>
-        <cluster><%= get_label_for_id(id: d.cluster).to_s.strip %></cluster>
+        <id><%= feed_text(d.primary_id) %></id>
+        <nombre><%= feed_text(d.name) %></nombre>
+        <apellidos><%= feed_text(d.surname) %></apellidos>
+        <email1><%= feed_text(d.institutional_mail) %></email1>
+        <laboratorio><%= feed_text(d.lab) %></laboratorio>
+        <tlf_lab><%= feed_text(d.lab_phone_number) %></tlf_lab>
+        <despacho><%= feed_text(d.office) %></despacho>
+        <tlf_despacho><%= feed_text(d.office_phone_number) %></tlf_despacho>
+        <subcategoria><%= feed_label(d.category) %></subcategoria>
+        <jefe_grupo><%= feed_label(d.pi) %></jefe_grupo>
+        <sublinea><%= feed_label(d.research_area) %></sublinea>
+        <institucion><%= feed_label(d.institution) %></institucion>
+        <code10><%= feed_label(d.code_10) %></code10>
+        <consejo><%= feed_label(d.consejo) %></consejo>
+        <genero><%= feed_label(d.gender) %></genero>
+        <cluster><%= feed_label(d.cluster) %></cluster>
     </intermedia>
 <% end %>
 </Root>

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require 'rack/test'
+require 'rexml/document'
 require_relative '../app/controllers/application_controller'
 
 # Regression coverage for a real bug found 2026-08-26: /cbgp/active-members
@@ -105,6 +106,46 @@ RSpec.describe 'active-members / active-emails feeds', type: :request do
 
       expect(last_response.status).to eq(200)
       expect(last_response.body).to include('<email>ada@example.org</email>')
+    end
+
+    # Found 2026-12-15: the personnel loader keeps legacy values that are not
+    # (yet) answers in the ontology, e.g. a research group stored as its old
+    # display text. get_label_for_id refuses such a value as an id (its
+    # SPARQL-injection guard), and the feed answered 500 for everyone.
+    it 'shows a stored value that is not an ontology id as it is, instead of crashing' do
+      member.research_area = 'Pablo Rodriguez/Emilia: Phytopathogenic bacteria'
+      member.institution = 'Legacy <institute> & co'
+
+      get '/cbgp/active-members'
+
+      expect(last_response.status).to eq(200)
+      expect(last_response.body).to include('<sublinea>Pablo Rodriguez/Emilia: Phytopathogenic bacteria</sublinea>')
+      expect(last_response.body).to include('<institucion>Legacy &lt;institute&gt; &amp; co</institucion>')
+
+      get '/cbgp/active-emails'
+
+      expect(last_response.status).to eq(200)
+      expect(last_response.body).to include('<institucion>Legacy &lt;institute&gt; &amp; co</institucion>')
+    end
+
+    it 'gives the office phone number as tlf_despacho, not the office again' do
+      member.office = 'B-214'
+      member.office_phone_number = '910 000 000'
+
+      get '/cbgp/active-members'
+
+      expect(last_response.body).to include('<despacho>B-214</despacho>')
+      expect(last_response.body).to include('<tlf_despacho>910 000 000</tlf_despacho>')
+    end
+
+    it 'escapes stored text, so the feed stays well-formed XML' do
+      member.surname = 'Smith & Jones <Lab>'
+
+      get '/cbgp/active-members'
+
+      expect(last_response.body).to include('<apellidos>Smith &amp; Jones &lt;Lab&gt;</apellidos>')
+      expect { REXML::Document.new(last_response.body) }.not_to raise_error
+      expect(REXML::Document.new(last_response.body).root.elements.size).to eq(1)
     end
   end
 end

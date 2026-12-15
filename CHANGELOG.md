@@ -51,6 +51,16 @@ ontology first and check that w3id.org serves it before pushing this code.
   1,667 DOIs at number 1,641.
 - **The OpenAIRE parser no longer crashes on a publication with no date of acceptance.** The
   date is left unset instead of raising `Invalid date: ""`.
+- **The `/cbgp/active-members` feed failed for everyone (500)** because 9 members store a research
+  group as its old description ("…: Phytopathogenic bacteria"), which the personnel loader keeps
+  when it is not yet an answer in the ontology. The feed's label lookup refused it as an id. Both
+  XML feeds now print such a value as it is, through the same safe lookup the search pages use.
+  - Both feeds now escape every value, so a `&` or `<` in a name can no longer make the XML
+    invalid.
+  - `<tlf_despacho>` (office phone) printed the office again; it now gives the office phone
+    number.
+  - Refreshing the ontology now also clears the cached answer labels, which search results and
+    the feeds use; before, a relabelled answer kept its old label until a restart.
 - A timeline spec passed only because `rsvg-convert` was missing: with no PNG, the tool fell
   back to the HTML page. It now asks for the HTML page explicitly.
 
