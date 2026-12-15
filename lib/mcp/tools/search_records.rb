@@ -56,7 +56,8 @@ module Mcp
         ops: contains (default; ignores case and accents), equals (exact: ids, DNI, codes), not_contains, not_equals;
         dates only: between {"start","end"}, on_or_after, on_or_before. A date is YYYY-MM-DD or the word "today".
         "or_empty": true also accepts records with no value in that field. Fixed-list fields take the id or the label.
-        One condition per field. No where = every record of the form.
+        One condition per field. No where = every record of the form. Only CURRENT values of today's fields: for
+        an earlier value ("who was in group X") or a field no longer on the form, use search_history.
 
         Examples:
           person by surname: {"form":"member","where":[{"field":"member_surnames","op":"contains","value":"garcia"}]}

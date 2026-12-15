@@ -82,7 +82,11 @@ module CBGP
       dataset.affiliations = get_affiliation_from_doi_json(json: oaire)
       dataset.title = title
       dataset.journal = journal
-      dataset.date = date
+      # Only a real YYYY-MM-DD: OpenAIRE does not always give a date of
+      # acceptance, and an empty one made the save raise "Invalid date",
+      # which stopped a whole bulk load (mEDRA DOI 10.4454/jpp.v99i3.3963,
+      # 2026-12-14).
+      dataset.date = date if date.to_s.match?(/\A\d{4}-\d{2}-\d{2}\z/)
       # OpenAIRE's "resulttype" only distinguishes publication/dataset/
       # software - not article vs. book - so there's no reliable per-record
       # signal here (unlike Crossref/DataCite, see

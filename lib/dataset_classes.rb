@@ -952,14 +952,16 @@ module CBGP
     #   named graph is dropped and rewritten with the same UUID, preserving the
     #   graph URI across edits.
     # * *External primary key*: if a field is marked +local:is-primary-id true+
-    #   in the ontology, its submitted value is used to look up an existing
-    #   record.  If found, that record's UUID becomes the primary_id (triggering
-    #   an overwrite rather than a duplicate).
+    #   in the ontology, its submitted value is looked up (exactly) among the
+    #   existing records, and one that belongs to ANOTHER record is refused
+    #   (admin forms) - see +identifier_clash_errors+.
     #
-    # primary_id resolution priority:
-    #   1. +is_external_primary+ lookup (highest — set during field iteration)
-    #   2. Hidden +primary_id+ form param (edit path)
-    #   3. Fresh +SecureRandom.uuid+ (new record)
+    # primary_id (which record this save is) comes only from the form:
+    #   1. Hidden +primary_id+ form param (edit path)
+    #   2. Fresh +SecureRandom.uuid+ (new record)
+    # Until 2026-12-14 an identifier match took priority over both, which
+    # merged a new entry into the matched record (nothing deleted, every field
+    # doubled, no history) and an edit into another record.
     #
     # Every field is attempted even if an earlier one fails coercion, and all
     # failures are collected into a single +ValidationError+ (rather than
@@ -993,6 +995,7 @@ module CBGP
       # is silently skipped) - a real, silent data-loss bug found 2026-08-26.
       dataset = CBGP::Dataset.new(type: effective_form)
       errors = []
+      identifier_matches = []
 
       dataset.fields.each do |field|
         value = params[field[:questionclass]]
@@ -1002,19 +1005,18 @@ module CBGP
         warn "field #{field[:label]} value #{value}"
 
         if field[:is_external_primary].downcase == 'true'
-          # Look up any existing record with this external identifier so we
-          # overwrite it rather than create a duplicate.
-          #
-          # Searched under the form's storage dbname (where write_dataset_to_db_query
-          # puts it), not the form class - several forms can share one dbname, and
-          # re-entering an identifier through a sibling form must still find the
-          # record. A repeatable primary-id field (e.g. a project's internal code)
-          # arrives as an Array: the first value that matches an existing record wins.
-          dataset.primary_id = Array(value).map(&:to_s).map(&:strip).reject(&:empty?).lazy.map do |v|
-            CBGP::Dataset.get_primary_id(questionclass: field[:questionclass], questionvalue: v,
-                                         dataset_type: storage_dbname_for(effective_form))
-          end.find { |found| found }
-          warn "set primaryid to #{dataset.primary_id.inspect}"
+          # An identifier (is-primary-id) that already belongs to a record:
+          # collected here, judged below once we know which record this save
+          # is (see identifier_clash_errors). Searched under the form's
+          # storage dbname, not the form class - several forms share one
+          # dbname, and a sibling form's record with this identifier is just
+          # as much a clash. A repeatable field (e.g. a project's internal
+          # code) arrives as an Array: every value is checked.
+          Array(value).map(&:to_s).map(&:strip).reject(&:empty?).each do |v|
+            ids = Array(CBGP::Dataset.get_primary_id(questionclass: field[:questionclass], questionvalue: v,
+                                                     dataset_type: storage_dbname_for(effective_form), all: true))
+            identifier_matches << { field: field, value: v, ids: ids } unless ids.empty?
+          end
         end
 
         begin
@@ -1064,14 +1066,17 @@ module CBGP
       end
       errors.concat(conditional_requirement_errors(dataset: dataset, form: effective_form))
 
+      # Which record this save is comes ONLY from the form: the record it was
+      # opened on (the hidden primary_id, an edit), or a new one. A matching
+      # identifier never decides it - adopting a match used to merge a new
+      # entry into the existing record, and an edit into another record.
+      primary_id_param = params['primary_id'].to_s.strip
+      errors.concat(identifier_clash_errors(matches: identifier_matches, own_id: primary_id_param,
+                                            form: effective_form))
+
       raise ValidationError.new(errors: errors) if errors.any?
 
-      primary_id_param = params['primary_id'].to_s.strip
-
-      if dataset.primary_id.to_s.strip.empty?
-        dataset.primary_id = primary_id_param.empty? ? SecureRandom.uuid : primary_id_param
-      end
-
+      dataset.primary_id = primary_id_param.empty? ? SecureRandom.uuid : primary_id_param
       oldid = primary_id_param.empty? ? nil : primary_id_param
       # form: effective_form, so the write path stamps dcterms:type with the
       # TRUE form (e.g. "personnel_project"), never the shared dbname - see
@@ -1127,15 +1132,47 @@ module CBGP
     # @param questionclass [String] the ontology questionclass to match against
     # @param questionvalue [String] the value to search for
     # @param dataset_type  [String] form type to scope the search
-    # @return [String, nil] primary_id of the matching record, or +nil+ if none
-    def self.get_primary_id(questionclass:, questionvalue:, dataset_type:)
-      graphuris = execute_search(search_params: { questionclass => questionvalue }, dataset_type: dataset_type) # execute_search(search_params:, dataset_type:)
+    # The match is EXACT (the stored text, verbatim): the search form's
+    # forgiving "contains" would let a new project "P-12" match an existing
+    # "P-123". A value typed differently (case, spaces) is not found, which
+    # at worst makes a separate record - never a merge.
+    #
+    # @param all [Boolean] return every matching record's primary_id (an
+    #   Array, empty if none) instead of the first one or nil
+    # @return [String, nil, Array<String>] see +all+
+    def self.get_primary_id(questionclass:, questionvalue:, dataset_type:, all: false)
+      graphuris = execute_search(search_params: { questionclass => questionvalue, "#{questionclass}__exact" => '1' },
+                                 dataset_type: dataset_type)
       warn "Found GraphURIs #{graphuris.inspect}"
-      unless graphuris.empty?
-        res = retrieve_dataset_id_from_graph_query(graph: graphuris.first) # comes back as a string
-        return res
+      return graphuris.filter_map { |g| retrieve_dataset_id_from_graph_query(graph: g) }.uniq if all
+      return nil if graphuris.empty?
+
+      retrieve_dataset_id_from_graph_query(graph: graphuris.first) # comes back as a string
+    end
+
+    # The validation errors for identifiers that already belong to a record
+    # OTHER than the one being saved (+own_id+: the record an edit was opened
+    # on, or "" for a new entry). Other records already sharing a value with
+    # this one (e.g. a placeholder like "XXXXXXXX") do not block editing it:
+    # only a value this save would newly share is a clash.
+    #
+    # On a user-facing form a clash is no error: the submission is a request,
+    # saved as its own new record for an administrator to apply - a member of
+    # the public is never told that a record exists, nor attached to it.
+    #
+    # @param matches [Array<Hash>] +{ field:, value:, ids: }+ per identifier value that matched
+    # @return [Array<Hash>] +{ label:, message:, link: }+ errors
+    def self.identifier_clash_errors(matches:, own_id:, form:)
+      return [] if form_category_for(form) == 'UserFacing'
+
+      matches.filter_map do |m|
+        next if !own_id.empty? && m[:ids].include?(own_id)
+
+        other = (m[:ids] - [own_id]).first
+        { label: m[:field][:label],
+          message: ui_text('save.identifier_taken', value: m[:value]),
+          link: "/cbgp/dataset/#{storage_dbname_for(form)}/#{other}" }
       end
-      nil # keeps it empty for the main routine to set it later
     end
 
     # Persists this instance to the triple store, generating a UUID if the

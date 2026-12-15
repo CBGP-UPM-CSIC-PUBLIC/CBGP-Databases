@@ -1,0 +1,51 @@
+<%# A request's state and actions (lib/requests.rb), for administrators.
+    @request_panel comes from CBGP::Requests.panel_for. Every value printed here
+    is escaped: request fields were typed by whoever submitted the request. %>
+<% rp = @request_panel %>
+<% id_label = rp[:identifier_labels].join(' / ') %>
+<% base = "/cbgp/requests/#{ERB::Util.url_encode(rp[:form])}/#{ERB::Util.url_encode(@entry.primary_id.to_s)}" %>
+<div class="flash-notice curation-panel request-panel" role="status">
+  <strong><%= CGI.escapeHTML(ui_text('request.panel_title')) %></strong> ·
+  <%= CGI.escapeHTML(ui_text('request.state', state: rp[:state_label])) %>
+
+  <% if rp[:state] == 'applied' && rp[:applied_to] %>
+    <div style="margin-top: 6px;">
+      <%= CGI.escapeHTML(ui_text('request.applied_to')) %>
+      <a class="show-all-link" href="<%= CGI.escapeHTML(rp[:applied_to][:link]) %>"><%= CGI.escapeHTML(ui_text('request.open_record')) %></a>
+    </div>
+  <% elsif rp[:state] == 'pending' %>
+    <div style="margin-top: 6px;">
+      <% if !rp[:has_identifier] %>
+        <%= CGI.escapeHTML(ui_text('request.no_identifier', field: id_label)) %>
+      <% elsif rp[:matches].empty? %>
+        <% if rp[:may_create] %>
+          <form method="POST" action="<%= base %>/apply" style="display: inline;">
+            <input type="hidden" name="create" value="1"/>
+            <input type="submit" value="<%= CGI.escapeHTML(ui_text('request.create_new', form: rp[:target_label])) %>"/>
+          </form>
+        <% else %>
+          <%= CGI.escapeHTML(ui_text('request.no_match', field: id_label)) %>
+        <% end %>
+      <% else %>
+        <%= CGI.escapeHTML(ui_text(rp[:matches].size > 1 ? 'request.several_matches' : 'request.matches_existing', field: id_label)) %>
+        <ul style="margin: 4px 0;">
+          <% rp[:matches].each do |m| %>
+            <li>
+              <a class="show-all-link" href="<%= CGI.escapeHTML(m[:link]) %>"><%= CGI.escapeHTML(m[:label].to_s) %></a>
+              <form method="POST" action="<%= base %>/apply" style="display: inline; margin-left: 10px;">
+                <input type="hidden" name="target" value="<%= CGI.escapeHTML(m[:id]) %>"/>
+                <input type="submit" value="<%= CGI.escapeHTML(ui_text('request.apply_existing')) %>"/>
+              </form>
+            </li>
+          <% end %>
+        </ul>
+      <% end %>
+    </div>
+    <div style="margin-top: 6px; font-size: 0.9em;">
+      <%= CGI.escapeHTML(ui_text('request.save_first')) %>
+      <form method="POST" action="<%= base %>/reject" style="display: inline; margin-left: 10px;">
+        <input type="submit" value="<%= CGI.escapeHTML(ui_text('request.reject')) %>"/>
+      </form>
+    </div>
+  <% end %>
+</div>

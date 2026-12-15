@@ -60,6 +60,17 @@ RSpec.describe 'CBGP::Parsers.openaire_parser' do
     expect(result[:pub].date).to eq('2024-03-15')
   end
 
+  it 'leaves the date unset when OpenAIRE gives no date of acceptance (an empty one stopped a bulk load)' do
+    no_date = openaire_body.sub(/"children":\{.*?\]\},/, '')
+    expect(no_date).not_to include('dateofacceptance')
+    allow(RestClient).to receive(:get).and_return(no_date)
+
+    pub = CBGP::Parsers.openaire_parser(doi: doi)[:pub]
+
+    expect(pub.date.to_s).to eq('')
+    expect { write_dataset_to_db_query(dataset: pub, form: 'publication') }.not_to raise_error
+  end
+
   it 'defaults publication_type to Article, since OpenAIRE has no reliable fine-grained type signal' do
     result = CBGP::Parsers.openaire_parser(doi: doi)
     expect(result[:pub].pubtype).to eq('ptype1')

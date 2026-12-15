@@ -1031,8 +1031,8 @@ end
 #   pass the same value as +dataset.primary_id+ to replace an existing record
 #   while preserving its URI
 # @return [Object] raw response from the SPARQL update endpoint
-def write_dataset_to_db(dataset:, oldid: nil, form: nil)
-  built = write_dataset_to_db_query(dataset: dataset, oldid: oldid, form: form)
+def write_dataset_to_db(dataset:, oldid: nil, form: nil, note: nil)
+  built = write_dataset_to_db_query(dataset: dataset, oldid: oldid, form: form, note: note)
   warn "WRITE DATASET QUERY\n#{built[:query]}\n\n\n" if ENV['CBGP_DEBUG_SPARQL']
   resp = DATABASE_UPDATE.update(built[:query])
   warn "write dataset response #{resp.inspect}" if ENV['CBGP_DEBUG_SPARQL']
@@ -1100,7 +1100,10 @@ def looks_like_silent_data_loss?(old_field_count:, new_field_count:)
 end
 
 # @return [String] the complete SPARQL UPDATE query string
-def write_dataset_to_db_query(dataset:, oldid: nil, form: nil)
+# @param note [String, nil] added to the history entry of the version this
+#   write supersedes, after the automatic list of changed fields (e.g. which
+#   request an applied change came from - see lib/requests.rb)
+def write_dataset_to_db_query(dataset:, oldid: nil, form: nil, note: nil)
   # dataset.form_type is the specific FORM class (that is what load_from_params_and_write
   # builds the Dataset with, to get the right fields); records are stored under the
   # form's shared DBNAME so every form on one dbname is found by the same search and
@@ -1117,6 +1120,7 @@ def write_dataset_to_db_query(dataset:, oldid: nil, form: nil)
     old_graph_uri = "#{BASE_URI}#{database}/context/#{oldid}"
     old_values = fetch_datasets_raw_data(graph_uris: [old_graph_uri], database: database).first || {}
     detail = summarize_field_changes(fields: dataset.fields, old_values: old_values, new_dataset: dataset)
+    detail = [detail, note].reject { |d| d.to_s.strip.empty? }.join(' · ') if note
 
     old_field_count = old_values.keys.reject { |k| k == :dataset }.size
     new_field_count = dataset.fields.count do |f|
@@ -1131,11 +1135,6 @@ def write_dataset_to_db_query(dataset:, oldid: nil, form: nil)
     captured = delete_dataset_query(oldid: old_graph_uri, reason: 'superseded', detail: detail)
   end
 
-  datasetPREFIX         = "<#{BASE_URI}#{database}/dataset/>"
-  datasetgraphPREFIX    = "<#{BASE_URI}#{database}/context/>"
-  datasetFragmentPREFIX = "<#{BASE_URI}#{database}/dataset/#{primary_id}#>"
-  graph_uri             = "#{datasetgraphPREFIX}#{primary_id}" # Full named graph URI (used for provenance)
-
   # Current UTC timestamp in ISO8601 format (xsd:dateTime compatible literal).
   # Microsecond precision (6) - see delete_dataset_query's generated_at
   # comment above for why: this becomes dcterms:modified, which
@@ -1144,6 +1143,50 @@ def write_dataset_to_db_query(dataset:, oldid: nil, form: nil)
   # second.
   timestamp = Time.now.utc.iso8601(6)
 
+  field_values = dataset.fields.filter_map do |field|
+    next unless dataset.respond_to?(field[:method])
+
+    value = dataset.public_send(field[:method])
+    next if value.nil? || (value.is_a?(Array) && value.empty?)
+
+    [field, value]
+  end
+
+  # Provenance: dcterms:created is preserved from the prior version on an
+  # edit (captured by delete_dataset_query above) rather than reset, so it
+  # survives edits.
+  query = record_insert_query(database: database, form: form, primary_id: primary_id, field_values: field_values,
+                              created: captured&.dig(:created) || timestamp, modified: timestamp)
+
+  # old_values (nil for a new record, the pre-edit field values for an
+  # edit) is surfaced here rather than discarded, so CBGP::Triggers can
+  # detect an answer-value transition at save time without a second query -
+  # see write_dataset_to_db below and Dataset#old_values.
+  { query: query, old_values: old_values }
+end
+
+# The INSERT DATA that writes one version of a record: the shape every record
+# in both stores has. Shared by the normal save (write_dataset_to_db_query,
+# into the record's own graph in the current store) and by
+# utilities/load_store_csv.rb, which restores exported versions - old ones
+# into a history snapshot graph (+graph+, with the snapshot's prov metadata
+# as +extra_triples+), with their original timestamps. One builder, so a
+# reload cannot drift from what the app itself writes.
+#
+# @param field_values [Array<[Hash, Object]>] [field, value] pairs, field as
+#   from CBGP::Dataset.fields_for; value a String, or an Array for a
+#   Multiple-cardinality field
+# @param created [String], modified [String] ISO8601 dateTimes
+# @param graph [String, nil] full graph URI to write into; default the
+#   record's own graph in the current store
+# @param extra_triples [Array<String>] more Turtle triples for the same graph
+# @return [String] the complete SPARQL UPDATE
+def record_insert_query(database:, form:, primary_id:, field_values:, created:, modified:, graph: nil, extra_triples: [])
+  datasetPREFIX         = "<#{BASE_URI}#{database}/dataset/>"
+  datasetgraphPREFIX    = "<#{BASE_URI}#{database}/context/>"
+  datasetFragmentPREFIX = "<#{BASE_URI}#{database}/dataset/#{primary_id}#>"
+  target_graph = graph ? "<#{graph}>" : "datasetgraph:#{primary_id}"
+
   triples = []
   triples << "dataset:#{primary_id} rdf:type sio:SIO_000089 ;"
   triples << "   rdf:type cbgp:#{database} ;"
@@ -1151,12 +1194,7 @@ def write_dataset_to_db_query(dataset:, oldid: nil, form: nil)
   triples << "   datasetfrag:primary_id sio:SIO_000300 \"#{primary_id}\" ;"
   triples << '           rdf:type sio:SIO_000115 . # sio: identifier'
 
-  dataset.fields.each do |field|
-    next unless dataset.respond_to?(field[:method])
-
-    value = dataset.public_send(field[:method])
-    next if value.nil? || (value.is_a?(Array) && value.empty?)
-
+  field_values.each do |field, value|
     questionclass = field[:questionclass]
 
     if field[:cardinality] == 'Multiple' && value.is_a?(Array)
@@ -1177,33 +1215,27 @@ def write_dataset_to_db_query(dataset:, oldid: nil, form: nil)
   end
 
   # Provenance triples live INSIDE the record's own named graph, subject =
-  # the graph's own URI (see this method's doc comment for why, and why not
-  # the default graph). dcterms:created is preserved from the prior version
-  # on an edit (captured by delete_dataset_query above) rather than reset,
-  # so it survives edits.
-  created_value = captured&.dig(:created) || timestamp
-  triples << "datasetgraph:#{primary_id} dcterms:modified \"#{timestamp}\"^^xsd:dateTime ."
-  triples << "datasetgraph:#{primary_id} dcterms:created \"#{created_value}\"^^xsd:dateTime ."
+  # the record's context URI (see write_dataset_to_db_query's doc comment for
+  # why, and why not the default graph). A history snapshot keeps the same
+  # subject: it is a copy of the record's graph.
+  triples << "datasetgraph:#{primary_id} dcterms:modified \"#{modified}\"^^xsd:dateTime ."
+  triples << "datasetgraph:#{primary_id} dcterms:created \"#{created}\"^^xsd:dateTime ."
   triples << "datasetgraph:#{primary_id} dcterms:type cbgp:#{form} ."
+  triples.concat(extra_triples)
 
   body = triples.join("\n")
 
-  query = <<~WRITE_DATASET
+  <<~WRITE_DATASET
     #{PREFIXES}
+    PREFIX prov: <http://www.w3.org/ns/prov#>
     PREFIX dataset: #{datasetPREFIX}
     PREFIX datasetfrag: #{datasetFragmentPREFIX}
     PREFIX datasetgraph: #{datasetgraphPREFIX}
-    INSERT DATA { GRAPH datasetgraph:#{primary_id} {
+    INSERT DATA { GRAPH #{target_graph} {
     #{body}
     }
     }
   WRITE_DATASET
-
-  # old_values (nil for a new record, the pre-edit field values for an
-  # edit) is surfaced here rather than discarded, so CBGP::Triggers can
-  # detect an answer-value transition at save time without a second query -
-  # see write_dataset_to_db below and Dataset#old_values.
-  { query: query, old_values: old_values }
 end
 
 #####################################################
@@ -1559,34 +1591,35 @@ def fetch_datasets_raw_data(graph_uris:, database:)
   # OPTIMIZATION: Use cached exact fields
   fields = CBGP::Dataset.fields_for(database)
 
-  # Build SELECT: ?graph + all ?questionclass vars, plus each field's own
-  # attribute-node variable - needed to reconstruct Multiple-cardinality
-  # field order below (see the sort_by in the grouping step).
-  select_clause = '?graph ' + fields.map { |f| "?#{f[:questionclass]} ?attribute#{f[:questionclass]}" }.join(' ')
-
-  # Build VALUES clause for all graphs
   values_clause = "VALUES ?graph { #{graph_uris.map { |g| "<#{g}>" }.join(' ')} }"
 
-  # Build WHERE: OPTIONAL blocks per field
-  where_clause = fields.map do |f|
-    <<~SPARQL
-      OPTIONAL {
-        GRAPH ?graph {
-          ?dataset sio:SIO_000008 ?attribute#{f[:questionclass]} .
-          ?attribute#{f[:questionclass]} sio:SIO_000300 ?#{f[:questionclass]} .
-          ?attribute#{f[:questionclass]} rdf:type cbgp:#{f[:questionclass]} .
-        }
-      }
-    SPARQL
-  end.join("\n")
-
-  # Full batched query
+  # One row per stored value: ?field is the attribute's type, ?attribute its
+  # node (needed to reconstruct Multiple-cardinality order, see below).
+  #
+  # This used to be one OPTIONAL per field, all on the same row. With more
+  # than one Multiple field that is a cross product - a publication with 200
+  # authors and 50 affiliations came back as 10,000 rows, times its other
+  # identifiers and CBGP authors - and fetching all 1316 publications timed
+  # out (2026-12-14). Rows now add up per value instead of multiplying.
+  #
+  # The record (?dataset) is bound first, with the same pattern the searches
+  # find records by. An unbound ?dataset made Virtuoso scan every attribute
+  # link in the store, per field, per record (50 members: 7.0 s -> 0.4 s once
+  # bound; see reference_virtuoso_optional_binding_gotcha in the memory notes).
+  #
+  # Attributes whose type is not one of this form's fields are dropped in
+  # Ruby below, which keeps the old behaviour of returning form fields only.
   query = <<~SPARQL
     #{PREFIXES}
-    SELECT #{select_clause}
+    SELECT ?graph ?field ?attribute ?value
     WHERE {
       #{values_clause}
-      #{where_clause}
+      GRAPH ?graph {
+        ?dataset a cbgp:#{validate_local_name!(storage_dbname_for(database), field: 'database')} .
+        ?dataset sio:SIO_000008 ?attribute .
+        ?attribute rdf:type ?field .
+        ?attribute sio:SIO_000300 ?value .
+      }
     }
   SPARQL
 
@@ -1594,14 +1627,35 @@ def fetch_datasets_raw_data(graph_uris:, database:)
 
   result_set = DATABASE.query(query)
 
-  # Group results by graph (handles multi-row per graph for multi-valued fields)
-  grouped = result_set.group_by { |r| r[:graph].to_s }
+  field_uri_prefix = 'https://w3id.org/CBGP-App#'
+  form_fields = fields.to_h { |f| [f[:questionclass], f] }
 
-  grouped.map do |graph_uri, rows|
+  # graph => { questionclass => [rows] }, keeping only this form's fields.
+  grouped = Hash.new { |h, k| h[k] = Hash.new { |h2, k2| h2[k2] = [] } }
+  result_set.each do |r|
+    field_uri = r[:field].to_s
+    next unless field_uri.start_with?(field_uri_prefix)
+
+    questionclass = field_uri.delete_prefix(field_uri_prefix)
+    next unless form_fields.key?(questionclass)
+
+    grouped[r[:graph].to_s][questionclass] << r
+  end
+
+  # Records listed in graph_uris that have no field values at all still need
+  # an entry, as the old OPTIONAL query gave them one (via ?dataset's type).
+  if grouped.size < graph_uris.size
+    existing_records_without_fields(graph_uris: graph_uris - grouped.keys, database: database)
+      .each { |g| grouped[g] }
+  end
+
+  grouped.map do |graph_uri, rows_by_field|
     details = { dataset: graph_uri }
 
     fields.each do |f|
       field_sym = f[:questionclass].to_sym
+      rows = rows_by_field.fetch(f[:questionclass], [])
+      next if rows.empty?
 
       if f[:cardinality] == 'Multiple'
         # Reconstruct write-time order: each attribute node's own URI ends
@@ -1612,12 +1666,11 @@ def fetch_datasets_raw_data(graph_uris:, database:)
         # author order (first/last author position matters for biology
         # papers) - found 2026-08-26, this previously silently returned
         # authors in whatever arbitrary order Virtuoso's query planner chose.
-        attr_sym = :"attribute#{f[:questionclass]}"
-        ordered_rows = rows.sort_by { |r| multiple_field_sort_key(row: r, attr_sym: attr_sym) }
-        values = ordered_rows.flat_map { |r| r[field_sym]&.to_s }.compact.uniq
+        ordered_rows = rows.sort_by { |r| multiple_field_sort_key(row: r, attr_sym: :attribute) }
+        values = ordered_rows.map { |r| r[:value]&.to_s }.compact.uniq
         details[field_sym] = values unless values.empty?
-      elsif rows.first&.bound?(field_sym)
-        details[field_sym] = rows.first[field_sym]&.to_s
+      else
+        details[field_sym] = rows.first[:value]&.to_s
       end
     end
 
@@ -1626,9 +1679,25 @@ def fetch_datasets_raw_data(graph_uris:, database:)
   end
 end
 
+# Which of graph_uris hold a record of this database at all (fetch_datasets_
+# raw_data asks only about graphs that returned no field values, normally
+# none, so this query rarely runs).
+def existing_records_without_fields(graph_uris:, database:)
+  return [] if graph_uris.empty?
+
+  query = <<~SPARQL
+    #{PREFIXES}
+    SELECT DISTINCT ?graph
+    WHERE {
+      VALUES ?graph { #{graph_uris.map { |g| "<#{g}>" }.join(' ')} }
+      GRAPH ?graph { ?dataset a cbgp:#{validate_local_name!(storage_dbname_for(database), field: 'database')} }
+    }
+  SPARQL
+  DATABASE.query(query).map { |r| r[:graph].to_s }
+end
+
 # Sort key for reconstructing Multiple-cardinality field order (see
-# fetch_datasets_raw_data). A row with no attribute bound (this field wasn't
-# the one that matched in this particular OPTIONAL row) or a URI with no
+# fetch_datasets_raw_data). A row with no attribute bound or a URI with no
 # numeric suffix sorts last rather than raising, so a partial or unexpected
 # record shape still returns something sensible instead of crashing the
 # whole batch fetch.

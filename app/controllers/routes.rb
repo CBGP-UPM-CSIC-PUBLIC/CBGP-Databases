@@ -81,7 +81,8 @@ def set_routes
       '/cbgp/dashboard', # Form submission / write
       '/cbgp/validate-dataset',   # Form submission / write
       '/cbgp/loaders/load',       # DOI loader (writes data)
-      '/cbgp/publications/bulk'   # Bulk publication load (writes data)
+      '/cbgp/publications/bulk',  # Bulk publication load (writes data)
+      '/cbgp/requests'            # Applying or rejecting a request (writes data)
     ]
     # Skip authentication check for public paths
     return if public_paths.include?(request.path_info)
@@ -121,6 +122,7 @@ def set_routes
     CBGP::Dataset.clear_caches!
     Questionnaire.clear_cache!
     CBGP::Triggers.clear_cache!
+    CBGP::Requests.clear_cache!
     CBGP::UIText.clear_cache! # interface texts are ontology labels too
     # the AI agent's own ontology cache starts empty again
     unless ENV['MCP_TOKEN'].to_s.strip.empty?
@@ -146,6 +148,12 @@ def set_routes
 
   get '/cbgp/dashboard' do
     @databases = get_databases(type: 'Core')
+    @pending_requests = begin
+      CBGP::Requests.pending
+    rescue StandardError => e
+      warn "[REQUESTS] could not list pending requests: #{e.class}: #{e.message}"
+      []
+    end
     # What can be queried is what can be added PLUS one all-forms entry per
     # dbname several forms share; those are search scopes, never offered for adding.
     @query_databases = @databases + shared_dbname_entries(@databases)
@@ -280,6 +288,31 @@ def set_routes
   # GET route: direct access by primary_id (UUID) in URL – perfect for links from search results
   get '/cbgp/dataset/:database/:primary_id' do
     load_dataset_for_edit(database: params[:database], primary_id: params[:primary_id]) # look to helpers
+  end
+
+  # Requests (lib/requests.rb): apply a pending request to the existing record
+  # it shares an identifier with (params target), or create a new record from
+  # it (params create=1, only where the form allows it); or reject it.
+  # Admin only (see admin_required_prefixes).
+  post '/cbgp/requests/:form/:id/apply' do
+    form = params[:form]
+    target_id = CBGP::Requests.apply!(form: form, request_id: params[:id], target_id: params[:target],
+                                      create: params[:create] == '1')
+    flash[:notice] = ui_text('request.applied_notice')
+    redirect "/cbgp/dataset/#{ERB::Util.url_encode(storage_dbname_for(CBGP::Requests.config(form)[:target]))}/#{ERB::Util.url_encode(target_id)}"
+  rescue CBGP::Requests::Error => e
+    flash[:notice] = ui_text('request.not_applied', reason: e.message)
+    redirect "/cbgp/dataset/#{ERB::Util.url_encode(form)}/#{ERB::Util.url_encode(params[:id])}"
+  end
+
+  post '/cbgp/requests/:form/:id/reject' do
+    form = params[:form]
+    CBGP::Requests.reject!(form: form, request_id: params[:id])
+    flash[:notice] = ui_text('request.rejected_notice')
+    redirect "/cbgp/dataset/#{ERB::Util.url_encode(form)}/#{ERB::Util.url_encode(params[:id])}"
+  rescue CBGP::Requests::Error => e
+    flash[:notice] = ui_text('request.not_applied', reason: e.message)
+    redirect "/cbgp/dataset/#{ERB::Util.url_encode(form)}/#{ERB::Util.url_encode(params[:id])}"
   end
 
   # GET route: direct access by primary_id (UUID) in URL – perfect for links from search results
@@ -909,6 +942,9 @@ def set_routes
 
       @entry = CBGP::Dataset.load_from_primary_id(database: database, primary_id: clean_identifier)
       @related_panels = CBGP::RelatedRecords.panels_for(entry: @entry, type: @database) # ontology-declared; usually empty
+      # A record of a request form (lib/requests.rb): its state and the
+      # Apply / Reject actions, for administrators only.
+      @request_panel = session[:role] == 'admin' ? CBGP::Requests.panel_for(form: @database, entry: @entry) : nil
       erb :dataset, layout: :database_layout
     end
 

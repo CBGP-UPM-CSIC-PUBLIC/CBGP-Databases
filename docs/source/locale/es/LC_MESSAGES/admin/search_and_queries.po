@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-07 18:55+0200\n"
+"POT-Creation-Date: 2026-12-15 14:43+0100\n"
 "PO-Revision-Date: 2026-07-09 16:58+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -19,18 +19,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:1
-#: b952fe1164404736b0641a47638f6690
+#: ../../source/admin/search_and_queries.md:1 1025282c78e1456f82a7995b9d11c2b3
 msgid "Search & Queries"
 msgstr "Búsqueda y consultas"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:3
-#: ad1c4b80e6c0493c9ee52bc25b6b5f04
+#: ../../source/admin/search_and_queries.md:3 cbb3c56ff66d494dbeed4ce8c1889c49
 msgid "Finding the search screen"
 msgstr "Encontrar la pantalla de búsqueda"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:5
-#: ddf3216a0494444397b50d079a885142
+#: ../../source/admin/search_and_queries.md:5 730f1ff2ee3449c9819e0e59a29c1c0b
 msgid ""
 "Every record type reachable from the dashboard (see [Data "
 "Entry](data_entry.md)) has its own search screen, built the same "
@@ -53,8 +50,7 @@ msgstr ""
 " que coincidan con *todos* ellos a la vez — no hay forma de buscar \"esto"
 " o aquello\" dentro de una misma búsqueda."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:16
-#: 4dc069fb66ed4eb083920891543a7466
+#: ../../source/admin/search_and_queries.md:16 872a262ce86140c081b2a67a70849b91
 msgid ""
 "Screenshot needed: `docs/source/_static/screenshots/admin-search-"
 "form.png` — a search screen showing a mix of field types, and a results "
@@ -64,8 +60,7 @@ msgstr ""
 "search-form.png` — una pantalla de búsqueda mostrando una mezcla de tipos"
 " de campo, y una lista de resultados debajo."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:21
-#: 1f85d62bf07345eb9c0a8e150f822b41
+#: ../../source/admin/search_and_queries.md:21 195a1704c9d54a9ab8c6578d466507cc
 msgid ""
 "![Search form](../_static/screenshots/admin-search-form.png) *A search "
 "form, with results shown below.*"
@@ -73,18 +68,15 @@ msgstr ""
 "![Formulario de búsqueda](../_static/screenshots/admin-search-form.png) "
 "*Un formulario de búsqueda, con los resultados mostrados debajo.*"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:21
-#: a6e7d4862abb4da0b58ca03b6596429a
+#: ../../source/admin/search_and_queries.md:21 521139806a4f4d2a9a44490aab6a1f67
 msgid "Search form"
 msgstr "Formulario de búsqueda"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:24
-#: 12d05b34b5e34a9bb5f4dbc72d8464e3
+#: ../../source/admin/search_and_queries.md:24 f7c940c496bc42d2b3551754137cba98
 msgid "Searching every kind of project at once"
 msgstr "Buscar en todos los tipos de proyecto a la vez"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:26
-#: 4df1098725854bb4b7fa2ea6f4f2708a
+#: ../../source/admin/search_and_queries.md:26 56fd7d5f6998409fa8861bf77bc95ad4
 msgid ""
 "Some record types come in several kinds that are stored together: a "
 "project can be a European, a National/Regional, a Private or a Personnel "
@@ -108,8 +100,7 @@ msgstr ""
 "una forma de *buscar*, no un formulario, por lo que nunca se ofrece en "
 "Add Data."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:36
-#: c06642e89ccd4907860e908b5ac6072c
+#: ../../source/admin/search_and_queries.md:36 c3b4506e36ec40b9ae0431f7b329275a
 msgid ""
 "Its search screen offers only the fields that **every** kind has in "
 "common (title, internal code, application URL, PI, start date, end date, "
@@ -133,8 +124,7 @@ msgstr ""
 "[Entrada de datos](data_entry.md#editing-and-deleting-an-existing-"
 "record)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:46
-#: a0d988787caa493cab4de48ffa1b5122
+#: ../../source/admin/search_and_queries.md:46 d063ca39a5a64e04a07b7ab4cfa15131
 msgid ""
 "Screenshot needed: `docs/source/_static/screenshots/admin-all-types-"
 "search.png` — the dashboard's Query Data dropdown open, showing "
@@ -145,8 +135,7 @@ msgstr ""
 "abierto, mostrando «Proyectos (todos los tipos)» entre las entradas de un"
 " solo formulario."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:51
-#: fbca2fa2218041aca4706b7919bff5c2
+#: ../../source/admin/search_and_queries.md:51 5b86a7ad6db54e87b7a58a2fa6bc189c
 msgid ""
 "![The all-types entry in the Query Data list](../_static/screenshots"
 "/admin-all-types-search.png) *The all-types entry appears alongside the "
@@ -157,13 +146,11 @@ msgstr ""
 "todos los tipos aparece junto a los formularios individuales en Query "
 "Data.*"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:51
-#: 8be1c3ed73e047af9235c61c1a0e895e
+#: ../../source/admin/search_and_queries.md:51 4cf6db9d0b8e4539a39e080b2099568d
 msgid "The all-types entry in the Query Data list"
 msgstr "La entrada de todos los tipos en la lista Query Data"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:54
-#: ac3ec3e6731d4e6f88165db2c377f257
+#: ../../source/admin/search_and_queries.md:54 64355dbca836426b9b010e37da81135e
 msgid ""
 "**For the ontology editor:** nothing needs declaring for this to work — "
 "the application adds the entry for any storage name (`local:dbname`) that"
@@ -194,13 +181,11 @@ msgstr ""
 "lista de campos comunes. Sus registros siguen apareciendo en los "
 "resultados, con huecos donde no tiene ese campo."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:66
-#: 5a07f402f21e4281966d28ba79e6d402
+#: ../../source/admin/search_and_queries.md:66 52de44016e4c4132b203513a29435f7c
 msgid "Listing everything"
 msgstr "Listar todo"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:68
-#: 0ccec7fb7039460788addd32a7078c3b
+#: ../../source/admin/search_and_queries.md:68 a605347994584fd38d6c91ca87a1dbe0
 msgid ""
 "Every search screen has a **Show all records** link at the top. It lists "
 "every record of that type, ignoring anything typed into the form."
@@ -209,8 +194,7 @@ msgstr ""
 " en la parte superior. Lista todos los registros de ese tipo, ignorando "
 "lo que se haya escrito en el formulario."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:71
-#: 55e234114b2d4ec9830c9e9d0066b3de
+#: ../../source/admin/search_and_queries.md:71 f6041ffc36cd4ae8a9b6f3084ef0708d
 msgid ""
 "Submitting the form with every box empty does **not** do this, on "
 "purpose: it says \"Nothing was entered to search for\" and offers the "
@@ -224,8 +208,7 @@ msgstr ""
 "un tipo de registro con cientos de filas iniciaría un listado muy grande,"
 " y una búsqueda en blanco es casi siempre un error más que una petición."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:78
-#: 2d5feda990244ae9bc3a6887020117ac
+#: ../../source/admin/search_and_queries.md:78 999b2e052a3242ed83a9740bddbeaf77
 msgid ""
 "Very long lists are slow to build. When this was written, listing every "
 "Member (several hundred records) took on the order of tens of seconds, "
@@ -237,13 +220,11 @@ msgstr ""
 " de decenas de segundos, porque la aplicación construye la página entera "
 "de una vez; la paginación de los resultados aún no está implementada."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:84
-#: 86a578172cbe4d86a03027da27d93d0e
+#: ../../source/admin/search_and_queries.md:84 663552662d6646d4bf0d277e2c131cb0
 msgid "Text searches are partial and accent-insensitive"
 msgstr "Las búsquedas de texto son parciales e insensibles a las tildes"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:86
-#: dc2d510e503c48afacd05a9972ee3e11
+#: ../../source/admin/search_and_queries.md:86 9b8f37bd00e7494fa7c62106f1ada6dd
 msgid ""
 "A text search doesn't require typing the whole value, and doesn't require"
 " getting accents right. Both of the following behave the way most people "
@@ -254,8 +235,7 @@ msgstr ""
 "que la mayoría de la gente espera, en lugar de cómo una base de datos "
 "almacena literalmente la información:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:90
-#: b6169fce96634ae585f6c2d109b16229
+#: ../../source/admin/search_and_queries.md:90 092af720ae98400a9bd4173b7428d7f6
 msgid ""
 "**Partial matches.** Searching `garcía` finds *\"María García López\"* — "
 "the search term just has to appear somewhere in the value, not match it "
@@ -265,8 +245,7 @@ msgstr ""
 "López\" — el término de búsqueda solo tiene que aparecer en algún lugar "
 "del valor, no coincidir exactamente con él."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:93
-#: b8ee6435f27247018f23b1f2f17de71f
+#: ../../source/admin/search_and_queries.md:93 cd3da07b1ff54239b5913505ae7b1c17
 msgid ""
 "**Accent-insensitive matches.** Searching `maria` finds *\"María\"*, and "
 "searching `maría` also finds plain *\"Maria\"* — accented and unaccented "
@@ -281,8 +260,7 @@ msgstr ""
 " tildes\" que haya que recordar marcar; así es simplemente cémo funciona "
 "toda búsqueda de texto."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:99
-#: 6d965ae598a44fed8ba91e28baecbc30
+#: ../../source/admin/search_and_queries.md:99 823f05af5ed84a1faee48432f38e2748
 msgid ""
 "This applies uniformly to every free-text and dropdown-choice field "
 "across every record type — there's no list of fields where it does or "
@@ -292,13 +270,13 @@ msgstr ""
 "selección desplegable en todos los tipos de registro — no existe una "
 "lista de campos donde se aplique o no."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:104
-#: f45e23c3b8fe4f5396d1e58f2600975c
+#: ../../source/admin/search_and_queries.md:104
+#: f4c93412534f4be79498dbd339df40de
 msgid "Currency fields"
 msgstr "Campos de moneda"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:106
-#: 4dd4920dc06e479cb24f0c2ad984bdc0
+#: ../../source/admin/search_and_queries.md:106
+#: d21592048c1c41acafda410809f13453
 msgid ""
 "A currency field's search box accepts a number typed in whichever format "
 "matches the currently selected language (see the language switch "
@@ -325,13 +303,13 @@ msgstr ""
 "[Exportaciones](exports.md#currency-in-spreadsheets) para saber cómo "
 "aparece después ese mismo valor en una hoja de cálculo descargada."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:118
-#: e4214e3101ad495b9eb38b35f353d698
+#: ../../source/admin/search_and_queries.md:118
+#: ff8154c24022407fa4dbec17c55570b7
 msgid "Date fields"
 msgstr "Campos de fecha"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:120
-#: aae600605aa5440493f16d6912746670
+#: ../../source/admin/search_and_queries.md:120
+#: e09147d98cf64d61a66287083b831483
 msgid ""
 "A date field offers two boxes, a start and an end, either of which can be"
 " left blank: filling in only a start finds everything on or after that "
@@ -345,8 +323,8 @@ msgstr ""
 "ambos encuentra todo lo que quede entre medias (incluyendo ambos "
 "extremos)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:125
-#: 25dcf465438843008e15a5054f8c9f20
+#: ../../source/admin/search_and_queries.md:125
+#: c1fe9cb0e90e4184a9fed667cdcc2397
 msgid ""
 "Dates are kept as real dates, not as text (see [Data "
 "Model](../data_model.md#how-values-are-typed)), which is what makes these"
@@ -361,8 +339,8 @@ msgstr ""
 "registro en lugar de almacenarse como algo que parece una fecha pero se "
 "compararía mal."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:131
-#: 92ba2dfe7f644d5a9754a9e4a4ae9779
+#: ../../source/admin/search_and_queries.md:131
+#: b71db23f9425406ab7bd97bef8bc4579
 msgid ""
 "**Today.** Beside each of the two boxes is a tick box, **Today (changes "
 "daily)**. Ticking it greys out the date and searches with *the day the "
@@ -383,8 +361,8 @@ msgstr ""
 " favorito la página de resultados o se guarda el enlace. El favorito es "
 "una *pregunta* guardada, no una *respuesta* guardada."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:139
-#: e9206bc22e1b43b2b41d537b91cf8706
+#: ../../source/admin/search_and_queries.md:139
+#: 09e76ff03d5d45ae9a2e26f3fefb90fa
 msgid ""
 "Whenever a search used Today, the results page says so — \"In this "
 "search, 'today' means 2026-10-07. It is not a fixed date: the same search"
@@ -399,8 +377,8 @@ msgstr ""
 " Para conservar un resultado que no cambie, introduzca la fecha concreta "
 "en lugar de marcar la casilla."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:145
-#: e976e81821db42ce967b918132c7561a
+#: ../../source/admin/search_and_queries.md:145
+#: 4ad1bc52562e4878a833c20c1cf363b9
 msgid ""
 "In a link, the same thing is written as the word `today` in place of the "
 "date (this is how the search tools that work from links ask for it). "
@@ -419,13 +397,13 @@ msgstr ""
 "[Entrada de datos](data_entry.md#the-form-itself)), y lo que se guarda "
 "allí es siempre una fecha real, nunca la palabra."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:154
-#: 68136ebca442493391075d313b622493
+#: ../../source/admin/search_and_queries.md:154
+#: 3f66aa013e014ab4bc0f01115ec28f12
 msgid "Excluding matches, and \"or no value\""
 msgstr "Excluir coincidencias y «o sin valor»"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:156
-#: 236f3fffc2c94a26ad3ca7cfe8703b66
+#: ../../source/admin/search_and_queries.md:156
+#: d31d60759b074682bc06761e861c4aee
 msgid ""
 "Next to every field on a search screen are two tick boxes that change how"
 " that one field is used:"
@@ -433,8 +411,8 @@ msgstr ""
 "Junto a cada campo de una pantalla de búsqueda hay dos casillas que "
 "cambian cómo se usa ese campo:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:159
-#: 076273d6c2534f1ca67e1755b9351ea2
+#: ../../source/admin/search_and_queries.md:159
+#: 346586389b8c4058ba4b0b91255df2fd
 msgid ""
 "**NOT (exclude matches)** turns the field around: it finds the records "
 "that do **not** match what was typed — *including* records where the "
@@ -445,8 +423,8 @@ msgstr ""
 "que el campo está vacío, ya que «no coincide» es también cierto para "
 "ellos."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:162
-#: ab82eccf6fba4959a535f49e84025068
+#: ../../source/admin/search_and_queries.md:162
+#: e9a79a498f664c07a6880b9f914c5bd8
 msgid ""
 "**or no value** widens the field the other way: it finds records that "
 "match what was typed **or** that have no value in that field at all."
@@ -455,8 +433,8 @@ msgstr ""
 "registros que coinciden con lo escrito **o** que no tienen ningún valor "
 "en ese campo."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:165
-#: 442cb2581adb48748fc4c7e5a7c572b4
+#: ../../source/admin/search_and_queries.md:165
+#: 62b9a7d741fd417ea09f9195b88c6ed4
 msgid ""
 "All the fields on a search screen are still combined with *and*; these "
 "two boxes are the only way to say \"or\" or \"not\", and each applies to "
@@ -468,13 +446,13 @@ msgstr ""
 "una se aplica al único campo junto al que está. Si ambas están marcadas "
 "en el mismo campo, gana NO (las dos se contradirían)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:171
-#: cebc3a29ec6346a3949e2341c1056f85
+#: ../../source/admin/search_and_queries.md:171
+#: 213d0f553fc942fe8f574fa511a45dd8
 msgid "What is running now?"
 msgstr "¿Qué está en curso ahora?"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:173
-#: a336b579f63e4385b087cfc74856853d
+#: ../../source/admin/search_and_queries.md:173
+#: 3afb0fee326f451d9a8d57629209cb94
 msgid ""
 "\"Currently running\" means a project that **has started** and **has not "
 "ended** — and a project with no end date counts as not having ended. That"
@@ -484,8 +462,8 @@ msgstr ""
 "terminado**; y un proyecto sin fecha de fin cuenta como que no ha "
 "terminado. Son dos condiciones de fecha y un «o sin valor»:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:177
-#: 24c0b8aaf41a4e7fba712af9ebaa56d7
+#: ../../source/admin/search_and_queries.md:177
+#: 537ca8bb90404569a6155249077b42d3
 msgid ""
 "Each date field on the search screen has two boxes, labelled **Start "
 "Date** and **End Date** (the beginning and end of the range being asked "
@@ -496,8 +474,8 @@ msgstr ""
 "intervalo por el que se pregunta, que no deben confundirse con las fechas"
 " de inicio y de fin del propio proyecto):"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:181
-#: a832678851664f999b9ff5d5c3af2cae
+#: ../../source/admin/search_and_queries.md:181
+#: 83c1dec33bfa4e69aa96e567fccd3ccd
 msgid ""
 "In the project's **Start date** field, tick **Today** under the second "
 "box (*End Date*): *started on or before today*."
@@ -505,8 +483,8 @@ msgstr ""
 "En el campo **Fecha de inicio** del proyecto, marque **Hoy** bajo la "
 "segunda casilla (*End Date*): *empezó hoy o antes*."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:183
-#: 07a784e258df4ff3834844512a0d3802
+#: ../../source/admin/search_and_queries.md:183
+#: 41b39dde24974e7c911943aacfaed20e
 msgid ""
 "In the project's **End date** field, tick **Today** under the first box "
 "(*Start Date*): *ends on or after today*. Then tick **or no value** "
@@ -516,8 +494,8 @@ msgstr ""
 " casilla (*Start Date*): *termina hoy o después*. Después marque **o sin "
 "valor** junto a ese campo: *o no tiene fecha de fin*."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:186
-#: 7e08106b57f0405ba472cf26aeed25cf
+#: ../../source/admin/search_and_queries.md:186
+#: dcb4f1a96ed04b0ba8697a53062819ad
 msgid ""
 "Optionally, set **Funding status** to narrow it further — `Awarded` for "
 "what is actually funded, say."
@@ -525,8 +503,8 @@ msgstr ""
 "Opcionalmente, indique el **Estado de financiación** para acotar más, por"
 " ejemplo `Concedido` para lo que está realmente financiado."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:189
-#: f0bc7b726334467c8eebd037c8af5609
+#: ../../source/admin/search_and_queries.md:189
+#: 99e0bfbf888c45ea958d1f3baaf071b1
 msgid ""
 "Run on **Projects (all types)** this answers the question whichever kind "
 "of project each one is. The same search, written as a link that is always"
@@ -536,8 +514,8 @@ msgstr ""
 " la pregunta sea cual sea el tipo de cada proyecto. La misma búsqueda, "
 "escrita como un enlace que siempre es «a fecha de hoy»:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:197
-#: 9560e05534274307acb97db18bcf5f21
+#: ../../source/admin/search_and_queries.md:197
+#: f2378bcf18d647cc8df13dd297a3752a
 msgid ""
 "\"Which projects are pending an award?\" is the same idea with a "
 "different field: **Funding status** set to `Proposed`, and nothing else."
@@ -545,8 +523,8 @@ msgstr ""
 "«¿Qué proyectos están pendientes de concesión?» es la misma idea con otro"
 " campo: **Estado de financiación** con el valor `Propuesto`, y nada más."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:200
-#: 4e5a8ce6e70d425bae7e5f74049bceb1
+#: ../../source/admin/search_and_queries.md:200
+#: a20afac069074cb2b5bbeb1202dee07c
 msgid ""
 "Two things are deliberately *not* in the results. A project that has not "
 "started yet is not running, and a project submitted by a member through "
@@ -563,13 +541,13 @@ msgstr ""
 "no aparecerá aquí, y eso es correcto, no una laguna. Busque por **Estado "
 "de financiación** para encontrarlos."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:207
-#: 7df0fbe1f9a7468281a19be9b202fa31
+#: ../../source/admin/search_and_queries.md:207
+#: e0037a66ba4645dc98d4af10521be55d
 msgid "Cross-reference fields"
 msgstr "Campos de referencia cruzada"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:209
-#: 17d81259ed194c418905c68cbcdc6486
+#: ../../source/admin/search_and_queries.md:209
+#: 6e0cdfae6293455b959a14540c3686e4
 msgid ""
 "Fields that link to another record type (for example, searching "
 "Publications by an author's name) work the same searchable, typeahead way"
@@ -583,13 +561,13 @@ msgstr ""
 "consulta — véase [Referencias cruzadas](cross_references.md) para la "
 "explicación completa de cómo funciona esa búsqueda."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:216
-#: 582e21e20a44438ab26ffcaa4057166f
+#: ../../source/admin/search_and_queries.md:216
+#: 4783a2ccfd3e407cb5a13634090877aa
 msgid "Bookmarking and sharing a search"
 msgstr "Guardar y compartir una búsqueda"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:218
-#: fd36617e5c264d88bac4bea10dc0b558
+#: ../../source/admin/search_and_queries.md:218
+#: 94e8792636804f479a7d5f89ae67c1e4
 msgid ""
 "After you search, the address of the results page *is* the search: only "
 "the boxes you filled in appear in it, for example `/cbgp/query-"
@@ -606,8 +584,8 @@ msgstr ""
 "cualquiera con una cuenta que la abra ejecutará la misma búsqueda. "
 "Actualizar la página también la vuelve a ejecutar."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:224
-#: 2b44da8f9f8f460a8ff769e7f4370fed
+#: ../../source/admin/search_and_queries.md:224
+#: 91e82eee676047bebc53d1a95dcc919f
 msgid ""
 "A search that used **Today** (see [Date fields](#date-fields)) is saved "
 "as a *question*, not an answer: opened tomorrow, it is asked again with "
@@ -624,8 +602,8 @@ msgstr ""
 "rellenarla otra vez. Si quiere la respuesta tal como estaba un día "
 "concreto, use la fecha de ese día en lugar de **Hoy**."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:231
-#: b6cbcce093ee42bc832cf167692dc6a5
+#: ../../source/admin/search_and_queries.md:231
+#: 61ad0564e66d4d3faffcbefb209d6130
 msgid ""
 "Because the address contains what was typed, a personal identifier "
 "searched for (a DNI, say) ends up in bookmarks, browser history and the "
@@ -636,13 +614,13 @@ msgstr ""
 " navegador y en los registros del servidor web. Comparta esos enlaces con"
 " el mismo cuidado que los propios datos."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:235
-#: 632acfa22725470f84d8c3499f82da39
+#: ../../source/admin/search_and_queries.md:235
+#: fc9ef202a419486e9834b70842e1e825
 msgid "Reading the results"
 msgstr "Leer los resultados"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:237
-#: 6d54efa3324d4e84b4d26837a5675fbe
+#: ../../source/admin/search_and_queries.md:237
+#: 653310a9349d4fefbea097f42ffd6f86
 msgid ""
 "Results appear as a list below the search form. Opening one from the list"
 " is also how an existing record is reached for editing or deleting — see "
@@ -660,8 +638,8 @@ msgstr ""
 "también el punto de partida de una exportación a hoja de cálculo; véase "
 "[Exportaciones](exports.md)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:244
-#: fa3924d7f9dd4715a982dba714df1697
+#: ../../source/admin/search_and_queries.md:244
+#: d6ebb4d543794d8394c85da39447d307
 msgid ""
 "**Record type.** Every results list has a **Record type** column naming "
 "the form that wrote each record (\"Personnel Project\", \"National and "
@@ -678,8 +656,8 @@ msgstr ""
 "guardara esta información la muestran en blanco. El nombre es a su vez un"
 " enlace a una búsqueda que lista todos los registros de ese formulario."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:251
-#: b9a31b2a74d84ad3be2814a6a8fffed1
+#: ../../source/admin/search_and_queries.md:251
+#: e389b58c68344cb49b5c29c4431eda2c
 msgid ""
 "**Every value is a link.** Most values in the list are links, and every "
 "one does the same thing: it searches the same record type for records "
@@ -701,8 +679,8 @@ msgstr ""
 "una página de resultados normal, de modo que puede seguir acotando desde "
 "ahí."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:260
-#: 2edff8b5a06c42faa49b78472c80a626
+#: ../../source/admin/search_and_queries.md:260
+#: 64fab0b2b0cd443da048ad5bdaaac46d
 msgid ""
 "A value that points at *another* record — a PI, a member — links to the "
 "search of that other record type for that person, so one click takes you "
@@ -712,8 +690,8 @@ msgstr ""
 "búsqueda de ese otro tipo de registro para esa persona, de modo que un "
 "solo clic lleva de un proyecto a la persona."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:263
-#: 0341f9330a434092b829a74105bfade8
+#: ../../source/admin/search_and_queries.md:263
+#: 856eed62d7a54d1e914c314919d64839
 msgid ""
 "Values that are not looked up by their exact content stay plain text: "
 "free-text and multi-line notes, numbers and amounts, and dates (use the "
@@ -725,8 +703,8 @@ msgstr ""
 "importes y las fechas (para estos use las casillas de intervalo). Las "
 "direcciones web ya son enlaces a su propia página."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:267
-#: 4626450f9e004fb7b7acfa6c86c1e69d
+#: ../../source/admin/search_and_queries.md:267
+#: b1012e6571444142b193c4b22b4f28ec
 msgid ""
 "On the **edit page**, an administrator also sees a small arrow beside "
 "each field that has a stored value; it opens the same exact-match search "
@@ -741,8 +719,8 @@ msgstr ""
 "usa siempre el valor *guardado* en el registro, no lo que esté escrito en"
 " ese momento en la casilla."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/search_and_queries.md:273
-#: d7128de9aa3341fd8d052a19c9e86c6d
+#: ../../source/admin/search_and_queries.md:273
+#: 4d59e5d563274d589647c5604769b7c6
 msgid ""
 "Every such link is a plain address of the form `/cbgp/query-"
 "dataset/<record type>?<field>=<value>&<field>__exact=1`, so the same "
@@ -752,6 +730,37 @@ msgstr ""
 "/query-dataset/<tipo de registro>?<campo>=<valor>&<campo>__exact=1`, de "
 "modo que la misma búsqueda puede guardarse como marcador o pegarse en un "
 "correo."
+
+#: ../../source/admin/search_and_queries.md:278
+#: bce1d81672c24304ae5e292f20252b91
+msgid ""
+"**Fields removed from a form (rare).** This page is built from the forms "
+"as they are today, so a field that has been removed from a form no longer"
+" has a box here and cannot be searched from this page. Its values are not"
+" lost: records that nobody has saved since still hold them, and records "
+"saved since keep them in their earlier versions in the history database "
+"(see [History & Snapshots](history_and_snapshots.md)). To find records by"
+" such a field, ask the AI agent (see [Asking questions through an AI "
+"agent](ai_agent.md)): its `search_history` tool reads every version of "
+"every record, current and past, and accepts the field's old name. The "
+"[Time Travel](../time_travel.md) query looks only at each record's latest"
+" version, so it misses records that were saved after the field was "
+"removed."
+msgstr ""
+"**Campos eliminados de un formulario (poco frecuente).** Esta página se "
+"construye a partir de los formularios tal como son hoy, así que un campo "
+"que se ha eliminado de un formulario ya no tiene casilla aquí y no se puede "
+"buscar desde esta página. Sus valores no se pierden: los registros que "
+"nadie ha guardado desde entonces los siguen teniendo, y los registros "
+"guardados después los conservan en sus versiones anteriores, en la base de "
+"datos de historial (véase [Historial e "
+"instantáneas](history_and_snapshots.md)). Para encontrar registros por un "
+"campo así, pregunte al agente de IA (véase [Consultar los datos mediante un "
+"agente de IA](ai_agent.md)): su herramienta `search_history` lee todas las "
+"versiones de todos los registros, actuales y pasadas, y acepta el nombre "
+"antiguo del campo. La consulta de [Viaje en el tiempo](../time_travel.md) "
+"solo mira la versión más reciente de cada registro, así que no encuentra "
+"los registros que se guardaron después de eliminar el campo."
 
 #~ msgid ""
 #~ "**`today`.** In a saved link or "

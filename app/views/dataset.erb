@@ -7,6 +7,10 @@
       <div class="flash-notice" role="status"><%= Rack::Utils.escape_html(flash[:notice]) %></div>
     <% end %>
 
+    <% if session[:role] == 'admin' && @request_panel %>
+      <%= erb :_request_panel %>
+    <% end %>
+
     <% if session[:role] == 'admin' && @curation_targets && !@curation_targets.empty? %>
       <div class="flash-notice curation-panel" role="status">
         <strong><%= CGI.escapeHTML(ui_text('curate.panel_title')) %></strong>
@@ -37,7 +41,7 @@
         <div class="error-messages">
           <ul>
             <% @validation_errors.each do |err| %>
-              <li><strong><%= err[:label] %>:</strong> <%= err[:message] %></li>
+              <li><strong><%= CGI.escapeHTML(err[:label].to_s) %>:</strong> <%= CGI.escapeHTML(err[:message].to_s) %><% if err[:link] %> <a href="<%= CGI.escapeHTML(err[:link]) %>"><%= CGI.escapeHTML(ui_text('save.open_existing')) %></a><% end %></li>
             <% end %>
           </ul>
         </div>

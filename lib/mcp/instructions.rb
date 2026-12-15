@@ -38,6 +38,8 @@ module Mcp
     - "What is connected to X" (projects, commitments, publications of a person; people of a project):
       linked_records {form, id}.
     - "How did X change over time" / "what was X before": record_history {form, id}.
+    - "Who WAS in X" / "which ever had X" (an earlier value), or a field no longer on the form:
+      search_history {form, field, value}. search_records only sees today's values.
     - "Chart / graph / plot / bar chart of X by Y": chart_breakdown {form, group_by}; "... per year / over time":
       chart_over_time. Say whether it is for a slide (default) or a Word report (shape report).
     - "Timeline of X": gather the dated facts with the tools above, then pass rows to render_timeline.

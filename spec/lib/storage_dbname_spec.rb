@@ -78,10 +78,14 @@ RSpec.describe 'storage dbname of written records' do
       expect(calls).to eq([%w[A-1 project]])
     end
 
-    it 'adopts the existing record the value matches' do
+    # Until 2026-12-14 a new entry ADOPTED the matched record's id. The write
+    # then deleted nothing, so it added its values into that record (every
+    # field doubled, no history) - see spec/lib/identifier_clash_spec.rb.
+    it 'refuses a new entry whose value belongs to an existing record, pointing at it' do
       stub_lookup { |o| o[:questionvalue] == 'A-1' ? 'existing-id' : nil }
-      ds = CBGP::Dataset.load_from_params_and_write(params: params, form: 'personnel_project')
-      expect(ds.primary_id).to eq('existing-id')
+      expect { CBGP::Dataset.load_from_params_and_write(params: params, form: 'personnel_project') }
+        .to raise_error(CBGP::Dataset::ValidationError) { |e| expect(e.errors.first[:link]).to eq('/cbgp/dataset/project/existing-id') }
+      expect(CBGP::Dataset).not_to have_received(:write_dataset_to_db)
     end
 
     it 'refuses several values for the one-valued identifier, saying why' do

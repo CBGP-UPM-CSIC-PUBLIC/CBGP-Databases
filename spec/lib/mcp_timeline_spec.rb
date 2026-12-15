@@ -138,7 +138,10 @@ RSpec.describe Mcp::Widgets::Timeline, 'in Spanish' do
   end
 
   it 'gets its language from the tool call' do
-    content = Mcp::Tools::RenderTimeline.invoke('rows' => rows, 'title' => 'T', 'language' => 'es')
+    # output html: the default is a PNG alone, and the page only comes back
+    # by default when rsvg-convert is missing (this passed by accident until
+    # rsvg-convert was installed on the dev machine, 2026-12-14).
+    content = Mcp::Tools::RenderTimeline.invoke('rows' => rows, 'title' => 'T', 'language' => 'es', 'output' => 'html')
     expect(content.last[:resource][:text]).to include('<html lang="es">')
   end
 end

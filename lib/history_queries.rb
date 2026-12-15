@@ -384,6 +384,85 @@ def sum_numeric_field(snapshots:, questionclass:)
 end
 
 ##############################################################################
+# One field's values across every version of every record
+##############################################################################
+
+# Every stored value of one field, in every version of every record of a
+# form type: the current version (current store) and each superseded one
+# (history store). Two queries in all, not one per record.
+#
+# Schema-agnostic like the rest of this file: the field need not be in the
+# ontology any more. A field removed from a form disappears from the search
+# page (which is built from the ontology), but the values stay where they
+# were written: in every record not saved since, and in the history of every
+# record that was. This is how they can still be found.
+#
+# @param form_type [String] storage dbname, e.g. "member"
+# @param questionclass [String] e.g. "member_status"
+# @return [Array<Hash>] { primary_id:, graph_uri:, current:, value:,
+#   valid_from:, valid_until: } - valid_until is nil for a current version
+def field_value_versions(form_type:, questionclass:)
+  form_type = validate_local_name!(form_type, field: 'form_type')
+  questionclass = validate_local_name!(questionclass, field: 'questionclass')
+  attribute = <<~PATTERN
+    ?dataset a cbgp:#{form_type} ; sio:SIO_000008 ?attr .
+    ?attr rdf:type cbgp:#{questionclass} ; sio:SIO_000300 ?value .
+  PATTERN
+
+  current_prefix = "#{BASE_URI}#{form_type}/context/"
+  current = DATABASE.query(<<~SPARQL).map do |r|
+    #{PREFIXES}
+    SELECT ?g ?value ?created ?modified WHERE {
+      GRAPH ?g {
+        #{attribute}
+        OPTIONAL { ?g dcterms:created ?created }
+        OPTIONAL { ?g dcterms:modified ?modified }
+      }
+    }
+  SPARQL
+    { primary_id: r[:g].to_s.delete_prefix(current_prefix), graph_uri: r[:g].to_s, current: true, value: r[:value].to_s,
+      valid_from: (r.bound?(:modified) ? r[:modified] : r[:created])&.to_s, valid_until: nil }
+  end
+
+  history = HISTORY_DATABASE.query(<<~SPARQL).map do |r|
+    #{PREFIXES}
+    #{PROV_PREFIX_DECL}
+    SELECT ?g ?value ?generated ?invalidated WHERE {
+      GRAPH ?g {
+        #{attribute}
+        ?g prov:generatedAtTime ?generated .
+        OPTIONAL { ?g prov:invalidatedAtTime ?invalidated }
+      }
+    }
+  SPARQL
+    { primary_id: primary_id_from_history_graph(graph_uri: r[:g].to_s, form_type: form_type), graph_uri: r[:g].to_s,
+      current: false, value: r[:value].to_s, valid_from: r[:generated].to_s,
+      valid_until: r.bound?(:invalidated) ? r[:invalidated].to_s : nil }
+  end
+
+  current + history
+end
+
+# The names of every field that any version of any record of a form type
+# holds a value for, removed fields included: what to compare with the
+# ontology's current fields to see which ones were removed.
+#
+# @param form_type [String]
+# @return [Array<String>] questionclass names, sorted
+def stored_field_names(form_type:)
+  form_type = validate_local_name!(form_type, field: 'form_type')
+  [DATABASE, HISTORY_DATABASE].flat_map do |store|
+    store.query(<<~SPARQL).map { |r| r[:t].to_s.delete_prefix(CBGP_NS) }
+      #{PREFIXES}
+      SELECT DISTINCT ?t WHERE {
+        GRAPH ?g { ?dataset a cbgp:#{form_type} ; sio:SIO_000008 ?attr . ?attr rdf:type ?t }
+        FILTER(STRSTARTS(STR(?t), "#{CBGP_NS}"))
+      }
+    SPARQL
+  end.uniq.sort
+end
+
+##############################################################################
 # Output wrapping: RDF::Repository results (named graphs, not RDF::Graph)
 #
 # A record's internal attribute-node URIs (e.g. .../member_status) are

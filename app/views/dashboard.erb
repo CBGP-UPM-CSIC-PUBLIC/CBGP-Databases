@@ -73,6 +73,26 @@
       </form>
     </div>
 
+    <% if @pending_requests && !@pending_requests.empty? %>
+      <div style="clear: both; margin: 24px auto; max-width: 900px;">
+        <h2><%= CGI.escapeHTML(ui_text('dashboard.pending_requests')) %> (<%= @pending_requests.size %>)</h2>
+        <table class="pending-requests" width="100%">
+          <tr>
+            <th><%= CGI.escapeHTML(ui_text('dashboard.request_type')) %></th>
+            <th><%= CGI.escapeHTML(ui_text('dashboard.request_who')) %></th>
+            <th><%= CGI.escapeHTML(ui_text('dashboard.request_date')) %></th>
+          </tr>
+          <% @pending_requests.each do |r| %>
+            <tr>
+              <td><%= CGI.escapeHTML(r[:form_label].to_s) %></td>
+              <td><a href="<%= CGI.escapeHTML(r[:link]) %>"><%= CGI.escapeHTML(r[:label].to_s.empty? ? r[:id] : r[:label]) %></a></td>
+              <td><%= CGI.escapeHTML(r[:created].to_s) %></td>
+            </tr>
+          <% end %>
+        </table>
+      </div>
+    <% end %>
+
     <div style="clear: both;">
       <center>
       <b>Enlaces para Gonzalo para documentos XML</b><br/><br/>

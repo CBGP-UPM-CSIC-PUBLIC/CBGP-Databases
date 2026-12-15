@@ -52,6 +52,7 @@ saying MCP is disabled means `MCP_TOKEN` is not set in the running container.
 | `get_record` | One record in full, with cross-references shown as names |
 | `linked_records` | Follow relationships: a person's projects, commitments and publications; a project's people |
 | `record_history` | How one record changed over time, field by field |
+| `search_history` | Find records by a value they hold now *or held before* (who was ever in a group), including fields no longer on a form |
 | `aggregate` | Count or add up records by category and by calendar year (headcount at year end, funding per year, papers per year) |
 | `chart_over_time` | Draw how a number changes over the years, split by category |
 | `chart_breakdown` | Draw what a number is made up of, by category |
@@ -168,16 +169,17 @@ not that tool is used. This is why the descriptions are kept short and why a new
 
 | Tool | Tokens (approx.) |
 |---|---|
-| aggregate | ~1350 |
-| search_records | ~1330 |
-| chart_over_time | ~1230 |
-| chart_breakdown | ~1090 |
-| render_timeline | ~700 |
+| search_records | ~1410 |
+| aggregate | ~1360 |
+| chart_over_time | ~1260 |
+| chart_breakdown | ~1120 |
+| render_timeline | ~690 |
+| search_history | ~550 |
 | describe_form | ~450 |
 | linked_records | ~420 |
 | record_history | ~340 |
 | get_record | ~270 |
-| all tools together | ~7190 |
+| all tools together | ~7860 |
 
 **Cost per call.** A call returns a short text for the model (a few hundred tokens at most). A chart or timeline can also return a *page*. Some agent programs keep that page in the conversation and send it again with every later request, so a page can be the largest cost of a conversation about a chart; an image attachment, by contrast, is kept as a file and the model reads only its name, which is why a PNG image is the default. The middle column is what a page would cost if it were passed on. A page is about four times the size of one picture, because it carries the picture and downloadable copies of both shapes.
 

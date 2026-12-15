@@ -58,7 +58,16 @@ module CBGP
 
       normalized_dois.each do |doi|
         warn "\n\n\nFETCHING DOI #{doi}\n\n\n"
-        result = load_or_fetch_doi(doi: doi, database: database, member_index: member_index, mine_missing_orcids: false)
+        # One DOI's bad metadata must not stop the rest of the batch: it is
+        # reported as failed, with why, and the load goes on (a single empty
+        # date once ended a 1667-DOI load at DOI 1641, 2026-12-14).
+        begin
+          result = load_or_fetch_doi(doi: doi, database: database, member_index: member_index, mine_missing_orcids: false)
+        rescue StandardError => e
+          warn "  FAILED DOI #{doi}: #{e.class}: #{e.message}"
+          messages << "Failed to load DOI:#{doi} (#{e.class}: #{e.message})"
+          next
+        end
 
         if result[:existing]
           messages << "DOI:#{doi} was already in database"

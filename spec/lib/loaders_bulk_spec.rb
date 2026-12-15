@@ -17,6 +17,19 @@ RSpec.describe 'CBGP::Loaders.bulk_load_from_dois' do
     allow(CBGP::Loaders).to receive(:mine_pending_orcids)
   end
 
+  it 'reports a DOI that raises as failed, with why, and goes on with the rest of the batch' do
+    allow(CBGP::Loaders).to receive(:load_or_fetch_doi)
+      .and_return({ pub: double('pub a'), existing: false, pending_orcid_candidates: [] })
+    allow(CBGP::Loaders).to receive(:load_or_fetch_doi).with(hash_including(doi: '10.1/bad'))
+                                                        .and_raise(ArgumentError, 'Invalid date: ""')
+
+    allpubs, messages, = CBGP::Loaders.bulk_load_from_dois(dois: "10.1/a\n10.1/bad\n10.1/c")
+
+    expect(allpubs.size).to eq(2)
+    expect(messages).to include('Failed to load DOI:10.1/bad (ArgumentError: Invalid date: "")')
+    expect(messages.grep(/10\.1\/c loaded/).size).to eq(1)
+  end
+
   it 'creates no job and returns nil/0 when no DOI has a pending orcid candidate' do
     allow(CBGP::Loaders).to receive(:load_or_fetch_doi)
       .and_return({ pub: double('pub'), existing: false, pending_orcid_candidates: [] })

@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-09 22:05+0200\n"
+"POT-Creation-Date: 2026-12-15 14:43+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -162,6 +162,19 @@ msgstr "`record_history`"
 msgid "How one record changed over time, field by field"
 msgstr "Cómo cambió un registro a lo largo del tiempo, campo por campo"
 
+#: ../../source/admin/ai_agent.md 3ad0ab31ec934512be2305e8871a3a3c
+msgid "`search_history`"
+msgstr "`search_history`"
+
+#: ../../source/admin/ai_agent.md e74a64073c1f428bbe4df1b1597f5b3d
+msgid ""
+"Find records by a value they hold now *or held before* (who was ever in a"
+" group), including fields no longer on a form"
+msgstr ""
+"Buscar registros por un valor que tienen ahora *o que tuvieron antes* "
+"(quién estuvo alguna vez en un grupo), incluidos campos que ya no están en "
+"un formulario"
+
 #: ../../source/admin/ai_agent.md 6d75ac48d2994aa0ba453eed0328b22e
 msgid "`aggregate`"
 msgstr "`aggregate`"
@@ -200,7 +213,7 @@ msgstr "`render_timeline`"
 msgid "Draw a timeline of dated facts the agent gathered"
 msgstr "Dibujar una cronología de hechos fechados que el agente ha reunido"
 
-#: ../../source/admin/ai_agent.md:60 d64aefcce4e44f94b9894974d68d60d5
+#: ../../source/admin/ai_agent.md:61 d64aefcce4e44f94b9894974d68d60d5
 msgid ""
 "The agent is told to use these before searching the web for anything "
 "about the institute's own people, projects, publications or funding, and "
@@ -214,7 +227,7 @@ msgstr ""
 "lo que hay en la base de datos: si los registros están incompletos, la "
 "respuesta también lo estará, y un buen agente lo dice."
 
-#: ../../source/admin/ai_agent.md:65 0d4c72e78a324b2999c8e4fdbfe25416
+#: ../../source/admin/ai_agent.md:66 0d4c72e78a324b2999c8e4fdbfe25416
 msgid ""
 "Only the staff-facing forms are offered. Forms that members use to submit"
 " information are not, because nobody queries them."
@@ -223,11 +236,11 @@ msgstr ""
 "los miembros para enviar información no se ofrecen, porque nadie los "
 "consulta."
 
-#: ../../source/admin/ai_agent.md:68 643de7eb805c4ce083085c04aad88942
+#: ../../source/admin/ai_agent.md:69 643de7eb805c4ce083085c04aad88942
 msgid "Describing your data for the agent"
 msgstr "Describir los datos para el agente"
 
-#: ../../source/admin/ai_agent.md:70 6ea74384916849eb90299ab5cf253b38
+#: ../../source/admin/ai_agent.md:71 6ea74384916849eb90299ab5cf253b38
 msgid ""
 "An agent chooses its tools by reading short descriptions, so it needs to "
 "know what the data *is*, and which everyday words mean which form (an "
@@ -242,7 +255,7 @@ msgstr ""
 "ontología, en el mismo lugar y de la misma manera que los nombres de los "
 "formularios, en **los dos idiomas**:"
 
-#: ../../source/admin/ai_agent.md:76 1e232d7dcd1541b585de153b60df6114
+#: ../../source/admin/ai_agent.md:77 1e232d7dcd1541b585de153b60df6114
 msgid ""
 "one `rdfs:comment` on the `cbgp:forms` class says what the whole dataset "
 "is;"
@@ -250,11 +263,11 @@ msgstr ""
 "un `rdfs:comment` en la clase `cbgp:forms` dice qué es el conjunto de "
 "datos en su totalidad;"
 
-#: ../../source/admin/ai_agent.md:77 5e42fe688b19415199a98d50a42d4a33
+#: ../../source/admin/ai_agent.md:78 5e42fe688b19415199a98d50a42d4a33
 msgid "one `rdfs:comment` on each form says what its records are."
 msgstr "un `rdfs:comment` en cada formulario dice qué son sus registros."
 
-#: ../../source/admin/ai_agent.md:91 7f7c1cc0ba0f45ff8105c0ca5ebdd2c6
+#: ../../source/admin/ai_agent.md:92 7f7c1cc0ba0f45ff8105c0ca5ebdd2c6
 msgid ""
 "Write the **first sentence** so that it stands alone: it is the only part"
 " shown in the agent's one-line list of forms. Say what the records are "
@@ -271,7 +284,7 @@ msgstr ""
 "precisa (como «personal actual»), se debe indicar aquí: el agente no la "
 "adivinará."
 
-#: ../../source/admin/ai_agent.md:97 56581cbccd7444d3aa8fa55d02f2a8b4
+#: ../../source/admin/ai_agent.md:98 56581cbccd7444d3aa8fa55d02f2a8b4
 msgid ""
 "`check_ontology.rb` warns about any form, or the dataset itself, that has"
 " no description in a language, so a form added later cannot go without "
@@ -283,11 +296,11 @@ msgstr ""
 "formulario añadido más adelante no puede quedarse sin ella. Un cambio "
 "llega al agente tras `/cbgp/refresh`, sin reiniciar."
 
-#: ../../source/admin/ai_agent.md:101 b9e86715639d4a9fb00901adc38d6f48
+#: ../../source/admin/ai_agent.md:102 b9e86715639d4a9fb00901adc38d6f48
 msgid "Charts"
 msgstr "Gráficos"
 
-#: ../../source/admin/ai_agent.md:103 7fa47774d752443c9687ee4940d7019e
+#: ../../source/admin/ai_agent.md:104 7fa47774d752443c9687ee4940d7019e
 msgid ""
 "Two tools draw charts, and the agent picks one by the question being "
 "asked:"
@@ -295,7 +308,7 @@ msgstr ""
 "Dos herramientas dibujan gráficos, y el agente elige una según la "
 "pregunta que se le hace:"
 
-#: ../../source/admin/ai_agent.md:105 1b8e6019fc494f4a8441e549b34b590e
+#: ../../source/admin/ai_agent.md:106 1b8e6019fc494f4a8441e549b34b590e
 msgid ""
 "**`chart_over_time`** answers \"how has X changed over the years, by "
 "category?\": headcount at the end of each year, funding per year by "
@@ -307,7 +320,7 @@ msgstr ""
 "año y por fuente, artículos por año. Barras, barras apiladas, barras al "
 "100 % (proporciones), líneas o áreas."
 
-#: ../../source/admin/ai_agent.md:107 b30f84e34ea74d63a059a438c0e6209c
+#: ../../source/admin/ai_agent.md:108 b30f84e34ea74d63a059a438c0e6209c
 msgid ""
 "**`chart_breakdown`** answers \"what is X made up of?\": gender balance "
 "by category, funding mix, members by nationality."
@@ -316,7 +329,7 @@ msgstr ""
 "género por categoría, composición de la financiación, miembros por "
 "nacionalidad."
 
-#: ../../source/admin/ai_agent.md:109 264eaa3e0b444c91b425e27a5a85b259
+#: ../../source/admin/ai_agent.md:110 264eaa3e0b444c91b425e27a5a85b259
 msgid ""
 "You do not give the tool numbers. You give it the *question* (which "
 "records, what to count or add up, how to split them, how the years are "
@@ -338,7 +351,7 @@ msgstr ""
 "de inicio). Un gráfico pegado en un informe puede reconstruirse el año "
 "siguiente a partir de su pie."
 
-#: ../../source/admin/ai_agent.md:115 944b017bae7c4a0d917e94cca24fcdb8
+#: ../../source/admin/ai_agent.md:116 944b017bae7c4a0d917e94cca24fcdb8
 msgid ""
 "Every chart is drawn in two shapes from the same data, sized so the "
 "finished image has exactly that proportion, title and caption included: a"
@@ -372,7 +385,7 @@ msgstr ""
 "página, o abierta por separado, pero no dentro de una ventana de chat que"
 " bloquee scripts."
 
-#: ../../source/admin/ai_agent.md:124 4fb5b901094f467cbfacec09b4d12873
+#: ../../source/admin/ai_agent.md:125 4fb5b901094f467cbfacec09b4d12873
 msgid ""
 "The same applies to **timelines**: bars for things with a start and an "
 "end, a diamond for a single date, a bar that runs on to today for "
@@ -384,7 +397,7 @@ msgstr ""
 "lo que sigue en curso, una línea discontinua que marca hoy y filas "
 "agrupadas en bandas con nombre."
 
-#: ../../source/admin/ai_agent.md:127 42ad0f69fb524cff8fc88b63ad7c55ff
+#: ../../source/admin/ai_agent.md:128 42ad0f69fb524cff8fc88b63ad7c55ff
 msgid ""
 "Making a PNG on the server needs the `rsvg-convert` program and a font. "
 "The supplied Docker image includes both (`librsvg2-bin` and `fonts-"
@@ -396,11 +409,11 @@ msgstr ""
 " `fonts-dejavu-core`); en un servidor que no los tenga, el gráfico llega,"
 " sin avisar, como página interactiva."
 
-#: ../../source/admin/ai_agent.md:130 a653c5d8fbbe41cb897a4f5097eb735e
+#: ../../source/admin/ai_agent.md:131 a653c5d8fbbe41cb897a4f5097eb735e
 msgid "Branding the charts"
 msgstr "Imagen de marca de los gráficos"
 
-#: ../../source/admin/ai_agent.md:132 2570ef9f91ae4218a7bb05c7d3c967d9
+#: ../../source/admin/ai_agent.md:133 2570ef9f91ae4218a7bb05c7d3c967d9
 msgid ""
 "Colours, font and a footer line come from a small file, not from the code"
 " and not from the ontology. Copy `theme/theme.example.yml` to "
@@ -416,7 +429,7 @@ msgstr ""
 "compose monta la carpeta (`./theme:/server/theme:ro`); se puede indicar "
 "otra ubicación con `CBGP_THEME_FILE`."
 
-#: ../../source/admin/ai_agent.md:145 ca0326764f9e48cfac8961fcffc352ff
+#: ../../source/admin/ai_agent.md:146 ca0326764f9e48cfac8961fcffc352ff
 msgid ""
 "**`series`** are the colours of the categories of a chart, in order (up "
 "to 24). The default starts with CBGP green (`#007336`, `#68af27` and the "
@@ -430,7 +443,7 @@ msgstr ""
 "colores elegidos para distinguirse de los verdes y entre sí, también para"
 " personas daltónicas: ocho categorías no pueden ser todas verdes."
 
-#: ../../source/admin/ai_agent.md:148 02001ff58db74db3bc036bdcb4a86891
+#: ../../source/admin/ai_agent.md:149 02001ff58db74db3bc036bdcb4a86891
 msgid ""
 "**`categories`** fixes the colour of a named category, wherever it "
 "appears, so \"European\" is the same colour in every chart. The name "
@@ -440,7 +453,7 @@ msgstr ""
 "que aparezca, de modo que «European» sea del mismo color en todos los "
 "gráficos. El nombre ignora mayúsculas y acentos."
 
-#: ../../source/admin/ai_agent.md:150 23bf4e55af6947d3b175442b9b74d6f5
+#: ../../source/admin/ai_agent.md:151 23bf4e55af6947d3b175442b9b74d6f5
 msgid ""
 "**`colors`** are the page colours; `dark` takes the same keys for a "
 "viewer whose system is in dark mode (a dark brand colour is lightened "
@@ -453,7 +466,7 @@ msgstr ""
 "desaparezca). El texto sobre una barra de color es blanco o casi negro, "
 "según lo que se lea mejor sobre ese color."
 
-#: ../../source/admin/ai_agent.md:153 35aeeaf8f650431eb2c2c93706dbda27
+#: ../../source/admin/ai_agent.md:154 35aeeaf8f650431eb2c2c93706dbda27
 msgid ""
 "**`footer`** is printed under every chart, and inside the downloaded SVG "
 "and PNG."
@@ -461,7 +474,7 @@ msgstr ""
 "**`footer`** se imprime bajo cada gráfico, y también dentro del SVG y del"
 " PNG descargados."
 
-#: ../../source/admin/ai_agent.md:155 c51dfd00da0b4c36860f73609cdce0c6
+#: ../../source/admin/ai_agent.md:156 c51dfd00da0b4c36860f73609cdce0c6
 msgid ""
 "The file is untrusted text that ends up inside pictures, so every value "
 "is checked: colours must be `#rgb` or `#rrggbb`, the font a plain list of"
@@ -476,11 +489,11 @@ msgstr ""
 "en el registro, de modo que un error tipográfico nunca impide dibujar un "
 "gráfico."
 
-#: ../../source/admin/ai_agent.md:159 040178307d8643ac9c4ae35f276dca2e
+#: ../../source/admin/ai_agent.md:160 040178307d8643ac9c4ae35f276dca2e
 msgid "What the tools cost"
 msgstr "Qué cuestan las herramientas"
 
-#: ../../source/admin/ai_agent.md:161 b24a760637c945fa91afc1c1a173a077
+#: ../../source/admin/ai_agent.md:162 b24a760637c945fa91afc1c1a173a077
 msgid ""
 "The agent is billed by the amount of text it reads, so each tool has a "
 "cost, and there are two kinds. The figures below are measured on this "
@@ -495,7 +508,7 @@ msgstr ""
 "caracteres divididos entre cuatro, que es aproximado, así que conviene "
 "leerlas como **tamaños relativos**."
 
-#: ../../source/admin/ai_agent.md:165 398cc820e23849a48ab845d3771c2b77
+#: ../../source/admin/ai_agent.md:166 398cc820e23849a48ab845d3771c2b77
 msgid ""
 "**Fixed cost.** The definition of every tool (name, description, "
 "parameters) is sent to the model with *every* request it makes, and "
@@ -515,45 +528,53 @@ msgstr ""
 msgid "Tokens (approx.)"
 msgstr "Tokens (aprox.)"
 
+#: ../../source/admin/ai_agent.md 9d2b4bf641274ef4a2de20ff13328548
+msgid "search_records"
+msgstr "search_records"
+
+#: ../../source/admin/ai_agent.md 71a8e569d39149db830eea28318e67ec
+msgid "~1410"
+msgstr "~1410"
+
 #: ../../source/admin/ai_agent.md da7bd06523da49408b41cd7bbe8097b7
 msgid "aggregate"
 msgstr "aggregate"
 
 #: ../../source/admin/ai_agent.md c2d899785fcd43b0a0e1efffe5055969
-msgid "~1350"
-msgstr "~1350"
-
-#: ../../source/admin/ai_agent.md 9d2b4bf641274ef4a2de20ff13328548
-msgid "search_records"
-msgstr "search_records"
-
-#: ../../source/admin/ai_agent.md 1527274501994acbb91f4807a975e10f
-msgid "~1330"
-msgstr "~1330"
+msgid "~1360"
+msgstr "~1360"
 
 #: ../../source/admin/ai_agent.md 1a753c2e3d6c41cfa2eece11f99f685a
 msgid "chart_over_time"
 msgstr "chart_over_time"
 
 #: ../../source/admin/ai_agent.md c73c3cc4a00f4f4dba790369e85e6848
-msgid "~1230"
-msgstr "~1230"
+msgid "~1260"
+msgstr "~1260"
 
 #: ../../source/admin/ai_agent.md 5c2d5ab99c404bf1b6f5d05846ca7a55
 msgid "chart_breakdown"
 msgstr "chart_breakdown"
 
-#: ../../source/admin/ai_agent.md c6fad78863a840fe864c1b03252db542
-msgid "~1090"
-msgstr "~1090"
+#: ../../source/admin/ai_agent.md 3fe3ffd77d9c423e8f40d6a55c0d5723
+msgid "~1120"
+msgstr "~1120"
 
 #: ../../source/admin/ai_agent.md 995d8cd0816d45909f648cd2ae1f3021
 msgid "render_timeline"
 msgstr "render_timeline"
 
-#: ../../source/admin/ai_agent.md f109a84978ec4650aa432981b4e878a2
-msgid "~700"
-msgstr "~700"
+#: ../../source/admin/ai_agent.md 38daf6d98bf647b5b3d960bb8f23b85b
+msgid "~690"
+msgstr "~690"
+
+#: ../../source/admin/ai_agent.md 3ad0ab31ec934512be2305e8871a3a3c
+msgid "search_history"
+msgstr "search_history"
+
+#: ../../source/admin/ai_agent.md 7d7d32ee21a0459aa439dc378cff4926
+msgid "~550"
+msgstr "~550"
 
 #: ../../source/admin/ai_agent.md 324a83bc93c54f42979bf39ff3657499
 msgid "describe_form"
@@ -592,10 +613,10 @@ msgid "all tools together"
 msgstr "todas las herramientas juntas"
 
 #: ../../source/admin/ai_agent.md 94bd285eef8742e1bd55bfc544c5f596
-msgid "~7190"
-msgstr "~7190"
+msgid "~7860"
+msgstr "~7860"
 
-#: ../../source/admin/ai_agent.md:182 228a19a8afe24dee928c655ceb244b6e
+#: ../../source/admin/ai_agent.md:184 228a19a8afe24dee928c655ceb244b6e
 msgid ""
 "**Cost per call.** A call returns a short text for the model (a few "
 "hundred tokens at most). A chart or timeline can also return a *page*. "
@@ -767,7 +788,7 @@ msgstr "~80"
 msgid "~2590"
 msgstr "~2590"
 
-#: ../../source/admin/ai_agent.md:196 8ea59d98034e445faf01c73399749854
+#: ../../source/admin/ai_agent.md:198 8ea59d98034e445faf01c73399749854
 msgid ""
 "What drives the cost, in order: the **number of categories** (series) in "
 "a chart, then the number of points on the axis, then the kind of chart "
@@ -787,11 +808,11 @@ msgstr ""
 "haga falta la página, y no añadir una herramienta para algo que una "
 "existente ya puede hacer."
 
-#: ../../source/admin/ai_agent.md:201 09f0a9b72cbf4cb8bb0341ed8700fb5c
+#: ../../source/admin/ai_agent.md:203 09f0a9b72cbf4cb8bb0341ed8700fb5c
 msgid "Languages"
 msgstr "Idiomas"
 
-#: ../../source/admin/ai_agent.md:203 ac70252c1f2343e6b7b886ead6e578e1
+#: ../../source/admin/ai_agent.md:205 ac70252c1f2343e6b7b886ead6e578e1
 msgid ""
 "Questions can be asked in English or Spanish. A value can be named in "
 "either: a category called \"Catedrático\" and one called \"Full "
@@ -803,11 +824,11 @@ msgstr ""
 "otra llamada «Full professor» son el mismo valor para el agente. Las "
 "fechas pueden escribirse como `today` o `hoy`."
 
-#: ../../source/admin/ai_agent.md:207 7e6c20cfa9fd4f96917fc96d81b6bdd7
+#: ../../source/admin/ai_agent.md:209 7e6c20cfa9fd4f96917fc96d81b6bdd7
 msgid "Good to know"
 msgstr "Conviene saber"
 
-#: ../../source/admin/ai_agent.md:209 b14a1806e26144b08254a48b1e52232e
+#: ../../source/admin/ai_agent.md:211 b14a1806e26144b08254a48b1e52232e
 msgid ""
 "The agent is a language model: it can misread a question. Counts and "
 "lists come from the database, but which records it decides to count is "
@@ -819,7 +840,7 @@ msgstr ""
 "registros decide contar es criterio suyo, y por eso las descripciones "
 "anteriores fijan definiciones como «personal actual»."
 
-#: ../../source/admin/ai_agent.md:212 bebb9898b0c149c0969f6d9992e6806a
+#: ../../source/admin/ai_agent.md:214 bebb9898b0c149c0969f6d9992e6806a
 msgid ""
 "The application does not store what an agent asks. Its log records only "
 "which tool ran and how long it took (and, if something breaks inside the "
@@ -834,7 +855,7 @@ msgstr ""
 "conservar su propio historial de conversación; eso queda fuera de esta "
 "aplicación."
 
-#: ../../source/admin/ai_agent.md:217 e0053d333f6d43d1b321c96ab8aa9ac6
+#: ../../source/admin/ai_agent.md:219 e0053d333f6d43d1b321c96ab8aa9ac6
 msgid ""
 "The same records are reachable through the search pages, so the agent "
 "shows nothing that a logged-in administrator cannot already see."
@@ -854,4 +875,22 @@ msgstr ""
 
 #~ msgid "~7100"
 #~ msgstr "~7100"
+
+#~ msgid "~1350"
+#~ msgstr "~1350"
+
+#~ msgid "~1330"
+#~ msgstr "~1330"
+
+#~ msgid "~1230"
+#~ msgstr "~1230"
+
+#~ msgid "~1090"
+#~ msgstr "~1090"
+
+#~ msgid "~700"
+#~ msgstr "~700"
+
+#~ msgid "~7190"
+#~ msgstr "~7190"
 

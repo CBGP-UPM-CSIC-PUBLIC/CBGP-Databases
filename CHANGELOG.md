@@ -12,9 +12,116 @@ here.
 
 ## [Unreleased]
 
-No ontology change.
+**Needs the matching CBGP-Ontology commit** (request forms and their interface text). Push the
+ontology first and check that w3id.org serves it before pushing this code.
+
+### Fixed
+- **Saving a record whose identifier already belonged to a record corrupted that record.** The
+  save looked up a form's identifier (a member's DNI, a project's internal code, a DOI) and
+  adopted any match as the record being saved. A *new* entry then took the existing record's id
+  but deleted nothing, so its values were added into that record: two values for each field,
+  and no history entry. An *edit* that typed another record's identifier deleted itself into
+  that record. The lookup was also a "contains" search, so a new project `P-12` matched an
+  existing `P-123`. Every spec stubbed the lookup, so this path was never tested.
+  - Now the record being saved is decided only by the form: the record it was opened on, or a
+    new one.
+  - The lookup is exact.
+  - On an admin form, an identifier that belongs to another record is refused, with a link to
+    open that record.
+  - A user-facing submission is never attached to an existing record: it stays a separate
+    request for an administrator to apply.
+- Validation error messages are now HTML-escaped where they are shown. Some of them include what
+  the user typed.
+- **Listing or loading records got slower as the store grew, and publications stopped loading
+  at all.** `fetch_datasets_raw_data`, which reads every record a list page, audit or loader
+  shows, had two problems:
+  - Each field was looked up from an unbound record, so Virtuoso scanned every attribute link in
+    the store for each field of each record. Members got slower as publications were added
+    (50 members: 7.0 s, now 0.4 s).
+  - With one OPTIONAL per field, several multi-valued fields on the same record came back as
+    their cross product. The 2021 ICTV *Negarnaviricota* taxonomy update (251 authors, 223
+    affiliations) alone came to about 112,000 rows. All publications together came to about
+    563,000, and the fetch timed out.
+
+  The query now binds the record first and returns one row per stored value. All 1,002 members
+  load in a few seconds, and all 1,664 publications in about 4.5 s. Its results were compared with the old query's
+  for all 1,002 members and the first 400 publications, record by record, and were identical.
+- **One bad DOI no longer stops a bulk DOI import.** A DOI that raises is reported as failed,
+  with the reason, and the import continues. Before, a single mEDRA DOI stopped an import of
+  1,667 DOIs at number 1,641.
+- **The OpenAIRE parser no longer crashes on a publication with no date of acceptance.** The
+  date is left unset instead of raising `Invalid date: ""`.
+- A timeline spec passed only because `rsvg-convert` was missing: with no PNG, the tool fell
+  back to the HTML page. It now asks for the HTML page explicitly.
+
+### Found, not yet fixed
+- **Typed and stored values are printed into form pages unescaped** in about a dozen widget
+  templates (`value="<%= @thisval %>"` and similar). A value containing `"` breaks out of the
+  attribute, so text entered through a user-facing form could run as script on an
+  administrator's page. To fix before the beta.
 
 ### Added
+- **Member request forms: Alta, Cambio and Baja.** Staff ask, on a user-facing form, for a person
+  to be added, changed (category or group, with the date it takes effect) or removed. Each request
+  is kept as its own record (`memberrequest`) until an administrator applies it; the member record
+  is never touched by the submission itself.
+  - On the request's page an administrator sees its state (Pending, Applied, Rejected) and the
+    members that share its identifier (DNI/NIE/PAS, compared exactly; never a name). They can
+    apply it to that member, create a new member from an Alta when nobody matches, or reject it.
+  - Applying copies every field the member form also has (a blank request field leaves the
+    member's value alone), sets fixed values (an Alta creates the member as **Pending**, a Baja
+    makes them **Historical**), and saves the member as a new version. Request fields the member
+    form has no place for, such as the date a change takes effect, go into that version's history
+    note. The request then records which member it was applied to.
+  - The dashboard lists pending requests. All three forms notify the same recipient key.
+  - Nothing here knows about members: a form is a request form because the ontology says so
+    (`local:applies-to`, `apply-may-create`, `request-status-field`, `request-target-field`,
+    `has-apply-settings`). New in `lib/requests.rb`, the request panel and two admin routes.
+  - Tested end to end in the running app (Alta creating a member, Cambio with its history note,
+    Baja, Reject, a refused forged "create" on a Baja, a refused second apply), and by 20 new
+    specs. A new member status, Pending, comes with it.
+  - New documentation page, **Request Forms** (EN + ES): the Centre's member requests as a worked
+    example, then the general recipe for another institute, with an illustrative seed-bank
+    example and the limits worth knowing.
+  - The ontology checker (`check_ontology.rb`, CBGP-Ontology) now validates request forms, so a
+    slip shows before publishing instead of when someone presses Apply or Reject: a missing or
+    unknown target, status or target field; status answers without exactly one each of
+    pending/applied/rejected; requests stored with their target; no identifier in common with the
+    target; an apply setting for a field the target does not have. 8 new checker tests; Sara's
+    README explains each new message.
+- **`search_history`, a new MCP tool: find records by a value they hold now or held in any earlier
+  version**, including a field that has since been removed from the form. The search page and
+  `search_records` are built from today's ontology, so they cannot see either. It reads the
+  current store and every history snapshot (two queries in all), merges consecutive versions with
+  the same value into one period, and says whether each record still holds the value. An unknown
+  field name gets back the list of removed fields that still have stored values. The search page
+  documentation (EN + ES) has a note on this edge case. Adds about 550 tokens to every model
+  request (all tools: ~7,860).
+- **Export the whole store, with its history, to one CSV per form, and load it back**
+  (`utilities/export_store_csv.rb`, `utilities/load_store_csv.rb`). One row per version; history
+  versions keep their original timestamps and change notes. A YAML map can rename, drop or
+  recode fields on the way in, so a from-scratch reload onto a changed ontology starts from the
+  export instead of the institute's original spreadsheets. The loader checks everything first and
+  refuses to write into a store that already holds that form's records. Proven by a full round
+  trip into empty stores: both stores came back quad-for-quad identical (211,849 current and
+  151,488 history quads). The first attempt was not identical: stored empty strings were dropped.
+  An empty value is now written as `""` and a missing one as an empty cell.
+- **`utilities/apply_curated_orcids.rb`** applies a CSV of administrator-checked ORCIDs to members,
+  matched by CBGP ID only, with format and checksum validation. It skips an ORCID already on
+  another member, and reports a record that already has a different one.
+- `record_insert_query` (in `lib/queries.rb`) builds one record's triples for any target graph,
+  which the loader uses for history versions. `write_dataset_to_db` takes an optional `note:` that
+  is added to the history entry of the version it replaces.
+- **The personnel reload applies the administrators' curated answers.** `build_derived_inputs.py`
+  reads an optional `Curated/` folder of returned curation workbooks and recorded corrections.
+  It writes `cbgp_id_curated.csv` and `status_curated.csv`, which `personnel_loader.rb` takes as
+  an optional 4th argument. People the administrators gave one CBGP ID under two document
+  numbers now load as one person. Typical causes are a passport and then an NIE, a DNI typo, or
+  a row entered twice. The kept number is the one in activos, else a valid DNI/NIE (check
+  letter), else the most recent. **A name match never merges anyone.** An ID that the legacy,
+  name-keyed `id_CBGP.csv` gives to two document numbers is withheld from both and reported for
+  curation, because identically named people are common. Result: 169 -> 893 people with a CBGP
+  ID, all distinct (before, 7 IDs were each on two people); status anomalies 88 -> 3.
 - **Real institute data, loaded and verified for the first time**: personnel (change-log history
   + the true current-activity snapshot, reconciled against each other), a sample of real DOIs
   cross-referenced to personnel by ORCID, and a reproducible build pipeline
@@ -49,6 +156,27 @@ spotting a real person missing from the data by checking ORCID.org by hand, ques
 ~20% "no matching author" rate made sense for papers already known to be the institute's own
 (which led straight to finding the 704-record bug above), and catching a stale duplicate report
 file before it could go out to the wrong person.
+
+Mark also made the calls on the curated data and the Alta form. He explained the institute's
+practice of recording a new arrival under a sponsor's or spouse's NIE until they have their
+own, which is what makes "one ID on two document numbers = one person" the right reading. He
+chose one form for all Alta motives. His question "are any of these people still active?"
+set the priorities: it showed that the 7 shared IDs were all on active people. He challenged
+the request design with the returning-member case, which settled it. And he ruled out name
+matching anywhere in the engine ("I really really want to stick to the generic rule"), which
+also turned 7 merges built on name matches into cases for the administrators to confirm.
+
+Mark also shaped the request forms and the export. His answers set the request workflow: the
+date a change takes effect goes into the history note, an Alta creates the member as Pending,
+a rejected request is kept as a record, and all three forms notify one place. He proposed a
+single consolidated input file instead of merging several CSVs for a reload, and decided it
+should be exported from the store, one CSV per form, with history. His question "is the search
+complete for fields removed from the ontology?" led to `search_history` and the documentation
+note. His follow-up, whether history holds full snapshots, led to finding that the Time Travel
+query misses records edited after a field was removed. He also asked for a pull before
+committing to the ontology, in case Sara was working on it. After checking that this session's work kept the engine generic, he
+asked for documentation other institutes can follow, and for the ontology checker to cover
+request forms.
 
 ## [0.20.0] - 2026-10-13
 

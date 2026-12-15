@@ -24,6 +24,15 @@ abort 'must provide input csv file' unless ARGV[0]
 # pass silently wiped every other field on all 704 non-active records -
 # recovered from history afterward, but the real fix is to never need that
 # kind of patch pass in the first place. See [[project_doi_xref_gap_closing]].
+#
+# ARGV[3] (optional): a folder holding the administrators' curated answers,
+# as build_derived_inputs.py writes them from source_dir/Curated/ (2026-12-14):
+#   cbgp_id_curated.csv     person_key -> CBGP ID, for people the name match
+#                           against id_CBGP.csv could not resolve
+#   status_curated.csv      person_key -> status + end date, for the people
+#                           the status-anomaly report listed
+# person_keys the administrators gave the same CBGP ID are loaded as one
+# person (see merge_into below); a name match never merges anyone.
 
 # a dataset has #fields which is a sequence-ordered list of
 # @fields << { q: q, questionclass: questionclass, label: result[:label].to_s,
@@ -277,13 +286,109 @@ NEEDS_CURATION = []
 STATUS_ANOMALIES = []
 # rubocop:enable Style/MutableConstant
 
+curated_ids = {}
+curated_statuses = {}
+if ARGV[3]
+  CSV.foreach(File.join(ARGV[3], 'cbgp_id_curated.csv'), headers: true) do |r|
+    curated_ids[r['person_key']] = r['cbgp_id']
+  end
+  CSV.foreach(File.join(ARGV[3], 'status_curated.csv'), headers: true) do |r|
+    curated_statuses[r['person_key']] = { status: r['status'], end_date: r['end_date'], note: r['note'] }
+  end
+end
+
+DNI_LETTERS = 'TRWAGMYFPDXBNJZSQVHLCKE'
+
+# A Spanish DNI or NIE with the right check letter (so not a passport, a
+# placeholder, a typo or an Excel-mangled number).
+def valid_dni_or_nie?(key)
+  digits = key =~ /\A[XYZ]\d{7}[A-Z]\z/ ? 'XYZ'.index(key[0]).to_s + key[1..] : key
+  digits.match?(/\A\d{8}[A-Z]\z/) && DNI_LETTERS[digits[0, 8].to_i % 23] == digits[8]
+end
+
+# [latest end, latest start] over a person_key's rows; no end date = still ongoing.
+def latest_dates(person_rows)
+  far_future = Date.new(9999, 12, 31)
+  dates = person_rows.map do |r|
+    start_date, end_date = [parse_export_date(r['member_start_date']), parse_export_date(r['member_end_date'])]
+    start_date, end_date = end_date, start_date if start_date && end_date && end_date < start_date
+    [end_date || far_future, start_date || Date.new(1, 1, 1)]
+  end
+  [dates.map(&:first).max, dates.map(&:last).max]
+end
+
 rows = read_csv_robustly(ARGV[0]).map(&:to_h)
 
-by_person = {}
+rows_by_key = {}
 rows.each_with_index do |r, i|
   dni = normalize_dni(r['member_dni_nie_pas'])
   key = placeholder_dni?(dni) ? "__no_dni_row#{i}__" : dni
-  (by_person[key] ||= []) << r
+  (rows_by_key[key] ||= []) << r
+end
+
+# Resolve each person_key's legacy member_cbgp_id, trying every name variant
+# seen across its own rows (spelling drift across a person's history is
+# exactly what DNI-grouping exists to paper over - the match should too).
+# An administrator's answer (cbgp_id_curated.csv) is used only where the name
+# match did not settle it, so it never silently overrides id_CBGP.csv.
+id_for_key = {}
+id_from_name = Set.new # person_keys whose ID came only from a name match
+name_variants_for = {}
+rows_by_key.each do |key, key_rows|
+  name_variants = key_rows.map { |r| normalize_person_name(r['member_name'], r['member_surnames']) }.uniq
+  name_variants_for[key] = name_variants
+  found_ids = name_variants.each_with_object(Set.new) { |nv, acc| acc.merge(id_name_to_ids[nv]) }
+  if found_ids.size == 1
+    id_for_key[key] = found_ids.first
+    id_from_name << key
+  elsif curated_ids[key]
+    id_for_key[key] = curated_ids[key]
+  else
+    NEEDS_CURATION << { dni_key: key, names: name_variants.join('; '), candidate_ids: found_ids.to_a.join(',') }
+  end
+end
+
+# A name-derived ID that landed on several document numbers is NOT taken as
+# "same person": identically named people are common at the institute
+# (Mark, 2026-12-14: identifiers only, never names). Each such key loads
+# without the ID and goes to the curation report, for an administrator to
+# confirm the person (and so the merge) by hand.
+id_from_name.group_by { |k| id_for_key[k] }.each do |shared_id, keys|
+  next if keys.size < 2
+
+  keys.each do |k|
+    id_for_key.delete(k)
+    NEEDS_CURATION << { dni_key: k, names: name_variants_for[k].join('; '),
+                        candidate_ids: "#{shared_id} (name match, shared with #{keys.size - 1} other document number(s))" }
+  end
+end
+
+# One CBGP ID that the ADMINISTRATORS gave several person_keys
+# (cbgp_id_curated.csv) means one person recorded under several document
+# numbers (decided with Mark 2026-12-14): a passport and later an NIE, a
+# sponsor's NIE until their own, a typo'd DNI, a row entered twice. Their rows
+# load as ONE person's history, under the key kept by this rule: the one in
+# activos (activos_consolidation_loader.rb finds an active person's record by
+# it), then a valid DNI/NIE, then a real number over a placeholder row, then
+# the most recent.
+merge_into = {}
+id_for_key.keys.group_by { |k| id_for_key[k] }.each_value do |keys|
+  next if keys.size < 2
+
+  kept = keys.max_by do |k|
+    [activos_dnis.include?(k) ? 1 : 0, valid_dni_or_nie?(k) ? 1 : 0, k.start_with?('__no_dni_row') ? 0 : 1,
+     latest_dates(rows_by_key[k])]
+  end
+  keys.each { |k| merge_into[k] = kept unless k == kept }
+end
+
+by_person = {}
+# every person_key whose rows went into each person (more than one only after a merge)
+person_origins = Hash.new { |h, k| h[k] = Set.new }
+rows_by_key.each do |key, key_rows|
+  person = merge_into.fetch(key, key)
+  person_origins[person] << key
+  (by_person[person] ||= []).concat(key_rows)
 end
 
 swap_count = 0
@@ -291,19 +396,7 @@ person_count = 0
 version_count = 0
 
 by_person.each do |dni_key, person_rows|
-  # Resolve this person's legacy member_cbgp_id, trying every name variant
-  # seen across their own rows (spelling drift across a person's history is
-  # exactly what DNI-grouping exists to paper over - the match should too).
-  name_variants = person_rows.map { |r| normalize_person_name(r['member_name'], r['member_surnames']) }.uniq
-  found_ids = name_variants.each_with_object(Set.new) { |nv, acc| acc.merge(id_name_to_ids[nv]) }
-  resolved_cbgp_id =
-    if found_ids.size == 1
-      found_ids.first
-    else
-      NEEDS_CURATION << { dni_key: dni_key, names: name_variants.join('; '),
-                           candidate_ids: found_ids.to_a.join(',') }
-      nil
-    end
+  resolved_cbgp_id = id_for_key[dni_key]
   person_rows.each { |r| r['member_cbgp_id'] = resolved_cbgp_id.to_s }
   # Step 1: fix inverted start/end, on the raw row hash, before sorting.
   corrected_rows = person_rows.map do |row|
@@ -320,10 +413,25 @@ by_person.each do |dni_key, person_rows|
 
   # Step 2: most-likely-real chronological order. A blank/unparseable end
   # date (still-ongoing) sorts after any real date at the same start.
+  # For a merged person, a row under the kept document number sorts after an
+  # identically-dated one under a dropped number (a row entered twice), so the
+  # current version is the kept one.
   far_future = Date.new(9999, 12, 31)
   ordered_rows = corrected_rows.sort_by do |row|
     [parse_export_date(row['member_start_date']) || far_future,
-     parse_export_date(row['member_end_date']) || far_future]
+     parse_export_date(row['member_end_date']) || far_future,
+     normalize_dni(row['member_dni_nie_pas']) == dni_key ? 1 : 0]
+  end
+
+  # A merged person's current version carries the kept document number, even
+  # when the latest row was recorded under another one (e.g. a typo'd DNI);
+  # the older versions keep what was recorded at the time.
+  if person_origins[dni_key].size > 1
+    kept_dni = person_rows.map { |r| r['member_dni_nie_pas'] }.find { |d| normalize_dni(d) == dni_key }
+    if kept_dni && normalize_dni(ordered_rows.last['member_dni_nie_pas']) != dni_key
+      ordered_rows.last['member_dni_nie_pas'] = kept_dni
+    end
+    puts "  merged #{person_origins[dni_key].size} person_keys into #{dni_key}"
   end
 
   primary_id = SecureRandom.uuid
@@ -383,7 +491,14 @@ by_person.each do |dni_key, person_rows|
       source_says_active = row['member_status'].to_s.strip == 'active'
       no_end_date_recorded = parse_export_date(row['member_end_date']).nil?
 
-      if source_says_active || no_end_date_recorded
+      curated_status = person_origins[dni_key].filter_map { |k| curated_statuses[k] }.first
+      if curated_status
+        # The administrators' answer for a person this report once flagged:
+        # their status, and the end date they gave (a baja date, or for
+        # someone still here, the planned end).
+        ds.status = curated_status[:status]
+        ds.public_send("#{method_for_header('member_end_date', member_fields)}=", curated_status[:end_date])
+      elsif source_says_active || no_end_date_recorded
         reason = if source_says_active
                    'source says active but absent from activos'
                  else

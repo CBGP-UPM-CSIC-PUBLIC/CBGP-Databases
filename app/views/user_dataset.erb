@@ -7,7 +7,7 @@
         <div class="error-messages">
           <ul>
             <% @validation_errors.each do |err| %>
-              <li><strong><%= err[:label] %>:</strong> <%= err[:message] %></li>
+              <li><strong><%= CGI.escapeHTML(err[:label].to_s) %>:</strong> <%= CGI.escapeHTML(err[:message].to_s) %><% if err[:link] %> <a href="<%= CGI.escapeHTML(err[:link]) %>"><%= CGI.escapeHTML(ui_text('save.open_existing')) %></a><% end %></li>
             <% end %>
           </ul>
         </div>

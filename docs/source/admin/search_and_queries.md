@@ -273,3 +273,17 @@ currently typed in the box.
 Every such link is a plain address of the form
 `/cbgp/query-dataset/<record type>?<field>=<value>&<field>__exact=1`, so the
 same search can be saved as a bookmark or pasted into an email.
+
+```{note}
+**Fields removed from a form (rare).** This page is built from the forms as
+they are today, so a field that has been removed from a form no longer has a
+box here and cannot be searched from this page. Its values are not lost:
+records that nobody has saved since still hold them, and records saved since
+keep them in their earlier versions in the history database (see
+[History & Snapshots](history_and_snapshots.md)). To find records by such a
+field, ask the AI agent (see [Asking questions through an AI
+agent](ai_agent.md)): its `search_history` tool reads every version of every
+record, current and past, and accepts the field's old name. The
+[Time Travel](../time_travel.md) query looks only at each record's latest
+version, so it misses records that were saved after the field was removed.
+```
