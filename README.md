@@ -1,7 +1,7 @@
 # CBGP-Databases
 
 [![RSpec](https://github.com/CBGP-UPM-CSIC-PUBLIC/CBGP-Databases/actions/workflows/rspec.yml/badge.svg)](https://github.com/CBGP-UPM-CSIC-PUBLIC/CBGP-Databases/actions/workflows/rspec.yml)
-[![Tests](https://img.shields.io/badge/tests-1543%20passing-brightgreen)](.github/workflows/rspec.yml)
+[![Tests](https://img.shields.io/badge/tests-1546%20passing-brightgreen)](.github/workflows/rspec.yml)
 
 code and models for the CBGP databases
 
