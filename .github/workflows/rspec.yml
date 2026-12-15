@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04 # pinned: ubuntu-latest (26.04) has no prebuilt Ruby 3.2.4, the version of the Docker image
 
     steps:
       - uses: actions/checkout@v4
