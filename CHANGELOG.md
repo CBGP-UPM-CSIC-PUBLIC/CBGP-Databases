@@ -12,10 +12,20 @@ here.
 
 ## [Unreleased]
 
-**Needs the matching CBGP-Ontology commit** (request forms and their interface text). Push the
-ontology first and check that w3id.org serves it before pushing this code.
+**Needs the matching CBGP-Ontology commit** (request forms and their interface text; the CBGP
+ID numbering, the photo-ID trigger and its interface text). Push the ontology first and check
+that w3id.org serves it before pushing this code.
 
 ### Fixed
+- **Stored values could run as script on an administrator's page.** The widget templates printed
+  typed and stored values unescaped (`value="<%= @thisval %>"` and similar), so a value containing
+  `"` or `<` sent through a user-facing form broke out of the attribute. Every value printed by the
+  30 widget partials and 12 page templates now goes through `h()` (HTML) or, inside a script,
+  `js()` (a whole JavaScript literal, `JSON.generate(..., script_safe: true)`); both helpers are in
+  `lib/core.rb`. Scripts that built CSS selectors from ids now look elements up by id instead.
+  `spec/stored_value_escaping_spec.rb` stores a script payload in six member fields and checks the
+  edit page shows it as text; it fails against the old templates. Every inline script on the
+  main pages was parsed after the change.
 - **Saving a record whose identifier already belonged to a record corrupted that record.** The
   save looked up a form's identifier (a member's DNI, a project's internal code, a DOI) and
   adopted any match as the record being saved. A *new* entry then took the existing record's id
@@ -64,13 +74,30 @@ ontology first and check that w3id.org serves it before pushing this code.
 - A timeline spec passed only because `rsvg-convert` was missing: with no PNG, the tool fell
   back to the HTML page. It now asks for the HTML page explicitly.
 
-### Found, not yet fixed
-- **Typed and stored values are printed into form pages unescaped** in about a dozen widget
-  templates (`value="<%= @thisval %>"` and similar). A value containing `"` breaks out of the
-  attribute, so text entered through a user-facing form could run as script on an
-  administrator's page. To fix before the beta.
-
 ### Added
+- **The CBGP ID is assigned automatically when an Alta request is sent.** A new ontology
+  annotation, `local:numbers-field`, on a form names a field the form numbers: on a record's
+  first save it gets the highest whole number ever stored for that field, in the current or the
+  history store, plus one, and it keeps that number on every later save. The Alta form numbers
+  `member_cbgp_id`; the field is read-only there, with a note (`ui_entry_number_assigned`) that
+  the number is assigned on sending, and anything posted for it is ignored. The admin Member form
+  does not number it, so a CBGP ID can still be typed there.
+  - Saves that number a field run one at a time (`NUMBERING_LOCK`), so two requests sent at once
+    cannot get the same number.
+  - Applying an Alta to a member who already has a CBGP ID (someone coming back) keeps their
+    number; the request's goes unused.
+  - Rejected and deleted requests keep their numbers, so the sequence has gaps; the docs explain
+    why, for whoever uses the IDs.
+- **The photo-ID email is back.** The `active` answer of member status has a trigger again: when a
+  member becomes Active, `photo_id_scheduler` is emailed. A new annotation,
+  `local:trigger-includes-field`, lists the fields the email shows (here name, surname(s),
+  research group and CBGP ID), in form order, as labels rather than ids. Saving a member who is
+  already Active sends nothing.
+- `check_ontology.rb` (CBGP-Ontology) reports a `numbers-field` that is not one of the form's own
+  fields or is also calculated by the form, and a `trigger-includes-field` that is not a field.
+- Tested end to end in the app: three Alta requests got 3331, 3332 and 3333 (a forged 9999 was
+  ignored); a rejected one kept its number; applying one created a Pending member with 3331;
+  setting it Active sent one email with the four fields, through a local capture-only mail server.
 - **Member request forms: Alta, Cambio and Baja.** Staff ask, on a user-facing form, for a person
   to be added, changed (category or group, with the date it takes effect) or removed. Each request
   is kept as its own record (`memberrequest`) until an administrator applies it; the member record
@@ -161,6 +188,16 @@ ontology first and check that w3id.org serves it before pushing this code.
   intact history, then the whole load redone from scratch for a clean, reproducible result.
 
 ### Documentation
+- **New page, Staff Requests: the Personnel Office's Guide** (Admin Guide), written for the
+  personnel office and translated into Spanish. It covers Alta, Cambio and Baja, first from the
+  sender's side and then the office's, setting a member Active, the CBGP ID, and a decision table
+  for the case Mark flagged as "an edge-case, but a nasty one": a request whose DNI/NIE/PAS
+  matches no member, one member, or several.
+- **Data Entry**, **Request Forms** and **Data Model**: `local:numbers-field`, why CBGP IDs have
+  gaps, and the photo email. **Configuration**: the two trigger keys in use, and
+  `local:trigger-includes-field`; `.env.example` names `photo_id_scheduler`.
+
+Earlier in this release:
 A check of every page against the code and ontology as they are now. English and Spanish; the
 Spanish keeps Sara's reviewed wording and changes only what the English change required.
 - **Data Model** said a record's `dcterms:created`/`modified`/`type` live in the default graph. They
@@ -173,8 +210,8 @@ Spanish keeps Sara's reviewed wording and changes only what the English change r
   until it is applied.
 - **Time Travel**: the calls need a logged-in session; the page said there was no login.
 - **Configuration**: the trigger example now names the one trigger in use
-  (`new_member_reviewer`); `photo_id_scheduler` is gone from the ontology. `.env.example`
-  follows. The startup log lists the configured accounts, passwords included.
+  (`new_member_reviewer`); `photo_id_scheduler` was then gone from the ontology (it is back,
+  see Added). `.env.example` follows. The startup log lists the configured accounts, passwords included.
 - **History & Snapshots**: the AI agent's history tools, and applied requests in the history.
 - **Backup & Migration**: the CSV export and reload (`export_store_csv.rb`,
   `load_store_csv.rb`), the route for a changed ontology, and the off-site, encrypted backup
@@ -213,6 +250,15 @@ Spanish only for new material, and document the backup plan as still under consi
 also decided to keep the startup report of the configured accounts as a final confirmation for
 the administrator, so the Configuration page now describes it instead of treating it as
 something to remove.
+
+Mark set the order of work before the beta: fix the unescaped widget values, bring back the
+photo-ID email, and give the personnel office documentation of its own interface. He chose to
+assign the CBGP ID when an Alta request is sent rather than when it is accepted, because it
+fits the existing model: the number is recorded as pending in the history, and stays there as
+rejected if that is the outcome. His question whether numbering needed its own widget type
+settled where the declaration lives (on the form, since the CBGP ID question is shared with the
+admin Member form). He chose the photo email's contents, and asked for the documentation to
+explain why a number is sometimes skipped, for the colleague who uses the IDs.
 
 ## [0.20.0] - 2026-10-13
 

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 15:54+0100\n"
+"POT-Creation-Date: 2026-12-15 18:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -63,9 +63,9 @@ msgid ""
 msgstr ""
 "Cada registro vive en su propio **grafo con nombre** — un conjunto "
 "autocontenido de tripletes, uno por registro, identificado por su propia "
-"URI (por ejemplo, `.../project/context/<uuid>`). Dentro de él, el registro "
-"se describe con **dos conjuntos distintos** de tripletes, sobre dos sujetos "
-"distintos:"
+"URI (por ejemplo, `.../project/context/<uuid>`). Dentro de él, el "
+"registro se describe con **dos conjuntos distintos** de tripletes, sobre "
+"dos sujetos distintos:"
 
 #: ../../source/data_model.md:20 92028e6b4a5640d795ce6496106fb54c
 msgid ""
@@ -511,23 +511,25 @@ msgstr ""
 #: ../../source/data_model.md:310 1def1c8adfa04b6ab84355902401eb43
 msgid ""
 "The per-form mechanisms mentioned above (`local:has-defaults`, `local"
-":has-formulas`, `local:requires-field`, and the conditional variant of "
-"the last one, covered at the end) are all declared on the **Form**, not "
-"on the Question — because the same shared Question can behave differently"
-" depending on which Form is using it. Each one below uses a different "
-"real field from the Personnel and European Commission Project forms, on "
-"purpose - the field that actually demonstrates that mechanism, rather "
-"than pretending all of them apply to one field they don't."
+":has-formulas`, `local:requires-field`, and two covered at the end: the "
+"conditional variant of the last one, and `local:numbers-field`) are all "
+"declared on the **Form**, not on the Question — because the same shared "
+"Question can behave differently depending on which Form is using it. Each"
+" one below uses a different real field, mostly from the Personnel and "
+"European Commission Project forms, on purpose - the field that actually "
+"demonstrates that mechanism, rather than pretending all of them apply to "
+"one field they don't."
 msgstr ""
 "Los mecanismos por formulario mencionados arriba (`local:has-defaults`, "
-"`local:has-formulas`, `local:requires-field` y la variante condicional de"
-" este último, que se explica al final) se declaran todos en el "
-"**Formulario**, no en la Pregunta, porque la misma Pregunta compartida "
-"puede comportarse de forma distinta según el Formulario que la use. Cada "
-"uno de los que siguen usa un campo real distinto de los formularios de "
-"Proyecto Personal y de Proyecto de la Comisión Europea, a propósito: el "
-"campo que realmente demuestra ese mecanismo, en lugar de fingir que todos"
-" se aplican a un campo al que no se aplican."
+"`local:has-formulas`, `local:requires-field` y dos que se explican al "
+"final: la variante condicional de este último y `local:numbers-field`) se "
+"declaran todos en el **Formulario**, no en la Pregunta, porque la misma "
+"Pregunta compartida puede comportarse de forma distinta según el Formulario "
+"que la use. Cada uno de los que siguen usa un campo real distinto, en su "
+"mayoría de los formularios de Proyecto Personal y de Proyecto de la "
+"Comisión Europea, a propósito: el campo que realmente demuestra ese "
+"mecanismo, en lugar de fingir que todos se aplican a un campo al que no se "
+"aplican."
 
 #: ../../source/data_model.md:319 5a91b51daa0a4add9b3360122479c077
 msgid "`local:requires-field` — direct"
@@ -676,29 +678,68 @@ msgstr ""
 "parte, la señala `check_ontology.rb`; sin esa comprobación, simplemente "
 "no se aplicaría nunca."
 
-#: ../../source/data_model.md:451 7123399a25a443a08cbae86515802e78
+#: ../../source/data_model.md:451 ca08a6f80efd4f3b89c14fc04b8fed0c
+msgid "`local:numbers-field` — direct, a field the form numbers"
+msgstr "`local:numbers-field` — directo, un campo que el formulario numera"
+
+#: ../../source/data_model.md:453 721977630f9b4f85ae76497fe577350e
+msgid ""
+"Like `local:requires-field`, this one links the Form straight to the "
+"Question. The Alta request form numbers the CBGP ID:"
+msgstr ""
+"Igual que `local:requires-field`, este enlaza el Formulario directamente "
+"con la Pregunta. El formulario de solicitud de alta numera el ID CBGP:"
+
+#: ../../source/data_model.md:460 e127704ef9cc46c595daccfe257e16b1
+msgid ""
+"When a record of that form is saved for the first time, the server gives "
+"the field the highest whole number ever stored for that Question, in the "
+"current *or* the history database, plus one; on every later save the "
+"record keeps the number it has. Whatever the browser posts for the field "
+"is ignored, and the form shows it read-only. Because the history counts "
+"too, a number is never given out twice, even after the record holding it "
+"is deleted. The same Question on another form (here, the admin Member "
+"form) is not numbered, because numbering belongs to the Form. A numbered "
+"field should not also be calculated by the same form; `check_ontology.rb`"
+" reports that, and a `local:numbers-field` that is not one of the form's "
+"own fields."
+msgstr ""
+"Cuando un registro de ese formulario se guarda por primera vez, el servidor "
+"da al campo el número entero más alto que se haya guardado nunca para esa "
+"Pregunta, en la base de datos actual *o* en la de historial, más uno; en "
+"cada guardado posterior el registro conserva el número que tiene. Se ignora "
+"lo que el navegador envíe para el campo, y el formulario lo muestra como "
+"solo lectura. Como el historial también cuenta, un número nunca se da dos "
+"veces, ni siquiera después de borrar el registro que lo tenía. La misma "
+"Pregunta en otro formulario (aquí, el formulario de Miembro del "
+"administrador) no se numera, porque la numeración pertenece al Formulario. "
+"Un campo numerado no debería ser calculado también por el mismo formulario; "
+"`check_ontology.rb` lo señala, igual que un `local:numbers-field` que no "
+"sea uno de los campos del propio formulario."
+
+#: ../../source/data_model.md:479 7123399a25a443a08cbae86515802e78
 msgid ""
 "Querying the *content* of a record never needs to know any of this — a "
 "field's value is stored and read the same reified way regardless of "
-"whether that form happened to require it, default it, or calculate it. "
-"These mechanisms only affect what happens *before* a value is written "
-"(validation, pre-population, computation) — see [Data "
+"whether that form happened to require it, default it, calculate it, or "
+"number it. These mechanisms only affect what happens *before* a value is "
+"written (validation, pre-population, computation) — see [Data "
 "Entry](admin/data_entry.md) for what each looks like from the form-"
 "filling side."
 msgstr ""
-"Consultar el *contenido* de un registro nunca necesita saber nada de "
-"esto: el valor de un campo se almacena y se lee de la misma forma "
-"reificada tanto si ese formulario lo exigía, lo rellenaba por defecto o "
-"lo calculaba. Estos mecanismos solo afectan a lo que ocurre *antes* de "
-"escribir un valor (validación, rellenado previo, cálculo); véase [Entrada"
-" de datos](admin/data_entry.md) para ver cómo se presenta cada uno desde "
-"el lado de quien rellena el formulario."
+"Consultar el *contenido* de un registro nunca necesita saber nada de esto: "
+"el valor de un campo se almacena y se lee de la misma forma reificada tanto "
+"si ese formulario lo exigía, lo rellenaba por defecto, lo calculaba o lo "
+"numeraba. Estos mecanismos solo afectan a lo que ocurre *antes* de escribir "
+"un valor (validación, rellenado previo, cálculo); véase [Entrada de "
+"datos](admin/data_entry.md) para ver cómo se presenta cada uno desde el "
+"lado de quien rellena el formulario."
 
-#: ../../source/data_model.md:459 e4e2fa018fc6417e84cb03d58abcea81
+#: ../../source/data_model.md:487 e4e2fa018fc6417e84cb03d58abcea81
 msgid "Worked example: one record that points at two others"
 msgstr "Ejemplo práctico: un registro que apunta a otros dos"
 
-#: ../../source/data_model.md:461 14b65dad2c42403faeeb55c74ee5acb1
+#: ../../source/data_model.md:489 14b65dad2c42403faeeb55c74ee5acb1
 msgid ""
 "A person funded 50/30/20 by three projects is the case where a flat field"
 " can't do the job: \"project X, 50%\" is a *pair*, and a list of projects"
@@ -715,7 +756,7 @@ msgstr ""
 "cruzadas](admin/cross_references.md) más los números que pertenecen a esa"
 " pareja:"
 
-#: ../../source/data_model.md:487 408d6eb562cf44beabdb0432825c43e0
+#: ../../source/data_model.md:515 408d6eb562cf44beabdb0432825c43e0
 msgid ""
 "`cbgp:project` there is not a form: since the project forms were split "
 "(European, National/Regional, Programa Propio, Private, Personnel) no "
@@ -734,11 +775,11 @@ msgstr ""
 "todos los formularios que lo usan**, y eso es lo que permite que un "
 "compromiso apunte a un proyecto sea cual sea el formulario que lo creó."
 
-#: ../../source/data_model.md:494 b7bdfc42389249a3ab2c886381b08b06
+#: ../../source/data_model.md:522 b7bdfc42389249a3ab2c886381b08b06
 msgid "Cross-reference labels and companions"
 msgstr "Etiquetas de referencia cruzada y acompañantes"
 
-#: ../../source/data_model.md:496 0656f060db054f7fb50079e543e6d9e6
+#: ../../source/data_model.md:524 0656f060db054f7fb50079e543e6d9e6
 msgid ""
 "What a person is called in a lookup list is the field named by `local"
 ":references-label`. A surname alone does not tell people apart — in the "
@@ -755,7 +796,7 @@ msgstr ""
 "companion`): otros campos del mismo registro que se muestran a "
 "continuación, separados por comas."
 
-#: ../../source/data_model.md:507 72cb3f9943fa413d9bf267ff4d63c377
+#: ../../source/data_model.md:535 72cb3f9943fa413d9bf267ff4d63c377
 msgid ""
 "The companion is a property of the label *field*, so it applies wherever "
 "that field serves as a label (every lookup of a member, whichever form it"
@@ -774,7 +815,7 @@ msgstr ""
 "apunta a una clase que no existe. Solo el campo de etiqueta se *busca*; "
 "los acompañantes se muestran, no se comparan."
 
-#: ../../source/data_model.md:515 00e989b355954e97806f2fb0091004fe
+#: ../../source/data_model.md:543 00e989b355954e97806f2fb0091004fe
 msgid ""
 "The list shown under a member's or project's edit form is declared the "
 "same way as the other per-form mechanisms — an intermediate node that "
@@ -785,7 +826,7 @@ msgstr ""
 "mediante un nodo intermedio que contiene los detalles, sin nada en el "
 "código que conozca los compromisos:"
 
-#: ../../source/data_model.md:537 475d998b7f844fd598ded04ffce6e6cc
+#: ../../source/data_model.md:565 475d998b7f844fd598ded04ffce6e6cc
 msgid ""
 "The project-side panel is the same shape with `related-via "
 "cbgp:commitment_project` and no sum. The warning is computed every time "
@@ -795,7 +836,7 @@ msgstr ""
 "cbgp:commitment_project` y sin suma. El aviso se calcula cada vez que se "
 "muestra la página y nunca se almacena."
 
-#: ../../source/data_model.md:541 29f855e631c546dd8d40d48a69af9a89
+#: ../../source/data_model.md:569 29f855e631c546dd8d40d48a69af9a89
 msgid ""
 "To find the commitments themselves in the data, use the same two-layer "
 "shape as the query above — for instance, every commitment for one person "

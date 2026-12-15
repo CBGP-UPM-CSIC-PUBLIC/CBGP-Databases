@@ -179,6 +179,14 @@
     
 
 
+    <!-- urn:local:numbers-field -->
+
+    <owl:AnnotationProperty rdf:about="urn:local:numbers-field">
+        <rdfs:comment xml:lang="en">On a form: this form numbers the named field. A record of the form that has no value for it gets the highest whole number stored for that field anywhere (every record, every form, current and history) plus one, when it is saved. A value it already has is kept, and anything typed into the field is ignored, so the form shows it read-only. Example: cbgp:memberrequest_alta local:numbers-field cbgp:member_cbgp_id .</rdfs:comment>
+    </owl:AnnotationProperty>
+    
+
+
     <!-- urn:local:object-class -->
 
     <owl:AnnotationProperty rdf:about="urn:local:object-class"/>
@@ -284,6 +292,14 @@
     <!-- urn:local:requires-field -->
 
     <owl:AnnotationProperty rdf:about="urn:local:requires-field"/>
+    
+
+
+    <!-- urn:local:trigger-includes-field -->
+
+    <owl:AnnotationProperty rdf:about="urn:local:trigger-includes-field">
+        <rdfs:comment xml:lang="en">On a trigger node: a field whose value the trigger&apos;s email lists, as &quot;label: value&quot;, for the record that fired it. Repeat it for several fields. Without it the email carries only the link to the record.</rdfs:comment>
+    </owl:AnnotationProperty>
     
 
 
@@ -517,6 +533,7 @@
         <rdfs:label xml:lang="en">Active</rdfs:label>
         <rdfs:label xml:lang="es">Activo</rdfs:label>
         <local:answer-order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</local:answer-order>
+        <local:has-triggers rdf:resource="https://w3id.org/CBGP-App#member_active_photo_trigger"/>
     </owl:Class>
     
 
@@ -3400,6 +3417,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#member_cbgp_id">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-member-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#user-member-fields"/>
         <rdfs:comment xml:lang="en">These IDs are the ones that are currently being used by the CBGP team, NOT the automatically generated ones.</rdfs:comment>
         <rdfs:label xml:lang="en">CBGP ID</rdfs:label>
         <rdfs:label xml:lang="es">ID CBGP</rdfs:label>
@@ -3720,6 +3738,20 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
     
 
 
+    <!-- https://w3id.org/CBGP-App#member_active_photo_trigger -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#member_active_photo_trigger">
+        <rdfs:comment xml:lang="en">When a member&apos;s status becomes Active, emails whoever schedules the ID-card photo, with the details they need. The recipient key is resolved to an address in the deployment&apos;s TRIGGER_RECIPIENTS, never here.</rdfs:comment>
+        <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#member_name"/>
+        <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#member_surnames"/>
+        <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#member_research_area_group"/>
+        <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#member_cbgp_id"/>
+        <local:trigger-recipient-key>photo_id_scheduler</local:trigger-recipient-key>
+        <local:trigger-type>email</local:trigger-type>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/CBGP-App#member_new_submission_trigger -->
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#member_new_submission_trigger">
@@ -4011,6 +4043,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
         <local:has-apply-settings rdf:resource="https://w3id.org/CBGP-App#memberrequest_alta_sets_pending"/>
         <local:has-defaults rdf:resource="https://w3id.org/CBGP-App#memberrequest_status_default"/>
         <local:has-fields rdf:resource="https://w3id.org/CBGP-App#user-member-fields"/>
+        <local:numbers-field rdf:resource="https://w3id.org/CBGP-App#member_cbgp_id"/>
         <local:has-triggers rdf:resource="https://w3id.org/CBGP-App#member_new_submission_trigger"/>
         <local:request-status-field rdf:resource="https://w3id.org/CBGP-App#memberrequest_status"/>
         <local:request-target-field rdf:resource="https://w3id.org/CBGP-App#memberrequest_applied_to"/>
@@ -7978,6 +8011,17 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
         <rdfs:comment xml:lang="en">Name, in the Query list, of the search that covers every kind of project form (they all store under the name project).</rdfs:comment>
         <rdfs:label xml:lang="en">Projects (all types)</rdfs:label>
         <rdfs:label xml:lang="es">Proyectos (todos los tipos)</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#ui_entry_number_assigned -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_entry_number_assigned">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
+        <rdfs:comment xml:lang="en">Shown in place of a field the form numbers automatically (local:numbers-field) while the record has no number yet.</rdfs:comment>
+        <rdfs:label xml:lang="es">Se asigna automáticamente al enviar el formulario</rdfs:label>
+        <rdfs:label xml:lang="en">Assigned automatically when the form is sent</rdfs:label>
     </owl:Class>
     
 

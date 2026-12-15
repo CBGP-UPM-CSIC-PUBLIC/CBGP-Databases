@@ -131,19 +131,30 @@ any other application to send mail through it.
 ## Activity triggers
 
 ```
-TRIGGER_RECIPIENTS={"new_member_reviewer":"reviewer@example.org"}
+TRIGGER_RECIPIENTS={"new_member_reviewer":"reviewer@example.org","photo_id_scheduler":"photos@example.org"}
 APP_BASE_URL=https://admin.cbgp.upm.es
 ```
 
 The ontology can declare that selecting a specific answer, or creating a
 new record of a specific form, should send an email — see
 `local:has-triggers` in the ontology documentation. At the time of writing
-the one trigger in use emails the key `new_member_reviewer` whenever a
-staff request (Alta, Cambio, Baja; see [User
-Guide](user_guide.md#telling-the-administrators-about-staff-joining-changing-or-leaving)) is sent. A trigger on *creating* a
+two triggers are in use:
+
+- `new_member_reviewer` is emailed whenever a staff request (Alta, Cambio,
+  Baja; see [User
+  Guide](user_guide.md#telling-the-administrators-about-staff-joining-changing-or-leaving))
+  is sent.
+- `photo_id_scheduler` is emailed whenever a member's status becomes
+  **Active**, so that the person's ID-card photo can be arranged. The email
+  lists the member's name, surname(s), research group and CBGP ID: a trigger
+  names the fields its email lists with `local:trigger-includes-field`, so
+  the list is changed in the ontology, not here. Saving a member who is
+  already Active sends nothing; only the change of status does.
+
+A trigger on *creating* a
 record fires only for submissions from the User side, never when an
 administrator adds a record. Ontology triggers only ever
-reference a *symbolic* recipient key like that one, never a literal
+reference a *symbolic* recipient key like these, never a literal
 address — the ontology is synced
 publicly (w3id.org, GitHub Pages), so no real person's email address can
 live in it. `TRIGGER_RECIPIENTS` is where each key actually resolves to an

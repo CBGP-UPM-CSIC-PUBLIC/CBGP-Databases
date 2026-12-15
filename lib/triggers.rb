@@ -53,7 +53,10 @@ module CBGP
       # naming is a carryover - see get_form_formulas_query et al.), so this
       # yields directly to one of those, no re-parsing.
       results = yield
-      results.map { |row| { type: row[:type].to_s, params: { recipient_key: row[:recipient_key]&.to_s } } }
+      results.map do |row|
+        includes = row[:t] ? get_trigger_included_fields(trigger: row[:t].to_s) : []
+        { type: row[:type].to_s, params: { recipient_key: row[:recipient_key]&.to_s, includes: includes } }
+      end
     rescue StandardError
       [] # unknown/invalid class, or malformed ontology data - fail open, never block a save
     end
@@ -131,8 +134,26 @@ module CBGP
       subject = "[CBGP] Action needed: #{dataset.form_type} #{dataset.primary_id}"
       link = "#{APP_BASE_URL}/cbgp/dataset/#{dataset.form_type}/#{dataset.primary_id}"
       body = "Record #{dataset.primary_id} (#{dataset.form_type}) just transitioned into a state requiring action.\n" \
+             "#{included_lines(params[:includes], dataset)}" \
              "Open: #{link}"
       MyHelpers._send_notification(to: recipient, subject: subject, message: body)
+    end
+
+    # "Label: value" for each field the trigger lists (local:trigger-includes-
+    # field), in the form's field order, shown as everywhere else (an answer
+    # by its label); "(none)" for a blank one. A listed field the record's
+    # form does not have is skipped.
+    def self.included_lines(questionclasses, dataset)
+      wanted = Array(questionclasses)
+      return '' if wanted.empty?
+
+      dataset.fields.filter_map do |field|
+        next unless wanted.include?(field[:questionclass]) && field[:method]
+
+        value = dataset.public_send(field[:method])
+        shown = blank_field_value?(value) ? '(none)' : Array(value).map { |v| resolve_display_value(field, v) }.join(', ')
+        "#{field[:label]}: #{shown}\n"
+      end.join
     end
   end
   Triggers.register('email', EmailTrigger)

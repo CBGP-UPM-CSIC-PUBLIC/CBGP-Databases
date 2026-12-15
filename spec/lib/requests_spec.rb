@@ -132,6 +132,20 @@ RSpec.describe CBGP::Requests do
       expect(CBGP::Triggers).to have_received(:check_and_fire).with(hash_including(check_form_level: false))
     end
 
+    it 'gives the new member the CBGP ID the request was numbered with' do
+      described_class.set(alta, 'member_cbgp_id', '3331')
+      described_class.apply!(form: 'memberrequest_alta', request_id: 'req-1', create: true)
+      expect(write_to('member').first[:values]).to include('member_cbgp_id' => '3331')
+    end
+
+    it "keeps a returning member's own CBGP ID when the Alta is applied to them" do
+      described_class.set(alta, 'member_cbgp_id', '3331')
+      stored(alta, member('m-1', member_dni_nie_pas: '12345678Z', member_cbgp_id: '120', member_status: 'historical'))
+      matching('m-1')
+      described_class.apply!(form: 'memberrequest_alta', request_id: 'req-1', target_id: 'm-1')
+      expect(write_to('member').first[:values]).to include('member_cbgp_id' => '120', 'member_status' => 'pending')
+    end
+
     it 'is refused when a member already has the identifier, and writes nothing' do
       matching('existing-member')
       expect { described_class.apply!(form: 'memberrequest_alta', request_id: 'req-1', create: true) }

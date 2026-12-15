@@ -117,6 +117,9 @@
                (lib/dataset_classes.rb) never computes a Multiple field, so
                there's no calculated equivalent of the Multiple branch. -->
           <%= erb :_calculated %>
+        <% elsif @question.respond_to?(:numbered) && @question.numbered %>
+          <%# A field this form numbers itself (local:numbers-field): read-only %>
+          <%= erb :_numbered %>
         <% else %>
           <%= erb "_#{widget}".to_sym %>
         <% end %>

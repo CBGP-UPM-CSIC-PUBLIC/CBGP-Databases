@@ -347,6 +347,63 @@ def get_form_formulas_query(form_class:)
   qs.execute($ontology)
 end
 
+# The fields a form numbers automatically (local:numbers-field), e.g.
+#
+#   cbgp:memberrequest_alta local:numbers-field cbgp:member_cbgp_id .
+#
+# One direct triple per field: unlike a default or a formula there is nothing
+# else to say - the number is always "the highest stored for that field, + 1"
+# (see CBGP::Dataset.assign_numbers).
+#
+# @param form_class [String] the specific form class fragment (never a shared dbname)
+# @return [SPARQL::Client::Solutions] rows with ?field (full URI)
+def get_form_numbered_fields_query(form_class:)
+  form_class = validate_local_name!(form_class, field: 'form_class')
+  SPARQL.parse(<<~SPARQL).execute($ontology)
+    #{PREFIXES}
+    SELECT ?field WHERE { cbgp:#{form_class} local:numbers-field ?field . }
+  SPARQL
+end
+
+# The highest whole number stored for a field anywhere: every record of every
+# form, in the current store AND the history store, so a number that a since
+# deleted or rewritten record once held is never handed out again. Values that
+# are not plain whole numbers are ignored.
+#
+# @param questionclass [String] the field's class fragment, e.g. "member_cbgp_id"
+# @return [Integer] the highest number, or 0 if there is none
+def highest_stored_number(questionclass:)
+  questionclass = validate_local_name!(questionclass, field: 'questionclass')
+  query = <<~SPARQL
+    #{PREFIXES}
+    SELECT (MAX(xsd:integer(STR(?v))) AS ?max) WHERE {
+      GRAPH ?g { ?a a cbgp:#{questionclass} ; sio:SIO_000300 ?v . FILTER(REGEX(STR(?v), "^[0-9]+$")) }
+    }
+  SPARQL
+  [DATABASE, HISTORY_DATABASE].map do |store|
+    row = store.query(query).first
+    row && row[:max] ? row[:max].to_s.to_i : 0
+  end.max
+end
+
+# The value one record currently holds for one field (the first, for a
+# repeatable field), read from its own graph in the current store.
+#
+# @param database [String] the record's storage dbname, e.g. "memberrequest"
+# @param primary_id [String] the record's identifier
+# @param questionclass [String] the field's class fragment
+# @return [String, nil]
+def stored_field_value(database:, primary_id:, questionclass:)
+  database = validate_local_name!(database, field: 'database')
+  questionclass = validate_local_name!(questionclass, field: 'questionclass')
+  graph = "#{BASE_URI}#{database}/context/#{validate_iri_component!(primary_id, field: 'primary_id')}"
+  row = DATABASE.query(<<~SPARQL).first
+    #{PREFIXES}
+    SELECT ?v WHERE { GRAPH <#{graph}> { ?a a cbgp:#{questionclass} ; sio:SIO_000300 ?v } } LIMIT 1
+  SPARQL
+  row && row[:v]&.to_s
+end
+
 # Fetches a form's CONDITIONAL requirements: local:has-conditional-requirements,
 # a sibling of requires-field above for a field that is required only when
 # ANOTHER field has a particular answer (e.g. dates only once a project is
@@ -425,7 +482,7 @@ def get_answer_triggers_query(answer_class:)
   answer_class = validate_local_name!(answer_class, field: 'answer_class')
   qs = <<~GET_ANSWER_TRIGGERS
     #{PREFIXES}
-    SELECT ?type ?recipient_key WHERE {
+    SELECT ?t ?type ?recipient_key WHERE {
       cbgp:#{answer_class} local:has-triggers ?t .
       ?t local:trigger-type ?type .
       OPTIONAL { ?t local:trigger-recipient-key ?recipient_key }
@@ -433,6 +490,20 @@ def get_answer_triggers_query(answer_class:)
   GET_ANSWER_TRIGGERS
   qs = SPARQL.parse(qs)
   qs.execute($ontology)
+end
+
+# The fields a trigger's email lists (local:trigger-includes-field). RDF keeps
+# no order, so they come back sorted; the email shows them in the form's own
+# field order (CBGP::EmailTrigger.included_lines).
+#
+# @param trigger [String] the trigger node's full URI
+# @return [Array<String>] field class fragments, sorted
+def get_trigger_included_fields(trigger:)
+  trigger = validate_iri_component!(trigger, field: 'trigger')
+  SPARQL.parse(<<~SPARQL).execute($ontology).map { |r| r[:field].to_s.split('#').last }.uniq.sort
+    #{PREFIXES}
+    SELECT ?field WHERE { <#{trigger}> local:trigger-includes-field ?field . }
+  SPARQL
 end
 
 # Form-level sibling of get_answer_triggers_query above: local:has-triggers
@@ -451,7 +522,7 @@ def get_form_triggers_query(form_class:)
   form_class = validate_local_name!(form_class, field: 'form_class')
   qs = <<~GET_FORM_TRIGGERS
     #{PREFIXES}
-    SELECT ?type ?recipient_key WHERE {
+    SELECT ?t ?type ?recipient_key WHERE {
       cbgp:#{form_class} local:has-triggers ?t .
       ?t local:trigger-type ?type .
       OPTIONAL { ?t local:trigger-recipient-key ?recipient_key }

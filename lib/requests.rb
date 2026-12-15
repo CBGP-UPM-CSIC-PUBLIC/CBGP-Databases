@@ -199,14 +199,19 @@ module CBGP
 
     # Copies every non-blank request value whose question class the target
     # form also has. Blank request fields leave the target's value alone.
+    # A number the request form gave itself (local:numbers-field, e.g. the
+    # CBGP ID of an Alta) only fills a target that has none: someone returning
+    # keeps the number they already had.
     def self.copy_fields(request, target, cfg)
       target_fields = target.fields.map { |f| f[:questionclass] }
+      numbered = CBGP::Dataset.form_numbered_fields(form: request.form_type)
       request.fields.each do |f|
         qc = f[:questionclass]
         next if [cfg[:status_field], cfg[:target_field]].include?(qc) || !target_fields.include?(qc) || f[:method].nil?
 
         value = request.public_send(f[:method])
         next if blank_field_value?(value)
+        next if numbered.include?(qc) && !blank_field_value?(get(target, qc))
 
         set(target, qc, value)
       end

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 15:48+0100\n"
+"POT-Creation-Date: 2026-12-15 18:04+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -77,14 +77,14 @@ msgid ""
 "Guide](user_guide.md)). Add as many accounts as needed, one entry per "
 "person."
 msgstr ""
-"Todas las cuentas que esta instancia acepta, como un único objeto JSON en "
-"una sola línea. La clave de cada entrada es el nombre de usuario; "
+"Todas las cuentas que esta instancia acepta, como un único objeto JSON en"
+" una sola línea. La clave de cada entrada es el nombre de usuario; "
 "`password` se comprueba como texto plano contra lo que se escriba en el "
 "formulario de inicio de sesión (no existe una pantalla independiente de "
 "gestión de usuarios — las cuentas se gestionan editando este valor y "
-"reiniciando); `role` es `\"admin\"` (acceso completo de lectura/escritura a "
-"todos los formularios) o `\"user\"` (los formularios públicos de envío "
-"descritos en la [Guía de Usuario](user_guide.md)). Añada tantas cuentas "
+"reiniciando); `role` es `\"admin\"` (acceso completo de lectura/escritura"
+" a todos los formularios) o `\"user\"` (los formularios públicos de envío"
+" descritos en la [Guía de Usuario](user_guide.md)). Añada tantas cuentas "
 "como haga falta, una entrada por persona."
 
 #: ../../source/configuration.md:37 217aa1c349ec4d1c9d8fe2394a2ce642
@@ -93,10 +93,10 @@ msgid ""
 "passwords included, to its log, as a last check of what is configured. "
 "Treat that log as being as confidential as `.env` itself."
 msgstr ""
-"Al arrancar, la aplicación escribe en su registro (log) las cuentas que ha "
-"leído, contraseñas incluidas, como última comprobación de lo que está "
-"configurado. Trate ese registro con la misma confidencialidad que el propio "
-"`.env`."
+"Al arrancar, la aplicación escribe en su registro (log) las cuentas que "
+"ha leído, contraseñas incluidas, como última comprobación de lo que está "
+"configurado. Trate ese registro con la misma confidencialidad que el "
+"propio `.env`."
 
 #: ../../source/configuration.md:45 f7a877192faa41cf9aa2561ef5e8c29c
 msgid ""
@@ -251,17 +251,50 @@ msgstr ""
 msgid "Activity triggers"
 msgstr "Disparadores de actividad"
 
-#: ../../source/configuration.md:138 91666ebe29af449ba44b908045daba92
+#: ../../source/configuration.md:138 978dad3eb37a4fa4b2c5b79635231497
 msgid ""
 "The ontology can declare that selecting a specific answer, or creating a "
 "new record of a specific form, should send an email — see `local:has-"
-"triggers` in the ontology documentation. At the time of writing the one "
-"trigger in use emails the key `new_member_reviewer` whenever a staff "
-"request (Alta, Cambio, Baja; see [User Guide](user_guide.md#telling-the-"
-"administrators-about-staff-joining-changing-or-leaving)) is sent. A "
-"trigger on *creating* a record fires only for submissions from the User "
-"side, never when an administrator adds a record. Ontology triggers only "
-"ever reference a *symbolic* recipient key like that one, never a literal "
+"triggers` in the ontology documentation. At the time of writing two "
+"triggers are in use:"
+msgstr ""
+"La ontología puede declarar que seleccionar una respuesta concreta, o crear "
+"un registro nuevo de un formulario concreto, debe enviar un correo — véase "
+"`local:has-triggers` en la documentación de la ontología. En el momento de "
+"escribir esto hay dos disparadores en uso:"
+
+#: ../../source/configuration.md:143 45ff1c95c5ca4203bed730d348fdc8c9
+msgid ""
+"`new_member_reviewer` is emailed whenever a staff request (Alta, Cambio, "
+"Baja; see [User Guide](user_guide.md#telling-the-administrators-about-"
+"staff-joining-changing-or-leaving)) is sent."
+msgstr ""
+"`new_member_reviewer` recibe un correo cada vez que se envía una solicitud "
+"de personal (alta, cambio, baja; véase la [Guía de "
+"Usuario](user_guide.md#telling-the-administrators-about-staff-joining-changing-or-leaving))."
+
+#: ../../source/configuration.md:147 133a4dd8e27c4453a8eab0d85ff4ff0e
+msgid ""
+"`photo_id_scheduler` is emailed whenever a member's status becomes "
+"**Active**, so that the person's ID-card photo can be arranged. The email"
+" lists the member's name, surname(s), research group and CBGP ID: a "
+"trigger names the fields its email lists with `local:trigger-includes-"
+"field`, so the list is changed in the ontology, not here. Saving a member"
+" who is already Active sends nothing; only the change of status does."
+msgstr ""
+"`photo_id_scheduler` recibe un correo cada vez que la situación de un "
+"miembro pasa a **Activo**, para que se pueda organizar la foto de su "
+"tarjeta identificativa. El correo incluye el nombre, los apellidos, el "
+"grupo de investigación y el ID CBGP del miembro: un disparador indica con "
+"`local:trigger-includes-field` qué campos incluye su correo, así que esa "
+"lista se cambia en la ontología, no aquí. Guardar un miembro que ya está "
+"Activo no envía nada; solo lo hace el cambio de situación."
+
+#: ../../source/configuration.md:154 91666ebe29af449ba44b908045daba92
+msgid ""
+"A trigger on *creating* a record fires only for submissions from the User"
+" side, never when an administrator adds a record. Ontology triggers only "
+"ever reference a *symbolic* recipient key like these, never a literal "
 "address — the ontology is synced publicly (w3id.org, GitHub Pages), so no"
 " real person's email address can live in it. `TRIGGER_RECIPIENTS` is "
 "where each key actually resolves to an address, on this deployment only; "
@@ -271,17 +304,10 @@ msgid ""
 "is affected, the same fail-safe pattern as a malformed `has-formulas"
 "`/`has-defaults` entry elsewhere in the ontology."
 msgstr ""
-"La ontología puede declarar que seleccionar una respuesta concreta, o crear "
-"un registro nuevo de un formulario concreto, debe enviar un correo — véase "
-"`local:has-triggers` en la documentación de la ontología. En el momento de "
-"escribir esto, el único disparador en uso envía un correo a la clave "
-"`new_member_reviewer` cada vez que se envía una solicitud de personal "
-"(alta, cambio, baja; véase la [Guía de "
-"Usuario](user_guide.md#telling-the-administrators-about-staff-joining-changing-or-leaving)). "
 "Un disparador por *crear* un registro solo se activa con los envíos desde "
 "el lado de Usuario, nunca cuando un administrador añade un registro. Los "
 "disparadores de la ontología solo hacen referencia a una clave de "
-"destinatario *simbólica* como esa, nunca a una dirección literal — la "
+"destinatario *simbólica* como esas, nunca a una dirección literal — la "
 "ontología se sincroniza públicamente (w3id.org, GitHub Pages), por lo que "
 "ninguna dirección de correo de una persona real puede vivir en ella. "
 "`TRIGGER_RECIPIENTS` es donde cada clave se resuelve realmente en una "
@@ -292,7 +318,7 @@ msgstr ""
 "afectado, el mismo patrón a prueba de fallos que una entrada "
 "`has-formulas`/`has-defaults` mal formada en otra parte de la ontología."
 
-#: ../../source/configuration.md:157 099f7d39c99d4aeea73910828a715ed9
+#: ../../source/configuration.md:168 099f7d39c99d4aeea73910828a715ed9
 msgid ""
 "Both settings are optional. Without `TRIGGER_RECIPIENTS`, any ontology "
 "trigger asking for a recipient key simply fails (logged, no email sent). "
@@ -308,11 +334,11 @@ msgstr ""
 "defecto `http://localhost:4567`, que solo es correcto para el desarrollo "
 "local — en producción, indique la URL externa real de este despliegue."
 
-#: ../../source/configuration.md:163 41b165e5e28a44929d29a5533b20b867
+#: ../../source/configuration.md:174 41b165e5e28a44929d29a5533b20b867
 msgid "AI agent access (MCP)"
 msgstr "Acceso para agentes de IA (MCP)"
 
-#: ../../source/configuration.md:169 2032d94c971d46ecb1a3c19148decc86
+#: ../../source/configuration.md:180 2032d94c971d46ecb1a3c19148decc86
 msgid ""
 "The application can answer questions for an AI agent (anything that "
 "speaks the Model Context Protocol, such as Hermes) at `POST /mcp`, read-"
@@ -345,11 +371,11 @@ msgstr ""
 "[Consultar los datos mediante un agente de IA](admin/ai_agent.md) para "
 "saber qué puede hacer un agente y cómo conectar uno."
 
-#: ../../source/configuration.md:183 b91eff1833084145980b184c74f5637a
+#: ../../source/configuration.md:194 b91eff1833084145980b184c74f5637a
 msgid "Verbose SPARQL/debug logging"
 msgstr "Registro detallado de SPARQL y depuración"
 
-#: ../../source/configuration.md:185 d5348385b64e462fbdc98737c37a61e4
+#: ../../source/configuration.md:196 d5348385b64e462fbdc98737c37a61e4
 msgid ""
 "Set `CBGP_DEBUG_SPARQL=true` (any truthy string) to re-enable a large "
 "volume of `warn`-based debug logging that is silent by default: full "
@@ -370,11 +396,11 @@ msgstr ""
 "activamente un problema con la forma de una consulta, no para el "
 "funcionamiento habitual."
 
-#: ../../source/configuration.md:193 de9265995b674a4b8451a570563b694a
+#: ../../source/configuration.md:204 de9265995b674a4b8451a570563b694a
 msgid "A note on security"
 msgstr "Una nota sobre seguridad"
 
-#: ../../source/configuration.md:195 c9e97c9cdf12478d945fb2c5aa1ac331
+#: ../../source/configuration.md:206 c9e97c9cdf12478d945fb2c5aa1ac331
 msgid ""
 "Every password and secret on this page — login passwords inside "
 "`CBGP_USERS`, `VIRTUOSO_PASS`, `NOTIFY_PW`, `CBGP_SECRET` — lives *only* "
@@ -393,7 +419,7 @@ msgstr ""
 "otro lugar que controle la aplicación. No hay nada que alguien pueda "
 "reventar y robar, porque nada de eso se guarda allí en primer lugar."
 
-#: ../../source/configuration.md:203 f0b53acf60c343eb9adf42763ba39c74
+#: ../../source/configuration.md:214 f0b53acf60c343eb9adf42763ba39c74
 msgid ""
 "`.env` is the *convenient* way to supply these values — a plain file that"
 " gets read once at startup — not the *only* way, and not a requirement. "
@@ -421,11 +447,11 @@ msgstr ""
 "use normalmente para secretos — la aplicación no sabe, ni le importa, qué"
 " mecanismo se los proporcionó."
 
-#: ../../source/configuration.md:215 973654925b784944a1d41dd2de1d69c7
+#: ../../source/configuration.md:226 973654925b784944a1d41dd2de1d69c7
 msgid "After changing `.env`"
 msgstr "Después de modificar `.env`"
 
-#: ../../source/configuration.md:217 0dbaad5d9e754eba92a842c129d89069
+#: ../../source/configuration.md:228 0dbaad5d9e754eba92a842c129d89069
 msgid ""
 "The application only reads `.env` once, at startup — editing it while the"
 " application is already running has no effect until it's restarted:"
@@ -434,11 +460,11 @@ msgstr ""
 " aplicación ya está en marcha no tiene ningún efecto hasta que se "
 "reinicia:"
 
-#: ../../source/configuration.md:220 bea558bb6aec4465bf2531c0f1c837b6
+#: ../../source/configuration.md:231 bea558bb6aec4465bf2531c0f1c837b6
 msgid "Running natively: stop and re-run `ruby run.rb`."
 msgstr "Ejecución nativa: deténgala y vuelva a ejecutar `ruby run.rb`."
 
-#: ../../source/configuration.md:221 65d3e51f751c462da35d507fdfcbb480
+#: ../../source/configuration.md:232 65d3e51f751c462da35d507fdfcbb480
 msgid ""
 "Running via `docker compose`: `docker compose up -d` again picks up a "
 "changed `.env` automatically (Docker Compose re-creates a container whose"
@@ -448,7 +474,7 @@ msgstr ""
 "recoge automáticamente un `.env` modificado (Docker Compose recrea "
 "cualquier contenedor cuya configuración haya cambiado)."
 
-#: ../../source/configuration.md:225 cd03bd74b83e4f0f84ca682e4cdde380
+#: ../../source/configuration.md:236 cd03bd74b83e4f0f84ca682e4cdde380
 msgid ""
 "Note that this is different from *ontology* changes, which the running "
 "application picks up on the next `/cbgp/refresh` without needing a "

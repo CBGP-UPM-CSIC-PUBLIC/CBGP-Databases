@@ -308,11 +308,11 @@ asking for the key.
 ## Worked example: is a field required, defaulted, or calculated on this form?
 
 The per-form mechanisms mentioned above (`local:has-defaults`,
-`local:has-formulas`, `local:requires-field`, and the conditional
-variant of the last one, covered at the end) are all declared on the
+`local:has-formulas`, `local:requires-field`, and two covered at the end:
+the conditional variant of the last one, and `local:numbers-field`) are all declared on the
 **Form**, not on the Question — because the same shared Question can
 behave differently depending on which Form is using it. Each one below
-uses a different real field from the Personnel and European Commission
+uses a different real field, mostly from the Personnel and European Commission
 Project forms, on purpose - the field that actually demonstrates that mechanism, rather
 than pretending all of them apply to one field they don't.
 
@@ -448,9 +448,37 @@ field has some other answer, or none, the field is optional. A rule that
 points at a class that doesn't exist, or is missing a part, is reported by
 `check_ontology.rb`; without that check it would just never apply.
 
+### `local:numbers-field` — direct, a field the form numbers
+
+Like `local:requires-field`, this one links the Form straight to the
+Question. The Alta request form numbers the CBGP ID:
+
+```turtle
+cbgp:memberrequest_alta local:numbers-field cbgp:member_cbgp_id .
+```
+
+When a record of that form is saved for the first time, the server gives the
+field the highest whole number ever stored for that Question, in the current
+*or* the history database, plus one; on every later save the record keeps
+the number it has. Whatever the browser posts for the field is ignored, and
+the form shows it read-only. Because the history counts too, a number is
+never given out twice, even after the record holding it is deleted. The same
+Question on another form (here, the admin Member form) is not numbered,
+because numbering belongs to the Form. A numbered field should not also be
+calculated by the same form; `check_ontology.rb` reports that, and a
+`local:numbers-field` that is not one of the form's own fields.
+
+```sparql
+PREFIX cbgp: <https://w3id.org/CBGP-App#>
+PREFIX local: <urn:local:>
+
+# Which fields does the Alta form number?
+SELECT ?field WHERE { cbgp:memberrequest_alta local:numbers-field ?field }
+```
+
 Querying the *content* of a record never needs to know any of this — a
 field's value is stored and read the same reified way regardless of
-whether that form happened to require it, default it, or calculate it.
+whether that form happened to require it, default it, calculate it, or number it.
 These mechanisms only affect what happens *before* a value is
 written (validation, pre-population, computation) — see [Data
 Entry](admin/data_entry.md) for what each looks like from the form-filling

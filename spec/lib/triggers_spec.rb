@@ -47,7 +47,7 @@ RSpec.describe 'activity-based triggers' do
 
     it 'resolves a real Answer class tagged with local:has-triggers to its type/recipient-key' do
       triggers = CBGP::Triggers.triggers_for_answer('consejo_yes')
-      expect(triggers).to eq([{ type: 'email', params: { recipient_key: 'test_recipient' } }])
+      expect(triggers).to eq([{ type: 'email', params: { recipient_key: 'test_recipient', includes: [] } }])
     end
 
     it 'returns an empty array for an Answer with no local:has-triggers at all' do
@@ -100,7 +100,7 @@ RSpec.describe 'activity-based triggers' do
 
     it 'resolves a form class tagged with local:has-triggers to its type/recipient-key' do
       triggers = CBGP::Triggers.triggers_for_form('publication')
-      expect(triggers).to eq([{ type: 'email', params: { recipient_key: 'new_publication_reviewer' } }])
+      expect(triggers).to eq([{ type: 'email', params: { recipient_key: 'new_publication_reviewer', includes: [] } }])
     end
 
     it 'returns an empty array for a form with no local:has-triggers configured' do
@@ -111,7 +111,15 @@ RSpec.describe 'activity-based triggers' do
   describe 'real production ontology data' do
     it "resolves member's real local:has-triggers (the new-hire form-level example wired up alongside this feature)" do
       triggers = CBGP::Triggers.triggers_for_form('member')
-      expect(triggers).to eq([{ type: 'email', params: { recipient_key: 'new_member_reviewer' } }])
+      expect(triggers).to eq([{ type: 'email', params: { recipient_key: 'new_member_reviewer', includes: [] } }])
+    end
+
+    it "resolves the real photo-ID trigger on Active, with the fields its email lists" do
+      expect(CBGP::Triggers.triggers_for_answer('active')).to eq(
+        [{ type: 'email', params: { recipient_key: 'photo_id_scheduler',
+                                    includes: %w[member_cbgp_id member_name member_research_area_group
+                                                 member_surnames] } }]
+      )
     end
 
     it "check_and_fire(check_form_level: false) does not fire member's real trigger even on a genuine creation - the admin route's actual call shape" do
@@ -352,6 +360,30 @@ RSpec.describe 'activity-based triggers' do
       )
     end
 
+    it 'lists the fields the trigger names, label and value, in the form order' do
+      allow(MyHelpers).to receive(:_send_notification)
+      member = CBGP::Dataset.new(type: 'member')
+      member.primary_id = 'rec-2'
+      member.name = 'Ada'
+      member.surname = 'Lovelace'
+      member.cbgp_id = '3331'
+
+      described_class.fire(params: { recipient_key: 'aaron_key',
+                                     includes: %w[member_surnames member_cbgp_id member_name member_research_area_group] },
+                           dataset: member)
+
+      expect(MyHelpers).to have_received(:_send_notification) do |*args, **kwargs|
+        message = kwargs[:message] || args.first[:message] # rspec-mocks may pass the keywords as one hash
+        labels = member.fields.to_h { |f| [f[:questionclass], f[:label]] }
+        expect(message).to include("#{labels['member_name']}: Ada\n", "#{labels['member_surnames']}: Lovelace\n",
+                                   "#{labels['member_cbgp_id']}: 3331\n",
+                                   "#{labels['member_research_area_group']}: (none)\n")
+        order = %w[member_name member_surnames member_research_area_group member_cbgp_id]
+                .sort_by { |qc| member.fields.index { |f| f[:questionclass] == qc } }
+        expect(message.index(labels[order.first])).to be < message.index(labels[order.last])
+      end
+    end
+
     it 'raises (caught by Triggers.dispatch, not swallowed here) for an unknown recipient key' do
       expect do
         described_class.fire(params: { recipient_key: 'nonexistent_key' }, dataset: dataset)
@@ -402,7 +434,7 @@ RSpec.describe 'activity-based triggers' do
       CBGP::Triggers.check_and_fire(dataset: dataset)
 
       expect(CBGP::Triggers).to have_received(:dispatch).once.with(
-        type: 'email', params: { recipient_key: 'e2e_recipient' }, dataset: dataset
+        type: 'email', params: { recipient_key: 'e2e_recipient', includes: [] }, dataset: dataset
       )
 
       # A second save where the field is unchanged (already consejo_yes

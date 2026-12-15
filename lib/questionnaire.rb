@@ -49,6 +49,9 @@ class Questionnaire
     # isn't also a form class) - a calculated field's widget just never
     # appears there, same graceful degradation as required_fields.
     @formulas = CBGP::Dataset.form_formulas(form: @questionnaire_type)
+    # Fields this form numbers automatically (local:numbers-field): shown
+    # read-only, like a calculated field. Same per-form caveat as @formulas.
+    @numbered_fields = CBGP::Dataset.form_numbered_fields(form: @questionnaire_type).to_set
     @required_when = build_required_when_hints # {questionclass => "Required when X is Y"}, display-only
     @sections = get_sections
     restrict_to_fields!(only_fields) if only_fields
@@ -99,7 +102,7 @@ class Questionnaire
       seclabel = res[:label].to_s
       sects << QuestionnaireSection.new(sectionid: sectionid, sectionlabel: seclabel,
                                         required_fields: @required_fields, formulas: @formulas,
-                                        required_when: @required_when)
+                                        required_when: @required_when, numbered_fields: @numbered_fields)
       # warn "QUESTIONNAIRE SECTIONS #{sects.inspect}"
     end
     sects
@@ -116,16 +119,17 @@ class QuestionnaireSection
   # displayed in). formulas: same idea, a {questionclass => expression}
   # Hash for calculated fields.
   # sectionid comes in as identifier only e.g. new-publication-questions
-  def initialize(sectionid:, sectionlabel:, required_fields: Set.new, formulas: {}, required_when: {})
+  def initialize(sectionid:, sectionlabel:, required_fields: Set.new, formulas: {}, required_when: {},
+                 numbered_fields: Set.new)
     @sectionid = sectionid
     @sectionlabel = sectionlabel
     @questions = get_questions(sectionid: @sectionid, required_fields: required_fields, formulas: formulas,
-                               required_when: required_when)
+                               required_when: required_when, numbered_fields: numbered_fields)
     @wdo_comment = nil
     @center_response = nil
   end
 
-  def get_questions(sectionid:, required_fields: Set.new, formulas: {}, required_when: {})
+  def get_questions(sectionid:, required_fields: Set.new, formulas: {}, required_when: {}, numbered_fields: Set.new)
     qs = []
     results = get_section_questions_query(sectionid: sectionid)
     # ?q (str(?qlab) as ?label) ?widget ?class ?method ?cardinality ?answers ?sequence
@@ -174,7 +178,8 @@ class QuestionnaireSection
         # read-only _calculated.erb widget on - see form_formulas' doc
         # comment in lib/dataset_classes.rb for why formulas live per-form
         # rather than on the question class itself.
-        formula: formulas[qid]
+        formula: formulas[qid],
+        numbered: numbered_fields.include?(qid)
       )
     end
     qs
@@ -185,11 +190,11 @@ class QuestionnaireQuestion
   attr_accessor :questionid, :sequence, :objectclass, :objectmethod, :ablockid, :answertree, :question, :selected_answer,
                 :widget, :cardinality, :answerblock,
                 :references_target, :references_via_class, :references_label_method, :comment, :required, :required_when,
-                :formula
+                :formula, :numbered
 
   def initialize(questionid:, sequence:, objectclass:, objectmethod:, ablockid:, question:,
                  widget:, cardinality:, references_target: nil, references_via_class: nil, references_label_method: nil,
-                 comment: nil, required: false, required_when: nil, formula: nil)
+                 comment: nil, required: false, required_when: nil, formula: nil, numbered: false)
     @question = question
     @comment = comment
     # required: true if THIS form (see Questionnaire#initialize) marks this
@@ -208,6 +213,10 @@ class QuestionnaireQuestion
     # the server-side computation in CBGP::Dataset.evaluate_calculated_fields
     # is what's actually authoritative.
     @formula = formula
+    # numbered: true if THIS form numbers the field (local:numbers-field);
+    # _question.erb then shows it read-only (_numbered.erb). Display-only:
+    # CBGP::Dataset.assign_numbers is what sets the value.
+    @numbered = numbered
     @questionid = questionid # this is the ontology class (e.g. cbgp:mem1  becomes questionid = "mem1")
     @sequence = sequence
     @widget = widget.downcase

@@ -125,6 +125,21 @@ the member as **Pending**: the person exists in the database from then on,
 but is not counted as active staff until the personnel office makes them
 Active.
 
+The Alta form also **numbers** the request: it declares
+
+```turtle
+cbgp:memberrequest_alta  local:numbers-field  cbgp:member_cbgp_id .
+```
+
+so a new Alta request is given the next CBGP ID (the highest one ever
+stored, plus one) when it is sent, and keeps it from then on. The person
+filling in the form sees the field read-only, with a note that the number is
+assigned on sending. Applying the request gives the new member that number.
+When an Alta request is applied to a member who already exists (someone
+coming back), the member keeps the CBGP ID they already have, and the
+request's number goes unused. The admin Member form does not number the
+field: an administrator can still type a CBGP ID there.
+
 ## The general recipe
 
 To let people *ask* for a change to the records of some form (the **target
@@ -160,7 +175,10 @@ form**) instead of making it themselves:
    - request-only fields for anything the target has no place for (they go
      into the history note);
    - `local:requires-field`, conditional requirements and triggers, exactly
-     as on any form.
+     as on any form;
+   - `local:numbers-field`, to give each new request the next number in a
+     field, as the Alta form does with the CBGP ID (this works on any
+     form, not only on request forms).
 
 Before publishing, run `check_ontology.rb`: it reports a request form whose
 parts are missing or do not fit together (a status field without all three
@@ -209,6 +227,11 @@ default node, written as in the member example.
   by the request's values, not added to.
 - **Fixed values are written last**, so they win over a value copied from
   the request for the same field.
+- **Numbers are never reused.** A numbered field counts from the highest
+  value in both the current and the history database. A request that is
+  rejected, or deleted, keeps its number, so the next request gets a new
+  one and the sequence has a gap. Numbers stay unique; they are not
+  always consecutive.
 - **Triggers:** the request form's own triggers fire when the request is
   submitted. Applying it fires only the target's *answer* triggers (for
   example, an email sent when a status changes), as an administrator's edit

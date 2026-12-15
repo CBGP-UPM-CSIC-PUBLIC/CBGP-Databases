@@ -397,5 +397,50 @@ request as last saved, so a mistake in it can be corrected and saved first.
   else. A request that has been applied or rejected cannot be applied
   again.
 
+### The CBGP ID is assigned when an Alta request is sent
+
+Every Alta request is given the next **CBGP ID** the moment it is sent: the
+highest CBGP ID ever stored, plus one. The person filling in the form sees
+the field greyed out, with a note that the number is assigned on sending;
+an administrator who opens the request sees the number, also read-only.
+Correcting and saving the request keeps the number. Applying the request
+gives the new member that number, so a new member has their CBGP ID from
+the start (it is in the photo email; see below).
+
+Two cases are worth knowing:
+
+- **Someone coming back.** If the Alta request is applied to a member who
+  already exists, the member **keeps the CBGP ID they already had**. The
+  request's own number is not used.
+- **Gaps in the numbering.** A number is never given out twice. A request
+  that is rejected keeps its number, and so does one that is deleted (the
+  history keeps it). The next request gets the next number anyway, so the
+  sequence of CBGP IDs has an occasional gap. That is expected: it means a
+  request was rejected, deleted, or was for someone who already had a
+  number. Anyone who uses the CBGP IDs (for ID cards, for instance) can rely
+  on each number belonging to one person only, not on the numbers being
+  consecutive.
+
+On the admin **Member** form the CBGP ID is an ordinary field: an
+administrator can still type one there (for example, to enter a person
+who joined before the Alta form existed). A number typed there counts too:
+the next Alta request continues from the highest number in the database.
+So type it carefully. A mistyped, much larger number makes later requests
+jump ahead, and correcting it afterwards does not bring the sequence back,
+because the old value stays in the history.
+
+### Making a member Active sends the photo email
+
+A member created from an Alta request starts as **Pending**. When the person
+has actually started, open the member, set **Status** to **Active** and save.
+Saving that change emails the person who arranges ID-card photos, with the
+member's name, surname(s), research group and CBGP ID. Only the change to
+Active sends the email: saving the member again later sends nothing. Who
+receives it is part of the server's configuration
+([Configuration](../configuration.md#activity-triggers)).
+
+A step-by-step guide to all of this, written for the personnel office, is
+on its own page: [Staff requests: the personnel office's guide](staff_requests.md).
+
 How the three forms are set up, and how another institute can build its
 own, is on a page of its own: [Request forms](../request_forms.md).

@@ -380,6 +380,40 @@ module CBGP
       end
     end
 
+    # The fields this form numbers automatically (local:numbers-field), as
+    # class fragments, e.g. ["member_cbgp_id"]. Empty on any failure.
+    def self.form_numbered_fields(form:)
+      get_form_numbered_fields_query(form_class: form).map { |row| row[:field].to_s.split('#').last }
+    rescue StandardError
+      []
+    end
+
+    # One process-wide lock: reading the highest number and writing the
+    # record that takes the next one must not interleave with another save
+    # doing the same, or two records could get the same number.
+    NUMBERING_LOCK = Mutex.new
+
+    # Gives each numbered field its value, just before the record is written
+    # (call inside NUMBERING_LOCK): the value the record already holds, if it
+    # has one, otherwise the highest number stored for that field anywhere + 1.
+    # What the browser sent for such a field never counts - the form shows it
+    # read-only, and load_from_params_and_write blanks it first.
+    #
+    # @param dataset [CBGP::Dataset] the record about to be written
+    # @param form [String] the specific form class
+    # @param primary_id [String, nil] the record being edited, nil for a new one
+    def self.assign_numbers(dataset:, form:, primary_id:)
+      form_numbered_fields(form: form).each do |questionclass|
+        field = dataset.fields.find { |f| f[:questionclass] == questionclass }
+        next unless field
+
+        kept = primary_id && stored_field_value(database: storage_dbname_for(form), primary_id: primary_id,
+                                                questionclass: questionclass)
+        value = kept.to_s.strip.empty? ? (highest_stored_number(questionclass: questionclass) + 1).to_s : kept
+        dataset.public_send("#{field[:method]}=", value)
+      end
+    end
+
     # Server-side, AUTHORITATIVE computation of every calculated field this
     # form declares (see local:has-formulas' doc comment in the .owl file
     # for the full design rationale). Called from
@@ -1038,6 +1072,15 @@ module CBGP
       # own read-only widget submitted.
       errors.concat(evaluate_calculated_fields(dataset: dataset, form: effective_form))
 
+      # A field this form numbers (local:numbers-field) never takes a value
+      # from the browser: blanked here, given its number just before the
+      # write (assign_numbers).
+      numbered = form_numbered_fields(form: effective_form)
+      numbered.each do |questionclass|
+        field = dataset.fields.find { |f| f[:questionclass] == questionclass }
+        dataset.public_send("#{field[:method]}=", '') if field
+      end
+
       # Second validation pass: form-scoped required fields (local:requires-
       # field, see form_required_fields above). This is deliberately kept
       # SEPARATE from the coercion loop above rather than folded into it,
@@ -1081,7 +1124,15 @@ module CBGP
       # form: effective_form, so the write path stamps dcterms:type with the
       # TRUE form (e.g. "personnel_project"), never the shared dbname - see
       # write_dataset_to_db_query's doc comment in lib/queries.rb.
-      write_result = write_dataset_to_db(dataset: dataset, oldid: oldid, form: effective_form)
+      write = -> { write_dataset_to_db(dataset: dataset, oldid: oldid, form: effective_form) }
+      write_result = if numbered.empty?
+                       write.call
+                     else
+                       NUMBERING_LOCK.synchronize do
+                         assign_numbers(dataset: dataset, form: effective_form, primary_id: oldid)
+                         write.call
+                       end
+                     end
       # &. : specs that stub write_dataset_to_db without an explicit
       # .and_return get RSpec's default nil, which is fine - old_values
       # simply stays nil, same as a brand-new record.

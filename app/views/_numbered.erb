@@ -1,0 +1,16 @@
+<%# A field the form numbers automatically (local:numbers-field). Read-only and
+    without a name, so nothing typed here is sent: CBGP::Dataset.assign_numbers
+    gives the value when the record is saved, and keeps it afterwards. %>
+<% number = @thisval.to_s.strip %>
+<div class="inputtype">
+  <div id="<%= h(@question.questionid) %>_container">
+    <% if number.empty? %>
+      <input type="text" id="<%= h(@question.questionid) %>_ANSWER" value="" readonly size="20"
+             placeholder="<%= h(ui_text('entry.number_assigned')) %>"
+             style="background: #eee; color: #555; cursor: not-allowed; min-width: 22em;"/>
+    <% else %>
+      <input type="text" id="<%= h(@question.questionid) %>_ANSWER" value="<%= h(number) %>" readonly size="20"
+             style="background: #eee; color: #555; cursor: not-allowed;"/>
+    <% end %>
+  </div>
+</div>
