@@ -150,6 +150,26 @@ ontology first and check that w3id.org serves it before pushing this code.
   one on 704 real member records before being caught; recovered from each record's own
   intact history, then the whole load redone from scratch for a clean, reproducible result.
 
+### Documentation
+A check of every page against the code and ontology as they are now. English and Spanish; the
+Spanish keeps Sara's reviewed wording and changes only what the English change required.
+- **Data Model** said a record's `dcterms:created`/`modified`/`type` live in the default graph. They
+  live inside the record's own named graph (since the Virtuoso move). The text, the diagram and
+  the example queries are corrected; the queries were run against the live store.
+- **Data Entry**: five Core project kinds (Programa Propio was missing), the fields they really
+  share, the rule that an identifier belonging to another record is refused, and a section on
+  member requests.
+- **User Guide**: the Alta, Cambio and Baja request forms, and that a request changes nothing
+  until it is applied.
+- **Time Travel**: the calls need a logged-in session; the page said there was no login.
+- **Configuration**: the trigger example now names the one trigger in use
+  (`new_member_reviewer`); `photo_id_scheduler` is gone from the ontology. `.env.example`
+  follows. The startup log lists the configured accounts, passwords included.
+- **History & Snapshots**: the AI agent's history tools, and applied requests in the history.
+- **Backup & Migration**: the CSV export and reload (`export_store_csv.rb`,
+  `load_store_csv.rb`), the route for a changed ontology, and the off-site, encrypted backup
+  proposal sent to IT, marked as under consideration.
+
 ### Thanks
 Mark caught several of today's real findings himself, not just reviewed them after the fact -
 spotting a real person missing from the data by checking ORCID.org by hand, questioning why a
@@ -177,6 +197,12 @@ query misses records edited after a field was removed. He also asked for a pull 
 committing to the ontology, in case Sara was working on it. After checking that this session's work kept the engine generic, he
 asked for documentation other institutes can follow, and for the ontology checker to cover
 request forms.
+
+Mark asked for the documentation check and set its rules. Keep Sara's reviewed Spanish, add
+Spanish only for new material, and document the backup plan as still under consideration. He
+also decided to keep the startup report of the configured accounts as a final confirmation for
+the administrator, so the Configuration page now describes it instead of treating it as
+something to remove.
 
 ## [0.20.0] - 2026-10-13
 

@@ -110,7 +110,9 @@ simply left empty.
 importer's automatic author linking. Importing publications first and members
 second means every publication loaded in that window will need its author
 links added by hand afterwards — the importer does not go back and retry once
-the members exist.
+the members exist. (For a large batch, whoever runs the server can redo the
+linking from the command line with `utilities/rematch_xrefs_after_orcid_mining.rb`,
+given a file of every DOI in the batch.)
 
 If member data won't be loaded for a while, or a specific author is never
 going to have a member record (an external co-author, for example), the

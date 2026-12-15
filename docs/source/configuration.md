@@ -30,9 +30,13 @@ entry's key is the username; `password` is checked as plain text against
 whatever's typed into the login form (there's no separate user-management
 screen — accounts are managed by editing this value and restarting);
 `role` is either `"admin"` (full read/write access to every form) or
-`"user"` (the public-facing, submission-only forms described in the
+`"user"` (the public-facing submission forms described in the
 [User Guide](user_guide.md)). Add as many accounts as needed, one entry per
 person.
+
+When the application starts, it writes the accounts it has read, passwords
+included, to its log, as a last check of what is configured. Treat that log
+as being as confidential as `.env` itself.
 
 ```
 CBGP_SECRET=change-me-to-a-long-random-string
@@ -127,15 +131,20 @@ any other application to send mail through it.
 ## Activity triggers
 
 ```
-TRIGGER_RECIPIENTS={"photo_id_scheduler":"aaron@example.org","new_member_reviewer":"damaris@example.org"}
+TRIGGER_RECIPIENTS={"new_member_reviewer":"reviewer@example.org"}
 APP_BASE_URL=https://admin.cbgp.upm.es
 ```
 
-The ontology can declare that selecting a specific answer (e.g. marking a
-new member "approved"), or creating a new record of a specific form, should
-send an email — see `local:has-triggers` in the ontology documentation.
-Ontology triggers only ever reference a *symbolic* recipient key (e.g.
-`"photo_id_scheduler"`), never a literal address — the ontology is synced
+The ontology can declare that selecting a specific answer, or creating a
+new record of a specific form, should send an email — see
+`local:has-triggers` in the ontology documentation. At the time of writing
+the one trigger in use emails the key `new_member_reviewer` whenever a
+staff request (Alta, Cambio, Baja; see [User
+Guide](user_guide.md#telling-the-administrators-about-staff-joining-changing-or-leaving)) is sent. A trigger on *creating* a
+record fires only for submissions from the User side, never when an
+administrator adds a record. Ontology triggers only ever
+reference a *symbolic* recipient key like that one, never a literal
+address — the ontology is synced
 publicly (w3id.org, GitHub Pages), so no real person's email address can
 live in it. `TRIGGER_RECIPIENTS` is where each key actually resolves to an
 address, on this deployment only; it's a JSON object, kept on one line,

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-06 18:01+0200\n"
+"POT-Creation-Date: 2026-12-15 15:48+0100\n"
 "PO-Revision-Date: 2026-07-09 16:54+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -19,18 +19,18 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/history_and_snapshots.md:1
-#: b4398f43891e465f96d486d1ce1ca174
+#: ../../source/admin/history_and_snapshots.md:1
+#: 74d503c1788846cebc57d59262353d9e
 msgid "History & Snapshots"
 msgstr "Historial e instantáneas"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/history_and_snapshots.md:3
-#: 44471ac83ca74dca9d5161af30928f5f
+#: ../../source/admin/history_and_snapshots.md:3
+#: c33b3ff4cfba4d84a89cab63e7cb0a8d
 msgid "Edits and deletions look destructive, but aren't"
 msgstr "Las ediciones y eliminaciones parecen destructivas, pero no lo son"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/history_and_snapshots.md:5
-#: df7602ac11c44bd0856422044160ee4d
+#: ../../source/admin/history_and_snapshots.md:5
+#: 077005efb0a743269a15f049ef1bdac2
 msgid ""
 "When an administrator edits a record and saves, or deletes one outright, "
 "the record's *current* version really does disappear from the normal "
@@ -47,8 +47,8 @@ msgstr ""
 "verdaderamente destructivas para el registro tal como aparece "
 "actualmente."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/history_and_snapshots.md:12
-#: a70e1c47e9224bc19193a333fa014f52
+#: ../../source/admin/history_and_snapshots.md:12
+#: 6f7ff42af4c6423ab6264296dca37080
 msgid ""
 "What isn't obvious from the screen is that, immediately before either of "
 "those things happens, the application copies the record's *entire* "
@@ -68,8 +68,8 @@ msgstr ""
 "es una opción que se pueda desactivar. Así que, aunque la versión "
 "*actual* desaparezca de verdad, nada del registro se pierde realmente."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/history_and_snapshots.md:22
-#: e2b5f6775169419c9201be0a29975149
+#: ../../source/admin/history_and_snapshots.md:22
+#: ec5dee4578b943d48929aa78e7d3e5d6
 msgid ""
 "This project follows a well-established database design pattern for "
 "exactly this situation, sometimes called \"Slowly Changing Dimension\" "
@@ -84,13 +84,13 @@ msgstr ""
 "responder a \"¿qué aspecto tenía esto en algún momento del pasado?\" sin "
 "llenar los datos activos de versiones antiguas."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/history_and_snapshots.md:29
-#: a99717242c6743eea24aa4c687244e6e
+#: ../../source/admin/history_and_snapshots.md:29
+#: c7a1553397914a17b55fce2c78559424
 msgid "Why keep the two separate"
 msgstr "Porqué mantenerlas separadas"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/history_and_snapshots.md:31
-#: 4e8664e5d3ea4f5496d75fd97812f928
+#: ../../source/admin/history_and_snapshots.md:31
+#: e7bf403a66b4461283da8242168b6950
 msgid ""
 "The two databases have different jobs, and keeping them physically "
 "separate (rather than, say, marking old rows as \"inactive\" inside one "
@@ -101,8 +101,8 @@ msgstr ""
 "antiguas como \"inactivas\" dentro de una única base de datos) es una "
 "decisión deliberada:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/history_and_snapshots.md:35
-#: 6546cc759f4e4ae7bfefbab7a048b1cd
+#: ../../source/admin/history_and_snapshots.md:35
+#: a43b77f0ff1442dda0101f66cb25e69a
 msgid ""
 "The **current** database (see [Installation](../installation.md)) only "
 "ever holds today's truth. Every search, form, and export described "
@@ -117,8 +117,8 @@ msgstr ""
 "mezcladas por accidente con los datos actuales, porque sencillamente no "
 "están en esta base de datos."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/history_and_snapshots.md:40
-#: 3ea8fe6639f44a7d8f5ee05588787d81
+#: ../../source/admin/history_and_snapshots.md:40
+#: 3f34a49adb6848978cd86621880f403c
 msgid ""
 "The **history** database accumulates a permanent, append-only record of "
 "every version a record has ever had, along with a short, automatically "
@@ -134,13 +134,13 @@ msgstr ""
 "formato de valores que se usa en el resto de la aplicación, incluyendo "
 "moneda y etiquetas de vocabulario controlado."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/history_and_snapshots.md:47
-#: 354568c592bd40a89b056b6611a1c3a4
+#: ../../source/admin/history_and_snapshots.md:47
+#: 23c325cc37dd42a38206a5d51c729c26
 msgid "What this means day to day"
 msgstr "Qué significa esto en el día a día"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/history_and_snapshots.md:49
-#: 5362a5c722d94feca7d33ede9bdc1b90
+#: ../../source/admin/history_and_snapshots.md:49
+#: 3725c4a92a8b4d96ac31464999db1c3f
 msgid ""
 "**It's safe to correct mistakes.** Editing a record to fix a typo, or "
 "deleting a record that was created in error, doesn't erase anything — the"
@@ -152,26 +152,45 @@ msgstr ""
 "la versión anterior se conserva automáticamente, sin ningún paso "
 "adicional que recordar."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/history_and_snapshots.md:53
-#: d4c5d94bb09c43cd93a2f394aad9e982
+#: ../../source/admin/history_and_snapshots.md:53
+#: 3ea07821280a47248c12984a0b0e3ec4
 msgid ""
 "**There's no in-app screen (yet) for browsing a record's past versions.**"
 " The history is fully captured and safe from the moment it's created, but"
 " reviewing it today means using the small set of read-only API calls "
 "covered in [Time Travel](../time_travel.md) — useful for answering a "
 "specific question (*\"who worked on this project in 2019?\"*) rather than"
-" for casual browsing."
+" for casual browsing — or asking the [AI agent](ai_agent.md), whose tools"
+" can list a record's versions and search the history for a value."
 msgstr ""
-"**Todavía no existe una pantalla dentro de la aplicación para consultar "
-"las versiones pasadas de un registro.** El historial queda completamente "
-"capturado y a salvo desde el momento en que se crea, pero consultarlo hoy"
-" implica usar el pequeño conjunto de llamadas de la API de solo lectura "
+"**Todavía no existe una pantalla dentro de la aplicación para consultar las "
+"versiones pasadas de un registro.** El historial queda completamente "
+"capturado y a salvo desde el momento en que se crea, pero consultarlo hoy "
+"implica usar el pequeño conjunto de llamadas de la API de solo lectura "
 "descritas en [Viaje en el tiempo](../time_travel.md) — útiles para "
 "responder a una pregunta concreta (*\"¿quién trabajó en este proyecto en "
-"2019?\"*) más que para consultarlo de forma casual."
+"2019?\"*) más que para consultarlo de forma casual — o preguntar al [agente "
+"de IA](ai_agent.md), cuyas herramientas pueden listar las versiones de un "
+"registro y buscar un valor en el historial."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/history_and_snapshots.md:59
-#: f6754f0370634aada7b5490e9d9e40ac
+#: ../../source/admin/history_and_snapshots.md:61
+#: c161dc29529b45eca139ec578c9d4b60
+msgid ""
+"**Applying a member request is recorded too.** When a request to join, "
+"change or leave is applied ([Data Entry](data_entry.md#member-requests-"
+"joining-changing-leaving)), the member's previous version is kept as for "
+"any edit, and the history note names the request and adds its extra "
+"details, such as the date the change takes effect."
+msgstr ""
+"**Aplicar una solicitud de un miembro también queda registrado.** Cuando se "
+"aplica una solicitud de alta, cambio o baja ([Entrada de "
+"datos](data_entry.md#member-requests-joining-changing-leaving)), la versión "
+"anterior del miembro se conserva como en cualquier edición, y la nota del "
+"historial nombra la solicitud y añade sus datos adicionales, como la fecha "
+"en que el cambio es efectivo."
+
+#: ../../source/admin/history_and_snapshots.md:66
+#: 66f7f32988f947558e2755a5f48d4240
 msgid ""
 "**Curating a member's submission is an edit like any other.** When an "
 "administrator classifies a submitted project and saves it under a full "
@@ -180,16 +199,16 @@ msgid ""
 "snapshot, exactly as for any edit, so what was originally entered can "
 "still be recovered."
 msgstr ""
-"**Clasificar el envío de un miembro es una edición como cualquier otra.** "
-"Cuando un administrador clasifica un proyecto enviado y lo guarda con un "
-"formulario completo (véase [Entrada de "
-"datos](data_entry.md#curating-a-project-submitted-by-a-member)), la "
-"versión que envió el miembro se conserva como una instantánea, "
-"exactamente igual que en cualquier edición, de modo que lo que se "
-"introdujo originalmente aún puede recuperarse."
+"**Clasificar el envío de un miembro es una edición como cualquier otra.**"
+" Cuando un administrador clasifica un proyecto enviado y lo guarda con un"
+" formulario completo (véase [Entrada de datos](data_entry.md#curating-a"
+"-project-submitted-by-a-member)), la versión que envió el miembro se "
+"conserva como una instantánea, exactamente igual que en cualquier "
+"edición, de modo que lo que se introdujo originalmente aún puede "
+"recuperarse."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/history_and_snapshots.md:64
-#: 494a8a47ab694ce69e8e3ad818d68ac3
+#: ../../source/admin/history_and_snapshots.md:71
+#: e8e130ca3f3b4e71b2bd9e30c6f97431
 msgid ""
 "**Nothing here is a substitute for normal judgment when deleting a "
 "record.** The data isn't destroyed, but a deleted record also won't "
@@ -204,4 +223,16 @@ msgstr ""
 "que algo eliminado todavía hace falta, hay que volver a introducirlo o "
 "pedir a quien administre la base de datos que recupere directamente la "
 "versión correspondiente desde el lado del historial."
+
+#~ msgid ""
+#~ "**Applying a member request is recorded"
+#~ " too.** When a request to join, "
+#~ "change or leave is applied ([Data "
+#~ "Entry](data_entry.md#member-requests)), the member's"
+#~ " previous version is kept as for "
+#~ "any edit, and the history note "
+#~ "names the request and adds its "
+#~ "extra details, such as the date "
+#~ "the change takes effect."
+#~ msgstr ""
 

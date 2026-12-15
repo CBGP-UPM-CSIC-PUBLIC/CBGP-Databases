@@ -14,15 +14,15 @@ instead. This is a level below that.
 
 Every record lives in its own **named graph** — a self-contained bucket
 of triples, one per record, identified by its own URI (e.g.
-`.../project/context/<uuid>`). But a record is described by triples in
-**two different places**, not one:
+`.../project/context/<uuid>`). Inside it, the record is described by **two
+different sets** of triples, about two different subjects:
 
 - **Graph metadata** — a handful of triples *about* the record as a
   whole (when it was created, when it last changed, which form produced
-  it). These live in the triple store's **default graph**, with the
-  record's own graph URI as their *subject*. They are deliberately kept
-  out of the named graph itself, so a query can always find them without
-  first knowing anything about what fields the record has.
+  it). These live *inside* the record's own named graph, with the
+  graph's URI as their *subject*. So a query can find them without
+  knowing anything about what fields the record has, and a copy of the
+  graph (a backup, a history snapshot) carries them with it.
 - **Graph content** — the record's actual field values, *inside* the
   named graph. Every field is stored as a small node of its own (a
   *reified attribute*), not as one direct triple, so that this exact
@@ -33,7 +33,7 @@ of triples, one per record, identified by its own URI (e.g.
 Graph URI:  .../project/context/<uuid>
 
 ┌─ GRAPH METADATA ───────────────────────────────────┐
-│  (in the DEFAULT graph, subject = the graph URI)    │
+│  (inside the named graph, subject = the graph URI)  │
 │                                                      │
 │  <graph URI>                                        │
 │    dcterms:created   "2026-01-10T09:00:00Z" ;       │
@@ -42,10 +42,10 @@ Graph URI:  .../project/context/<uuid>
 └──────────────────────────────────────────────────────┘
 
 ┌─ GRAPH CONTENT ─────────────────────────────────────┐
-│  (INSIDE the named graph itself)                    │
+│  (also inside the named graph, subject = dataset:)  │
 │                                                      │
 │  dataset:<uuid>                                     │
-│    rdf:type sio:SIO_000089 ;                        │
+│    rdf:type sio:SIO_000089 , cbgp:project ;         │
 │    sio:SIO_000008 <attribute-node> .                │
 │                                                      │
 │  <attribute-node>                                   │
@@ -60,7 +60,14 @@ terms — not something invented for this project. `sio:SIO_000089`,
 `sio:SIO_000008`, and `sio:SIO_000300` come from the
 [Semanticscience Integrated Ontology (SIO)](https://github.com/MaastrichtU-IDS/semanticscience),
 a general-purpose ontology for exactly this "thing has an attribute which
-has a value" shape.
+has a value" shape. The record itself is also typed with the class named
+by its dbname (`cbgp:project` above), which picks out every record of one
+table whichever form wrote it.
+
+The examples below put every pattern inside `GRAPH ?record { … }`. On
+Virtuoso a query without a `GRAPH` block also finds these triples, because
+it reads all named graphs together by default; the `GRAPH` form says what
+is meant and works on any triple store.
 
 ## How values are typed
 
@@ -138,7 +145,7 @@ PREFIX dcterms: <http://purl.org/dc/terms/>
 
 # Every record created through the Personnel Project form
 SELECT ?record WHERE {
-  ?record dcterms:type cbgp:personnel_project .
+  GRAPH ?record { ?record dcterms:type cbgp:personnel_project . }
 }
 ```
 
@@ -168,7 +175,7 @@ A form declares which **category** it belongs to with `local:form-category`:
 `Core` for the forms administrators add and edit records with (the ones listed
 under Add Data and Query Data), `UserFacing` for the smaller forms the User
 side offers. Several forms of either category can share one `local:dbname` —
-the four Core project forms and the user-facing project form all store under
+the five Core project forms and the user-facing project form all store under
 `project` — and a record's `dcterms:type` says which one wrote it.
 
 Two consequences, both generic (nothing here is about projects):
@@ -190,9 +197,10 @@ Two consequences, both generic (nothing here is about projects):
 ## Crossing both layers in one query
 
 A form-scoped question, like "what's the total Annual income across every
-Personnel Project record," needs both layers together: `dcterms:type` (in
-the default graph) to pick out the right records, then each one's own
-named graph to read a field value out of it.
+Personnel Project record," needs both layers together: `dcterms:type` to
+pick out the right records, then a field value read from the same named
+graph. Both are inside each record's graph, so one `GRAPH` block holds
+the whole question.
 
 ```sparql
 PREFIX cbgp: <https://w3id.org/CBGP-App#>
@@ -200,8 +208,8 @@ PREFIX sio: <http://semanticscience.org/resource/>
 PREFIX dcterms: <http://purl.org/dc/terms/>
 
 SELECT ?record ?income WHERE {
-  ?record dcterms:type cbgp:personnel_project .
   GRAPH ?record {
+    ?record dcterms:type cbgp:personnel_project .
     ?ds sio:SIO_000008 ?attr .
     ?attr a cbgp:project_annual_income ;
           sio:SIO_000300 ?income .
@@ -477,7 +485,7 @@ cbgp:commitment_project
 ```
 
 `cbgp:project` there is not a form: since the project forms were split
-(European, National/Regional, Private, Personnel) no ontology class is
+(European, National/Regional, Programa Propio, Private, Personnel) no ontology class is
 literally called `project`; it is only the `local:dbname` those forms
 share. A cross-reference to a name that is a shared dbname rather than a
 form resolves to the **union of the fields of every form using it**, which
@@ -540,8 +548,8 @@ PREFIX sio: <http://semanticscience.org/resource/>
 PREFIX dcterms: <http://purl.org/dc/terms/>
 
 SELECT ?project ?percentage ?from ?to WHERE {
-  ?record dcterms:type cbgp:funding_commitment .
   GRAPH ?record {
+    ?record dcterms:type cbgp:funding_commitment .
     ?ds sio:SIO_000008 ?m, ?p, ?pc, ?f .
     ?m  a cbgp:commitment_member     ; sio:SIO_000300 "12345678Z" .
     ?p  a cbgp:commitment_project    ; sio:SIO_000300 ?project .

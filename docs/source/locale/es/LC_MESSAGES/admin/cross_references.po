@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-07 14:14+0200\n"
+"POT-Creation-Date: 2026-12-15 15:46+0100\n"
 "PO-Revision-Date: 2026-07-09 17:01+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -19,18 +19,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:1
-#: f38c6a636fd543d48260a35932c0e372
+#: ../../source/admin/cross_references.md:1 2cbbfeee89874c428c356d9b6c76b396
 msgid "Cross-References"
 msgstr "Referencias cruzadas"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:3
-#: 672ab864521c4e0e9fa0a3ed67c27f43
+#: ../../source/admin/cross_references.md:3 57c3aed6e1c0422ab78a497fcc8b43cc
 msgid "What a cross-reference field is"
 msgstr "Qué es un campo de referencia cruzada"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:5
-#: b249746bfc0c4051919cf682e823b95a
+#: ../../source/admin/cross_references.md:5 d7de06cfc4864f9c8adc29b4dfc689fc
 msgid ""
 "Some fields don't hold a value typed directly into them — instead, they "
 "point at *another* record entirely. The clearest example is a "
@@ -48,8 +45,7 @@ msgstr ""
 "publicaciones distintas son la misma persona), el campo busca en los "
 "registros reales de Miembros y enlaza con uno de ellos."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:13
-#: b9448fbfe658433b85e016c5fe376369
+#: ../../source/admin/cross_references.md:13 f701282cc95e45e48170c870614e8bee
 msgid ""
 "This shows up on both the add/edit forms described in [Data "
 "Entry](data_entry.md) and the search forms described in [Search & "
@@ -61,13 +57,11 @@ msgstr ""
 "descritos en [Búsqueda y consultas](search_and_queries.md) — la misma "
 "búsqueda funciona de igual manera en ambos lugares."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:18
-#: 661bbe2769374d33b17ec163420da256
+#: ../../source/admin/cross_references.md:18 59c43fd881684674886810c3fe506621
 msgid "How the lookup works"
 msgstr "Cómo funciona la búsqueda"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:20
-#: 96b60f95bcb046b79392fee109951cb7
+#: ../../source/admin/cross_references.md:20 cdc45879dcd64bc195ef1bd9d33f584c
 msgid ""
 "Typing into a cross-reference field searches the target record type by a "
 "human-readable label — a person's surname, for instance — and shows "
@@ -94,8 +88,7 @@ msgstr ""
 "enlazan con la misma persona o proyecto enlazan realmente con la *misma* "
 "cosa, y no solo con un texto que se le parezca."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:32
-#: 026ed2e5e89c4c74814f39c717bb4468
+#: ../../source/admin/cross_references.md:32 206ff25f1bdd46ab9215b2bf63306c8a
 msgid ""
 "The suggestions appear in a list under the box as you type, from the "
 "second character on. They are matched **ignoring accents and capital "
@@ -122,8 +115,7 @@ msgstr ""
 "nombre de pila no encuentra nada; el nombre está para distinguir a las "
 "personas, no para buscar."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:43
-#: bfd07d1110c24e8f972ad5557fbf3209
+#: ../../source/admin/cross_references.md:43 8ae4ba1102d7401091de955d66f095a8
 msgid ""
 "**For the ontology editor:** the field that is searched and shown is the "
 "one named by `local:references-label` (for a person, `member_surnames`). "
@@ -144,8 +136,7 @@ msgstr ""
 "registros relacionados. Véase [Modelo de datos](../data_model.md#cross-"
 "reference-labels-and-companions)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:52
-#: ed12a50e757147868c1d02b3eab8df6f
+#: ../../source/admin/cross_references.md:52 f8dee3091b0b45749af5fb931a0533d7
 msgid ""
 "Screenshot needed: `docs/source/_static/screenshots/admin-xref-"
 "typeahead.png` — a cross-reference field mid-search, showing the dropdown"
@@ -156,8 +147,7 @@ msgstr ""
 "búsqueda, mostrando el desplegable de sugerencias coincidentes mientras "
 "se escribe."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:58
-#: a4a810072a4b46d8940b0c288d39befc
+#: ../../source/admin/cross_references.md:58 64083c3798b24ca995501e31e66cc0e6
 msgid ""
 "![Cross-reference typeahead](../_static/screenshots/admin-xref-"
 "typeahead.png) *A cross-reference field, showing suggestions while "
@@ -167,18 +157,15 @@ msgstr ""
 "typeahead.png) *Un campo de referencia cruzada, mostrando sugerencias "
 "mientras se escribe.*"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:58
-#: 9a6627e428954625b4449d27cf3c9196
+#: ../../source/admin/cross_references.md:58 a2b4aa34638b4e94b99a37fa36b53430
 msgid "Cross-reference typeahead"
 msgstr "Referencia cruzada con sugerencias"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:61
-#: 7381c09d6830491885ca9e31b9a39662
+#: ../../source/admin/cross_references.md:61 8782f524fee54749a4ad2dd15e2a895b
 msgid "What this means in practice"
 msgstr "Qué significa esto en la práctica"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:63
-#: de7867011069436382b16a9dc66210ac
+#: ../../source/admin/cross_references.md:63 ed49475987bf46409d7fbef7edff8c35
 msgid ""
 "**Search by whatever's easiest to remember, not by an ID.** There's never"
 " a need to know or type an ORCID, an accession number, or any other "
@@ -190,8 +177,7 @@ msgstr ""
 " u otro identificador interno — buscar por nombre (o por la etiqueta que "
 "corresponda a ese campo) siempre es suficiente."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:67
-#: a9fd0a49803b480eba49e9b2598743cf
+#: ../../source/admin/cross_references.md:67 6e3279f9057f491e9ba6335a89600595
 msgid ""
 "**A field can accept more than one link.** A publication with several "
 "authors, for example, offers a repeatable set of these lookups, one per "
@@ -203,8 +189,7 @@ msgstr ""
 "una por autor — el mismo comportamiento de \"añadir otra entrada\\! "
 "mencionado en [Entrada de datos](data_entry.md)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:71
-#: 9618202e42564544b0f25a493c898f14
+#: ../../source/admin/cross_references.md:71 adfee1eddea948f48456c3f74297cfb9
 msgid ""
 "**The record being linked to must already exist.** If a search doesn't "
 "find the person or project being looked for, that record needs to be "
@@ -218,13 +203,11 @@ msgstr ""
 "referenciarlo desde otro lugar — un campo de referencia cruzada no puede "
 "crear sobre la marcha aquello a lo que apunta."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:77
-#: de2a5d7e8ffd4cda997f887d0c8f3198
+#: ../../source/admin/cross_references.md:77 c29893fd85b048a196adfda282b5ebb8
 msgid "The DOI importer's automatic member matching"
 msgstr "Vinculación automática de miembros por el importador de DOI"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:79
-#: fa714528c6c94319a39bad7a3181b5d2
+#: ../../source/admin/cross_references.md:79 c981905cdda5408582d4883da4265f93
 msgid ""
 "The single-DOI and bulk-DOI importers (under **Data Loaders** on the main"
 " menu) don't just fetch a publication's title, journal, and author list "
@@ -245,22 +228,19 @@ msgstr ""
 "elimina automáticamente, y un DOI que ya está en el sistema no se carga "
 "dos veces."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:87
-#: 0f7fc11c3f394d13889d23e611874093
+#: ../../source/admin/cross_references.md:87 2d011d00aeeb4967b7cfdf54c0ef7d35
 msgid "An author is matched to a member in one of two ways, tried in this order:"
 msgstr ""
 "Un autor se vincula a un miembro de una de estas dos maneras, probadas en"
 " este orden:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:89
-#: c1e11ad37236461b8d23506bf89ba0da
+#: ../../source/admin/cross_references.md:89 92b6748908d14c9ea93a309284b31323
 msgid "**By ORCID** — an exact match against the ORCID on a member record."
 msgstr ""
 "**Por ORCID** — una coincidencia exacta con el ORCID de un registro de "
 "miembro."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:90
-#: 61ada172818545edb2e5cbf171894b1a
+#: ../../source/admin/cross_references.md:90 926d5a52d50145aa85e71bbdb6e31b43
 msgid ""
 "**By name**, when there is no ORCID match — the first word of the given "
 "name must be the same, and at least one word of the surname must be the "
@@ -275,8 +255,7 @@ msgstr ""
 "miembro, y un «María García» truncado coincide con «María del Carmen "
 "García López»)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:96
-#: f5a21ca4a3814b3ba1c7f1b3e7633e45
+#: ../../source/admin/cross_references.md:96 8a14c37a4c4e46109d14660e2232a21a
 msgid ""
 "Only a member who **has an ORCID recorded** can be linked this way, "
 "because the \"CBGP Author(s)\" field on a publication stores the member's"
@@ -288,8 +267,7 @@ msgstr ""
 "miembro (a diferencia de los campos de persona de los proyectos, que "
 "guardan el DNI/NIE/PAS)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:101
-#: 271f8d51e27b47a1972aaa78d2078bf9
+#: ../../source/admin/cross_references.md:101 aa98fc7e46aa410aa2c666ac198aecec
 msgid ""
 "**This matching can only find member records that already exist.** If "
 "members haven't been loaded into the system yet — or a particular "
@@ -308,24 +286,28 @@ msgstr ""
 "ni aviso cuando esto ocurre; el campo «CBGP Author(s)» simplemente queda "
 "vacío."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:109
-#: c83fee14b7394b71a93e7206b0683f49
+#: ../../source/admin/cross_references.md:109 22ad1d9c8cd84a5198dd0c1eeb72df38
 msgid ""
 "**Practical consequence:** load the members *before* relying on the DOI "
 "importer's automatic author linking. Importing publications first and "
 "members second means every publication loaded in that window will need "
 "its author links added by hand afterwards — the importer does not go back"
-" and retry once the members exist."
+" and retry once the members exist. (For a large batch, whoever runs the "
+"server can redo the linking from the command line with "
+"`utilities/rematch_xrefs_after_orcid_mining.rb`, given a file of every "
+"DOI in the batch.)"
 msgstr ""
 "**Consecuencia práctica:** cargue los miembros *antes* de confiar en la "
-"vinculación automática de autores del importador de DOI. Importar primero"
-" las publicaciones y después los miembros implica que cada publicación "
-"cargada en ese intervalo necesitará que se añadan sus enlaces de autores "
-"a mano después — el importador no vuelve atrás ni lo reintenta cuando los"
-" miembros ya existen."
+"vinculación automática de autores del importador de DOI. Importar primero "
+"las publicaciones y después los miembros implica que cada publicación "
+"cargada en ese intervalo necesitará que se añadan sus enlaces de autores a "
+"mano después — el importador no vuelve atrás ni lo reintenta cuando los "
+"miembros ya existen. (Para un lote grande, quien administre el servidor "
+"puede rehacer la vinculación desde la línea de comandos con "
+"`utilities/rematch_xrefs_after_orcid_mining.rb`, a partir de un archivo con "
+"todos los DOI del lote.)"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:115
-#: 624eccca756741dc831a007904767e2e
+#: ../../source/admin/cross_references.md:117 681f600988e94875a9a25bf6c644dd1b
 msgid ""
 "If member data won't be loaded for a while, or a specific author is never"
 " going to have a member record (an external co-author, for example), the "
@@ -342,8 +324,7 @@ msgstr ""
 "datos](data_entry.md)) — la vinculación del importador es una comodidad, "
 "no la única forma de establecer este campo."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/cross_references.md:122
-#: 8fa4a49b3d9b45d4b6b6cd851a835e99
+#: ../../source/admin/cross_references.md:124 daf470b0e6bc4e25a06c693aa8504753
 msgid ""
 "**The name rule is looser than an exact full-name match, deliberately.** "
 "Journals and DOI agencies routinely shorten names, and most staff have "

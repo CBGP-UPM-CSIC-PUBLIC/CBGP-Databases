@@ -8,8 +8,22 @@ of the previous version is kept, permanently, in a separate history
 database. This page covers the small set of read-only HTTP calls that
 can actually retrieve that history: given a record's identifier, or a
 question about a point (or period) in the past, these return the
-matching data directly as JSON — no admin screen, no login form, just a
-URL that returns an answer.
+matching data directly as JSON. There is no screen for this: each call is
+a web address that returns an answer.
+
+The calls need a logged-in session, like every other page of the
+application (either role will do). Log in once with the same username and
+password as in the browser, and keep the session cookie for the calls that
+follow. In Python:
+
+```python
+import requests
+
+s = requests.Session()
+s.post("https://<this server>/cbgp/login",
+       data={"username": "...", "password": "..."})
+r = s.get("https://<this server>/cbgp/history/member/member_orcid/0000-0002-1234-5678")
+```
 
 This is written for whoever is comfortable making an HTTP request —
 typically from a Jupyter notebook, but any tool or programming language
@@ -109,7 +123,7 @@ one, a project that matched the criteria and was later deleted is still
 found and still counted — this is the whole point of keeping history in
 the first place, not an incidental side effect. `project` here is the
 storage name shared by every kind of project (European, National/Regional,
-Private, Personnel), so the query covers all of them; a total only adds up
+Programa Propio, Private, Personnel), so the query covers all of them; a total only adds up
 the records that actually have the summed field (here, the European and
 Private kinds share one funding field, so the others contribute nothing to it).
 

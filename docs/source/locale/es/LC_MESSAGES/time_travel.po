@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-06 18:22+0200\n"
+"POT-Creation-Date: 2026-12-15 15:46+0100\n"
 "PO-Revision-Date: 2026-07-09 17:26+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -19,18 +19,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:1
-#: c5fa3f3260d7495d869d9588a5dcd542
+#: ../../source/time_travel.md:1 fa96dc0889c64755b77bac710c7a01db
 msgid "Time Travel"
 msgstr "Viaje en el tiempo"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:3
-#: 2940756dae2d4b709a19333daa547d4d
+#: ../../source/time_travel.md:3 4bffb79b2fb1471dab25a8ad74d25c29
 msgid "What this is"
 msgstr "Qué es esto"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:5
-#: eb8dcdf1cb66412d852f9fce9bd191bf
+#: ../../source/time_travel.md:5 3599e685328d4e29b2ea059c19560cf7
 msgid ""
 "[History & Snapshots](admin/history_and_snapshots.md) explained that "
 "editing or deleting a record never actually loses data — a complete copy "
@@ -38,22 +35,32 @@ msgid ""
 "database. This page covers the small set of read-only HTTP calls that can"
 " actually retrieve that history: given a record's identifier, or a "
 "question about a point (or period) in the past, these return the matching"
-" data directly as JSON — no admin screen, no login form, just a URL that "
-"returns an answer."
+" data directly as JSON. There is no screen for this: each call is a web "
+"address that returns an answer."
 msgstr ""
 "[Historial e instantáneas](admin/history_and_snapshots.md) explicaba que "
-"editar o eliminar un registro nunca hace que se pierdan datos realmente —"
-" se conserva de forma permanente una copia completa de la versión "
-"anterior en una base de datos de historial separada. Esta página describe"
-" el pequeño conjunto de llamadas HTTP de solo lectura que permiten "
-"recuperar de verdad ese historial: dado el identificador de un registro, "
-"o una pregunta sobre un momento (o periodo) del pasado, estas llamadas "
-"devuelven los datos correspondientes directamente en JSON — sin pantalla "
-"de administrador, sin formulario de inicio de sesión, solo una URL que "
-"devuelve una respuesta."
+"editar o eliminar un registro nunca hace que se pierdan datos realmente — "
+"se conserva de forma permanente una copia completa de la versión anterior "
+"en una base de datos de historial separada. Esta página describe el pequeño "
+"conjunto de llamadas HTTP de solo lectura que permiten recuperar de verdad "
+"ese historial: dado el identificador de un registro, o una pregunta sobre "
+"un momento (o periodo) del pasado, estas llamadas devuelven los datos "
+"correspondientes directamente en JSON. No hay ninguna pantalla para esto: "
+"cada llamada es una dirección web que devuelve una respuesta."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:14
-#: 18e91d3111e74e0e9d39c15bca0e4a99
+#: ../../source/time_travel.md:14 db763eaea28e44e9ad38fd69f68507d6
+msgid ""
+"The calls need a logged-in session, like every other page of the "
+"application (either role will do). Log in once with the same username and"
+" password as in the browser, and keep the session cookie for the calls "
+"that follow. In Python:"
+msgstr ""
+"Las llamadas necesitan una sesión iniciada, como cualquier otra página de "
+"la aplicación (sirve cualquiera de los dos roles). Inicie sesión una vez "
+"con el mismo usuario y contraseña que en el navegador, y conserve la cookie "
+"de sesión para las llamadas siguientes. En Python:"
+
+#: ../../source/time_travel.md:28 14ef07bf8aa3493a8c7d4cc4b9dd5bdd
 msgid ""
 "This is written for whoever is comfortable making an HTTP request — "
 "typically from a Jupyter notebook, but any tool or programming language "
@@ -66,20 +73,17 @@ msgstr ""
 "funciona igual de bien. Al final de esta página hay enlaces a dos "
 "cuadernos de ejemplo listos para ejecutar."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:19
-#: 5acd692379be47d2a59bd7d7bde7199f
+#: ../../source/time_travel.md:33 7fd9d23e4ed44d5fb462e299a8a9e95c
 msgid "Two kinds of question"
 msgstr "Dos tipos de pregunta"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:21
-#: 71bb2e400b63433093f7340facaf8e8b
+#: ../../source/time_travel.md:35 ac1d67f3e78345d5a5f78752ae85804c
 msgid "Everything on this page answers one of two shapes of question:"
 msgstr ""
 "Todo lo que hay en esta página responde a uno de estos dos tipos de "
 "pregunta:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:23
-#: c30f6ef3a4e348efbf04deae7798ae52
+#: ../../source/time_travel.md:37 97fb892a9dfb406d9b1eb4ac2d056207
 msgid ""
 "**\"What is the complete history of *this specific* record?\"** — every "
 "version a single record has ever had, from creation to today (or to its "
@@ -89,8 +93,7 @@ msgstr ""
 " las versiones que ha tenido un único registro, desde su creación hasta "
 "hoy (o hasta su eliminación), en orden."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:26
-#: 9dc6f8e7539847ec846c50e429d08914
+#: ../../source/time_travel.md:40 9c8d6bab01184ff6b5ea02f1924a00ee
 msgid ""
 "**\"What matched *some condition* during a period of time, and "
 "optionally, what does that add up to?\"** — for example, every project "
@@ -98,12 +101,11 @@ msgid ""
 "total of some numeric field across all of them."
 msgstr ""
 "**«¿Qué cumplió *cierta condición* durante un periodo de tiempo y, "
-"opcionalmente, cuánto suma eso?»** — por ejemplo, todos los proyectos con "
-"un estado determinado que empezaron dentro de un intervalo de fechas y, "
+"opcionalmente, cuánto suma eso?»** — por ejemplo, todos los proyectos con"
+" un estado determinado que empezaron dentro de un intervalo de fechas y, "
 "opcionalmente, el total de algún campo numérico de todos ellos."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:31
-#: 53d5d13bf16d49cba5da7a3169220fab
+#: ../../source/time_travel.md:45 e6f40a897c444bfc8e0f1bd9d350995f
 msgid ""
 "Both are read this way (not by browsing) precisely because there's no in-"
 "app screen for this yet — see [History & "
@@ -114,13 +116,11 @@ msgstr ""
 "aplicación para esto — véase [Historial e "
 "instantáneas](admin/history_and_snapshots.md#what-this-means-day-to-day)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:35
-#: c52e954dd76f4ed7b2a42afd8350013f
+#: ../../source/time_travel.md:49 a690d1ad5cb94832865807b3a1b4eabc
 msgid "Worked example 1: a single record's full history"
 msgstr "Ejemplo resuelto 1: el historial completo de un registro"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:37
-#: 03796ae81e564b2ebf704f76dbe683da
+#: ../../source/time_travel.md:51 e3f24f087a65404db92c31b74eb1047a
 msgid ""
 "*\"Show me everything that's ever been recorded about the member with "
 "ORCID 0000-0002-1234-5678.\"*"
@@ -128,8 +128,7 @@ msgstr ""
 "*«Muéstrame todo lo que se ha registrado alguna vez sobre el miembro con "
 "ORCID 0000-0002-1234-5678.»*"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:44
-#: ded56bc32e9a4517b2cce7dc4eb28f38
+#: ../../source/time_travel.md:58 f94501ece3d64fdcb395c9e0715a13fc
 msgid ""
 "The three parts after `/cbgp/history/` are: which kind of record "
 "(`member`), which field identifies it (`member_orcid`), and the value to "
@@ -156,8 +155,7 @@ msgstr ""
 "lo quita de los resultados de búsqueda actuales, no de su propio "
 "historial."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:55
-#: e1538803208a4c7f94f31561a20bb2f4
+#: ../../source/time_travel.md:69 d66a4e78bda5424ea4d3e0323f470d49
 msgid ""
 "A shortened example of what comes back (real responses include every "
 "field the ontology defined for that record at each point in time, not "
@@ -167,24 +165,21 @@ msgstr ""
 "todos los campos que la ontología definía para ese registro en cada "
 "momento, no solo estos):"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:86
-#: fd7321090dc9439197a2a51dc5caada8
+#: ../../source/time_travel.md:100 82381888f5d249b7bcdd099e056dff9a
 msgid "Worked example 2: a question about a period of time"
 msgstr "Ejemplo resuelto 2: una pregunta sobre un periodo de tiempo"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:88
-#: 73adf601c34440e3b70535497c25f6eb
+#: ../../source/time_travel.md:102 aff8632cb99d4ee98c9f5671a29425f2
 msgid ""
 "*\"Across every Awarded project that started in the first half of 2025, "
 "what was the total funding — even counting ones that have since been "
 "deleted?\"*"
 msgstr ""
 "*«Entre todos los proyectos Concedidos que empezaron en la primera mitad "
-"de 2025, ¿cuál fue la financiación total, incluso contando los que se han "
-"eliminado desde entonces?»*"
+"de 2025, ¿cuál fue la financiación total, incluso contando los que se han"
+" eliminado desde entonces?»*"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:101
-#: 298fa13f6b8e4702974f09d743f19b56
+#: ../../source/time_travel.md:115 c14b65e595424b7fab55b01929e15e14
 msgid ""
 "The facet parameters (`project_status=...`, an exact match on the stored "
 "answer, and a date-range field given as `[start]`/`[end]`, which keeps "
@@ -197,37 +192,34 @@ msgid ""
 "that matched the criteria and was later deleted is still found and still "
 "counted — this is the whole point of keeping history in the first place, "
 "not an incidental side effect. `project` here is the storage name shared "
-"by every kind of project (European, National/Regional, Private, "
-"Personnel), so the query covers all of them; a total only adds up the "
-"records that actually have the summed field (here, the European and "
-"Private kinds share one funding field, so the others contribute nothing "
-"to it)."
+"by every kind of project (European, National/Regional, Programa Propio, "
+"Private, Personnel), so the query covers all of them; a total only adds "
+"up the records that actually have the summed field (here, the European "
+"and Private kinds share one funding field, so the others contribute "
+"nothing to it)."
 msgstr ""
-"Los parámetros de faceta (`project_status=...`, una coincidencia exacta "
-"con la respuesta guardada, y un campo de rango de fechas dado como "
+"Los parámetros de faceta (`project_status=...`, una coincidencia exacta con "
+"la respuesta guardada, y un campo de rango de fechas dado como "
 "`[start]`/`[end]`, que conserva los registros cuyo valor de ese campo cae "
-"dentro del rango) funcionan exactamente igual que rellenar el formulario "
-"de búsqueda descrito en [Búsqueda y "
-"consultas](admin/search_and_queries.md) — cualquier campo de ese "
-"formulario puede usarse aquí como faceta de la misma manera. `sum_field` "
-"es opcional: omítalo para obtener la lista de registros coincidentes sin "
-"total. Como esto lee de la base de datos del historial y no de la actual, "
-"un proyecto que cumplía los criterios y se eliminó después se sigue "
-"encontrando y contando — ese es justo el sentido de guardar el historial, "
-"no un efecto secundario accidental. `project` aquí es el nombre de "
-"almacenamiento compartido por todos los tipos de proyecto (Europeo, "
-"Nacional/Regional, Privado, Personal), así que la consulta los abarca a "
-"todos; un total solo suma los registros que realmente tienen el campo "
-"sumado (aquí, los tipos Europeo y Privado comparten un campo de "
+"dentro del rango) funcionan exactamente igual que rellenar el formulario de "
+"búsqueda descrito en [Búsqueda y consultas](admin/search_and_queries.md) — "
+"cualquier campo de ese formulario puede usarse aquí como faceta de la misma "
+"manera. `sum_field` es opcional: omítalo para obtener la lista de registros "
+"coincidentes sin total. Como esto lee de la base de datos del historial y "
+"no de la actual, un proyecto que cumplía los criterios y se eliminó después "
+"se sigue encontrando y contando — ese es justo el sentido de guardar el "
+"historial, no un efecto secundario accidental. `project` aquí es el nombre "
+"de almacenamiento compartido por todos los tipos de proyecto (Europeo, "
+"Nacional/Regional, Programa Propio, Privado, Personal), así que la consulta "
+"los abarca a todos; un total solo suma los registros que realmente tienen "
+"el campo sumado (aquí, los tipos Europeo y Privado comparten un campo de "
 "financiación, así que los demás no aportan nada)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:134
-#: 9f096347cbd74d8197d8d2b76cb5d4b9
+#: ../../source/time_travel.md:148 d38f2414fc0a4170938c1fabba24a5a1
 msgid "Output format"
 msgstr "Formato de salida"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:136
-#: 2904db20bb634f62830156bd9be32d01
+#: ../../source/time_travel.md:150 327a99520da94d08a0b8990a56a19297
 msgid ""
 "Both endpoints default to JSON-LD (plain JSON with a `@context`, readable"
 " by any JSON tool even without understanding what JSON-LD is). Adding "
@@ -251,13 +243,11 @@ msgstr ""
 " de versiones distintas una vez combinados — los bloques de grafo con "
 "nombre de TriG resuelven exactamente eso."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:147
-#: 7833d3e33b0b4837859a1a55b0bc9156
+#: ../../source/time_travel.md:161 1a2456b0294e40ed942b2434dea18aee
 msgid "Discovering what fields exist"
 msgstr "Descubrir qué campos existen"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:149
-#: 3bb344d0140044a4af1c5f7037ba42ab
+#: ../../source/time_travel.md:163 0d7c6846eec34c9c81f679de481a88ba
 msgid ""
 "*\"What fields does a Project record have, and what are the legal values "
 "for its status field?\"*"
@@ -265,8 +255,7 @@ msgstr ""
 "*«¿Qué campos tiene un registro de Proyecto, y cuáles son los valores "
 "válidos para su campo de estado?»*"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:156
-#: 1ed3187e6277440ab5c5186dda1c3085
+#: ../../source/time_travel.md:170 01ca2e1b001c49f3beff458219018eee
 msgid ""
 "This returns the same field list and controlled-vocabulary options the "
 "add/edit and search forms themselves are built from (see [Philosophy & "
@@ -279,13 +268,11 @@ msgstr ""
 " útil para escribir una consulta sin tener que abrir antes el formulario "
 "de búsqueda y anotar a mano los nombres de los campos."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:161
-#: 835473a822b44384985ffc8579f10e2b
+#: ../../source/time_travel.md:175 0ee6e80d21f64452a659eb7d08bd1709
 msgid "Try it yourself"
 msgstr "Pruébalo tú mismo"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:164
-#: 705c59924447438a962506a2001ca4d1
+#: ../../source/time_travel.md:178 4bac7f378599450ba19e5f51fba65903
 msgid ""
 "Notebook needed: save a working example as "
 "`docs/source/notebooks/member_history_example.ipynb`, covering worked "
@@ -298,8 +285,7 @@ msgstr ""
 " aquí en esta página (véase `docs/source/notebooks/README.md` para las "
 "instrucciones completas):"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:175
-#: d58c4da0b0b84e6cae49d7a763860aa9
+#: ../../source/time_travel.md:189 85a516c7b89c4fe2af2e52018cdeba5f
 msgid ""
 "Notebook needed: save a working example as "
 "`docs/source/notebooks/funding_aggregate_example.ipynb`, covering worked "
@@ -311,8 +297,7 @@ msgstr ""
 "ejemplo resuelto 2 anterior, y añade después la siguiente directiva justo"
 " aquí en esta página:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/time_travel.md:185
-#: 6de986aaaa234342bacb6b1b330b80f3
+#: ../../source/time_travel.md:199 54ac2d6de9f44270826b57221aaf5b0f
 msgid ""
 "Once added, each notebook runs live in the browser (a real Python kernel,"
 " via [JupyterLite](https://jupyterlite.readthedocs.io/)) — a reader can "

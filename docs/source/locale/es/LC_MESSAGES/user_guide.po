@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-07 14:14+0200\n"
+"POT-Creation-Date: 2026-12-15 15:48+0100\n"
 "PO-Revision-Date: 2026-07-09 17:15+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -19,13 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:1
-#: 2e18cc8283d94835b27bb593addf8243
+#: ../../source/user_guide.md:1 07c2f9d2eb6a40b8b431a05bd85317fb
 msgid "User Guide"
 msgstr "Guía del usuario"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:3
-#: fd3a7dce33e34dc081eb7bb5f8560286
+#: ../../source/user_guide.md:3 9ec657ad16d84e7b9e5ee1344978d4ce
 msgid ""
 "This page is for the **User** side of the application — day-to-day "
 "contributors submitting information, as opposed to the **Admin** side "
@@ -42,13 +40,11 @@ msgstr ""
 "[Configuración](configuration.md) para saber cómo un administrador "
 "configura las cuentas y asigna a cada una el rol `admin` o `user`."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:10
-#: 64e2b1e57c384f5aaae5d5484f714fd5
+#: ../../source/user_guide.md:10 da5d7b08246143f5a0ba7e37c51a7d45
 msgid "Logging in"
 msgstr "Iniciar sesión"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:12
-#: 76befd2b5f414073b4007d5c1285c2a8
+#: ../../source/user_guide.md:12 1a65d8628fe34258af0009758496d64a
 msgid ""
 "The login screen is the same one everyone uses — there's no separate "
 "\"User\" login page. After entering a username and password, a User "
@@ -64,8 +60,7 @@ msgstr ""
 "solo muestra los tipos de registro para los que esta instancia acepta "
 "envíos públicos."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:19
-#: 5371eb3e5ef14449a511c386e442c9cf
+#: ../../source/user_guide.md:19 e37a4ba5d6714d978c7eda313a274944
 msgid ""
 "Screenshot needed: `docs/source/_static/screenshots/user-dashboard.png` —"
 " the User dashboard after logging in, showing the record types available "
@@ -75,8 +70,7 @@ msgstr ""
 "dashboard.png` — el panel de control del Usuario tras iniciar sesión, "
 "mostrando los tipos de registro disponibles para enviar."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:24
-#: 93b12d1447ed4273a1ba408672156778
+#: ../../source/user_guide.md:24 a39f3b0a69114599bd4319d068744f03
 msgid ""
 "![User dashboard](_static/screenshots/user-dashboard.png) *The User "
 "dashboard.*"
@@ -84,18 +78,15 @@ msgstr ""
 "![Panel de control del Usuario](_static/screenshots/user-dashboard.png) "
 "*El panel de control del Usuario.*"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:24
-#: 8259ddb42ef041f3a0b8841b5b9c7df5
+#: ../../source/user_guide.md:24 2925b91fa2a245af977a37509cc25877
 msgid "User dashboard"
 msgstr "Panel de control del Usuario"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:27
-#: 0bf6a98d10074dd186c88060353cf341
+#: ../../source/user_guide.md:27 55b2f3b022934c97b7980a549eca12b7
 msgid "Submitting a form"
 msgstr "Enviar un formulario"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:29
-#: e925b67d4e7e4736907e31e1c02e0d2c
+#: ../../source/user_guide.md:29 9cb100652bcd41a0aa6bebd8f7970c5d
 msgid ""
 "Choosing a record type opens a form — built the same ontology-driven way "
 "described in [Philosophy & Design](philosophy.md), but offering only a "
@@ -117,8 +108,7 @@ msgstr ""
 " aviso claro que indica qué hay que corregir, y nada de lo ya escrito se "
 "pierde."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:39
-#: fd80744141554e09b4cbb115162dcc1d
+#: ../../source/user_guide.md:39 6edfda55b5bb40adb016315d76a0e83c
 msgid ""
 "Screenshot needed: `docs/source/_static/screenshots/user-submission-"
 "form.png` — a User submission form, showing its (smaller) set of fields."
@@ -127,8 +117,7 @@ msgstr ""
 "submission-form.png` — un formulario de envío de Usuario, mostrando su "
 "conjunto (más reducido) de campos."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:44
-#: d28a8c7a90a743789de207e2af2707fd
+#: ../../source/user_guide.md:44 54ef8b22cd8048e8b02ea46a86a8553e
 msgid ""
 "![User submission form](_static/screenshots/user-submission-form.png) *A "
 "User-facing submission form.*"
@@ -136,18 +125,15 @@ msgstr ""
 "![Formulario de envío de Usuario](_static/screenshots/user-submission-"
 "form.png) *Un formulario de envío orientado al Usuario.*"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:44
-#: d51b1a04cfde47379dabf7cb3a820be9
+#: ../../source/user_guide.md:44 8588174c4b3345b397bf58ae6dfd4889
 msgid "User submission form"
 msgstr "Formulario de envío de Usuario"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:48
-#: 3a792fafdef64ea59d90a0748dd502c2
+#: ../../source/user_guide.md:48 d815cd533fdc45148378f15266436c37
 msgid "Announcing a project application"
 msgstr "Avisar de una solicitud de proyecto"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:50
-#: b2eb3a6929b84a9fb8e79965d2d63567
+#: ../../source/user_guide.md:50 2b696b29ae904b4383b9c04305abb570
 msgid ""
 "The main thing the User side is used for is telling the administrators "
 "that you have **applied for a project**. The project form asks for the "
@@ -157,13 +143,11 @@ msgstr ""
 "administradores de que ha **solicitado un proyecto**. El formulario de "
 "proyecto pide lo básico:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:53
-#: 96cb8713c5d041779ceb5e45788769a0
+#: ../../source/user_guide.md:53 b3afc52e896b41d2a49c11de95ed9ade
 msgid "**Title** of the project."
 msgstr "**Título** del proyecto."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:54
-#: cefe2e4f3c4a4a41adf80f7fc1fe9c76
+#: ../../source/user_guide.md:54 71abbbea82da49028e5264bbf4ee4c01
 msgid ""
 "**PI** — the principal investigator. This is a lookup, not free text: "
 "start typing a surname and choose the person from the list that appears "
@@ -180,8 +164,7 @@ msgstr ""
 "comunicando. Se puede indicar a más de una persona, y de la misma manera "
 "se puede añadir un **co-IP**."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:60
-#: 2b13959c66ac4bef90c0d36c82e45870
+#: ../../source/user_guide.md:60 3b23c85ef6fc49cb87885338bdd50638
 msgid ""
 "**Call for proposal title**, and the **Application URL** — the full web "
 "address of the call or application page, starting `http://` or `https://`"
@@ -192,8 +175,7 @@ msgstr ""
 "por `http://` o `https://` (obligatoria; no se acepta un identificador "
 "solo)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:63
-#: 454bc922e22b445b97f7935d64648f4f
+#: ../../source/user_guide.md:63 4ef7638f04324d42ba73f8a0e754d556
 msgid ""
 "**Funding status** (usually *Proposed* at this stage) and the funding "
 "amounts, if you know them."
@@ -201,8 +183,7 @@ msgstr ""
 "**Estado de financiación** (normalmente *Propuesto* en esta fase) y los "
 "importes de la financiación, si se conocen."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:65
-#: edf499c930514d1eb2d068e8e3ada5b8
+#: ../../source/user_guide.md:65 56aa287a7e5b4b3f9ac0ccebd455494e
 msgid ""
 "**Comments** — a free-text box for anything the administrators should "
 "know that the other fields don't cover, for example that the project is "
@@ -214,8 +195,7 @@ msgstr ""
 " que el proyecto financia su propio contrato, o una fecha límite. Se "
 "incluye en el correo que reciben."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:70
-#: 6744fed05cfa4c3f95b2bc5cfc700f2c
+#: ../../source/user_guide.md:70 e6d01bc51f65427e868b86367d3a1cdd
 msgid ""
 "You are *not* asked what **kind** of project it is, and there are no "
 "dates to fill in: both are decided later by the administrators, who go "
@@ -230,8 +210,7 @@ msgstr ""
 "Las fechas solo pasan a ser obligatorias cuando el proyecto ha sido "
 "concedido."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:76
-#: 78810c5f5ae74226b8628fc49ac27bf7
+#: ../../source/user_guide.md:76 5509d262809e459c8c2b79d4a0d588b7
 msgid ""
 "A note on the login: the User account is a shared one set up by the "
 "administrator, not a personal login (see "
@@ -247,31 +226,98 @@ msgstr ""
 "envío indica quién es el responsable; si usted es la persona a quien "
 "afecta pero no es el IP, indíquelo en los Comentarios."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:82
-#: 6a585e777ddc42b1ac808b99754a1e9f
+#: ../../source/user_guide.md:83 b4d9c61d87894cd3a1aa3b61ebcfc9fe
+msgid "Telling the administrators about staff joining, changing or leaving"
+msgstr ""
+"Avisar a los administradores de incorporaciones, cambios y bajas de personal"
+
+#: ../../source/user_guide.md:85 018a7e18fd5f49d8beee6669bbfeef08
+msgid "Three forms tell the administrators about a change to the staff list:"
+msgstr ""
+"Tres formularios avisan a los administradores de un cambio en la lista de "
+"personal:"
+
+#: ../../source/user_guide.md:87 17a9d2e041db4f8ebb51b830134b711c
+msgid ""
+"**Staff: new hire (Alta)** — someone joining: their name, surname(s), "
+"DNI/NIE/PAS, category, research group and start date (required), and "
+"optionally their expected end date, contact details and notes on their "
+"funding."
+msgstr ""
+"**Personal: alta (nueva incorporación)** — alguien que se incorpora: su "
+"nombre, apellido(s), DNI/NIE/PAS, categoría, grupo de investigación y fecha "
+"de inicio (obligatorios) y, si se quiere, la fecha prevista de fin, los "
+"datos de contacto y notas sobre su financiación."
+
+#: ../../source/user_guide.md:91 a3f57a75aa4544098ebb1d0360422d2b
+msgid ""
+"**Staff: change of category or group** — what changes and the date it "
+"takes effect (both required), with the new category or group. Only fill "
+"in what changes; a field left blank stays as it is."
+msgstr ""
+"**Personal: cambio de categoría o de grupo** — qué cambia y la fecha en que "
+"el cambio es efectivo (ambos obligatorios), con la nueva categoría o el "
+"nuevo grupo. Rellene solo lo que cambia; un campo que se deja en blanco se "
+"queda como está."
+
+#: ../../source/user_guide.md:94 7ad905ef307e4a5da6a0ce54f2520b6d
+msgid ""
+"**Staff: leaving (Baja)** — the person's end date, and the reason or any "
+"other remarks."
+msgstr ""
+"**Personal: baja** — la fecha de fin de la persona, y el motivo u otras "
+"observaciones."
+
+#: ../../source/user_guide.md:97 d822bb0a56034deea08e9b9ddcc85636
+msgid ""
+"Each form asks for the person's **DNI/NIE/PAS**: it is how the request is"
+" matched to the right person, so type it carefully. Names are shown to "
+"the administrators but never used to find the person."
+msgstr ""
+"Cada formulario pide el **DNI/NIE/PAS** de la persona: es lo que permite "
+"asociar la solicitud a la persona correcta, así que escríbalo con cuidado. "
+"Los administradores ven los nombres, pero nunca se usan para encontrar a la "
+"persona."
+
+#: ../../source/user_guide.md:101 4b90d0fb38c742b9a9b77ec2e43cfc94
+msgid ""
+"These forms are **requests**. Sending one does not change the staff list:"
+" an administrator reads it, can correct it, and then applies or rejects "
+"it (see [Data Entry](admin/data_entry.md#member-requests-joining-"
+"changing-leaving)). A new person is added, or a change made, only when "
+"the request is applied."
+msgstr ""
+"Estos formularios son **solicitudes**. Enviar una no cambia la lista de "
+"personal: un administrador la lee, puede corregirla y después la aplica o "
+"la rechaza (véase [Entrada de "
+"datos](admin/data_entry.md#member-requests-joining-changing-leaving)). Solo "
+"se añade a una persona nueva, o se hace un cambio, cuando se aplica la "
+"solicitud."
+
+#: ../../source/user_guide.md:106 38303a33ce684fbe822be9a992f153bb
 msgid "What happens after submitting"
 msgstr "Qué ocurre después de enviar"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:84
-#: adc7b13bc1f84e489cf2d36026d8bb98
+#: ../../source/user_guide.md:108 6715b27b168f4886ba027e2e6d8a291b
 msgid "Once a submission passes validation, two things happen right away:"
 msgstr "En cuanto un envío pasa la validación, ocurren dos cosas de inmediato:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:86
-#: d8a9e5a253eb4671acfdd7d4f3209cd1
+#: ../../source/user_guide.md:110 a2badd9444c34f0b853d157cea38ed06
 msgid ""
 "**A new record is created immediately** — a User's submission isn't held "
 "in some separate queue waiting for an administrator to approve it before "
 "it exists; it's written to the database as a real record as soon as it's "
-"submitted."
+"submitted. (For the staff forms above, that record is the *request*; the "
+"staff list itself changes only when an administrator applies it.)"
 msgstr ""
 "**Se crea un nuevo registro de inmediato** — el envío de un Usuario no "
 "queda retenido en una especie de cola aparte esperando a que un "
-"administrador lo apruebe antes de existir; se escribe en la base de datos"
-" como un registro real en cuanto se envía."
+"administrador lo apruebe antes de existir; se escribe en la base de datos "
+"como un registro real en cuanto se envía. (En los formularios de personal "
+"descritos arriba, ese registro es la *solicitud*; la lista de personal solo "
+"cambia cuando un administrador la aplica.)"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:90
-#: fdc0511911ae41cab6b45111fae0b268
+#: ../../source/user_guide.md:116 ab26f8d1a1ca40709bc58fb62e09d521
 msgid ""
 "**An administrator is emailed automatically**, so someone reviews the new"
 " submission — the email lists exactly what was submitted and links "
@@ -286,8 +332,7 @@ msgstr ""
 "administrador» de [Configuración](configuration.md) para saber cómo se "
 "configura esa dirección)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:96
-#: 2612166c87bf4138991f70ddd37c6b2b
+#: ../../source/user_guide.md:122 703230f31cbd467d8be07c19bf30bfbb
 msgid ""
 "The screen that appears after a successful submission confirms this and "
 "says it's safe to close the window — there's nothing further to do."
@@ -295,8 +340,7 @@ msgstr ""
 "La pantalla que aparece tras un envío correcto lo confirma e indica que "
 "ya se puede cerrar la ventana con seguridad — no hay nada más que hacer."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:100
-#: 1e13f3b958014e2d83805a6854220e50
+#: ../../source/user_guide.md:126 d81c52cc941e4ff982889a35075cdb97
 msgid ""
 "Screenshot needed: `docs/source/_static/screenshots/user-thank-you.png` —"
 " the confirmation screen shown after a successful submission."
@@ -305,8 +349,7 @@ msgstr ""
 "thank-you.png` — la pantalla de confirmación mostrada tras un envío "
 "correcto."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:104
-#: a9ba4b4dcfdf41fa903da54c94bbdf14
+#: ../../source/user_guide.md:130 f110ace763db4e4da7159c73a23a73ff
 msgid ""
 "![Thank-you screen](_static/screenshots/user-thank-you.png) *The "
 "confirmation screen after a successful submission.*"
@@ -314,13 +357,11 @@ msgstr ""
 "![Pantalla de agradecimiento](_static/screenshots/user-thank-you.png) *La"
 " pantalla de confirmación tras un envío correcto.*"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:104
-#: 4ff89326a2fa417cada1e2a15406b53f
+#: ../../source/user_guide.md:130 47d1051915b64514ae2fc063da304514
 msgid "Thank-you screen"
 msgstr "Pantalla de agradecimiento"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/user_guide.md:107
-#: 7a7872677bb84d35af4bebf90cc8a54d
+#: ../../source/user_guide.md:133 eec2e8c53a8340679fe3cce30c8b2ee7
 msgid ""
 "In short: submitting a form through the User side bootstraps a new record"
 " and lets an administrator know there's something new to look at — it's "
@@ -331,4 +372,16 @@ msgstr ""
 "un nuevo registro y avisa a un administrador de que hay algo nuevo que "
 "revisar — es el punto de partida para incorporar nueva información al "
 "sistema, no una publicación final y sin revisar de esa información."
+
+#~ msgid ""
+#~ "These forms are **requests**. Sending "
+#~ "one does not change the staff "
+#~ "list: an administrator reads it, can "
+#~ "correct it, and then applies or "
+#~ "rejects it (see [Data "
+#~ "Entry](admin/data_entry.md#member-requests)). A new"
+#~ " person is added, or a change "
+#~ "made, only when the request is "
+#~ "applied."
+#~ msgstr ""
 

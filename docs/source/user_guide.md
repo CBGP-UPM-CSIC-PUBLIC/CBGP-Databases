@@ -79,6 +79,30 @@ so the system does **not** know who is filling the form in. The PI field is
 how a submission says who is responsible; if you are the person it concerns
 but not the PI, say so in the Comments.
 
+(staff-requests)=
+## Telling the administrators about staff joining, changing or leaving
+
+Three forms tell the administrators about a change to the staff list:
+
+- **Staff: new hire (Alta)** — someone joining: their name, surname(s),
+  DNI/NIE/PAS, category, research group and start date (required), and
+  optionally their expected end date, contact details and notes on their
+  funding.
+- **Staff: change of category or group** — what changes and the date it
+  takes effect (both required), with the new category or group. Only fill
+  in what changes; a field left blank stays as it is.
+- **Staff: leaving (Baja)** — the person's end date, and the reason or any
+  other remarks.
+
+Each form asks for the person's **DNI/NIE/PAS**: it is how the request is
+matched to the right person, so type it carefully. Names are shown to the
+administrators but never used to find the person.
+
+These forms are **requests**. Sending one does not change the staff list:
+an administrator reads it, can correct it, and then applies or rejects it
+(see [Data Entry](admin/data_entry.md#member-requests-joining-changing-leaving)). A new person is
+added, or a change made, only when the request is applied.
+
 ## What happens after submitting
 
 Once a submission passes validation, two things happen right away:
@@ -86,7 +110,9 @@ Once a submission passes validation, two things happen right away:
 1. **A new record is created immediately** — a User's submission isn't
    held in some separate queue waiting for an administrator to approve
    it before it exists; it's written to the database as a real record as
-   soon as it's submitted.
+   soon as it's submitted. (For the staff forms above, that record is the
+   *request*; the staff list itself changes only when an administrator
+   applies it.)
 2. **An administrator is emailed automatically**, so someone reviews the
    new submission — the email lists exactly what was submitted and links
    directly to the new record in the Admin interface (see the "Admin

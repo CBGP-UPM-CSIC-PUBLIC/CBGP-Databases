@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-07 18:19+0200\n"
+"POT-Creation-Date: 2026-12-15 15:50+0100\n"
 "PO-Revision-Date: 2026-07-09 16:51+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -19,13 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:1
-#: cf59c4879f1a4065aa0ccf84bc88190f
+#: ../../source/admin/data_entry.md:1 a9b2393b1d58462eb15e478cc510097d
 msgid "Data Entry"
 msgstr "Entrada de datos"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:3
-#: 11d24f75c06a45ddad95fd4fd25d06ce
+#: ../../source/admin/data_entry.md:3 ab0a6e4e60554fbd8f46dc5ae907d6ef
 msgid ""
 "This page covers adding and editing records as an administrator — "
 "Projects, Members, and Publications all work the same way, since (per "
@@ -40,13 +38,11 @@ msgstr ""
 "que la ontología diga en cada momento sobre cómo es un tipo de registro "
 "determinado."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:9
-#: dfa91be9e7204e2381062b77b94f363c
+#: ../../source/admin/data_entry.md:9 51598ad0c8804ba9a9cb8bbdc99873fc
 msgid "Logging in and finding the dashboard"
 msgstr "Iniciar sesión y encontrar el panel de control"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:11
-#: b22c9b3776034cb999f7fab6ba3ad612
+#: ../../source/admin/data_entry.md:11 19824241fe7b4a0580dfc09080e92971
 msgid ""
 "After logging in with an admin account (see "
 "[Configuration](../configuration.md) for how accounts are set up), the "
@@ -65,8 +61,7 @@ msgstr ""
 "resultado de búsqueda, no directamente desde el panel de control — editar"
 " o eliminar un registro concreto."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:20
-#: ae4c507e5da946b891501ef0569bb140
+#: ../../source/admin/data_entry.md:20 7a6baa93a5ee4a749fc539bb2ac3ffad
 msgid ""
 "Screenshot needed: `docs/source/_static/screenshots/admin-dashboard.png` "
 "— the admin dashboard showing the list of record types."
@@ -75,8 +70,7 @@ msgstr ""
 "dashboard.png` — el panel de control del administrador mostrando la lista"
 " de tipos de registro."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:24
-#: f348d1a0989a468da59eb4825cfb171c
+#: ../../source/admin/data_entry.md:24 4d75e5a3ed184544bfb6a78a9263ddf6
 msgid ""
 "![Admin dashboard](../_static/screenshots/admin-dashboard.png) *The admin"
 " dashboard.*"
@@ -84,18 +78,15 @@ msgstr ""
 "![Panel de control del administrador](../_static/screenshots/admin-"
 "dashboard.png) *El panel de control del administrador.*"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:24
-#: 7d594099904d46b4967d7855f458fb50
+#: ../../source/admin/data_entry.md:24 ca03e5be3e6447d9a71dfc7025bf2e2a
 msgid "Admin dashboard"
 msgstr "Panel de control del administrador"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:27
-#: 89d0c71c4a0049e3bfbeb542e6e7368d
+#: ../../source/admin/data_entry.md:27 f3b0fe4cfe254fee9fda25ea8f154573
 msgid "The form itself"
 msgstr "El formulario en sí"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:29
-#: c7e0c83133934ed8b6e2f1ba8fb6c608
+#: ../../source/admin/data_entry.md:29 39c8a9a878354bf3a4f3a3ac5d295baa
 msgid ""
 "Every field on an add/edit form, in the order it appears, its label, and "
 "what kind of input it accepts, comes straight from the ontology at the "
@@ -112,8 +103,7 @@ msgstr ""
 "gestionar, incluidos los que aún no existen en el momento de leer esto. "
 "Algunos tipos de campo aparecen repetidamente:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:36
-#: 80f240e31823405aa46bde04fb53c100
+#: ../../source/admin/data_entry.md:36 bad2da58336d473cb92253b8e3f0a42e
 msgid ""
 "**Plain text** — a single line or a larger text box, for anything without"
 " a more specific type below."
@@ -122,8 +112,7 @@ msgstr ""
 "cualquier cosa que no tenga un tipo más específico de respuesta que los "
 "siguientes."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:38
-#: 9d3a670ccd7b4c52a1270194c08f1c0b
+#: ../../source/admin/data_entry.md:38 96718d0b7ff14ad69b17f698f85248e7
 msgid ""
 "**Date** — a date picker, with a **Today** button beside it that fills in"
 " today's date. What is saved is that date, never the word \"today\": a "
@@ -137,8 +126,7 @@ msgstr ""
 "no cambia mañana. (La búsqueda es distinta: véase [Búsqueda y "
 "consultas](search_and_queries.md#date-fields).)"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:43
-#: 6f6b0f41853a455f929ebbbf69379fa1
+#: ../../source/admin/data_entry.md:43 12dd133570814570833f1d82289b641c
 msgid ""
 "**Currency** — a monetary amount, typed and displayed in whichever number"
 " format matches the current language (e.g. `1,234.56` in English, "
@@ -153,8 +141,7 @@ msgstr ""
 "también afecta a la búsqueda, y [Exportaciones](exports.md) para ver cómo"
 " aparece en una hoja de cálculo descargada."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:49
-#: fa4f0b165fe84fc2a2f195d6192419f4
+#: ../../source/admin/data_entry.md:49 73eece865c4242669521d4616cf81477
 msgid ""
 "**Dropdown / radio buttons** — a fixed list of choices defined in the "
 "ontology, shown in whichever language is currently selected. A "
@@ -168,8 +155,7 @@ msgstr ""
 " en categorías se usa una variante jerárquica (un árbol desplegable en "
 "lugar de una lista plana)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:54
-#: d699b2f1a0844d42952c50ab02d639c8
+#: ../../source/admin/data_entry.md:54 d05c7bb0c93a4293a6b7b001e02ad72f
 msgid ""
 "**Cross-reference lookup** — search another record type by a human-"
 "readable label (e.g. a person's surname) and store a different, more "
@@ -182,8 +168,7 @@ msgstr ""
 "ejemplo, su ORCID). Esto tiene su propia página: [Referencias "
 "cruzadas](cross_references.md)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:59
-#: edf42944354f4eceaf1bd61e663688ca
+#: ../../source/admin/data_entry.md:59 11b0a36c9e46423b90465c020ec651fe
 msgid ""
 "Some fields accept more than one value (for example, a publication can "
 "have several authors) — those show up as a repeatable group of inputs "
@@ -193,8 +178,7 @@ msgstr ""
 "puede tener varios autores) — estos aparecen como un grupo repetible de "
 "entradas en lugar de una sola, con la opción añadir otra entrada."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:64
-#: cbcc92837da04819b50ffb0e8b5c46cb
+#: ../../source/admin/data_entry.md:64 d60dacd044e04c3e9c509aa24d5a4554
 msgid ""
 "Screenshot needed: `docs/source/_static/screenshots/admin-add-form.png` —"
 " an add/edit form showing a mix of field types (text, dropdown, currency,"
@@ -205,8 +189,7 @@ msgstr ""
 "tipos de campo (texto, lista desplegable, moneda, una búsqueda por "
 "referencia cruzada)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:69
-#: fa022885ad93469bb96e3027eb97af34
+#: ../../source/admin/data_entry.md:69 dcace0398070433b9d399035aea582b4
 msgid ""
 "![Add/edit form](../_static/screenshots/admin-add-form.png) *An add/edit "
 "form, showing several different field types.*"
@@ -215,18 +198,15 @@ msgstr ""
 " *Un formulario de añadir/editar, mostrando varios tipos de campo "
 "distintos.*"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:69
-#: 6761064fc640433c905d326aec76e793
+#: ../../source/admin/data_entry.md:69 e357441dd4f24953b7f6f8b2f8dfa657
 msgid "Add/edit form"
 msgstr "Formulario de añadir/editar"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:72
-#: 5746a83c6f1f47629e42933079df18ca
+#: ../../source/admin/data_entry.md:72 a3d8137e5d59446aa6993a9220841d79
 msgid "Required fields and validation"
 msgstr "Campos obligatorios y validación"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:74
-#: e33899f6a33f4971a746ac6716d633ab
+#: ../../source/admin/data_entry.md:74 730543c90e2045ff903b2fc1861ab632
 msgid ""
 "Some fields must be filled in before a record can be saved (the ontology "
 "marks which ones); trying to save without them, or with a value that "
@@ -245,8 +225,7 @@ msgstr ""
 "corregirlo y volver a enviarlo. No se escribe nada en la base de datos "
 "hasta que todos los campos son válidos."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:82
-#: 8373b5287aa54f88a2aeb1267137fbbe
+#: ../../source/admin/data_entry.md:82 4d1352c1abd14ff29a8dfbef425ab4d3
 msgid ""
 "Since several record types can share the same underlying field (Research "
 "Project and Personnel Project both use a \"Title\" field, for example), a"
@@ -265,13 +244,11 @@ msgstr ""
 "asterisco rojo junto a su etiqueta, de modo que esto sea visible antes de"
 " enviar el formulario, no solo después."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:91
-#: f53fbfcb1ff44bfab62543626854f29a
+#: ../../source/admin/data_entry.md:91 6f07f76f793f480cad871084a2c56b9a
 msgid "Required only once something else is true"
 msgstr "Obligatorio solo cuando se cumple otra condición"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:93
-#: e9e6f8a28688441f994827a43655242d
+#: ../../source/admin/data_entry.md:93 16fc815e96d54a6c8b42f706ad2396e4
 msgid ""
 "A few fields are not always required, but become required when *another* "
 "field has a particular answer. The start and end dates of a project are "
@@ -290,8 +267,7 @@ msgstr ""
 " al campo indica cuándo lo son: «Obligatorio cuando Estado de "
 "financiación es Concedido»."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:100
-#: 4c6b761ce2474ac6be8449547236c048
+#: ../../source/admin/data_entry.md:100 37e5fe27e7a14e44a7c53f778a043930
 msgid ""
 "Saving an Awarded project with a date missing is refused in the usual way"
 " (see above), naming the condition: \"End date is required when Funding "
@@ -306,8 +282,7 @@ msgstr ""
 " sin fechas. Como con cualquier campo obligatorio, esto se comprueba en "
 "el servidor al guardar, no solo en la página."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:106
-#: 97dc104fd5414ed08cb2981d47f2f7ac
+#: ../../source/admin/data_entry.md:106 8645a2d7173f4e7d9301bd8929b783a7
 msgid ""
 "**For the ontology editor:** like the other per-form rules, this is "
 "declared on the **form**, with a small rule node that names the field, "
@@ -326,13 +301,62 @@ msgstr ""
 "que nombra una clase que no existe, y que de otro modo simplemente no se "
 "aplicaría nunca."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:114
-#: db6bc0418f7547359188cc56e7f39c3c
+#: ../../source/admin/data_entry.md:115 2b7207e981c046e2a92bb03a2b2a65fb
+msgid "An identifier that already belongs to another record"
+msgstr "Un identificador que ya pertenece a otro registro"
+
+#: ../../source/admin/data_entry.md:117 5f9cd726308441939abee658066f96b1
+msgid ""
+"Some fields identify a record: a member's DNI/NIE/PAS or ORCID, a "
+"publication's DOI (the ontology marks them). Saving a new record, or an "
+"edit, with an identifier that **another** record already has is refused: "
+"nothing is saved, and the message names the value and gives a link, "
+"**Open the existing record**. If it is the same person or thing, open "
+"that record and make the change there; if it is not, check the value you "
+"typed."
+msgstr ""
+"Algunos campos identifican un registro: el DNI/NIE/PAS o el ORCID de un "
+"miembro, el DOI de una publicación (la ontología los marca). Guardar un "
+"registro nuevo, o una edición, con un identificador que ya tiene **otro** "
+"registro se rechaza: no se guarda nada, y el mensaje indica el valor y "
+"ofrece un enlace, **Abrir el registro existente**. Si es la misma persona o "
+"cosa, abra ese registro y haga el cambio allí; si no lo es, compruebe el "
+"valor que ha escrito."
+
+#: ../../source/admin/data_entry.md:124 8fe6145087454b89a6c243ae1f0fba1e
+msgid ""
+"An edit is only refused for a value it would *newly* share. Records that "
+"already share a value (a placeholder such as `XXXXXXXX`, say) can still "
+"be edited."
+msgstr ""
+"Una edición solo se rechaza por un valor que pasaría a compartir *por "
+"primera vez*. Los registros que ya comparten un valor (un marcador "
+"provisional como `XXXXXXXX`, por ejemplo) se pueden seguir editando."
+
+#: ../../source/admin/data_entry.md:128 4c19f03282c1463ea16d466e2e0b411a
+msgid ""
+"This applies to the administrators' forms only. A member's submission "
+"through a user-facing form is never refused for this reason, and is never"
+" attached to the existing record: it is saved as a record of its own, for"
+" an administrator to deal with (see [Curating a project submitted by a "
+"member](#curating-a-project-submitted-by-a-member) and [Member requests"
+"](#member-requests)). A member is therefore never told that a record "
+"exists."
+msgstr ""
+"Esto se aplica solo a los formularios de los administradores. El envío de "
+"un miembro a través de un formulario para usuarios nunca se rechaza por "
+"este motivo, ni se asocia nunca al registro existente: se guarda como un "
+"registro propio, para que lo gestione un administrador (véanse [Clasificar "
+"un proyecto enviado por un "
+"miembro](#curating-a-project-submitted-by-a-member) y [Solicitudes de los "
+"miembros](#member-requests)). Por tanto, a un miembro nunca se le dice que "
+"un registro existe."
+
+#: ../../source/admin/data_entry.md:136 6267bd7191a742c9a0a77e59033f510e
 msgid "Calculated fields"
 msgstr "Campos calculados"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:116
-#: 564c40a823d14e2b8e434a1c06ebc014
+#: ../../source/admin/data_entry.md:138 c4c23cf9c3d449259335b39bd9fcacdc
 msgid ""
 "A few fields aren't typed in at all — they're computed automatically from"
 " other fields on the same form, at the moment you save. These are shown "
@@ -359,8 +383,7 @@ msgstr ""
 "también que no hay forma de escribir encima del valor de un campo "
 "calculado, ni siquiera por accidente."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:128
-#: 8a3b11a73d8b4989b6802edc5387ed0f
+#: ../../source/admin/data_entry.md:150 192702554ba042c69cef27227ffca482
 msgid ""
 "Screenshot needed: `docs/source/_static/screenshots/admin-calculated-"
 "field.png` — a form showing a calculated field's greyed-out box, its "
@@ -371,8 +394,7 @@ msgstr ""
 "campo calculado, el texto de su fórmula, y los campos normales (no "
 "calculados) de los que depende."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:133
-#: cea7347b596f4e9a8093f5d711f80242
+#: ../../source/admin/data_entry.md:155 7a37ce7c11a94d12a4d9ac3a04b2c283
 msgid ""
 "![Calculated field](../_static/screenshots/admin-calculated-field.png) *A"
 " calculated field, showing its formula and a live preview.*"
@@ -381,13 +403,11 @@ msgstr ""
 " campo calculado, mostrando su fórmula y una vista previa en tiempo "
 "real.*"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:133
-#: a1d90707af4248c3ac78d73b2e412afa
+#: ../../source/admin/data_entry.md:155 0576c86b2e264e38bd622aee4de22d51
 msgid "Calculated field"
 msgstr "Campo calculado"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:136
-#: dd229c51a7ca48a0a63976f1e93bf1d8
+#: ../../source/admin/data_entry.md:158 4e2dec18572044d08d05741e77a92444
 msgid ""
 "Occasionally one calculated field is itself used in another calculated "
 "field's formula (for example, an institutional overhead percentage "
@@ -404,8 +424,7 @@ msgstr ""
 "automáticamente — no es necesario rellenar los campos en un orden "
 "concreto, y el cálculo se resuelve correctamente en cualquier caso."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:143
-#: 06ab5813d5ad44b1b1403c4bc7bd4a6b
+#: ../../source/admin/data_entry.md:165 21ffb743694546c49e79bc8f5041d32e
 msgid ""
 "**For the ontology editor:** like required fields, a calculated field's "
 "formula is declared per **form**, not on the shared field itself — the "
@@ -438,8 +457,7 @@ msgstr ""
 " declaración por formulario. Véase `local:has-formulas` en el archivo de "
 "la ontología para conocer el mecanismo exacto."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:159
-#: 2262e5b74cab44c8a118eca2f364c835
+#: ../../source/admin/data_entry.md:181 dff7816fe6534917bd4fff833df45116
 msgid ""
 "Screenshot needed: `docs/source/_static/screenshots/admin-validation-"
 "error.png` — a form redisplayed after a validation error, showing the "
@@ -449,8 +467,7 @@ msgstr ""
 "validation-error.png` — un formulario mostrado de nuevo tras un error de "
 "validación, con el aviso de error."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:163
-#: 4fb4dcb9c6394bffa398aa3403380d1f
+#: ../../source/admin/data_entry.md:185 7a37ce7c11a94d12a4d9ac3a04b2c283
 msgid ""
 "![Validation error banner](../_static/screenshots/admin-validation-"
 "error.png) *A friendly validation-error banner after an invalid "
@@ -460,18 +477,15 @@ msgstr ""
 "error.png) *Un aviso de error de validación, en un lenguaje sencillo y "
 "claro, tras un envío no válido.*"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:163
-#: ca8035d60e3f4c0c9987f207cfe2018c
+#: ../../source/admin/data_entry.md:185 5ef5168412e54099a8cc12d83ff12768
 msgid "Validation error banner"
 msgstr "Aviso de error de validación"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:166
-#: 4975731d83bc4bc2a581bf7714c0e5d4
+#: ../../source/admin/data_entry.md:188 c7cfa9c5690c42c29e15e0273babfbad
 msgid "Web address (URL) fields"
 msgstr "Campos de dirección web (URL)"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:168
-#: 0021f719e25f4ff5950433d87ad20d69
+#: ../../source/admin/data_entry.md:190 e2c2f9b3c51f4474b81bbd34614f2f93
 msgid ""
 "Some fields hold a web address rather than free text — the **Application "
 "URL** on a project is the link to the call or application page itself "
@@ -494,8 +508,7 @@ msgstr ""
 "nada por usted. Pegue el enlace entero, incluido todo lo que va después "
 "del `?`."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:177
-#: 7cbd87044cd54e1ab5feab051660d6c4
+#: ../../source/admin/data_entry.md:199 0d8d7ed0e5444c21b9275ea765676485
 msgid ""
 "Once saved, the address shows as a clickable link in search results, and "
 "beside the field when you edit the record (**open ↗**), opening in a new "
@@ -510,65 +523,64 @@ msgstr ""
 "un enlace resulta ser erróneo, ábralo, edite después el registro e "
 "introduzca el correcto."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:184
-#: 8ecbebc053b64661a0e7d19bb13130f9
+#: ../../source/admin/data_entry.md:206 a1977468d35a41a7af3fb1a016e1ea35
 msgid "The project forms"
 msgstr "Los formularios de proyecto"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:186
-#: 7f39cd1a1403468fbf8c700f682b13c1
+#: ../../source/admin/data_entry.md:208 269b6752fb9b44d9a8bf5fa355bbf996
 msgid ""
-"Projects come in four kinds, each with its own form, and a fifth, smaller"
+"Projects come in five kinds, each with its own form, and a sixth, smaller"
 " form that members fill in themselves (see [User "
 "Guide](../user_guide.md)). The kind is chosen by *which form you use*, "
 "and is what the **Record type** column in a search shows ([Search & "
 "Queries](search_and_queries.md#reading-the-results))."
 msgstr ""
-"Los proyectos son de cuatro tipos, cada uno con su propio formulario, y "
-"hay un quinto formulario, más pequeño, que rellenan los propios miembros "
-"(véase la [Guía del usuario](../user_guide.md)). El tipo se elige con *el"
-" formulario que se usa*, y es lo que muestra la columna **Record type** "
-"en una búsqueda ([Búsqueda y consultas](search_and_queries.md#reading-"
-"the-results))."
+"Los proyectos son de cinco tipos, cada uno con su propio formulario, y hay "
+"un sexto formulario, más pequeño, que rellenan los propios miembros (véase "
+"la [Guía del usuario](../user_guide.md)). El tipo se elige con *el "
+"formulario que se usa*, y es lo que muestra la columna **Record type** en "
+"una búsqueda ([Búsqueda y "
+"consultas](search_and_queries.md#reading-the-results))."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:191
-#: b4778ddead6b4e708dd650d3e57ad79b
+#: ../../source/admin/data_entry.md:213 19096077699441a880b9664c13697198
 msgid ""
 "**European Commission Research Projects**, **National and Regional "
-"Research Projects** and **Private Research Projects** record a research "
-"project and its funding. They differ in the fields that depend on the "
-"funder, such as which institution funds it."
+"Research Projects**, **Programa Propio Research Projects** and **Private "
+"Research Projects** record a research project and its funding. They share"
+" the call for proposals, the funding institution and type, a main co-PI "
+"and whether the project is an extension, and differ in the money fields "
+"that depend on the funder (overheads, direct costs, yearly amounts)."
 msgstr ""
-"Los **Proyectos de Investigación de la Comisión Europea**, los "
-"**Proyectos de Investigación Nacionales y Regionales** y los **Proyectos "
-"de Investigación Privados** registran un proyecto de investigación y su "
-"financiación. Se diferencian en los campos que dependen de quien "
-"financia, como la institución financiadora."
+"Los **Proyectos de Investigación de la Comisión Europea**, los **Proyectos "
+"de Investigación Nacionales y Regionales**, los **Proyectos de "
+"Investigación del Programa Propio** y los **Proyectos de Investigación "
+"Privados** registran un proyecto de investigación y su financiación. "
+"Comparten la convocatoria, la institución y el tipo de financiación, un "
+"co-IP principal y si el proyecto es una prórroga, y se diferencian en los "
+"campos económicos que dependen de quien financia (costes indirectos, costes "
+"directos, importes por año)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:195
-#: c8c0d4e6a347473f887b542906a5d95e
+#: ../../source/admin/data_entry.md:219 c053199e4f7b4faca6258d59ad717e65
 msgid ""
 "**Personnel Project** is a different thing: a grant that pays for **one "
 "person's contract** (a fellowship, for instance) rather than a research "
 "project. Its **Beneficiary** is the member whose contract it funds, and —"
 " as the field help says — its start and end dates are that member's "
-"contract dates. It also records the funding entity and the beneficiary's "
-"affiliation (UPM or CSIC)."
+"contract dates. It also records the funding entity, whether it is a "
+"research fellowship, and its annual income and overheads."
 msgstr ""
-"El **Proyecto Personal** es otra cosa: una ayuda que paga el **contrato "
-"de una persona** (una beca, por ejemplo) y no un proyecto de "
-"investigación. Su **Beneficiario** es el miembro cuyo contrato financia y"
-" —como dice la ayuda del campo— sus fechas de inicio y de fin son las de "
-"ese contrato. También registra la entidad financiadora y la afiliación "
-"del beneficiario (UPM o CSIC)."
+"El **Proyecto Personal** es otra cosa: una ayuda que paga el **contrato de "
+"una persona** (una beca, por ejemplo) y no un proyecto de investigación. Su "
+"**Beneficiario** es el miembro cuyo contrato financia y —como dice la ayuda "
+"del campo— sus fechas de inicio y de fin son las de ese contrato. También "
+"registra la entidad financiadora, si es una bolsa de investigación, y sus "
+"ingresos y costes indirectos anuales."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:202
-#: c2e0ac1866324b9fad515033eff5f0d6
+#: ../../source/admin/data_entry.md:226 49b938dab7bb4c23b40b456f56654100
 msgid "What every project form has in common:"
 msgstr "Lo que tienen en común todos los formularios de proyecto:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:204
-#: 4addf4cd20b0404db5424a29c763cce9
+#: ../../source/admin/data_entry.md:228 7985553b5cfa40b4b70e6e3353fb6a99
 msgid ""
 "**Title**, **Internal code**, **Application URL** and **Funding status** "
 "(*Proposed*, *Awarded*, *Rejected* or *Withdrawn*; a new record starts as"
@@ -578,8 +590,7 @@ msgstr ""
 "financiación** (*Propuesto*, *Concedido*, *Rechazado* o *Retirado*; un "
 "registro nuevo empieza como *Propuesto*)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:207
-#: 80f7ef5e15364917aaa84189e2ef1634
+#: ../../source/admin/data_entry.md:231 ce530b6869d942f7933278e24658370d
 msgid ""
 "**PI** — the principal investigator, chosen with the same lookup as any "
 "other [cross-reference](cross_references.md) (search by surname, the "
@@ -593,8 +604,17 @@ msgstr ""
 "varios. Es el mismo campo en todos los tipos de proyecto, incluidos los "
 "Proyectos Personales, donde es el IP responsable del beneficiario."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:212
-#: fc4d13d5acca4220a7144dc2b2c82510
+#: ../../source/admin/data_entry.md:236 08c9dae6a4d54dbdb0286a4c0a0d31f9
+msgid ""
+"**Affiliation** (UPM or CSIC), **Center approval**, and a **Total "
+"funding** field (each kind has its own, because what it includes "
+"differs)."
+msgstr ""
+"**Afiliación** (UPM o CSIC), **Aprobación del centro** y un campo de "
+"**financiación total** (cada tipo tiene el suyo, porque lo que incluye es "
+"distinto)."
+
+#: ../../source/admin/data_entry.md:238 3e5b22c6596646739b151665fded4e2b
 msgid ""
 "**Start date** and **End date**, required only once the project is "
 "Awarded (see [above](#required-when))."
@@ -602,19 +622,31 @@ msgstr ""
 "**Fecha de inicio** y **Fecha de fin**, obligatorias solo cuando el "
 "proyecto está Concedido (véase [más arriba](#required-when))."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:214
-#: a627d1747de943a287e7cbeace002189
+#: ../../source/admin/data_entry.md:241 f001f41ad1e548eda5f6abb20380246f
 msgid ""
-"**Comments**, free text for anything that doesn't fit elsewhere. A "
-"member's note with their submission is kept here and stays on the record "
-"when it is curated."
+"Every kind except Programa Propio also has **Comments**, free text for "
+"anything that doesn't fit elsewhere. A member's note with their "
+"submission is kept there and stays on the record when it is curated "
+"(curating as Programa Propio lists the note among the values that will "
+"not be kept)."
 msgstr ""
-"**Comentarios**, texto libre para lo que no encaje en otro sitio. La nota"
-" de un miembro con su envío se guarda aquí y permanece en el registro "
-"cuando se clasifica."
+"Todos los tipos, salvo el Programa Propio, tienen además **Comentarios**, "
+"texto libre para lo que no encaje en otro sitio. La nota de un miembro con "
+"su envío se guarda ahí y permanece en el registro cuando se clasifica (al "
+"clasificarlo como Programa Propio, la nota aparece entre los valores que no "
+"se conservarán)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:218
-#: e2d78411db1a4ec6a7bb3c64ca42afd7
+#: ../../source/admin/data_entry.md:246 218db2bc853d4461ad7fd260d26f6596
+msgid ""
+"The fields of each form are set in the ontology, so this list can change "
+"without any change to the application; the form itself is always the up-"
+"to-date version."
+msgstr ""
+"Los campos de cada formulario se definen en la ontología, así que esta "
+"lista puede cambiar sin ningún cambio en la aplicación; el propio "
+"formulario es siempre la versión al día."
+
+#: ../../source/admin/data_entry.md:250 d4d908d464934166a2b32fd596bc3299
 msgid ""
 "People are linked to a project only through these member lookups — the PI"
 " (and, on the research kinds, a co-PI), the beneficiary of a Personnel "
@@ -628,15 +660,13 @@ msgstr ""
 "financiación](#funding-commitments-splitting-a-persons-salary-across-"
 "projects). Un proyecto no tiene ningún otro campo de persona propio."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:223
-#: bb9c4e88bed540128a5541fe5856ab4d
+#: ../../source/admin/data_entry.md:255 2b45a0b9029c4d4c82da90904598838b
 msgid "Funding commitments: splitting a person's salary across projects"
 msgstr ""
 "Compromisos de financiación: repartir el salario de una persona entre "
 "proyectos"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:225
-#: ce428d82d3404392bad45ec9dbd121e2
+#: ../../source/admin/data_entry.md:257 19ee9aae1d694e1bb788990699abdf2f
 #, python-format
 msgid ""
 "A researcher can be paid by several projects at once — say 50% from one, "
@@ -650,8 +680,7 @@ msgstr ""
 "tiene su propio registro, el **Compromiso de financiación**, con un "
 "registro por cada pareja miembro-proyecto:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:230
-#: 0b38907f1bbd4a57b86279a37acb80da
+#: ../../source/admin/data_entry.md:262 d9af9f8440fd48c0abff182dd3f59943
 msgid ""
 "**Member** and **Project** — both are [cross-reference "
 "fields](cross_references.md): search by surname or project title, and the"
@@ -663,8 +692,7 @@ msgstr ""
 "proyecto, y lo que se almacena es el DNI/NIE/PAS del miembro y el código "
 "interno del proyecto."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:234
-#: f4f64e88995c4e8e89c0cb609e0910eb
+#: ../../source/admin/data_entry.md:266 ff0cf80460f84e4c82fc998d86e5c5e5
 msgid ""
 "**Percentage of salary cost** — the share of this person's salary cost "
 "charged to the project, from 0 to 100. Decimals are fine (`33.3`, or "
@@ -674,8 +702,7 @@ msgstr ""
 "persona que se imputa al proyecto, de 0 a 100. Se admiten decimales "
 "(`33.3`, o `33,3` con la interfaz en español)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:237
-#: 229645cf32d64c1e8918cc41fcd9f9f0
+#: ../../source/admin/data_entry.md:269 e36d52f9873b4b91ae8ac302fd137ed9
 msgid ""
 "**Start date**, and an **End date** that you leave blank while the "
 "allocation is current."
@@ -683,13 +710,11 @@ msgstr ""
 "**Fecha de inicio**, y una **Fecha de fin** que se deja en blanco "
 "mientras la asignación esté vigente."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:239
-#: 3f8dc15389a84f47aaf9034b027ef9a3
+#: ../../source/admin/data_entry.md:271 4957eb08519a4a9383d8c42345397acf
 msgid "**Notes**, optional."
 msgstr "**Notas**, opcional."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:241
-#: 381522aff2a44a1092e003eed6ba9255
+#: ../../source/admin/data_entry.md:273 a5d1f0bd795443ef80eccd1afb69fb2e
 msgid ""
 "A Personnel Project (a grant that pays for one person) gets its own "
 "commitment record too, at 100% — the beneficiary field on the project "
@@ -700,8 +725,7 @@ msgstr ""
 "beneficiario del proyecto dice *quién*, y el compromiso dice *qué parte "
 "de su salario, y cuándo*."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:245
-#: acd96a9b06904d3bb28be66b5b7c2666
+#: ../../source/admin/data_entry.md:277 525e5067f7cc441ca7c25d69867e785d
 #, python-format
 msgid ""
 "**To change a split, don't edit the old record.** Close it by giving it "
@@ -724,8 +748,7 @@ msgstr ""
 "[historial](history_and_snapshots.md) normal solo indicaría cuándo "
 "alguien *introdujo* un cambio, no cuándo entró en vigor."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:254
-#: 13fd2eb7f9254d1ebd91c5de555fed02
+#: ../../source/admin/data_entry.md:286 296f7e8a37f34cac8cfe5bb9babd3840
 #, python-format
 msgid ""
 "Open any member's record and, under the form, a **Funding commitments** "
@@ -749,13 +772,11 @@ msgstr ""
 "No aparece en absoluto para un miembro sin compromisos vigentes, ya que "
 "alguien que no se financia con proyectos no es un error."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:264
-#: d4b73110747149518e85c2cd7fdeaf6b
+#: ../../source/admin/data_entry.md:296 570c41b8258b4f70b73c3a8b98ff5e04
 msgid "Editing and deleting an existing record"
 msgstr "Editar y eliminar un registro existente"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:266
-#: 821ca4b27bfb4492923e324269113b0f
+#: ../../source/admin/data_entry.md:298 97f2630eb0594d4380e37062e285426e
 msgid ""
 "Editing an existing record starts from a search result (see [Search & "
 "Queries](search_and_queries.md)), not from the dashboard — opening one "
@@ -776,8 +797,7 @@ msgstr ""
 "instantáneas](history_and_snapshots.md) para saber qué ocurre en realidad"
 " y porqué es importante."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:275
-#: 0481bebbc7e34440b918a6de455425a6
+#: ../../source/admin/data_entry.md:307 2c21e9a1c6d1470789e6a10bfb3f09b1
 msgid ""
 "**A record always opens under the form that wrote it.** Opening a record "
 "from a list that mixes several kinds — an all-types search, say — takes "
@@ -795,8 +815,7 @@ msgstr ""
 "tipo equivocado. (La única excepción es clasificar un envío de un "
 "miembro, que se describe a continuación.)"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:282
-#: 4c4973bbf6c14cc8897c5b77a25abeea
+#: ../../source/admin/data_entry.md:314 5f26eff20f3948ff9cfb9b25c5365831
 msgid ""
 "**After you save.** If you opened the record from a search, saving takes "
 "you back to those results with a \"Record saved.\" notice, so the next "
@@ -822,13 +841,11 @@ msgstr ""
 " con los problemas marcados; como todavía no se ha guardado nada, no "
 "tiene una dirección propia.)"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:294
-#: 576af77289404d55a279d7d6b5b5c112
+#: ../../source/admin/data_entry.md:326 81b91771e921441f92278de79a224f27
 msgid "Curating a project submitted by a member"
 msgstr "Clasificar un proyecto enviado por un miembro"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:296
-#: 0c167c790aa44f7d974aca20fa0e1017
+#: ../../source/admin/data_entry.md:328 24aa82c0ad06488bafb0ad4ae1295b4d
 msgid ""
 "A member who has applied for a project tells the administrators through "
 "the smaller, user-facing project form ([User Guide](../user_guide.md)). "
@@ -848,8 +865,7 @@ msgstr ""
 "indica de qué **tipo** es el proyecto y, hasta que se concede, no hay "
 "fechas. Así es como se completan ambas."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:304
-#: ca3d19d10a9b4f89afceea9466e58abd
+#: ../../source/admin/data_entry.md:336 1c9ad914483f4ab7abc3877568cf8527
 msgid ""
 "Above the submitted data, administrators see a panel: *\"This record was "
 "submitted through a simplified form and has not been classified yet. "
@@ -863,19 +879,17 @@ msgstr ""
 "como:»*, seguido de un enlace por cada tipo de proyecto. **Lea primero lo"
 " que se introdujo** —es lo que indica de qué tipo es— y después elija."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:311
-#: 88990c39ce1a47a1bd2541d9b9477bc3
+#: ../../source/admin/data_entry.md:343 dff7816fe6534917bd4fff833df45116
 msgid ""
 "Screenshot needed: `docs/source/_static/screenshots/admin-curate-"
-"panel.png` — the panel above a submitted project, with the four kind "
+"panel.png` — the panel above a submitted project, with the five kind "
 "links."
 msgstr ""
-"Captura de pantalla necesaria: `docs/source/_static/screenshots/admin-"
-"curate-panel.png` — el panel encima de un proyecto enviado, con los "
-"cuatro enlaces de tipo."
+"Captura de pantalla necesaria: "
+"`docs/source/_static/screenshots/admin-curate-panel.png` — el panel encima "
+"de un proyecto enviado, con los cinco enlaces de tipo."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:315
-#: 03f060b2009a438bb3e643991d4b5a4e
+#: ../../source/admin/data_entry.md:347 7a37ce7c11a94d12a4d9ac3a04b2c283
 msgid ""
 "![The curate-as panel](../_static/screenshots/admin-curate-panel.png) "
 "*The panel shown above a record that is still on the smaller form.*"
@@ -884,13 +898,11 @@ msgstr ""
 "panel.png) *El panel que se muestra encima de un registro que aún está en"
 " el formulario reducido.*"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:315
-#: 12fc078557a24b3d863411220c305baa
+#: ../../source/admin/data_entry.md:347 013a30e34f7c41dc87c4510746105f80
 msgid "The curate-as panel"
 msgstr "El panel para clasificar"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:318
-#: ec40a0b780a345fb8ff95ab2e542ca7d
+#: ../../source/admin/data_entry.md:350 23002dba6289415abba1a2de6a05686c
 msgid ""
 "Choosing a kind opens **the same record** under that kind's form. A "
 "banner says *\"Curating this submitted record as …. Nothing changes until"
@@ -910,8 +922,7 @@ msgstr ""
 "conservarán al guardar (la versión anterior permanece en el historial). "
 "Rellene lo que aún necesite el nuevo formulario y guarde."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:326
-#: a0f18a65f8d5499d8e3c50fbdfd90886
+#: ../../source/admin/data_entry.md:358 60976d45d082458eb3dbc87c572d0584
 msgid ""
 "Saving makes the record an ordinary record of that kind: it has the same "
 "identifier as before, a new **Record type**, and from now on is found by "
@@ -928,13 +939,11 @@ msgstr ""
 "pierde: se conserva como una instantánea, igual que cualquier otra "
 "versión anterior ([Historial e instantáneas](history_and_snapshots.md))."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:333
-#: e70a0a41c58540cfb484f4877dd23b96
+#: ../../source/admin/data_entry.md:365 c754dd5d5c9d458c8446aa451d01f9c0
 msgid "A few limits worth knowing:"
 msgstr "Algunos límites que conviene conocer:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:335
-#: bb176d054e154d08a02437db86737b5f
+#: ../../source/admin/data_entry.md:367 f5f410a095c44282a7f3ae9ec5c6bcbc
 msgid ""
 "Only **administrators** see the panel, and only on records still on a "
 "user-facing form. Once a record is on a full form its kind is fixed and "
@@ -944,8 +953,7 @@ msgstr ""
 "están en un formulario para usuarios. Cuando un registro está en un "
 "formulario completo, su tipo queda fijado y el panel deja de aparecer."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:338
-#: 3bda26d856be41179c46caab3f8606fa
+#: ../../source/admin/data_entry.md:370 8aee855bbb094395bcecd1d986e8a08e
 msgid ""
 "There is no built-in way yet to move an already-classified record to a "
 "different kind. If one was classified wrongly, add it again under the "
@@ -956,8 +964,7 @@ msgstr ""
 "correcto y elimine el erróneo; la eliminación queda registrada en el "
 "historial."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/data_entry.md:341
-#: 3ed92652e288497d814203499d4e5153
+#: ../../source/admin/data_entry.md:373 e63a429e13b24515b2dcddd649f4f66b
 msgid ""
 "Nothing about this is specific to projects: it works for any record type "
 "that has both a user-facing form and full forms stored together."
@@ -966,6 +973,85 @@ msgstr ""
 " registro que tenga a la vez un formulario para usuarios y formularios "
 "completos almacenados juntos."
 
+#: ../../source/admin/data_entry.md:377 d125055bfd5f4789a720ac86a0404331
+msgid "Member requests: joining, changing, leaving"
+msgstr "Solicitudes de los miembros: altas, cambios y bajas"
+
+#: ../../source/admin/data_entry.md:379 e3bc67b27d544796954b3fdd72bb27bd
+msgid ""
+"Members ask to join the institute, change their details, or leave through"
+" three small request forms (**Alta**, **Cambio**, **Baja**). A request is"
+" saved as a record of its own; it does **not** change the member list "
+"until an administrator applies it. When requests are waiting, the "
+"dashboard shows a **Pending requests** section with a count. Each request"
+" opens as an ordinary edit page with a **Request** panel above it, which "
+"says whether a member already has the request's identifier (with a link "
+"to open that record) and offers the buttons to apply or to reject it. "
+"Applying uses the request as last saved, so a mistake in it can be "
+"corrected and saved first."
+msgstr ""
+"Los miembros piden incorporarse al instituto, cambiar sus datos o darse de "
+"baja mediante tres pequeños formularios de solicitud (**alta**, **cambio**, "
+"**baja**). Una solicitud se guarda como un registro propio; **no** cambia "
+"la lista de miembros hasta que un administrador la aplica. Cuando hay "
+"solicitudes en espera, el panel de control muestra una sección "
+"**Solicitudes pendientes** con su número. Cada solicitud se abre como una "
+"página de edición normal con un panel **Solicitud** encima, que indica si "
+"algún miembro tiene ya el identificador de la solicitud (con un enlace para "
+"abrir ese registro) y ofrece los botones para aplicarla o rechazarla. Al "
+"aplicar se usa la solicitud tal como se guardó por última vez, así que un "
+"error en ella se puede corregir y guardar antes."
+
+#: ../../source/admin/data_entry.md:389 bfcf6ca8d8344afeb77aa94c229acc1f
+msgid ""
+"**Applying** an Alta creates the member, with the status *Pending*; "
+"applying a Cambio or a Baja changes the existing member that has the "
+"request's identifier (never matched by name). Fields left blank in the "
+"request do not change anything. The change is recorded in the member's "
+"[history](history_and_snapshots.md), with the request's extra details "
+"(such as the date the change takes effect) in the history note."
+msgstr ""
+"**Aplicar** un alta crea el miembro, con el estado *Pendiente de alta*; "
+"aplicar un cambio o una baja modifica el miembro existente que tiene el "
+"identificador de la solicitud (nunca se busca por el nombre). Los campos "
+"que se dejan en blanco en la solicitud no cambian nada. El cambio queda "
+"registrado en el [historial](history_and_snapshots.md) del miembro, con los "
+"datos adicionales de la solicitud (como la fecha en que el cambio es "
+"efectivo) en la nota del historial."
+
+#: ../../source/admin/data_entry.md:396 ad9dee9c41f84776b41627b50a66f420
+msgid ""
+"**Rejecting** keeps the request, marked as rejected, and changes nothing "
+"else. A request that has been applied or rejected cannot be applied "
+"again."
+msgstr ""
+"**Rechazar** conserva la solicitud, marcada como rechazada, y no cambia "
+"nada más. Una solicitud que ya se ha aplicado o rechazado no se puede "
+"volver a aplicar."
+
+#: ../../source/admin/data_entry.md:400 ce202b02093f4e06b0dffd244fc3da67
+msgid ""
+"How the three forms are set up, and how another institute can build its "
+"own, is on a page of its own: [Request forms](../request_forms.md)."
+msgstr ""
+"Cómo están configurados los tres formularios, y cómo puede otro instituto "
+"crear los suyos, se explica en una página aparte: [Formularios de "
+"solicitud](../request_forms.md)."
+
 #~ msgid "**Date** — a date picker."
 #~ msgstr "**Fecha** — un selector de fechas."
+
+#~ msgid ""
+#~ "This applies to the administrators' "
+#~ "forms only. A member's submission "
+#~ "through a user-facing form is "
+#~ "never refused for this reason, and "
+#~ "is never attached to the existing "
+#~ "record: it is saved as a request"
+#~ " of its own, for an administrator "
+#~ "to deal with (see the next section"
+#~ " and [Member requests](#member-requests)). "
+#~ "A member is therefore never told "
+#~ "that a record exists."
+#~ msgstr ""
 

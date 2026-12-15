@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-07 14:14+0200\n"
+"POT-Creation-Date: 2026-12-15 15:54+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -19,13 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:1
-#: 3eceda0deec84268b8a8b7497d6a7d68
+#: ../../source/data_model.md:1 1be8249c9d0f4567a3a2783063650bef
 msgid "Data Model"
 msgstr "Modelo de datos"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:3
-#: 1f280324bf7e4027b69c20bfc589b1b1
+#: ../../source/data_model.md:3 f11d2d0411804a2baf3ba069acfa7f26
 msgid ""
 "This page is for anyone who needs to write a raw SPARQL query against the"
 " triple store directly — a report, a one-off analysis, an export this "
@@ -40,8 +38,7 @@ msgstr ""
 "cosas que en realidad forman cada registro, tal como se almacena, y cómo "
 "ambas se conectan con la ontología."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:9
-#: 364955cf63904ce1a1710d6d881fbddb
+#: ../../source/data_model.md:9 de175bbc725640f696ad03650fe24729
 msgid ""
 "If you only ever use the web app, you don't need this page — see [Data "
 "Entry](admin/data_entry.md) and [Search & "
@@ -53,44 +50,41 @@ msgstr ""
 "consultas](admin/search_and_queries.md). Esto es un nivel por debajo de "
 "eso."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:13
-#: 603a57361b0c46b6a4fdfeffb4611a3a
+#: ../../source/data_model.md:13 3e3744012b8247e3ac59070d24a948b0
 msgid "Two layers, one record"
 msgstr "Dos capas, un solo registro"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:15
-#: 70541c39098f44288e65ef4a0b13ee79
+#: ../../source/data_model.md:15 02e4e38e5ec84b39b4c0dd68ef7be397
 msgid ""
 "Every record lives in its own **named graph** — a self-contained bucket "
 "of triples, one per record, identified by its own URI (e.g. "
-"`.../project/context/<uuid>`). But a record is described by triples in "
-"**two different places**, not one:"
+"`.../project/context/<uuid>`). Inside it, the record is described by "
+"**two different sets** of triples, about two different subjects:"
 msgstr ""
 "Cada registro vive en su propio **grafo con nombre** — un conjunto "
 "autocontenido de tripletes, uno por registro, identificado por su propia "
-"URI (por ejemplo, `.../project/context/<uuid>`). Pero un registro se "
-"describe con tripletes en **dos lugares distintos**, no en uno solo:"
+"URI (por ejemplo, `.../project/context/<uuid>`). Dentro de él, el registro "
+"se describe con **dos conjuntos distintos** de tripletes, sobre dos sujetos "
+"distintos:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:20
-#: e4aed9f9e9f5487bacfaf13606849232
+#: ../../source/data_model.md:20 92028e6b4a5640d795ce6496106fb54c
 msgid ""
 "**Graph metadata** — a handful of triples *about* the record as a whole "
 "(when it was created, when it last changed, which form produced it). "
-"These live in the triple store's **default graph**, with the record's own"
-" graph URI as their *subject*. They are deliberately kept out of the "
-"named graph itself, so a query can always find them without first knowing"
-" anything about what fields the record has."
+"These live *inside* the record's own named graph, with the graph's URI as"
+" their *subject*. So a query can find them without knowing anything about"
+" what fields the record has, and a copy of the graph (a backup, a history"
+" snapshot) carries them with it."
 msgstr ""
 "**Metadatos del grafo** — un puñado de tripletes *sobre* el registro en "
 "su conjunto (cuándo se creó, cuándo se modificó por última vez, qué "
-"formulario lo generó). Estas viven en el **grafo por defecto** del "
-"almacén de tripletes, con la propia URI del grafo del registro como "
-"*sujeto*. Se mantienen deliberadamente fuera del grafo con nombre, de "
-"modo que una consulta siempre pueda encontrarlas sin necesidad de saber "
-"antes qué campos tiene el registro."
+"formulario lo generó). Estas viven *dentro* del propio grafo con nombre "
+"del registro, con la URI del grafo como *sujeto*. Así, una consulta puede"
+" encontrarlas sin saber nada de los campos que tiene el registro, y una "
+"copia del grafo (una copia de seguridad, una instantánea del historial) "
+"las lleva consigo."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:26
-#: b1729a55e04a4032894b6a6b4adb15a7
+#: ../../source/data_model.md:26 5ddb4f8d672d4bbe8a9fea78a944e5b8
 msgid ""
 "**Graph content** — the record's actual field values, *inside* the named "
 "graph. Every field is stored as a small node of its own (a *reified "
@@ -104,8 +98,7 @@ msgstr ""
 "instantánea y reconstruirse más tarde — véase [Viaje en el "
 "tiempo](time_travel.md)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:57
-#: 6f2946e2d3a74dd29a0fef0cebc6fe15
+#: ../../source/data_model.md:57 61e75c287a5c461eaf703b388446025e
 msgid ""
 "`dcterms:created`/`dcterms:modified`/`dcterms:type` are real, standard "
 "[Dublin Core](https://www.dublincore.org/specifications/dublin-core/dcmi-"
@@ -113,7 +106,10 @@ msgid ""
 "`sio:SIO_000089`, `sio:SIO_000008`, and `sio:SIO_000300` come from the "
 "[Semanticscience Integrated Ontology (SIO)](https://github.com"
 "/MaastrichtU-IDS/semanticscience), a general-purpose ontology for exactly"
-" this \"thing has an attribute which has a value\" shape."
+" this \"thing has an attribute which has a value\" shape. The record "
+"itself is also typed with the class named by its dbname (`cbgp:project` "
+"above), which picks out every record of one table whichever form wrote "
+"it."
 msgstr ""
 "`dcterms:created`/`dcterms:modified`/`dcterms:type` son términos reales y"
 " estándar de [Dublin Core](https://www.dublincore.org/specifications"
@@ -122,15 +118,30 @@ msgstr ""
 "[Semanticscience Integrated Ontology (SIO)](https://github.com"
 "/MaastrichtU-IDS/semanticscience), una ontología de propósito general "
 "para exactamente esta forma de \"algo tiene un atributo que tiene un "
-"valor\"."
+"valor\". El propio registro tiene además como tipo la clase que lleva el "
+"nombre de su dbname (`cbgp:project` arriba), lo que selecciona todos los "
+"registros de una misma tabla, sea cual sea el formulario que los "
+"escribió."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:65
-#: 20a08964b4fd42de8209ed451572a1b8
+#: ../../source/data_model.md:67 7a7a6572788044e79240b06579d4b591
+#, python-brace-format
+msgid ""
+"The examples below put every pattern inside `GRAPH ?record { … }`. On "
+"Virtuoso a query without a `GRAPH` block also finds these triples, "
+"because it reads all named graphs together by default; the `GRAPH` form "
+"says what is meant and works on any triple store."
+msgstr ""
+"Los ejemplos siguientes ponen todos los patrones dentro de `GRAPH ?record"
+" { … }`. En Virtuoso, una consulta sin bloque `GRAPH` también encuentra "
+"estos tripletes, porque por defecto lee todos los grafos con nombre a la "
+"vez; la forma con `GRAPH` dice lo que se quiere decir y funciona en "
+"cualquier almacén de tripletes."
+
+#: ../../source/data_model.md:72 948e0f3cdee54385945e622c27bb95f6
 msgid "How values are typed"
 msgstr "Cómo se tipan los valores"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:67
-#: 5708f07e809b4d28b89c994bc2f51442
+#: ../../source/data_model.md:74 378e2943762743ab84fce41d7a5bc768
 msgid ""
 "Every field value is an RDF *literal* on the attribute node (the "
 "`sio:SIO_000300` triple above). Most are plain text — including currency "
@@ -143,8 +154,7 @@ msgstr ""
 "(`15000.50`)—, pero **las fechas son fechas reales**: un literal de tipo "
 "`xsd:date`."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:78
-#: b7ab89bcf6434e5ca4109d9e6cc4ca8d
+#: ../../source/data_model.md:85 659766ee30224aae8b9734e1b56b906d
 msgid ""
 "This is not cosmetic. A SPARQL comparison between a plain-text literal "
 "and a date does not raise an error on this triple store — it quietly "
@@ -161,13 +171,11 @@ msgstr ""
 " fechas tipadas se comparan correctamente, y también lo hace toda "
 "búsqueda por intervalo de fechas."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:85
-#: 75766a52f8d641b1aaef32249acae8f5
+#: ../../source/data_model.md:92 800a74d3149b4c89b313bb0bc5f588c5
 msgid "How a field comes to be a date, and what gets checked:"
 msgstr "Cómo un campo llega a ser una fecha y qué se comprueba:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:87
-#: 6d60f0c3625841c3915d10cf2d357519
+#: ../../source/data_model.md:94 d772069bc987446885bcbd107172d815
 msgid ""
 "A field is treated as a date if its **widget** is a date picker, "
 "*whatever object-class the ontology declares for it*. (Several date-"
@@ -183,8 +191,7 @@ msgstr ""
 " Declarar `local:object-class Date` para ellos, como hace ahora la "
 "ontología, solo dice lo que ya se quiere decir.)"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:92
-#: 2ef640beaadb4326a6e946f872d11f34
+#: ../../source/data_model.md:99 ccd9e9b9511f45a6a1222cb13b68afd3
 msgid ""
 "The value is parsed and normalised to `YYYY-MM-DD` when a record is "
 "saved, and a value that is not a real calendar date is **refused**, not "
@@ -194,8 +201,7 @@ msgstr ""
 " y un valor que no es una fecha real del calendario se **rechaza**, no se"
 " guarda como texto."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:95
-#: 5301ad95390445d38385ca8d6ccb5db8
+#: ../../source/data_model.md:102 37b5324c3d93465280df22df6b5f1fdc
 msgid ""
 "Reading a date back, and every display and export, uses the same `YYYY-"
 "MM-DD` text as before, so nothing downstream changes."
@@ -204,8 +210,7 @@ msgstr ""
 "usa el mismo texto `YYYY-MM-DD` de antes, de modo que nada de lo que "
 "viene después cambia."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:98
-#: e3a183358ce34f118fc51e15eef522ef
+#: ../../source/data_model.md:105 f5e5e13f1c5a4a40a16d93454ff39bcd
 msgid ""
 "**Writing queries.** In SPARQL, compare a stored date with the **function"
 " form** of the bound, not a typed literal:"
@@ -213,8 +218,7 @@ msgstr ""
 "**Escribir consultas.** En SPARQL, compare una fecha guardada con la "
 "**forma de función** del límite, no con un literal tipado:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:115
-#: f937379654a64feea5fedb9b89688716
+#: ../../source/data_model.md:122 c963254a17da43ff8d11ca79ad120c1d
 msgid ""
 "The `xsd:date(\"…\")` form is the one Virtuoso's own [date-range "
 "documentation](http://docs.openlinksw.com/virtuoso/virtuosotipsandtricksmanagedaterangequery/)"
@@ -233,8 +237,7 @@ msgstr ""
 "estableció la causa, así que debe tratarse como un comportamiento "
 "observado de este almacén y no como una regla documentada."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:122
-#: b2a2dca94e12416bbc842f442127d1fb
+#: ../../source/data_model.md:129 f07b3194e25048bca4c67f87cbcf3151
 msgid ""
 "Records written before this change hold their dates as text. They are "
 "converted with a one-off script — see [Backup & "
@@ -245,13 +248,11 @@ msgstr ""
 "seguridad y migración](backup_and_migration.md#retyping-dates-stored-as-"
 "text)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:126
-#: cbc61b02d40c4698933c2d252a8c88b7
+#: ../../source/data_model.md:133 086face35ec84769994a0bdde262ffa4
 msgid "`dcterms:type`: which form wrote this record"
 msgstr "`dcterms:type`: qué formulario creó este registro"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:128
-#: 1e990608a2394d5fad961d6424ff06ad
+#: ../../source/data_model.md:135 e38cd412ff9b4fbb9d09fafe77764e04
 msgid ""
 "Several record types share one underlying table (Research Project and "
 "Personnel Project both live under the `project` dbname, for example), so "
@@ -268,8 +269,7 @@ msgstr ""
 "al escribir una consulta — **su valor es la propia URI de clase de la "
 "ontología del formulario**, no una simple cadena de texto:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:145
-#: 854ed3e0d9ee4015b0c214d715a3c452
+#: ../../source/data_model.md:152 79e67e01d67b408c986b67ad3682ed0b
 msgid ""
 "Because the object is a real class URI, its display label comes for free "
 "from the ontology itself — every Form already carries a bilingual "
@@ -279,8 +279,7 @@ msgstr ""
 "obtiene automáticamente de la propia ontología — cada Formulario ya lleva"
 " un `rdfs:label` bilingüe:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:160
-#: cfb63f4d21d44dc395134036f830435d
+#: ../../source/data_model.md:167 892a1401fe61486d88fcd2169d5fa3ef
 msgid ""
 "This stamp is written automatically, for every record on every form, at "
 "save time — there is nothing to configure in the ontology for a new form "
@@ -293,19 +292,17 @@ msgstr ""
 "calculados](admin/data_entry.md#calculated-fields) para el otro punto en "
 "el que este trabajo también afectó al modelo de datos."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:165
-#: fd3385f5a6584a8890d92c0209a4687e
+#: ../../source/data_model.md:172 0cea7877e7584c60b5ca6866aa69b64f
 msgid "Core and user-facing forms, and sharing a dbname"
 msgstr "Formularios Core y para usuarios, y compartir un dbname"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:167
-#: 3b14d32f697f479785f19ba2e66abd34
+#: ../../source/data_model.md:174 c33b9fce705640cc9c62f4fd4398888f
 msgid ""
 "A form declares which **category** it belongs to with `local:form-"
 "category`: `Core` for the forms administrators add and edit records with "
 "(the ones listed under Add Data and Query Data), `UserFacing` for the "
 "smaller forms the User side offers. Several forms of either category can "
-"share one `local:dbname` — the four Core project forms and the user-"
+"share one `local:dbname` — the five Core project forms and the user-"
 "facing project form all store under `project` — and a record's "
 "`dcterms:type` says which one wrote it."
 msgstr ""
@@ -314,19 +311,17 @@ msgstr ""
 "añaden y editan registros (los que aparecen en Add Data y Query Data), "
 "`UserFacing` para los formularios más pequeños que ofrece el lado de "
 "Usuario. Varios formularios de cualquiera de las dos categorías pueden "
-"compartir un mismo `local:dbname` —los cuatro formularios Core de "
-"proyecto y el formulario de proyecto para usuarios se almacenan todos "
-"bajo `project`— y el `dcterms:type` de un registro dice cuál lo escribió."
+"compartir un mismo `local:dbname` —los cinco formularios Core de proyecto"
+" y el formulario de proyecto para usuarios se almacenan todos bajo "
+"`project`— y el `dcterms:type` de un registro dice cuál lo escribió."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:174
-#: 6ab6214fc38045a5a2615d4817a92583
+#: ../../source/data_model.md:181 86319e48868e4631befe4b8f8673b8e7
 msgid "Two consequences, both generic (nothing here is about projects):"
 msgstr ""
 "Dos consecuencias, ambas genéricas (nada de esto trata de proyectos en "
 "particular):"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:176
-#: e93368e2fc6b4c159fd51ebeda2b09f7
+#: ../../source/data_model.md:183 3a951dc17f0d443399d5276ebfbfe920
 msgid ""
 "A **cross-reference** to a shared dbname resolves to the *union* of every"
 " form's fields, as described in the worked example below, so a reference "
@@ -350,8 +345,7 @@ msgstr ""
 "quedan fuera de esa intersección; de lo contrario, un formulario reducido"
 " la dejaría casi vacía."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:185
-#: abf9a4975bdb418bb3693033cd1fe489
+#: ../../source/data_model.md:192 0b4f5a5e07874bf0958e1622de958bb1
 msgid ""
 "A record still stamped with a `UserFacing` form can be **curated**: "
 "opened under a Core form of the same dbname and saved, which rewrites the"
@@ -364,32 +358,30 @@ msgstr ""
 "[Entrada de datos](admin/data_entry.md#curating-a-project-submitted-"
 "by-a-member)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:190
-#: 5bf7304ef9d24124a22717907bf85adb
+#: ../../source/data_model.md:197 78b2a6447d664fc5ba64d66f4f802e2b
 msgid "Crossing both layers in one query"
 msgstr "Cruzando ambas capas en una sola consulta"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:192
-#: 6c77053468494b1fb12834e86a6a7b39
+#: ../../source/data_model.md:199 c08799ce01184a5ca7c182eb28140b1b
 msgid ""
 "A form-scoped question, like \"what's the total Annual income across "
 "every Personnel Project record,\" needs both layers together: "
-"`dcterms:type` (in the default graph) to pick out the right records, then"
-" each one's own named graph to read a field value out of it."
+"`dcterms:type` to pick out the right records, then a field value read "
+"from the same named graph. Both are inside each record's graph, so one "
+"`GRAPH` block holds the whole question."
 msgstr ""
 "Una pregunta específica de un formulario, como «¿cuál es el ingreso anual"
 " total en todos los registros de Proyecto Personal?», necesita ambas "
-"capas: `dcterms:type` (en el grafo por defecto) para seleccionar los "
-"registros correctos, y después el grafo con nombre propio de cada unode "
-"ellos, para extraer de ahí los valores de campo."
+"capas: `dcterms:type` para seleccionar los registros correctos, y después"
+" un valor de campo leído del mismo grafo con nombre. Las dos están dentro"
+" del grafo de cada registro, así que un solo bloque `GRAPH` contiene toda"
+" la pregunta."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:212
-#: ba7a5ce76e4f4e88bdb82b0edbf41b5d
+#: ../../source/data_model.md:220 de5b497ed4b1406b87602bbfd05ffe36
 msgid "How this connects to the ontology"
 msgstr "Cómo se conecta esto con la ontología"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:214
-#: 1d6a28ba337141c6b341dc074bba7e24
+#: ../../source/data_model.md:222 c47ef8f136624534a8b85ff02d8cd44f
 msgid ""
 "Every predicate used above (`cbgp:personnel_project`, "
 "`cbgp:project_annual_income`) is a class declared in the ontology, not an"
@@ -401,8 +393,7 @@ msgstr ""
 "una cadena de texto arbitraria — lo que hace que los dos diagramas "
 "siguientes sean la misma imagen, vista desde dos ángulos distintos."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:254
-#: 2d585df793df40c3ba4d5e9d643cc717
+#: ../../source/data_model.md:262 001fdec64ffd42ca85fcb01ed7f6ccb0
 msgid ""
 "A Question's `local:answer-block`, when it has one, points at a set of "
 "Answer classes the same way — see [Philosophy & Design](philosophy.md"
@@ -416,13 +407,11 @@ msgstr ""
 " formulario renderizado que también está controlado por esta misma "
 "estructura de clases."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:260
-#: ab17b6fecdfb4454b709e97d6c46520b
+#: ../../source/data_model.md:268 de5b497ed4b1406b87602bbfd05ffe36
 msgid "Interface text lives in the ontology"
 msgstr "El texto de la interfaz vive en la ontología"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:262
-#: c5d27de7d0ea4443b8d9982f4ac32991
+#: ../../source/data_model.md:270 07d8f4fd1f1c49bf96ab6644fe753f07
 msgid ""
 "Field labels and answers come from the ontology, and so does the *other* "
 "text a person reads on a page: the hints inside boxes, the captions of "
@@ -441,8 +430,7 @@ msgstr ""
 "mantienen la ontología pueden reformularlo o traducirlo sin un "
 "programador."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:276
-#: e102cffce3e7438e85064617113c4c0c
+#: ../../source/data_model.md:284 f30ece25e60944eda84c5d8dd9c7debe
 msgid ""
 "**The name is the key.** The code asks for a text by a dotted key, such "
 "as `search.show_all`, and the class is that key with the dots turned into"
@@ -452,8 +440,7 @@ msgstr ""
 " puntos, como `search.show_all`, y la clase es esa clave con los puntos "
 "convertidos en guiones bajos y `ui_` delante: `ui_search_show_all`."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:279
-#: ca5c325749514a0f9cbebd113814852a
+#: ../../source/data_model.md:287 dd5e0fac35c4416c877d2deff3d61de6
 #, python-brace-format
 msgid ""
 "**Placeholders.** A `%{name}` in a text is filled in by the code, for "
@@ -464,8 +451,7 @@ msgstr ""
 "código, por ejemplo `\"Showing all records (%{count}).\"`. Todos los "
 "idiomas de un texto deben usar exactamente los mismos marcadores."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:282
-#: 7e1ab57393fa4b1fa3ee5930ec489396
+#: ../../source/data_model.md:290 0d6a06a2982b4f329f56fac49199f11a
 msgid ""
 "**Fallbacks.** A text missing in the current language shows its English "
 "version; one missing entirely shows its key, which makes the gap visible "
@@ -475,8 +461,7 @@ msgstr ""
 "versión en inglés; uno que falta por completo muestra su clave, lo que "
 "hace visible el hueco en la página en lugar de provocar un error."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:285
-#: d38cc148c0234209a489d9f6eef1c23d
+#: ../../source/data_model.md:293 3d4fd279065c4dfa9ef12fd03f3fdcfa
 msgid ""
 "**Characters.** Because these texts are printed into HTML attributes and "
 "scripts, they may not contain a double quote, a back-tick, `<`, `>`, a "
@@ -486,8 +471,7 @@ msgstr ""
 "scripts, no pueden contener comillas dobles, una comilla invertida, `<`, "
 "`>`, una barra invertida ni `${`."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:288
-#: a1c1353ef05e4150a9c210a575d7c0db
+#: ../../source/data_model.md:296 7fd1c3b603a141319334d2ba06c886e6
 #, python-brace-format
 msgid ""
 "**Names of search entries.** A group of forms stored together (see above)"
@@ -500,8 +484,7 @@ msgstr ""
 "—`ui_dbname_project` es «Projects (all types)»— y, si no existe, con el "
 "genérico `ui_dbname_all_types`, «`%{name}` (all types)»."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:293
-#: 5581a74b31a44a998072cd45a28f224b
+#: ../../source/data_model.md:301 ca4be60fbeee4739b28d9fa52712bb22
 msgid ""
 "`check_ontology.rb` rejects a text whose languages disagree on "
 "placeholders or that contains a forbidden character, and the "
@@ -517,8 +500,7 @@ msgstr ""
 "aplicación (algunas partes más antiguas) todavía no es uno de estos; "
 "pasarlo a la ontología consiste solo en añadir la clase y pedir la clave."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:300
-#: 13424c8c9ec64810b45c960e40a43570
+#: ../../source/data_model.md:308 53377cbe254149d99680d3c02ebabc64
 msgid ""
 "Worked example: is a field required, defaulted, or calculated on this "
 "form?"
@@ -526,8 +508,7 @@ msgstr ""
 "Ejemplo resuelto: ¿es un campo obligatorio, tiene un valor por defecto, o"
 " se calcula en este formulario?"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:302
-#: c0621e03c7b64b9c9d18addaaf6809fa
+#: ../../source/data_model.md:310 1def1c8adfa04b6ab84355902401eb43
 msgid ""
 "The per-form mechanisms mentioned above (`local:has-defaults`, `local"
 ":has-formulas`, `local:requires-field`, and the conditional variant of "
@@ -548,13 +529,11 @@ msgstr ""
 "campo que realmente demuestra ese mecanismo, en lugar de fingir que todos"
 " se aplican a un campo al que no se aplican."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:311
-#: 7832714f871d4aa7a0144680a50acd9c
+#: ../../source/data_model.md:319 5a91b51daa0a4add9b3360122479c077
 msgid "`local:requires-field` — direct"
 msgstr "`local:requires-field` — directo"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:313
-#: bdf33807b9df4329ba65ed034017d5db
+#: ../../source/data_model.md:321 72c831d3a78b491bb626ba8427661449
 msgid ""
 "This one links the Form straight to the Question, no node in between. "
 "Personnel Project requires its Total funding:"
@@ -562,8 +541,7 @@ msgstr ""
 "Este enlaza el Formulario directamente con la Pregunta, sin ningún nodo "
 "intermedio. Proyecto Personal requiere su Financiación total:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:320
-#: c733fd4324874de1add1a0f3750cefd0
+#: ../../source/data_model.md:328 9ceb071e16154a9184d8617b1b86792d
 msgid ""
 "`local:has-defaults` and `local:has-formulas` are *not* this simple — "
 "each needs **two** pieces of information (which field, and what "
@@ -582,13 +560,11 @@ msgstr ""
 "hay una única tripleta equivalente para un valor por defecto o una "
 "fórmula."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:328
-#: db1daedb2c5f4265ae83fcd02fd68ee8
+#: ../../source/data_model.md:336 a9c340bdf97a4b3a87ceaf9439ab10d7
 msgid "`local:has-defaults` — via an intermediate node"
 msgstr "`local:has-defaults` — mediante un nodo intermedio"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:330
-#: ac3aa7dac35946f2913584097ed35f14
+#: ../../source/data_model.md:338 0da9f9be7ee34f4ba4c3de2d1f3e1a6f
 msgid ""
 "Every Core project form gives the shared *Funding status* field the same "
 "starting value, `Proposed` — but each does it through its **own** node, "
@@ -600,8 +576,7 @@ msgstr ""
 "mediante su **propio** nodo, lo que permitiría que un formulario empezara"
 " con un valor distinto sin tocar los demás. El de Proyecto Personal:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:345
-#: fa29a5c892224d219bcb0c1ab689418e
+#: ../../source/data_model.md:353 929460de3ade4cdebcd89b607b88282b
 msgid ""
 "The European Commission Research Project form points at *its own* node, "
 "`cbgp:european_research_project_status_default`, for the exact same "
@@ -611,13 +586,11 @@ msgstr ""
 "a *su propio* nodo, `cbgp:european_research_project_status_default`, para"
 " el mismo `local:default-for-field`."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:349
-#: b9f159a601584fa381d9b993fcfc8671
+#: ../../source/data_model.md:357 048b8aa3029742699c4bb6a1d4e13fb9
 msgid "`local:has-formulas` — the same shape, one field computed from another"
 msgstr "`local:has-formulas` — la misma forma, un campo calculado a partir de otro"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:351
-#: fbaef005742c46ff8c58249cb56fe7aa
+#: ../../source/data_model.md:359 953039c88532411089e4515013524326
 msgid ""
 "On the European Commission Research Project form, *Total overheads* is "
 "calculated *from* *Total funding* (not the other way around — Total "
@@ -628,8 +601,7 @@ msgstr ""
 "total* (no al revés — la Financiación total es la entrada, el Total de "
 "costes indirectos es lo que se calcula):"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:365
-#: 4f7c909bc70e4eb7be8ae741e36908eb
+#: ../../source/data_model.md:373 1a5d3e0905c643e2b0c0f0a12835e01f
 msgid ""
 "In both cases the Form never points at the Question directly - it points "
 "at an in-between node (an ordinary class, named after the form and the "
@@ -648,13 +620,11 @@ msgstr ""
 " un salto a través del nodo, nunca una tripleta directa de Formulario a "
 "Pregunta:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:396
-#: d483570497a24050951dade63cd927d0
+#: ../../source/data_model.md:404 5ba738e585b24a1da1d14d4b5c5d0920
 msgid "Conditional requirements"
 msgstr "Requisitos condicionales"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:398
-#: a963b9250abf4dcc9872d8cfa8763970
+#: ../../source/data_model.md:406 b1241fa1b1dd4bd4a0ec2db733e70c82
 msgid ""
 "`local:requires-field` is unconditional. A field that is required only "
 "*sometimes* needs more pieces of information — which field, which other "
@@ -670,8 +640,7 @@ msgstr ""
 "Proyecto de Investigación de la Comisión Europea es obligatoria cuando el"
 " proyecto está Concedido:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:416
-#: e92c5f45c9a844c486566b0d8e1d17a4
+#: ../../source/data_model.md:424 aea7c1d3a8ae4ed79958425cbfa44320
 msgid ""
 "`local:conditional-requirement-when-answer` can be repeated, meaning "
 "\"any of these answers\". The answers are the stored answer classes "
@@ -691,8 +660,7 @@ msgstr ""
 "incondicional en el mismo formulario, o simplemente será siempre "
 "obligatorio."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:437
-#: c8270f9f3e774ccc8d5c91fdda781bed
+#: ../../source/data_model.md:445 17507e8ade00426c8a845b3d5d0dbf21
 msgid ""
 "The rule is enforced on the server when a record is saved (the error "
 "names the condition) and shown as a small note beside the field. If the "
@@ -708,8 +676,7 @@ msgstr ""
 "parte, la señala `check_ontology.rb`; sin esa comprobación, simplemente "
 "no se aplicaría nunca."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:443
-#: b9efd78549e7482b8be505c0543f5c90
+#: ../../source/data_model.md:451 7123399a25a443a08cbae86515802e78
 msgid ""
 "Querying the *content* of a record never needs to know any of this — a "
 "field's value is stored and read the same reified way regardless of "
@@ -727,13 +694,11 @@ msgstr ""
 " de datos](admin/data_entry.md) para ver cómo se presenta cada uno desde "
 "el lado de quien rellena el formulario."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:451
-#: 8bb796fbe7d540c4a7a86c8042d437a0
+#: ../../source/data_model.md:459 e4e2fa018fc6417e84cb03d58abcea81
 msgid "Worked example: one record that points at two others"
 msgstr "Ejemplo práctico: un registro que apunta a otros dos"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:453
-#: fa7b5647a66e416fb63d68aa7bc2f188
+#: ../../source/data_model.md:461 14b65dad2c42403faeeb55c74ee5acb1
 msgid ""
 "A person funded 50/30/20 by three projects is the case where a flat field"
 " can't do the job: \"project X, 50%\" is a *pair*, and a list of projects"
@@ -750,33 +715,30 @@ msgstr ""
 "cruzadas](admin/cross_references.md) más los números que pertenecen a esa"
 " pareja:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:479
-#: 6885971e41e34d8e861be46977605559
+#: ../../source/data_model.md:487 408d6eb562cf44beabdb0432825c43e0
 msgid ""
 "`cbgp:project` there is not a form: since the project forms were split "
-"(European, National/Regional, Private, Personnel) no ontology class is "
-"literally called `project`; it is only the `local:dbname` those forms "
-"share. A cross-reference to a name that is a shared dbname rather than a "
-"form resolves to the **union of the fields of every form using it**, "
-"which is what lets a commitment point at a project whichever form created"
-" it."
+"(European, National/Regional, Programa Propio, Private, Personnel) no "
+"ontology class is literally called `project`; it is only the "
+"`local:dbname` those forms share. A cross-reference to a name that is a "
+"shared dbname rather than a form resolves to the **union of the fields of"
+" every form using it**, which is what lets a commitment point at a "
+"project whichever form created it."
 msgstr ""
 "`cbgp:project` ahí no es un formulario: desde que se dividieron los "
-"formularios de proyecto (Europeos, Nacionales/Regionales, Privados, "
-"Personales) ninguna clase de la ontología se llama literalmente "
-"`project`; es solo el `local:dbname` que comparten esos formularios. Una "
-"referencia cruzada a un nombre que es un dbname compartido y no un "
-"formulario se resuelve a la **unión de los campos de todos los "
-"formularios que lo usan**, y eso es lo que permite que un compromiso "
-"apunte a un proyecto sea cual sea el formulario que lo creó."
+"formularios de proyecto (Europeos, Nacionales/Regionales, Programa "
+"Propio, Privados, Personales) ninguna clase de la ontología se llama "
+"literalmente `project`; es solo el `local:dbname` que comparten esos "
+"formularios. Una referencia cruzada a un nombre que es un dbname "
+"compartido y no un formulario se resuelve a la **unión de los campos de "
+"todos los formularios que lo usan**, y eso es lo que permite que un "
+"compromiso apunte a un proyecto sea cual sea el formulario que lo creó."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:486
-#: ce744a134718417191f8413a41c8fae1
+#: ../../source/data_model.md:494 b7bdfc42389249a3ab2c886381b08b06
 msgid "Cross-reference labels and companions"
 msgstr "Etiquetas de referencia cruzada y acompañantes"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:488
-#: c789a29c399c4a05b2c3cf03c8825dd6
+#: ../../source/data_model.md:496 0656f060db054f7fb50079e543e6d9e6
 msgid ""
 "What a person is called in a lookup list is the field named by `local"
 ":references-label`. A surname alone does not tell people apart — in the "
@@ -793,8 +755,7 @@ msgstr ""
 "companion`): otros campos del mismo registro que se muestran a "
 "continuación, separados por comas."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:499
-#: 8f0f76372e9c4c18a5d8b3e37dd1c22a
+#: ../../source/data_model.md:507 72cb3f9943fa413d9bf267ff4d63c377
 msgid ""
 "The companion is a property of the label *field*, so it applies wherever "
 "that field serves as a label (every lookup of a member, whichever form it"
@@ -813,8 +774,7 @@ msgstr ""
 "apunta a una clase que no existe. Solo el campo de etiqueta se *busca*; "
 "los acompañantes se muestran, no se comparan."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:507
-#: d8836369fcf94647b10480dedd5d6542
+#: ../../source/data_model.md:515 00e989b355954e97806f2fb0091004fe
 msgid ""
 "The list shown under a member's or project's edit form is declared the "
 "same way as the other per-form mechanisms — an intermediate node that "
@@ -825,8 +785,7 @@ msgstr ""
 "mediante un nodo intermedio que contiene los detalles, sin nada en el "
 "código que conozca los compromisos:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:529
-#: c165f311ba9342da81628267e2ca3e23
+#: ../../source/data_model.md:537 475d998b7f844fd598ded04ffce6e6cc
 msgid ""
 "The project-side panel is the same shape with `related-via "
 "cbgp:commitment_project` and no sum. The warning is computed every time "
@@ -836,8 +795,7 @@ msgstr ""
 "cbgp:commitment_project` y sin suma. El aviso se calcula cada vez que se "
 "muestra la página y nunca se almacena."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/data_model.md:533
-#: 2aa568d44ecd4b86859a02f76d44f8b6
+#: ../../source/data_model.md:541 29f855e631c546dd8d40d48a69af9a89
 msgid ""
 "To find the commitments themselves in the data, use the same two-layer "
 "shape as the query above — for instance, every commitment for one person "

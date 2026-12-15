@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-06 18:36+0200\n"
+"POT-Creation-Date: 2026-12-15 15:46+0100\n"
 "PO-Revision-Date: 2026-07-09 20:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -19,13 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:1
-#: 5cb250b70d134bc59046a0c963788186
+#: ../../source/backup_and_migration.md:1 09d4ef960fb2417d870ca488b08fbcf3
 msgid "Backup & Migration"
 msgstr "Copias de seguridad y migración"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:3
-#: 3bf4e14f3ab94a65813e27e7081a2af0
+#: ../../source/backup_and_migration.md:3 912fc0ce4ae54baba6b7db7832225b33
 msgid ""
 "This page is for whoever manages the server this application runs on — "
 "not the day-to-day database Admin role described in the [Admin "
@@ -40,8 +38,7 @@ msgstr ""
 "de trasladar todo esto a otra máquina. A diferencia del resto de este "
 "sitio, se asume cierta soltura con la línea de comandos."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:10
-#: c264d450b69b45c0a7f9dba1db81a165
+#: ../../source/backup_and_migration.md:10 655c83a8248a443eaaa2e4a768ea4bf5
 msgid ""
 "Read this page **before** you need it. The single most common way to lose"
 " a research institute's data permanently is discovering, during an "
@@ -54,8 +51,7 @@ msgstr ""
 "una copia de seguridad de la base de datos — esta página existe "
 "precisamente para que eso no ocurra aquí."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:17
-#: 040a96cba27142ef8061f944fe9c6bd6
+#: ../../source/backup_and_migration.md:17 e005a3c9647d4e63a768b4f7ff12c8a2
 msgid ""
 "Before 2026-08-25 this application used GraphDB, and this page described "
 "its backup procedure. It was rewritten for Virtuoso on 2026-10-06, and "
@@ -79,13 +75,11 @@ msgstr ""
 "realmente funciona](#checking-that-a-backup-really-works) antes de fiarse"
 " de ella."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:27
-#: 791304db36c94a30ba8427320b13b90f
+#: ../../source/backup_and_migration.md:27 49abbf59d808433fbdc8399f21e0bfd4
 msgid "What actually needs backing up"
 msgstr "Qué es lo que realmente hay que respaldar"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:29
-#: 56fa8cf1d364457a8b2ae6430a14f51d
+#: ../../source/backup_and_migration.md:29 d59e63b944964cb6b9a5c6cd6642433c
 msgid ""
 "Almost everything about this application is disposable and can be "
 "recreated from scratch: the Docker images are pulled fresh from a "
@@ -101,13 +95,11 @@ msgstr ""
 "que hace falta (véase [Filosofía y diseño](philosophy.md)). Nada de eso "
 "es exclusivo de este servidor, y nada de eso necesita copia de seguridad."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:36
-#: cdbb90efc4354e60896783fef84daef0
+#: ../../source/backup_and_migration.md:36 0cbd8dbe183b45dea9e9c721978b6490
 msgid "**Exactly two things are not disposable:**"
 msgstr "**Solo hay dos cosas que no son prescindibles:**"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:38
-#: 75917f004c36406d9b9c5a4e1524e8c3
+#: ../../source/backup_and_migration.md:38 0788896df6124af58a66ed840272e0a0
 msgid ""
 "**The two Virtuoso stores** — the current-state store and the history "
 "store described in [Installation](installation.md#the-two-store-"
@@ -134,8 +126,7 @@ msgstr ""
 "lista. **Ambos** necesitan copia de seguridad: el almacén de historial es"
 " la única copia de cada versión anterior."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:50
-#: dbf8fde7480e4346a29971f560076a2c
+#: ../../source/backup_and_migration.md:50 94e7afdad1e64e6d999d146f2740ce95
 msgid ""
 "**The `.env` file** — not data, but the credentials and settings needed "
 "to bring the application back up (see [Configuration](configuration.md))."
@@ -154,8 +145,7 @@ msgstr ""
 "[Restaurar desde una copia de seguridad](#restoring-from-a-backup-"
 "disaster-recovery))."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:59
-#: 40d36d519bac4edaba2ef3f3ec7e7c6f
+#: ../../source/backup_and_migration.md:59 535302838eab4051be623676707fd08d
 msgid ""
 "Running `docker compose up -d` on a brand-new machine, using nothing but "
 "a fresh checkout of this Git repository, will start **completely empty** "
@@ -170,13 +160,11 @@ msgstr ""
 " datos no vienen también (restaurando una copia de seguridad, según esta "
 "página), todos los registros simplemente han desaparecido."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:66
-#: e212fa0ec56b497e980c199f15b2802a
+#: ../../source/backup_and_migration.md:66 609092674b164ebaa6d8c9f9105805a3
 msgid "Making a backup"
 msgstr "Hacer una copia de seguridad"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:68
-#: aa57e7f7c73f442dae64248fecf1abb2
+#: ../../source/backup_and_migration.md:68 d18f8f9ee7cf472da3c4932cd552decb
 msgid ""
 "There are two ways, and they complement each other: an **online backup** "
 "(the stores keep running; this is what the nightly job below uses) and a "
@@ -188,13 +176,11 @@ msgstr ""
 "**copia en frío** (una breve parada, pero lo más sencillo de razonar — la"
 " mejor justo antes de una actualización o de una mudanza)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:73
-#: 56889a684eed480cb18add40b29928c4
+#: ../../source/backup_and_migration.md:73 383476f14fc440638a3ddf867649628c
 msgid "An online backup"
 msgstr "Una copia de seguridad en línea"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:75
-#: ff2a3be57c624a1abb6b4c65654f9d27
+#: ../../source/backup_and_migration.md:75 45c85345406f4ebb806b06734754699d
 msgid ""
 "Virtuoso has a built-in online backup that writes a consistent copy while"
 " the store keeps serving requests, so nobody using the application "
@@ -218,8 +204,7 @@ msgstr ""
 "`HISTORY_PASS` si la definió — véase [Configuración](configuration.md"
 "#virtuoso-connection))."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:99
-#: a491631867644b40a34932f3176c7919
+#: ../../source/backup_and_migration.md:99 2271eb72a36a4619a2cd117a63e10304
 msgid ""
 "Success looks like two lines ending `Done.` and no `Error`; the result is"
 " a single file, `current_1.bp` (several megabytes for the institute's "
@@ -234,13 +219,11 @@ msgstr ""
 "contenedor del historial, `HISTORY_PASS` y el prefijo `history_` para el "
 "segundo almacén."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:105
-#: a34b042a64634ea799eeeba88f3cd75b
+#: ../../source/backup_and_migration.md:105 3161e1a2f1944b43aa0d8ec57bfd6265
 msgid "Three details are easy to get wrong:"
 msgstr "Hay tres detalles en los que es fácil equivocarse:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:107
-#: fbddd05773c643a0880a09b28858f44c
+#: ../../source/backup_and_migration.md:107 565c67150c9a4b5eb9a04e92f6f523cc
 msgid ""
 "**The directory is relative, not absolute.** `vector('backup-today')` "
 "works; `vector('/database/backup-today')` is refused with *\"Access … is "
@@ -254,8 +237,7 @@ msgstr ""
 " donde se lo permite su configuración (`DirsAllowed`), y lee las rutas "
 "relativas a su propio directorio de datos."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:112
-#: b7d9ae7937094a49b1f33200caf7d629
+#: ../../source/backup_and_migration.md:112 bb12b8cb8b604f568ba74e4852767e7c
 msgid ""
 "**`backup_context_clear()` matters.** Without it, every backup after the "
 "first contains only what *changed* since the previous one, and restoring "
@@ -269,8 +251,7 @@ msgstr ""
 "sea completa por sí sola, que es lo que se quiere de una copia que quizá "
 "haya que usar dentro de años."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:117
-#: d3e099c10b4b4605b37b13a6bb716a6f
+#: ../../source/backup_and_migration.md:117 11572591c8b64247b3fa9ad14f1b30d4
 msgid ""
 "**Use `docker cp` to copy it out, not an ordinary `cp`.** The files "
 "belong to the container's internal user and are readable by it alone, so "
@@ -281,8 +262,7 @@ msgstr ""
 "leerlos, así que como usuario normal no se pueden leer directamente desde"
 " `virtuoso-data/`."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:122
-#: 399e73bbb72649a9ad6c4e76be4930dc
+#: ../../source/backup_and_migration.md:122 df9a6aee973544bb892e96e85fbd7577
 msgid ""
 "`isql` takes the password on its command line, so for the moment it runs "
 "the password is visible to anyone who can list processes on the server. "
@@ -295,13 +275,11 @@ msgstr ""
 "acceden administradores de confianza esto es aceptable; el script "
 "programado de más abajo hace lo mismo."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:128
-#: 8825e405a82c4fe2ad69848c1029ad5d
+#: ../../source/backup_and_migration.md:128 dbf24e319eb241bbb3504b0f06b30256
 msgid "A cold copy"
 msgstr "Una copia en frío"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:130
-#: 7e4a9fbc13104cd0be43a846ca120e74
+#: ../../source/backup_and_migration.md:130 67e350b384cf41b8a2566dacef1fcd7b
 msgid ""
 "The other way is to stop the stores, copy their data directories, and "
 "start them again. It needs a short outage (the application is unavailable"
@@ -314,8 +292,7 @@ msgstr ""
 "un almacén detenido es exactamente el almacén, sin nada que pueda fallar "
 "por el camino:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:142
-#: 9e0604189c4647bf938618d78b39b368
+#: ../../source/backup_and_migration.md:142 f8bd2180230246c19db1be4f3463e50d
 msgid ""
 "`-t 60` gives each store up to a minute to shut down cleanly and write "
 "its final checkpoint — the default ten seconds is not always enough for a"
@@ -332,8 +309,7 @@ msgstr ""
 " pillar el archivo de la base de datos a medio escribir y quedar "
 "inservible."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:148
-#: 2058964035d141a4b29f376deb3bd527
+#: ../../source/backup_and_migration.md:148 133273480c6342fea8bbf63ad4f66798
 msgid ""
 "A cold copy also contains the stores' own settings (`virtuoso.ini`), "
 "which an online backup does not."
@@ -341,13 +317,11 @@ msgstr ""
 "Una copia en frío contiene además la configuración propia de los "
 "almacenes (`virtuoso.ini`), cosa que una copia en línea no incluye."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:151
-#: 1f9819ae328544df928dc5eb76145050
+#: ../../source/backup_and_migration.md:151 983f1ae5238444daad0436f56dd7669d
 msgid "A portable N-Quads export"
 msgstr "Una exportación portátil en N-Quads"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:153
-#: 4c90eb519c614d028f735cef0fd3ea01
+#: ../../source/backup_and_migration.md:153 816145fb344c478e84f7ed9e3172f89b
 msgid ""
 "Virtuoso's own backup files can only be restored by Virtuoso. As "
 "insurance against that format ever becoming a problem, the repository "
@@ -366,8 +340,7 @@ msgstr ""
 "depende el mecanismo de historial de esta aplicación (véase [Historial e "
 "instantáneas](admin/history_and_snapshots.md))."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:169
-#: 8afa6d4377344cfeaad5c0328dffd28d
+#: ../../source/backup_and_migration.md:169 6a2b8223c37243fdb6fec3f523de5258
 msgid ""
 "Each command prints the new dated folder it wrote, holding gzipped "
 "`output000001.nq.gz` files (one per roughly 100 MB of data). For the "
@@ -382,8 +355,7 @@ msgstr ""
 "megabyte comprimido y tardó unos segundos, mientras el almacén seguía "
 "funcionando."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:174
-#: fb09d4371ed84397b87769962d990615
+#: ../../source/backup_and_migration.md:174 c962e1928add4bb380d6466eadd56441
 msgid ""
 "Virtuoso does not ship a dump command ready-made. The script installs the"
 " procedure OpenLink Software publishes for this purpose "
@@ -400,8 +372,7 @@ msgstr ""
 "almacenado es el único cambio que hace en el almacén, y ejecutarlo de "
 "nuevo simplemente lo sustituye."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:181
-#: 978e9101aebd462f80ef0f14c21c6822
+#: ../../source/backup_and_migration.md:181 9f795bfa152341a093e9e238981b8dd1
 msgid ""
 "To load an export — into a **new, empty store**, since importing *adds* "
 "to whatever is already there:"
@@ -409,8 +380,7 @@ msgstr ""
 "Para cargar una exportación — en un **almacén nuevo y vacío**, ya que "
 "importar *añade* a lo que ya haya:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:188
-#: 3550b1d6aa4a4d4fbb290d8e013bc83d
+#: ../../source/backup_and_migration.md:188 2b50d44ee54c4a4b94a5d2d92c2f0c41
 msgid ""
 "It copies the files into the container, loads them with Virtuoso's bulk "
 "loader, checks that every file loaded without error, and cleans up after "
@@ -421,8 +391,7 @@ msgstr ""
 "después lo que ha usado. Cargar dos veces los mismos archivos no duplica "
 "nada."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:192
-#: 9bcaccc98ee649c2aed202dd8def894b
+#: ../../source/backup_and_migration.md:192 9ecf49619a934bb194b1d9e52241f9ca
 msgid ""
 "How far to trust it: the real current and history stores were each "
 "exported and imported into a brand-new store, and a checksum over every "
@@ -432,11 +401,10 @@ msgstr ""
 "Hasta dónde fiarse: los almacenes reales de estado actual y de historial "
 "se exportaron e importaron cada uno en un almacén nuevo, y una suma de "
 "comprobación sobre todas las sentencias de todos los grafos de la "
-"aplicación coincidió exactamente (unas 62 000 y 49 000 sentencias). Cosas "
-"que conviene saber:"
+"aplicación coincidió exactamente (unas 62 000 y 49 000 sentencias). Cosas"
+" que conviene saber:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:197
-#: ed99ba132a3e4273b80b13cda4a626a7
+#: ../../source/backup_and_migration.md:197 1beaa7c656724cf998253d4f4e01bd30
 msgid ""
 "A new Virtuoso store already contains a handful of standard vocabulary "
 "graphs (OWL and similar) that an export includes too. Importing re-adds "
@@ -451,8 +419,7 @@ msgstr ""
 "integrados acaban duplicadas. No son datos del instituto y nada depende "
 "de ellas."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:202
-#: 071bdec7f3804e8c96dfaf6a93ca0b01
+#: ../../source/backup_and_migration.md:202 90c0fe4fca7542518f2e19dda4708942
 msgid ""
 "It restores **data only**: not `virtuoso.ini`, and not the `dba` "
 "password, which is whatever the new store was created with — `.env` must "
@@ -462,8 +429,7 @@ msgstr ""
 "que es la que tenga el almacén nuevo al crearse — `.env` debe coincidir "
 "con ella."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:204
-#: b77cddd5fbdd42dfaab3d55d60f5e7fc
+#: ../../source/backup_and_migration.md:204 fd8b4c21abc7478eb3b7cba00a8278d1
 msgid ""
 "It is slower and cruder than a native backup, so think of it as a second,"
 " independent copy to keep alongside the nightly backups, not a "
@@ -471,16 +437,132 @@ msgid ""
 msgstr ""
 "Es más lenta y más tosca que una copia de seguridad nativa, así que debe "
 "verse como una segunda copia independiente que se guarda junto a las "
-"copias nocturnas, no como un sustituto. Ejecútela, por ejemplo, una vez a "
-"la semana (véase la sección siguiente)."
+"copias nocturnas, no como un sustituto. Ejecútela, por ejemplo, una vez a"
+" la semana (véase la sección siguiente)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:208
-#: 4e8cd3e884b6470db2f30fafe6c08d15
+#: ../../source/backup_and_migration.md:209 c0b9f3ae58fa4c0b890adfc439c7b1d0
+msgid "A CSV export of every form, with its history"
+msgstr "Una exportación CSV de cada formulario, con su historial"
+
+#: ../../source/backup_and_migration.md:211 ae9181e1d198462dab7be51a027c4b5a
+msgid ""
+"The third kind of copy is meant for people and for a changed data model, "
+"not for the store. `utilities/export_store_csv.rb` writes **one CSV file "
+"per form**, with **one row per version** of each record: every earlier "
+"version from the history store, then the current one."
+msgstr ""
+"El tercer tipo de copia está pensado para las personas y para un modelo de "
+"datos que ha cambiado, no para el almacén. `utilities/export_store_csv.rb` "
+"escribe **un archivo CSV por formulario**, con **una fila por versión** de "
+"cada registro: todas las versiones anteriores, del almacén de historial, y "
+"después la actual."
+
+#: ../../source/backup_and_migration.md:221 b462a7b5091d4b5b970be0fe7b0cb6ac
+msgid ""
+"It reads the stores named in `.env`, as the application does. (On a "
+"Docker installation, run it inside the application's container with "
+"`docker compose exec`, and copy the folder out with `docker cp`.)"
+msgstr ""
+"Lee los almacenes indicados en `.env`, igual que la aplicación. (En una "
+"instalación con Docker, ejecútelo dentro del contenedor de la aplicación "
+"con `docker compose exec` y copie la carpeta fuera con `docker cp`.)"
+
+#: ../../source/backup_and_migration.md:225 1125cef91c1f4258b3b5b55bc944f84b
+msgid ""
+"The first columns describe the version: `record_id`, `version`, "
+"`snapshot_id`, `form`, `created`, `recorded_at`, `superseded_at`, "
+"`change_reason`, `change_detail`. Then comes one column per field found "
+"in *any* version, so a field that has since been renamed or removed still"
+" appears, under its old name."
+msgstr ""
+"Las primeras columnas describen la versión: `record_id`, `version`, "
+"`snapshot_id`, `form`, `created`, `recorded_at`, `superseded_at`, "
+"`change_reason`, `change_detail`. Después viene una columna por cada campo "
+"que aparezca en *alguna* versión, de modo que un campo que después se ha "
+"renombrado o eliminado sigue apareciendo, con su nombre antiguo."
+
+#: ../../source/backup_and_migration.md:230 a92a5442cbf1465c9beeb6a813a07904
+msgid ""
+"A field with several values has them joined with ` | `. An empty cell "
+"means no value; `\"\"` means an empty text was stored."
+msgstr ""
+"Un campo con varios valores los tiene unidos con ` | `. Una celda vacía "
+"significa que no hay valor; `\"\"` significa que se guardó un texto vacío."
+
+#: ../../source/backup_and_migration.md:232 0a782c69f7924f1a9972a707fabd86b5
+msgid ""
+"A deleted record has no current row; its last row says `deleted` in "
+"`change_reason`."
+msgstr ""
+"Un registro eliminado no tiene fila actual; su última fila dice `deleted` "
+"en `change_reason`."
+
+#: ../../source/backup_and_migration.md:234 7551baff7480482dbf732d53be36f7ca
+msgid ""
+"If a record's graph holds anything the script does not recognise, it "
+"stops and lists it, rather than leaving it out."
+msgstr ""
+"Si el grafo de un registro contiene algo que el script no reconoce, se "
+"detiene y lo enumera, en lugar de omitirlo."
+
+#: ../../source/backup_and_migration.md:237 58462ad06499463da5294a3d7c851477
+msgid ""
+"Its other half, `utilities/load_store_csv.rb`, loads such an export into "
+"**empty** stores, every version with its original dates:"
+msgstr ""
+"Su otra mitad, `utilities/load_store_csv.rb`, carga una exportación así en "
+"almacenes **vacíos**, cada versión con sus fechas originales:"
+
+#: ../../source/backup_and_migration.md:246 33bb2f9d2c5742bbb2f6d4655e7dbcf3
+msgid ""
+"It refuses to write into a store that already holds records of the forms "
+"being loaded. Records are rebuilt with the same code the application "
+"saves with, but triggers, defaults and calculated fields do **not** run: "
+"it restores what was stored, it does not save it again. If the ontology "
+"has changed since the export, a small YAML file given with `--map "
+"map.yml` can rename columns to new fields, drop columns, translate stored"
+" values, and rename forms; any column still not matching a field of "
+"today's ontology stops the load before anything is written. The script's "
+"own header shows the file's layout."
+msgstr ""
+"Se niega a escribir en un almacén que ya contenga registros de los "
+"formularios que se cargan. Los registros se reconstruyen con el mismo "
+"código con el que la aplicación los guarda, pero los disparadores, los "
+"valores por defecto y los campos calculados **no** se ejecutan: restaura lo "
+"que estaba guardado, no lo vuelve a guardar. Si la ontología ha cambiado "
+"desde la exportación, un pequeño archivo YAML indicado con `--map map.yml` "
+"puede renombrar columnas a campos nuevos, descartar columnas, traducir "
+"valores guardados y renombrar formularios; cualquier columna que siga sin "
+"corresponder a un campo de la ontología actual detiene la carga antes de "
+"escribir nada. La cabecera del propio script muestra la estructura del "
+"archivo."
+
+#: ../../source/backup_and_migration.md:256 6408877a7f64418796cf935e7d422a0c
+msgid ""
+"How far to trust it: the institute's data was exported, loaded into empty"
+" stores and exported again, and the two stores matched statement for "
+"statement (211,849 current and 151,488 history statements)."
+msgstr ""
+"Hasta dónde fiarse: los datos del instituto se exportaron, se cargaron en "
+"almacenes vacíos y se volvieron a exportar, y los dos almacenes "
+"coincidieron sentencia por sentencia (211 849 sentencias en el actual y 151 "
+"488 en el de historial)."
+
+#: ../../source/backup_and_migration.md:260 0f5d9263824c436aa89d8fe0d5435d86
+msgid ""
+"The export contains **personal data** (DNI/NIE, personal telephone "
+"numbers and email addresses): keep it as carefully as the stores "
+"themselves, and never in Git."
+msgstr ""
+"La exportación contiene **datos personales** (DNI/NIE, teléfonos y "
+"direcciones de correo personales): guárdela con el mismo cuidado que los "
+"propios almacenes, y nunca en Git."
+
+#: ../../source/backup_and_migration.md:264 f3e2a93392b2455db7211a657500d520
 msgid "Checking that a backup really works"
 msgstr "Comprobar que una copia de seguridad realmente funciona"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:210
-#: c4957590b8ff4eff9f3ecc148dfce797
+#: ../../source/backup_and_migration.md:266 f34603e5b1574543b95d9df9879e990b
 msgid ""
 "A backup you have never restored is a hope, not a backup. Once, and again"
 " after upgrading Virtuoso, restore one into a scratch directory and "
@@ -499,8 +581,7 @@ msgstr ""
 "más sencilla es el número total de tripletas — la misma consulta en ambos"
 " almacenes debería coincidir:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:222
-#: d15ac2b8a68549fba2f6a75bdc04e452
+#: ../../source/backup_and_migration.md:278 8d27ccebbe794089af2dd9d62cab5784
 msgid ""
 "(Run it at `http://localhost:18890/sparql` and `…:18891/sparql` for the "
 "current and history stores, and on your scratch container's own port.) "
@@ -513,29 +594,25 @@ msgstr ""
 "nada entre hacer la copia y preguntar, así que compruébelo en un momento "
 "tranquilo."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:227
-#: f9e507d5887449e9bb8302f614cab199
+#: ../../source/backup_and_migration.md:283 f548407dc25f47e9a7f968dd2fb873c0
 msgid ""
-"Move the resulting backups — the `.bp` files, the cold copy or the "
-"N-Quads files — somewhere **other than this server**: external storage, "
-"another machine, cloud storage, whatever the institute already uses for "
-"backups generally. A backup that only exists on the same machine it's "
-"protecting against isn't a real backup."
+"Move the resulting backups — the `.bp` files, the cold copy, the N-Quads "
+"or the CSV files — somewhere **other than this server**: external "
+"storage, another machine, cloud storage, whatever the institute already "
+"uses for backups generally. A backup that only exists on the same machine"
+" it's protecting against isn't a real backup."
 msgstr ""
-"Traslade las copias resultantes — los archivos `.bp`, la copia en frío o "
-"los archivos N-Quads — a algún sitio **distinto de este servidor**: "
-"almacenamiento externo, otra máquina, almacenamiento en la nube, lo que "
-"el instituto ya use para sus copias en general. Una copia que solo existe "
-"en la misma máquina de la que protege no es una copia de seguridad de "
-"verdad."
+"Traslade las copias resultantes — los archivos `.bp`, la copia en frío, los "
+"archivos N-Quads o los CSV — a algún sitio **distinto de este servidor**: "
+"almacenamiento externo, otra máquina, almacenamiento en la nube, lo que el "
+"instituto ya use para sus copias en general. Una copia que solo existe en "
+"la misma máquina de la que protege no es una copia de seguridad de verdad."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:233
-#: 82496b2627a74d91ab3bbedd466737dd
+#: ../../source/backup_and_migration.md:289 383476f14fc440638a3ddf867649628c
 msgid "Scheduling automatic backups"
 msgstr "Programar copias de seguridad automáticas"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:235
-#: bd10e09b4ca5425d84bd5fba46645187
+#: ../../source/backup_and_migration.md:291 1278e6cb667d4f1d9f570d6fbe37b676
 msgid ""
 "Rather than remembering to run the commands above by hand, have `cron` do"
 " it on a schedule. This wrapper script takes an online backup of both "
@@ -554,8 +631,7 @@ msgstr ""
 "fallo es algo que se descubre a la mañana siguiente, no el día de un "
 "desastre de verdad:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:330
-#: fad2a454bd134bf7a2237defa4b1f63b
+#: ../../source/backup_and_migration.md:386 43d5e3a1e3444f2d9199329e5e4990d5
 msgid ""
 "Make it executable (`chmod +x /opt/cbgp-databases/backup.sh`), then add "
 "it to the server's crontab (`crontab -e`) to run every night at 2 AM:"
@@ -564,19 +640,7 @@ msgstr ""
 "después al crontab del servidor (`crontab -e`) para que se ejecute cada "
 "noche a las 2:00 h."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:337
-#: 38bc7f6d537e4ffa92d9dce69f01ce87
-msgid ""
-"The N-Quads export can be scheduled the same way, less often — it is a "
-"second copy, not the main one. A small script and a weekly cron line "
-"(Sunday, 3 AM):"
-msgstr ""
-"La exportación en N-Quads puede programarse de la misma manera, con menos "
-"frecuencia — es una segunda copia, no la principal. Un pequeño script y "
-"una línea de cron semanal (domingo, 3 de la madrugada):"
-
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:356
-#: 7dc61a1869de4753b95f0c435276fb77
+#: ../../source/backup_and_migration.md:393 cb2a674dcb49428885e66e9ceb3ce53f
 msgid ""
 "The user the job runs as must be allowed to use Docker (root, or a member"
 " of the `docker` group). Each night leaves one dated folder per store "
@@ -589,8 +653,17 @@ msgstr ""
 "(`current/2026-10-06-02-00-00/current_1.bp`, y lo mismo para `history/`),"
 " y las carpetas más antiguas que `KEEP_DAYS` se eliminan."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:362
-#: 7f87bbd4f678432db206e8262c9fe4b8
+#: ../../source/backup_and_migration.md:398 0bf77d79780e44e89fc9ab4b61949a39
+msgid ""
+"The N-Quads export can be scheduled the same way, less often — it is a "
+"second copy, not the main one. A small script and a weekly cron line "
+"(Sunday, 3 AM):"
+msgstr ""
+"La exportación en N-Quads puede programarse de la misma manera, con menos"
+" frecuencia — es una segunda copia, no la principal. Un pequeño script y "
+"una línea de cron semanal (domingo, 3 de la madrugada):"
+
+#: ../../source/backup_and_migration.md:418 add107cd360547a883f3bcedd9d2083b
 msgid ""
 "Why nightly, and not more often? Records in this application are "
 "transcribed from paper originals that continue to exist independently "
@@ -616,8 +689,7 @@ msgstr ""
 "respaldo en papel (u otro tipo), ese cálculo cambia y merecería la pena "
 "revisar una programación más ajustada."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:375
-#: e2afb54fb9fa449fbe2e2cba1c14ef96
+#: ../../source/backup_and_migration.md:431 ddb5b664d5ad406f865dfe29ce93ad44
 msgid ""
 "This only protects against database corruption or accidental deletion — "
 "backups written to `/var/backups` on the **same server** are lost right "
@@ -625,24 +697,254 @@ msgid ""
 "decommissioned. Periodically copy `$BACKUP_DIR` somewhere physically "
 "separate (`rsync`/`scp` to another machine, a cloud storage bucket, "
 "whatever the institute already trusts for offsite backups) — a cron job "
-"that only ever writes to local disk gives a false sense of security."
+"that only ever writes to local disk gives a false sense of security. How "
+"this is to be done for the institute's production server is still being "
+"decided: see the next section."
 msgstr ""
 "Esto solo protege frente a la corrupción de la base de datos o una "
-"eliminación accidental — las copias de seguridad escritas en "
-"`/var/backups` en el **mismo servidor** se pierden junto con todo lo "
-"demás si ese servidor se pierde o se da de baja. Copie periódicamente "
-"`$BACKUP_DIR` a algún sitio físicamente separado (`rsync`/`scp` a otra "
-"máquina, un contenedor de almacenamiento en la nube, lo que el instituto "
-"ya use para copias de seguridad externas) — una tarea cron que únicamente"
-" escribe en disco local da una falsa sensación de seguridad."
+"eliminación accidental — las copias de seguridad escritas en `/var/backups` "
+"en el **mismo servidor** se pierden junto con todo lo demás si ese servidor "
+"se pierde o se da de baja. Copie periódicamente `$BACKUP_DIR` a algún sitio "
+"físicamente separado (`rsync`/`scp` a otra máquina, un contenedor de "
+"almacenamiento en la nube, lo que el instituto ya use para copias de "
+"seguridad externas) — una tarea cron que únicamente escribe en disco local "
+"da una falsa sensación de seguridad. Cómo se hará esto para el servidor de "
+"producción del instituto está todavía por decidir: véase la sección "
+"siguiente."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:384
-#: 6f86910a354d442e94ee9b14ae56b1ba
+#: ../../source/backup_and_migration.md:443 f1e62fc179c24f4980ebaaf899423f44
+msgid "Off-site, encrypted backups (under consideration)"
+msgstr "Copias de seguridad externas y cifradas (en estudio)"
+
+#: ../../source/backup_and_migration.md:446 242b1f9aacf24a60a1fb26f79f7ed148
+msgid ""
+"This section describes a proposal, not something in place. It was sent to"
+" the institute's IT service for review on 15 December 2026, and will be "
+"rewritten once they have answered."
+msgstr ""
+"Esta sección describe una propuesta, no algo ya implantado. Se envió al "
+"Servicio de Informática del instituto para su revisión el 15 de diciembre "
+"de 2026, y se reescribirá cuando haya respondido."
+
+#: ../../source/backup_and_migration.md:451 bd202068e463456a9e6a58bb9f4ffc57
+msgid ""
+"The stores hold personal data, so a copy that leaves the server has to be"
+" protected as carefully as the server itself. The proposal is a nightly "
+"job that writes the two portable copies described above (an [N-Quads "
+"export](#a-portable-n-quads-export) of both stores, and a [CSV export"
+"](#csv-export)) to a folder on the server, after which they go off-site. "
+"The requirements proposed to IT:"
+msgstr ""
+"Los almacenes contienen datos personales, así que una copia que sale del "
+"servidor debe protegerse con el mismo cuidado que el propio servidor. La "
+"propuesta es un proceso nocturno que escribe las dos copias portables "
+"descritas arriba (una [exportación N-Quads](#a-portable-n-quads-export) de "
+"ambos almacenes y una [exportación CSV](#csv-export)) en una carpeta del "
+"servidor, desde donde salen a una ubicación externa. Los requisitos "
+"propuestos al Servicio de Informática:"
+
+#: ../../source/backup_and_migration.md:445 c947d90bba1e45aa90aff00b2315718a
+msgid "Requirement"
+msgstr "Requisito"
+
+#: ../../source/backup_and_migration.md:445 6f2d392640a54070bae4f50ab3773229
+msgid "Proposal"
+msgstr "Propuesta"
+
+#: ../../source/backup_and_migration.md:445 cb6ed7e6eb904518aeaee165092cef8f
+msgid "Reason"
+msgstr "Motivo"
+
+#: ../../source/backup_and_migration.md:445 ae6dcbc0a9e646bb9e25e957ccc75197
+msgid "Frequency"
+msgstr "Frecuencia"
+
+#: ../../source/backup_and_migration.md:445 a52505ab3c234bec9c848b6ae87b15bb
+msgid "Nightly."
+msgstr "Diaria, de madrugada."
+
+#: ../../source/backup_and_migration.md:445 ab241188841d4b5b872e7cec0420134a
+msgid "At most one day's work can be lost."
+msgstr "Como máximo se pierde el trabajo de un día."
+
+#: ../../source/backup_and_migration.md:445 cf76a947543c4fe2a08b27979bd28801
+msgid "Retention"
+msgstr "Retención"
+
+#: ../../source/backup_and_migration.md:445 6ad899617f1e4226b804d875a4037dd7
+msgid "7 daily, 4 weekly and 12 monthly copies (about 23)."
+msgstr "7 copias diarias, 4 semanales y 12 mensuales (unas 23)."
+
+#: ../../source/backup_and_migration.md:445 273bf914796644ce9ca1af4e60ed7878
+msgid "A mistake can take weeks to notice."
+msgstr "Un error puede tardar semanas en detectarse."
+
+#: ../../source/backup_and_migration.md:445 4238ef52b3004729ab28ca7cb0d81ac7
+msgid "Off-site"
+msgstr "Copia externa"
+
+#: ../../source/backup_and_migration.md:445 d2b47df11df647489efdcdd9115faabc
+msgid "Away from the server and its building."
+msgstr "Lejos del servidor y de su edificio."
+
+#: ../../source/backup_and_migration.md:445 3a0f926f17ee4243a4d52f599a0d4896
+msgid "Loss of the server, fire, theft."
+msgstr "Pérdida del servidor, incendio, robo."
+
+#: ../../source/backup_and_migration.md:445 27ad77acb0b1415e9f5b3a315acaa595
+msgid "Encryption"
+msgstr "Cifrado"
+
+#: ../../source/backup_and_migration.md:445 d1c8bac8db074e888528f94d64f7a008
+msgid ""
+"Encrypted on the server, before it leaves; the storage provider cannot "
+"read it."
+msgstr ""
+"Cifrada en el servidor, antes de salir; el proveedor de almacenamiento no "
+"puede leerla."
+
+#: ../../source/backup_and_migration.md:445 458a80aa62d54eb6b1f86c4287187859
+msgid "Personal data (GDPR, art. 32)."
+msgstr "Datos personales (RGPD, art. 32)."
+
+#: ../../source/backup_and_migration.md:445 89efd56924be44eea23d3111250273d9
+msgid "Immutability"
+msgstr "Inmutabilidad"
+
+#: ../../source/backup_and_migration.md:445 1bf2920e10bb425f80468b3369275ad1
+msgid ""
+"The server can add copies but not delete or change them; old copies are "
+"pruned by another account, from another machine."
+msgstr ""
+"El servidor puede añadir copias, pero no borrarlas ni modificarlas; las "
+"copias antiguas las elimina otra cuenta, desde otra máquina."
+
+#: ../../source/backup_and_migration.md:445 d626f61596884159aec9f8dae4cae366
+msgid "Copies survive if the server is compromised (ransomware, say)."
+msgstr ""
+"Las copias sobreviven si el servidor se ve comprometido (p. ej. por "
+"ransomware)."
+
+#: ../../source/backup_and_migration.md:445 3ea1c76a225f42aeaf3425dafdbbfca0
+msgid "Location"
+msgstr "Ubicación"
+
+#: ../../source/backup_and_migration.md:445 c7fbcf49755a4b5a8137fef0a20182c5
+msgid "In the EU, in a service CSIC/UPM authorise for personal data."
+msgstr ""
+"En la UE, en un servicio autorizado por CSIC/UPM para datos personales."
+
+#: ../../source/backup_and_migration.md:445 e7c90c5c8821440b8d2f565b4ec4d1fb
+msgid "GDPR and institutional rules."
+msgstr "RGPD y normativa institucional."
+
+#: ../../source/backup_and_migration.md:445 368e52a397d045a89cfd9177adcdbc75
+msgid "Access and keys"
+msgstr "Acceso y claves"
+
+#: ../../source/backup_and_migration.md:445 e27af46527ad4f93aee08783708d760b
+msgid ""
+"Designated people only; the encryption key is also kept away from the "
+"server."
+msgstr ""
+"Solo personas designadas; la clave de cifrado se custodia también fuera del "
+"servidor."
+
+#: ../../source/backup_and_migration.md:445 3aa96e53f4ee48198a016a3fed8c2a18
+msgid "Without the key the copies are useless."
+msgstr "Sin la clave, las copias son inservibles."
+
+#: ../../source/backup_and_migration.md:445 228866fe3c8240bd8c5b2b6a4c30f4db
+msgid "Restore tests"
+msgstr "Pruebas de restauración"
+
+#: ../../source/backup_and_migration.md:445 ce4711d0505b422b9880381561864897
+msgid ""
+"Weekly and automatic: the latest copy is restored somewhere temporary and"
+" compared."
+msgstr ""
+"Semanales y automáticas: se restaura la última copia en un entorno temporal "
+"y se compara."
+
+#: ../../source/backup_and_migration.md:445 10b4a08e46b54d0d95bb362282810c5d
+msgid "A copy never restored is not known to work."
+msgstr "Una copia que nunca se ha restaurado no está comprobada."
+
+#: ../../source/backup_and_migration.md:445 c1e00b693f934e4089815b1329fe2ca3
+msgid "Alerts"
+msgstr "Alertas"
+
+#: ../../source/backup_and_migration.md:445 29eea032c9c24979a0c3eb82654938d7
+msgid ""
+"Email if a backup fails, or if the newest off-site copy is more than 36 "
+"hours old."
+msgstr ""
+"Aviso por correo si falla una copia o si la última copia externa tiene más "
+"de 36 horas."
+
+#: ../../source/backup_and_migration.md:445 96786913e1d447a2bb85bb77120cef2c
+msgid "A failing night-time job is easy to miss."
+msgstr "Un proceso nocturno que falla pasa fácilmente desapercibido."
+
+#: ../../source/backup_and_migration.md:445 8aba177d32204b41b244480db3ad1766
+msgid "Restore time"
+msgstr "Tiempo de restauración"
+
+#: ../../source/backup_and_migration.md:445 589e044179fa4aa2b506ee41a7df96ec
+msgid "One working day."
+msgstr "Un día laborable."
+
+#: ../../source/backup_and_migration.md:445 16ce7a8a73d54bfbb4de5cda97b5c428
+msgid "Not a real-time critical system."
+msgstr "No es un sistema crítico en tiempo real."
+
+#: ../../source/backup_and_migration.md:471 6c7c5ff72b03431caffeae1c906d405c
+msgid ""
+"The preferred outcome is to **reuse the system IT already runs** for the "
+"institute's other data, if it meets these requirements: the nightly job "
+"would leave the copies in a folder, and IT's system would collect them."
+msgstr ""
+"La opción preferida es **reutilizar el sistema que el Servicio de "
+"Informática ya utiliza** para los demás datos del instituto, si cumple "
+"estos requisitos: el proceso nocturno dejaría las copias en una carpeta y "
+"el sistema del Servicio las recogería desde allí."
+
+#: ../../source/backup_and_migration.md:475 783221194f5b4903a142fe3d651f1a7d
+msgid ""
+"Only if no suitable system exists, the fallback proposed is "
+"[restic](https://restic.net/): a single program on the server (no extra "
+"container to keep patched) that encrypts on the server (AES-256), de-"
+"duplicates (nightly copies of data that barely changes take little "
+"space), applies the 7/4/12 retention itself, and can write to "
+"S3-compatible storage with object lock, to an institutional server over "
+"SFTP, and to other destinations. Pruning and the weekly restore test "
+"would use credentials the server does not have."
+msgstr ""
+"Solo si no existe un sistema adecuado, la alternativa propuesta es "
+"[restic](https://restic.net/): un único programa en el servidor (ningún "
+"contenedor más que mantener actualizado) que cifra en el servidor "
+"(AES-256), deduplica (las copias nocturnas de datos que apenas cambian "
+"ocupan poco espacio), aplica por sí mismo la retención 7/4/12 y puede "
+"escribir en almacenamiento compatible con S3 con bloqueo de objetos, en un "
+"servidor institucional por SFTP y en otros destinos. La limpieza de copias "
+"antiguas y la prueba semanal de restauración usarían credenciales que el "
+"servidor no tiene."
+
+#: ../../source/backup_and_migration.md:484 71837cbe3e0e4ef58b94caa6a12fbfbf
+msgid ""
+"Whether anything needs to be agreed with the institute's Data Protection "
+"Officer (for example, the record of processing activities) is one of the "
+"questions put to IT, and is not settled."
+msgstr ""
+"Si hay que acordar algo con el Delegado de Protección de Datos del "
+"instituto (por ejemplo, el registro de actividades de tratamiento) es una "
+"de las preguntas planteadas al Servicio de Informática, y no está resuelto."
+
+#: ../../source/backup_and_migration.md:488 f3e2a93392b2455db7211a657500d520
 msgid "Restoring from a backup (disaster recovery)"
 msgstr "Restaurar desde una copia de seguridad (recuperación ante desastres)"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:386
-#: cfb1f642f4ee47b2bd2468a5a57b81c2
+#: ../../source/backup_and_migration.md:490 09e28646dee7422f840e5c7cd19a1146
 msgid ""
 "This is for when something has gone wrong on the **same** server — an "
 "accidental bulk deletion, a corrupted store, a failed upgrade — and the "
@@ -661,8 +963,7 @@ msgstr ""
 " historial, a partir de las copias de la **misma noche**, para que los "
 "dos sigan en sintonía."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:393
-#: 247455f4990e49bba121e6ac970ed717
+#: ../../source/backup_and_migration.md:497 ca95ae337875469f8057360823814fd9
 msgid ""
 "**Stop the application and the store being restored**, so nobody can "
 "write new data while the restore is in progress:"
@@ -670,8 +971,7 @@ msgstr ""
 "**Detenga la aplicación y el almacén que se va a restaurar**, para que "
 "nadie pueda escribir datos nuevos mientras la restauración está en curso:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:399
-#: 304fba9b004146a1bfc1007b76077960
+#: ../../source/backup_and_migration.md:503 94a0a5e9e04b490f8b79b9e6b069892f
 msgid ""
 "**Set the damaged data aside** (don't delete it yet) and make an empty "
 "directory in its place, containing the store's settings and the backup:"
@@ -680,8 +980,7 @@ msgstr ""
 " directorio vacío que contenga la configuración del almacén y la copia de"
 " seguridad:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:407
-#: ae70a29a8ae3437492dd825e568506ca
+#: ../../source/backup_and_migration.md:511 244fe8dbda5f49bda6ee3c47dadbeb3e
 msgid ""
 "(substitute the real dated folder; for an offsite copy, use whatever you "
 "copied it to.) If there is no `virtuoso.ini` to copy, see \"[Getting a "
@@ -692,8 +991,7 @@ msgstr ""
 "«[Obtener un `virtuoso.ini` por defecto](#a-default-virtuoso-ini)» más "
 "abajo."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:410
-#: 210fb7ebc7db4c00a6fe569d2b33756b
+#: ../../source/backup_and_migration.md:514 b340c7bcbda441ae853d658c129c7c50
 msgid ""
 "**Restore it.** This runs Virtuoso once, in a separate temporary "
 "container on the same image, to rebuild the database file from the "
@@ -704,8 +1002,7 @@ msgstr ""
 "a partir de la copia. El directorio en el que trabaja no debe contener "
 "*ningún* archivo de base de datos todavía:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:418
-#: 36bdd1c852a4446eba75501fcaced911
+#: ../../source/backup_and_migration.md:522 57ef77eba1e1421bb4b1a216b0d79bf1
 msgid ""
 "The prefix after `+restore-backup` is the one the backup was made with "
 "(`current_`, or `history_` for the other store), *not* a path — the "
@@ -717,8 +1014,7 @@ msgstr ""
 "carpeta se indica aparte con `+backup-dirs`. Termina con *«End of "
 "restoring from backup»* y un número de páginas, y sale."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:422
-#: ac525abe51f443c2bdd404ec5388f71f
+#: ../../source/backup_and_migration.md:526 7cd6f18c59e340aeb331a2cb14fb5357
 msgid ""
 "**Start the store and the application again**, and confirm the data looks"
 " right — check a few familiar records via [Search & "
@@ -730,8 +1026,7 @@ msgstr ""
 "mediante [Búsqueda y consultas](admin/search_and_queries.md) antes de dar"
 " el incidente por resuelto:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:429
-#: 5453f7eea6b249f2b35fd891f731e349
+#: ../../source/backup_and_migration.md:533 6b74b91b134b4fc1973a8f6f491848be
 msgid ""
 "Starting hands the restored files back to the store's own user "
 "automatically."
@@ -739,8 +1034,7 @@ msgstr ""
 "Al arrancar, los archivos restaurados se devuelven automáticamente al "
 "usuario propio del almacén."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:433
-#: edbfecc0827145f9a8bd7b44c705d650
+#: ../../source/backup_and_migration.md:537 84cfa1e55dee44a7be6fcf1506bf0833
 msgid ""
 "**The password comes back with the data.** A Virtuoso database stores its"
 " `dba` password inside itself, so after a restore the store has the "
@@ -758,8 +1052,7 @@ msgstr ""
 "primera vez). Si cambió la contraseña desde la copia, la aplicación será "
 "rechazada hasta que `.env` se vuelva a poner igual."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:442
-#: 2c4b5d3ec813418fa1a160c1515922b4
+#: ../../source/backup_and_migration.md:546 c04e4c0fc26f4d4a8508d6ddc85968b9
 msgid ""
 "Restoring a backup rolls that **entire** store back to exactly how it was"
 " at backup time. Anything written after that backup was taken (any record"
@@ -778,8 +1071,7 @@ msgstr ""
 "Conserve `current.damaged` hasta que esté satisfecho con el resultado; "
 "cuando lo esté, puede borrarse."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:450
-#: 62ca2df5113049b0951517bebd5ffa44
+#: ../../source/backup_and_migration.md:554 ef3661d9e845480ca93f5470b3052de2
 msgid ""
 "To restore from a **cold copy** instead, stop the stores, move the "
 "damaged `virtuoso-data` aside, copy the cold copy back to `virtuoso-data`"
@@ -792,8 +1084,7 @@ msgstr ""
 "vuelva a arrancarlos — no hay ningún comando de restauración, porque la "
 "copia ya *es* los almacenes."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:455
-#: 5a46d55381ae4dbf84ff478f542a9870
+#: ../../source/backup_and_migration.md:559 0f3773aec48146d687c984a181c41ea6
 msgid ""
 "To restore from an **N-Quads export**, start a new, empty store (an empty"
 " data directory; Virtuoso creates it on first start) and import into it "
@@ -808,13 +1099,24 @@ msgstr ""
 "N-Quads](#a-portable-n-quads-export). Es la vía más lenta, y la que debe "
 "usarse solo si no se dispone de una copia nativa ni de una copia en frío."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:462
-#: 04f1c1eec5374fa5bcb6327cce95923d
+#: ../../source/backup_and_migration.md:565 96172a631c4146aeb0227ed4371b90cd
+msgid ""
+"A [CSV export](#csv-export) can be loaded into empty stores the same way,"
+" with `load_store_csv.rb`. It is the route to take when the data has to "
+"go into a **changed ontology** (renamed or removed fields, renamed "
+"forms), which none of the other copies can do."
+msgstr ""
+"Una [exportación CSV](#csv-export) se puede cargar en almacenes vacíos de "
+"la misma manera, con `load_store_csv.rb`. Es el camino a seguir cuando los "
+"datos tienen que ir a una **ontología que ha cambiado** (campos renombrados "
+"o eliminados, formularios renombrados), algo que ninguna de las otras "
+"copias permite."
+
+#: ../../source/backup_and_migration.md:571 0f51847861c84bea8091e3fca1aaf565
 msgid "Getting a default `virtuoso.ini`"
 msgstr "Obtener un `virtuoso.ini` por defecto"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:464
-#: 0ccb7e6505f64172a58afaf1de9017cb
+#: ../../source/backup_and_migration.md:573 c3ebfb508ecf400086865dc128aeeeeb
 msgid ""
 "A restore needs the store's configuration file but, unlike an online "
 "backup, does not bring one with it. If you do not have the old one, let "
@@ -831,8 +1133,7 @@ msgstr ""
 "también crea allí un archivo de base de datos, y una restauración "
 "necesita que no haya ninguno), deténgalo y copie solo `virtuoso.ini`:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:479
-#: e6ddc9096233430295374dacde6a5827
+#: ../../source/backup_and_migration.md:588 4ef4cf66e6a945c3b658fd4d8281efbb
 msgid ""
 "The default is the one the stores here were created with, so the restored"
 " store behaves exactly as before."
@@ -840,13 +1141,11 @@ msgstr ""
 "El valor por defecto es con el que se crearon los almacenes de aquí, así "
 "que el almacén restaurado se comporta exactamente como antes."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:482
-#: ec1d907ec62744fc8e9bb0129669427d
+#: ../../source/backup_and_migration.md:591 46a80917b72f4c7d8b8c7da1f6c2ce4b
 msgid "Migrating to a new server"
 msgstr "Migrar a un nuevo servidor"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:484
-#: b69231c8078e42c1a6fbb7bb6e995780
+#: ../../source/backup_and_migration.md:593 4a9e17fe933b447da349cd7dc3810560
 msgid ""
 "This is the procedure for moving the whole application — and, critically,"
 " **all of its data** — from one machine to another (for example, because "
@@ -856,8 +1155,7 @@ msgstr ""
 "fundamentalmente, **todos sus datos** — de una máquina a otra (por "
 "ejemplo, porque el servidor actual se va a dar de baja)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:488
-#: 71d1a221252b45ac83d2270e24949b99
+#: ../../source/backup_and_migration.md:597 de55895bca0b4a92b05c4db4a63c9b6a
 msgid ""
 "**On the old server**, make fresh backups right before migrating (see "
 "\"Making a backup\" above) so they reflect the most current data, not "
@@ -868,8 +1166,7 @@ msgstr ""
 "reflejen los datos más recientes y no la ejecución de cron de anoche. Una"
 " **copia en frío** es la opción más sencilla para una mudanza."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:491
-#: 4f53b4ffb4ee431e8568ede4423ecabe
+#: ../../source/backup_and_migration.md:600 87495f69793044898f0e185e840929e4
 msgid ""
 "**Copy to the new server**: the backups (or the cold copy), and the "
 "`.env` file. Transfer `.env` carefully — it contains real passwords; "
@@ -879,8 +1176,7 @@ msgstr ""
 "y el archivo `.env`. Transfiera `.env` con cuidado — contiene contraseñas"
 " reales; `scp` por SSH está bien, el correo o el chat no."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:494
-#: c1a85e61f5c34d81bb710cc764eb470b
+#: ../../source/backup_and_migration.md:603 5480c72ac32142deb4ef7acb38502721
 msgid ""
 "**On the new server**, install Docker and check out this repository. Put "
 "`.env` in place, **before** the first `docker compose up` (the stores' "
@@ -892,13 +1188,11 @@ msgstr ""
 "contraseñas de los almacenes se establecen la primera vez que arranca "
 "cada uno — véase [Instalación](installation.md#running-via-docker))."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:498
-#: b0a3a8efb2394d24b0abf42ae8903c8d
+#: ../../source/backup_and_migration.md:607 700bd94343584bc2a457ba57964e3b0a
 msgid "**Put the data in place before starting anything:**"
 msgstr "**Coloque los datos en su sitio antes de arrancar nada:**"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:499
-#: eede76d6c53e4fd2942679bcb1ca8933
+#: ../../source/backup_and_migration.md:608 29ca9654e0544304aed5ae2524d895fe
 msgid ""
 "from a **cold copy**: copy it to be the repository's `virtuoso-data` "
 "directory (`sudo cp -a`); or"
@@ -906,8 +1200,7 @@ msgstr ""
 "desde una **copia en frío**: cópiela para que sea el directorio "
 "`virtuoso-data` del repositorio (`sudo cp -a`); o"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:501
-#: 8b5d1726e21a46b2ac39cdcc40edbfe7
+#: ../../source/backup_and_migration.md:610 c00fba14016446e9aedae732b70b10cd
 msgid ""
 "from **online backups**: do steps 2 and 3 of [Restoring from a backup"
 "](#restoring-from-a-backup-disaster-recovery) for each store, into fresh "
@@ -922,13 +1215,11 @@ msgstr ""
 "«[Obtener un `virtuoso.ini` por defecto](#a-default-virtuoso-ini)» más "
 "abajo)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:506
-#: bb7f3fa4dfaf4a8f8f1e7eea9bfb0918
+#: ../../source/backup_and_migration.md:615 873353ef154e46fdaf86eaace79fec87
 msgid "**Start everything:**"
 msgstr "**Arranque todo:**"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:510
-#: 1f17bf1192a14a49b46e602d5505b6cb
+#: ../../source/backup_and_migration.md:619 0d542346f2544ccc8087a91677079e07
 msgid ""
 "Log in and check that familiar records appear in a search (see [Search & "
 "Queries](admin/search_and_queries.md)) before treating the old server as "
@@ -938,8 +1229,18 @@ msgstr ""
 "búsqueda (véase [Búsqueda y consultas](admin/search_and_queries.md)) "
 "antes de considerar seguro dar de baja el servidor antiguo."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:515
-#: 308a803340b241af8c1002078a3ba970
+#: ../../source/backup_and_migration.md:623 840225dde5d24e068f0c3aa98a13e3f0
+msgid ""
+"If the move also comes with a **changed data model** (a reworked "
+"ontology), take a [CSV export](#csv-export) on the old server and load it"
+" on the new one with a mapping file, instead of copying the stores."
+msgstr ""
+"Si el traslado viene además con un **modelo de datos cambiado** (una "
+"ontología reestructurada), haga una [exportación CSV](#csv-export) en el "
+"servidor antiguo y cárguela en el nuevo con un archivo de correspondencias, "
+"en lugar de copiar los almacenes."
+
+#: ../../source/backup_and_migration.md:628 47958c2103a94b4c9d2b99df14e367fc
 msgid ""
 "Use the **same Virtuoso image** on both servers. `docker-compose.yml` "
 "asks for `openlink/virtuoso-opensource-7:latest`, which can mean "
@@ -956,18 +1257,15 @@ msgstr ""
 "Compare `docker images` en ambas máquinas antes de la mudanza, y fije la "
 "etiqueta exacta si difieren."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:523
-#: 810b67002436471187f8e27695e312d8
+#: ../../source/backup_and_migration.md:636 16259b69ea2544b2aa6ee3df35d14d97
 msgid "One-off data fixes"
 msgstr "Correcciones puntuales de datos"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:525
-#: cdda5d256f86487db45a915a65894d4d
+#: ../../source/backup_and_migration.md:638 2134500284064927a925a2dce991fab9
 msgid "Retyping dates stored as text"
 msgstr "Convertir las fechas guardadas como texto"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:527
-#: ffa6d32b9f6e49e584f7bc4fa69821b7
+#: ../../source/backup_and_migration.md:640 9e2ccd27f60f48539ff773a6df5fad4b
 msgid ""
 "Since 2026-10-06 the application stores dates as real dates (`xsd:date`) "
 "and refuses anything that isn't one (see [Data Model](data_model.md#how-"
@@ -986,8 +1284,7 @@ msgstr ""
 "intervalo de fechas sobre fechas en texto da respuestas erróneas sin "
 "ningún error. Se convierten una sola vez con un script:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/backup_and_migration.md:541
-#: cc8dd86f36894e35ad4f89160ae36272
+#: ../../source/backup_and_migration.md:654 4182cd41f60343f4823e0bafeb1a1af9
 msgid ""
 "It reads the same `.env` as the application and works on **both** the "
 "current repository and the history repository. Which fields are dates is "

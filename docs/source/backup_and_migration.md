@@ -205,6 +205,62 @@ statements). Things to know:
   independent copy to keep alongside the nightly backups, not a replacement
   for them. Run it, say, weekly (see the next section).
 
+(csv-export)=
+### A CSV export of every form, with its history
+
+The third kind of copy is meant for people and for a changed data model,
+not for the store. `utilities/export_store_csv.rb` writes **one CSV file per
+form**, with **one row per version** of each record: every earlier version
+from the history store, then the current one.
+
+```bash
+cd /path/to/CBGP-Databases/utilities      # the scripts must be run from here
+ruby export_store_csv.rb /var/backups/cbgp-databases/csv/2026-12-15
+```
+
+It reads the stores named in `.env`, as the application does. (On a Docker
+installation, run it inside the application's container with `docker compose
+exec`, and copy the folder out with `docker cp`.)
+
+- The first columns describe the version: `record_id`, `version`,
+  `snapshot_id`, `form`, `created`, `recorded_at`, `superseded_at`,
+  `change_reason`, `change_detail`. Then comes one column per field found in
+  *any* version, so a field that has since been renamed or removed still
+  appears, under its old name.
+- A field with several values has them joined with ` | `. An empty cell
+  means no value; `""` means an empty text was stored.
+- A deleted record has no current row; its last row says `deleted` in
+  `change_reason`.
+- If a record's graph holds anything the script does not recognise, it
+  stops and lists it, rather than leaving it out.
+
+Its other half, `utilities/load_store_csv.rb`, loads such an export into
+**empty** stores, every version with its original dates:
+
+```bash
+cd /path/to/CBGP-Databases/utilities
+ruby load_store_csv.rb /var/backups/cbgp-databases/csv/2026-12-15 --check   # validate, write nothing
+ruby load_store_csv.rb /var/backups/cbgp-databases/csv/2026-12-15
+```
+
+It refuses to write into a store that already holds records of the forms
+being loaded. Records are rebuilt with the same code the application saves
+with, but triggers, defaults and calculated fields do **not** run: it
+restores what was stored, it does not save it again. If the ontology has
+changed since the export, a small YAML file given with `--map map.yml` can
+rename columns to new fields, drop columns, translate stored values, and
+rename forms; any column still not matching a field of today's ontology
+stops the load before anything is written. The script's own header shows
+the file's layout.
+
+How far to trust it: the institute's data was exported, loaded into empty
+stores and exported again, and the two stores matched statement for
+statement (211,849 current and 151,488 history statements).
+
+The export contains **personal data** (DNI/NIE, personal telephone numbers
+and email addresses): keep it as carefully as the stores themselves, and never in
+Git.
+
 ### Checking that a backup really works
 
 A backup you have never restored is a hope, not a backup. Once, and again
@@ -224,7 +280,7 @@ current and history stores, and on your scratch container's own port.) The
 counts match only if nothing was written between taking the backup and
 asking, so check on a quiet moment.
 
-Move the resulting backups — the `.bp` files, the cold copy or the N-Quads files — somewhere
+Move the resulting backups — the `.bp` files, the cold copy, the N-Quads or the CSV files — somewhere
 **other than this server**: external storage, another machine, cloud
 storage, whatever the institute already uses for backups generally. A backup
 that only exists on the same machine it's protecting against isn't a real
@@ -378,8 +434,56 @@ along with everything else if that server itself is lost or
 decommissioned. Periodically copy `$BACKUP_DIR` somewhere physically
 separate (`rsync`/`scp` to another machine, a cloud storage bucket,
 whatever the institute already trusts for offsite backups) — a cron job
-that only ever writes to local disk gives a false sense of security.
+that only ever writes to local disk gives a false sense of security. How
+this is to be done for the institute's production server is still being
+decided: see the next section.
 ```
+
+(offsite-backups)=
+## Off-site, encrypted backups (under consideration)
+
+```{note}
+This section describes a proposal, not something in place. It was sent to
+the institute's IT service for review on 15 December 2026, and will be
+rewritten once they have answered.
+```
+
+The stores hold personal data, so a copy that leaves the server has to be
+protected as carefully as the server itself. The proposal is a nightly job
+that writes the two portable copies described above (an [N-Quads
+export](#a-portable-n-quads-export) of both stores, and a [CSV
+export](#csv-export)) to a folder on the server, after which they go
+off-site. The requirements proposed to IT:
+
+| Requirement | Proposal | Reason |
+|---|---|---|
+| Frequency | Nightly. | At most one day's work can be lost. |
+| Retention | 7 daily, 4 weekly and 12 monthly copies (about 23). | A mistake can take weeks to notice. |
+| Off-site | Away from the server and its building. | Loss of the server, fire, theft. |
+| Encryption | Encrypted on the server, before it leaves; the storage provider cannot read it. | Personal data (GDPR, art. 32). |
+| Immutability | The server can add copies but not delete or change them; old copies are pruned by another account, from another machine. | Copies survive if the server is compromised (ransomware, say). |
+| Location | In the EU, in a service CSIC/UPM authorise for personal data. | GDPR and institutional rules. |
+| Access and keys | Designated people only; the encryption key is also kept away from the server. | Without the key the copies are useless. |
+| Restore tests | Weekly and automatic: the latest copy is restored somewhere temporary and compared. | A copy never restored is not known to work. |
+| Alerts | Email if a backup fails, or if the newest off-site copy is more than 36 hours old. | A failing night-time job is easy to miss. |
+| Restore time | One working day. | Not a real-time critical system. |
+
+The preferred outcome is to **reuse the system IT already runs** for the
+institute's other data, if it meets these requirements: the nightly job
+would leave the copies in a folder, and IT's system would collect them.
+
+Only if no suitable system exists, the fallback proposed is
+[restic](https://restic.net/): a single program on the server (no extra
+container to keep patched) that encrypts on the server (AES-256),
+de-duplicates (nightly copies of data that barely changes take little
+space), applies the 7/4/12 retention itself, and can write to S3-compatible
+storage with object lock, to an institutional server over SFTP, and to
+other destinations. Pruning and the weekly restore test would use
+credentials the server does not have.
+
+Whether anything needs to be agreed with the institute's Data Protection
+Officer (for example, the record of processing activities) is one of the
+questions put to IT, and is not settled.
 
 ## Restoring from a backup (disaster recovery)
 
@@ -458,6 +562,11 @@ directory; Virtuoso creates it on first start) and import into it with
 export](#a-portable-n-quads-export). This is the slowest route, and the one to
 use only if a native backup or cold copy is not available.
 
+A [CSV export](#csv-export) can be loaded into empty stores the same way,
+with `load_store_csv.rb`. It is the route to take when the data has to go
+into a **changed ontology** (renamed or removed fields, renamed forms),
+which none of the other copies can do.
+
 (a-default-virtuoso-ini)=
 ### Getting a default `virtuoso.ini`
 
@@ -510,6 +619,10 @@ the current server is being decommissioned).
    Log in and check that familiar records appear in a search (see [Search &
    Queries](admin/search_and_queries.md)) before treating the old server as
    safe to decommission.
+
+If the move also comes with a **changed data model** (a reworked ontology),
+take a [CSV export](#csv-export) on the old server and load it on the new one
+with a mapping file, instead of copying the stores.
 
 ```{note}
 Use the **same Virtuoso image** on both servers. `docker-compose.yml` asks for

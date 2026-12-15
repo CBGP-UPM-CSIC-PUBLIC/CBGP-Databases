@@ -111,6 +111,28 @@ The ontology checker (`check_ontology.rb`) reports a rule that is missing
 a part or that names a class that doesn't exist, which would otherwise
 quietly never apply.
 
+(identifier-taken)=
+### An identifier that already belongs to another record
+
+Some fields identify a record: a member's DNI/NIE/PAS or ORCID, a
+publication's DOI (the ontology marks them). Saving a new record, or an
+edit, with an identifier that **another** record already has is refused:
+nothing is saved, and the message names the value and gives a link, **Open
+the existing record**. If it is the same person or thing, open that record
+and make the change there; if it is not, check the value you typed.
+
+An edit is only refused for a value it would *newly* share. Records that
+already share a value (a placeholder such as `XXXXXXXX`, say) can still be
+edited.
+
+This applies to the administrators' forms only. A member's submission
+through a user-facing form is never refused for this reason, and is never
+attached to the existing record: it is saved as a record of its own, for
+an administrator to deal with (see [Curating a project submitted by a
+member](#curating-a-project-submitted-by-a-member) and [Member
+requests](#member-requests)). A member is therefore never told that a
+record exists.
+
 ## Calculated fields
 
 A few fields aren't typed in at all — they're computed automatically from
@@ -183,21 +205,23 @@ follow it, then edit the record and enter the correct one.
 (project-forms)=
 ## The project forms
 
-Projects come in four kinds, each with its own form, and a fifth, smaller
+Projects come in five kinds, each with its own form, and a sixth, smaller
 form that members fill in themselves (see [User Guide](../user_guide.md)).
 The kind is chosen by *which form you use*, and is what the **Record type**
 column in a search shows ([Search & Queries](search_and_queries.md#reading-the-results)).
 
 - **European Commission Research Projects**, **National and Regional
-  Research Projects** and **Private Research Projects** record a research
-  project and its funding. They differ in the fields that depend on the
-  funder, such as which institution funds it.
+  Research Projects**, **Programa Propio Research Projects** and **Private
+  Research Projects** record a research project and its funding. They share
+  the call for proposals, the funding institution and type, a main co-PI and
+  whether the project is an extension, and differ in the money fields that
+  depend on the funder (overheads, direct costs, yearly amounts).
 - **Personnel Project** is a different thing: a grant that pays for **one
   person's contract** (a fellowship, for instance) rather than a research
   project. Its **Beneficiary** is the member whose contract it funds, and —
   as the field help says — its start and end dates are that member's
-  contract dates. It also records the funding entity and the beneficiary's
-  affiliation (UPM or CSIC).
+  contract dates. It also records the funding entity, whether it is a
+  research fellowship, and its annual income and overheads.
 
 What every project form has in common:
 
@@ -209,11 +233,19 @@ What every project form has in common:
   member's DNI/NIE/PAS is stored). Several can be given. It is the same
   field on every kind of project, including Personnel Projects, where it is
   the PI responsible for the beneficiary.
+- **Affiliation** (UPM or CSIC), **Center approval**, and a **Total
+  funding** field (each kind has its own, because what it includes differs).
 - **Start date** and **End date**, required only once the project is
   Awarded (see [above](#required-when)).
-- **Comments**, free text for anything that doesn't fit elsewhere. A member's
-  note with their submission is kept here and stays on the record when it is
-  curated.
+
+Every kind except Programa Propio also has **Comments**, free text for
+anything that doesn't fit elsewhere. A member's note with their submission is
+kept there and stays on the record when it is curated (curating as Programa
+Propio lists the note among the values that will not be kept).
+
+The fields of each form are set in the ontology, so this list can change
+without any change to the application; the form itself is always the
+up-to-date version.
 
 People are linked to a project only through these member lookups — the PI
 (and, on the research kinds, a co-PI), the beneficiary of a Personnel
@@ -309,7 +341,7 @@ it is — then choose.
 
 ```{note}
 Screenshot needed: `docs/source/_static/screenshots/admin-curate-panel.png`
-— the panel above a submitted project, with the four kind links.
+— the panel above a submitted project, with the five kind links.
 ```
 
 ![The curate-as panel](../_static/screenshots/admin-curate-panel.png)
@@ -341,3 +373,29 @@ A few limits worth knowing:
 - Nothing about this is specific to projects: it works for any record type
   that has both a user-facing form and full forms stored together.
 
+(member-requests)=
+## Member requests: joining, changing, leaving
+
+Members ask to join the institute, change their details, or leave through
+three small request forms (**Alta**, **Cambio**, **Baja**). A request is
+saved as a record of its own; it does **not** change the member list until
+an administrator applies it. When requests are waiting, the dashboard shows
+a **Pending requests** section with a count. Each request opens as an
+ordinary edit page with a **Request** panel above it, which says whether a
+member already has the request's identifier (with a link to open that
+record) and offers the buttons to apply or to reject it. Applying uses the
+request as last saved, so a mistake in it can be corrected and saved first.
+
+- **Applying** an Alta creates the member, with the status *Pending*;
+  applying a Cambio or a Baja changes the existing member that has the
+  request's identifier (never matched by name).
+  Fields left blank in the request do not change anything. The change is
+  recorded in the member's [history](history_and_snapshots.md), with the
+  request's extra details (such as the date the change takes effect) in
+  the history note.
+- **Rejecting** keeps the request, marked as rejected, and changes nothing
+  else. A request that has been applied or rejected cannot be applied
+  again.
+
+How the three forms are set up, and how another institute can build its
+own, is on a page of its own: [Request forms](../request_forms.md).

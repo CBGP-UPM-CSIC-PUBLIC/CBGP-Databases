@@ -55,7 +55,14 @@ database) is deliberate:
   created, but reviewing it today means using the small set of read-only
   API calls covered in [Time Travel](../time_travel.md) — useful for
   answering a specific question (*"who worked on this project in 2019?"*)
-  rather than for casual browsing.
+  rather than for casual browsing — or asking the [AI
+  agent](ai_agent.md), whose tools can list a record's versions and search
+  the history for a value.
+- **Applying a member request is recorded too.** When a request to join,
+  change or leave is applied ([Data
+  Entry](data_entry.md#member-requests-joining-changing-leaving)), the member's previous version is
+  kept as for any edit, and the history note names the request and adds
+  its extra details, such as the date the change takes effect.
 - **Curating a member's submission is an edit like any other.** When
   an administrator classifies a submitted project and saves it under a full
   form (see [Data Entry](data_entry.md#curating-a-project-submitted-by-a-member)), the version
