@@ -37,7 +37,7 @@
     <div class="error-messages">
       <ul>
         <% messages.each do |mes| %>
-          <li><%= mes %></li>
+          <li><%= h(mes) %></li>
         <% end %>
       </ul>
     </div>

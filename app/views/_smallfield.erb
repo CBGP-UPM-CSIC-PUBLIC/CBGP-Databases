@@ -1,7 +1,7 @@
 <!-- @answerblock [:type, :answers, :lang=, :lang, :ablockid=, :answers=, :type=, :ablockid] -->  
           <div class="inputtype">
-          <label for="<%= @question.questionid  %>_ANSWER" style="font-size: .75em;">Enter response here:</label><br/>
-          <textarea name="<%= @question.questionid  %>" id="<%= @question.questionid  %>_ANSWER" rows="1" cols="4"><%= @thisval %></textarea>
+          <label for="<%= h(@question.questionid) %>_ANSWER" style="font-size: .75em;">Enter response here:</label><br/>
+          <textarea name="<%= h(@question.questionid) %>" id="<%= h(@question.questionid) %>_ANSWER" rows="1" cols="4"><%= h(@thisval) %></textarea>
           </div>
 
 

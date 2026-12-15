@@ -2,8 +2,8 @@
           <div class="affiliation">
           <input 
           type='text' 
-          name="<%= @question.questionid  %>[]" 
-          id="<%= @question.questionid  %>" 
+          name="<%= h(@question.questionid) %>[]" 
+          id="<%= h(@question.questionid) %>" 
           size="70"/>
           </div>
 <% else %>
@@ -13,10 +13,10 @@
           <div class="affiliation">
           <input 
           type='text' 
-          name="<%= @question.questionid  %>[]" 
-          value="<%= aff %>" 
-          id="<%= @question.questionid  %>" 
-          size="<%= aff.length %>"/>
+          name="<%= h(@question.questionid) %>[]" 
+          value="<%= h(aff) %>" 
+          id="<%= h(@question.questionid) %>" 
+          size="<%= h(aff.length) %>"/>
           </div>
 
       <% end %>

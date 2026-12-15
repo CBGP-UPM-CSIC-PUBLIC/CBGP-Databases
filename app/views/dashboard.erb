@@ -28,7 +28,7 @@
             <% @loaders = ["DOI"] %>
             <select name="loader" id="select_loader">
               <% @loaders.each do |d| %>
-                <option value="<%= d %>"><%= d %></option>
+                <option value="<%= h(d) %>"><%= h(d) %></option>
               <% end %>
             </select>
           </td></tr>
@@ -45,7 +45,7 @@
           <tr><td>
             <select name="form" id="use_form">
               <% @databases.each do |d| %>
-                <option value="<%= d[1] %>"><%= d[0] %></option>
+                <option value="<%= h(d[1]) %>"><%= h(d[0]) %></option>
               <% end %>
             </select>
           </td></tr>
@@ -62,7 +62,7 @@
           <tr><td>
             <select name="database" id="query_database">
               <% (@query_databases || @databases).each do |d| %>
-                <option value="<%= d[1] %>"><%= d[0] %></option>
+                <option value="<%= h(d[1]) %>"><%= h(d[0]) %></option>
               <% end %>
             </select>
           </td></tr>
@@ -75,7 +75,7 @@
 
     <% if @pending_requests && !@pending_requests.empty? %>
       <div style="clear: both; margin: 24px auto; max-width: 900px;">
-        <h2><%= CGI.escapeHTML(ui_text('dashboard.pending_requests')) %> (<%= @pending_requests.size %>)</h2>
+        <h2><%= CGI.escapeHTML(ui_text('dashboard.pending_requests')) %> (<%= h(@pending_requests.size) %>)</h2>
         <table class="pending-requests" width="100%">
           <tr>
             <th><%= CGI.escapeHTML(ui_text('dashboard.request_type')) %></th>

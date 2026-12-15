@@ -1,4 +1,4 @@
 <!-- @answerblock [:type, :answers, :lang=, :lang, :ablockid=, :answers=, :type=, :ablockid] -->
 <div class="inputtype">
-  <input type="text" inputmode="decimal" name="<%= @question.questionid %>" value="<%= @thisval %>" id="<%= @question.questionid %>_ANSWER" placeholder="<%= CGI.escapeHTML(ui_text('search.number_example', example: format_currency('1234.56'))) %>" style="width: 50%;" />
+  <input type="text" inputmode="decimal" name="<%= h(@question.questionid) %>" value="<%= h(@thisval) %>" id="<%= h(@question.questionid) %>_ANSWER" placeholder="<%= CGI.escapeHTML(ui_text('search.number_example', example: format_currency('1234.56'))) %>" style="width: 50%;" />
 </div>

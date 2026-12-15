@@ -1,11 +1,11 @@
 <script>
   var $j = jQuery.noConflict();
   $j(function() {
-    var treeData = <%= JSON.generate(@hierarchical_data) %>;
-    var questionId = "<%= question_id %>";
+    var treeData = <%= js(@hierarchical_data) %>;
+    var questionId = <%= js(question_id) %>;
     // ... (copy existing tree rendering logic from data entry, adjust for search)
     // Ensure selected value is set from @thisval
-    $j('#selected-value_' + questionId).val("<%= @thisval %>");
+    $j('#selected-value_' + questionId).val(<%= js(@thisval) %>);
     // Add search and selection logic as before
   });
 </script>

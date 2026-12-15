@@ -6,25 +6,25 @@
 
                   <div class="author">
                         <input type='hidden' 
-                              name="<%= @question.questionid  %>_RANK[]" 
-                              value="<%= auth.rank %>"/>
+                              name="<%= h(@question.questionid) %>_RANK[]" 
+                              value="<%= h(auth.rank) %>"/>
                   </div>
                   <div class="author">
-                        <label for="<%= @question.questionid  %>_NAME" style="font-size: .75em;">Name: </label><br/>
+                        <label for="<%= h(@question.questionid) %>_NAME" style="font-size: .75em;">Name: </label><br/>
                         <input type='text' 
-                              name="<%= @question.questionid  %>_NAME[]" 
-                              value="<%= auth.name %>" 
-                              id="<%= @question.questionid  %>_NAME" 
-                              size="<%= auth.name.length %>"/>
+                              name="<%= h(@question.questionid) %>_NAME[]" 
+                              value="<%= h(auth.name) %>" 
+                              id="<%= h(@question.questionid) %>_NAME" 
+                              size="<%= h(auth.name.length) %>"/>
                   </div>
 
 
                   <div class="author">
-                        <label for="<%= @question.questionid  %>_ORCID" style="font-size: .75em;">ORCiD: </label><br/>
+                        <label for="<%= h(@question.questionid) %>_ORCID" style="font-size: .75em;">ORCiD: </label><br/>
                         <input type='text' 
-                              name="<%= @question.questionid  %>_ORCID[]" 
-                              value="<%= auth.orcid %>" 
-                              id="<%= @question.questionid  %>_ORCID" 
+                              name="<%= h(@question.questionid) %>_ORCID[]" 
+                              value="<%= h(auth.orcid) %>" 
+                              id="<%= h(@question.questionid) %>_ORCID" 
                               size="20"/>
                   </div>
                   <br/><br/>

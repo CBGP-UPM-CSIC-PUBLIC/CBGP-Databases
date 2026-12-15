@@ -58,7 +58,7 @@ end
     </div>
   <% end %>
   <% if rw[:skipped].to_i.positive? %>
-    <div class="flash-notice">Totals were checked for the first <%= rw[:messages].size.zero? ? 'results' : 'results shown above' %> only; <%= rw[:skipped] %> more could not be checked. Narrow the search to see them.</div>
+    <div class="flash-notice">Totals were checked for the first <%= rw[:messages].size.zero? ? 'results' : 'results shown above' %> only; <%= h(rw[:skipped]) %> more could not be checked. Narrow the search to see them.</div>
   <% end %>
   <% if @today_date %>
     <div class="flash-notice" role="status"><%= CGI.escapeHTML(ui_text('search.today_note', date: @today_date)) %></div>
@@ -66,7 +66,7 @@ end
   <h3>
     Search Results
     <% unless @datasets.empty? %>
-      <a href="<%= csv_data_uri %>" download="<%= csv_filename %>" class="download-csv-link">
+      <a href="<%= h(csv_data_uri) %>" download="<%= h(csv_filename) %>" class="download-csv-link">
         Download to Excel (TSV)
       </a>
     <% end %>
@@ -86,7 +86,7 @@ end
       <div class="flash-notice" role="status"><%= CGI.escapeHTML(ui_text('search.all_shown', count: @datasets.size)) %></div>
     <% end %>
     <!-- NEW: Form for multi-select delete -->
-    <form action="/cbgp/query-dataset/<%= @database %>/delete-multiple" method="post" id="multi-delete-form">
+    <form action="/cbgp/query-dataset/<%= h(@database) %>/delete-multiple" method="post" id="multi-delete-form">
       <div class="table-scroll">
         <table>
           <thead>
@@ -94,7 +94,7 @@ end
               <th>Action</th>
               <th>Record type</th>
               <% @fields.each do |field| %>
-                <th><%= field[:label] %></th>
+                <th><%= h(field[:label]) %></th>
               <% end %>
             </tr>
           </thead>
@@ -103,11 +103,11 @@ end
               <tr>
                 <td class="dataset-id-cell">
                   <% primary_id = dataset.primary_id %>
-                  <a href="/cbgp/dataset/<%= @database %>/<%= primary_id %>" class="dataset-link">
+                  <a href="/cbgp/dataset/<%= h(@database) %>/<%= h(primary_id) %>" class="dataset-link">
                     VIEW/EDIT
                   </a>
                   - -
-                  <a href="/cbgp/dataset/delete/<%= @database %>/<%= primary_id %>"
+                  <a href="/cbgp/dataset/delete/<%= h(@database) %>/<%= h(primary_id) %>"
                      class="dataset-link delete-link"
                      onclick="return confirm('Really delete this record? This cannot be undone.');">
                     DELETE

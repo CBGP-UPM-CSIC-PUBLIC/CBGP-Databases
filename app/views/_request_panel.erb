@@ -19,7 +19,7 @@
         <%= CGI.escapeHTML(ui_text('request.no_identifier', field: id_label)) %>
       <% elsif rp[:matches].empty? %>
         <% if rp[:may_create] %>
-          <form method="POST" action="<%= base %>/apply" style="display: inline;">
+          <form method="POST" action="<%= h(base) %>/apply" style="display: inline;">
             <input type="hidden" name="create" value="1"/>
             <input type="submit" value="<%= CGI.escapeHTML(ui_text('request.create_new', form: rp[:target_label])) %>"/>
           </form>
@@ -32,7 +32,7 @@
           <% rp[:matches].each do |m| %>
             <li>
               <a class="show-all-link" href="<%= CGI.escapeHTML(m[:link]) %>"><%= CGI.escapeHTML(m[:label].to_s) %></a>
-              <form method="POST" action="<%= base %>/apply" style="display: inline; margin-left: 10px;">
+              <form method="POST" action="<%= h(base) %>/apply" style="display: inline; margin-left: 10px;">
                 <input type="hidden" name="target" value="<%= CGI.escapeHTML(m[:id]) %>"/>
                 <input type="submit" value="<%= CGI.escapeHTML(ui_text('request.apply_existing')) %>"/>
               </form>
@@ -43,7 +43,7 @@
     </div>
     <div style="margin-top: 6px; font-size: 0.9em;">
       <%= CGI.escapeHTML(ui_text('request.save_first')) %>
-      <form method="POST" action="<%= base %>/reject" style="display: inline; margin-left: 10px;">
+      <form method="POST" action="<%= h(base) %>/reject" style="display: inline; margin-left: 10px;">
         <input type="submit" value="<%= CGI.escapeHTML(ui_text('request.reject')) %>"/>
       </form>
     </div>

@@ -21,14 +21,14 @@
     Without script, both are sent and the tick box, being later, wins. %>
 <div class="inputtype">
   <span class="date-bound">
-    <label for="<%= @answerblock.ablockid %>_start" style="font-size: .75em;">Start Date</label><br/>
-    <input type="date" name="<%= @question.questionid %>[start]" id="<%= @answerblock.ablockid %>_start" value="<%= start_date_value %>"<%= start_today ? ' disabled' : '' %>>
-    <label class="today-toggle"><input type="checkbox" name="<%= @question.questionid %>[start]" value="today" data-date-input="<%= @answerblock.ablockid %>_start"<%= start_today ? ' checked' : '' %>> <%= CGI.escapeHTML(ui_text('search.today')) %></label>
+    <label for="<%= h(@answerblock.ablockid) %>_start" style="font-size: .75em;">Start Date</label><br/>
+    <input type="date" name="<%= h(@question.questionid) %>[start]" id="<%= h(@answerblock.ablockid) %>_start" value="<%= h(start_date_value) %>"<%= start_today ? ' disabled' : '' %>>
+    <label class="today-toggle"><input type="checkbox" name="<%= h(@question.questionid) %>[start]" value="today" data-date-input="<%= h(@answerblock.ablockid) %>_start"<%= start_today ? ' checked' : '' %>> <%= CGI.escapeHTML(ui_text('search.today')) %></label>
   </span>
   <span class="date-bound">
-    <label for="<%= @answerblock.ablockid %>_end" style="font-size: .75em;">End Date</label><br/>
-    <input type="date" name="<%= @question.questionid %>[end]" id="<%= @answerblock.ablockid %>_end" value="<%= end_date_value %>"<%= end_today ? ' disabled' : '' %>>
-    <label class="today-toggle"><input type="checkbox" name="<%= @question.questionid %>[end]" value="today" data-date-input="<%= @answerblock.ablockid %>_end"<%= end_today ? ' checked' : '' %>> <%= CGI.escapeHTML(ui_text('search.today')) %></label>
+    <label for="<%= h(@answerblock.ablockid) %>_end" style="font-size: .75em;">End Date</label><br/>
+    <input type="date" name="<%= h(@question.questionid) %>[end]" id="<%= h(@answerblock.ablockid) %>_end" value="<%= h(end_date_value) %>"<%= end_today ? ' disabled' : '' %>>
+    <label class="today-toggle"><input type="checkbox" name="<%= h(@question.questionid) %>[end]" value="today" data-date-input="<%= h(@answerblock.ablockid) %>_end"<%= end_today ? ' checked' : '' %>> <%= CGI.escapeHTML(ui_text('search.today')) %></label>
   </span>
 </div>
 

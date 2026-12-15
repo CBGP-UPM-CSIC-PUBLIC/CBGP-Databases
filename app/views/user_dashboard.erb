@@ -28,7 +28,7 @@
           <tr><td>
             <select name="form" id="use_form">
               <% @databases.each do |d| %>
-                <option value="<%= d[1] %>"><%= d[0] %></option>
+                <option value="<%= h(d[1]) %>"><%= h(d[0]) %></option>
               <% end %>
             </select>
           </td></tr>

@@ -1,11 +1,11 @@
 <!-- @answerblock [:type, :answers, :lang=, :lang, :ablockid=, :answers=, :type=, :ablockid] -->     
 
 <div class="inputtype">
-  <select name="<%= @question.questionid %>" id="<%= @answerblock.ablockid %>" style="width: 50%;">
+  <select name="<%= h(@question.questionid) %>" id="<%= h(@answerblock.ablockid) %>" style="width: 50%;">
     <option hidden disabled value selected> -- select an option -- </option>
     <% @answerblock.answers.each do |answer| %>
       <% selected = (@thisval == answer.answerid) ? "selected=\"selected\"" : "" %>
-      <option value="<%= answer.answerid %>" <%= selected %>><%= answer.answer %></option>
+      <option value="<%= h(answer.answerid) %>" <%= selected %>><%= h(answer.answer) %></option>
     <% end %>
   </select>
 </div>

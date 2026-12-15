@@ -11,11 +11,11 @@
      so unlike add/edit mode, search mode renders it as an ordinary
      dropdown, same shape as _search_radio.erb, rather than hiding it. -->
 <div class="inputtype">
-  <select name="<%= @question.questionid %>" id="<%= @answerblock.ablockid %>" width="70">
+  <select name="<%= h(@question.questionid) %>" id="<%= h(@answerblock.ablockid) %>" width="70">
     <option value="">-- select an option --</option>
     <% @answerblock.answers.each do |answer| %>
       <% selected = (@thisval == answer.answer || @thisval == answer.answerid) ? "selected" : "" %>
-      <option value="<%= answer.answerid %>" <%= selected %>><%= answer.answer %></option>
+      <option value="<%= h(answer.answerid) %>" <%= selected %>><%= h(answer.answer) %></option>
     <% end %>
   </select>
 </div>

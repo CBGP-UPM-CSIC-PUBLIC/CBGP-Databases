@@ -42,18 +42,18 @@
 <% warn "Rendering typeahead for #{qid} | xref=#{is_xref} multi=#{is_multi} values=#{stored_values.inspect}" %>
 
 <div class="reference-input-wrapper">
-  <label><%= question.question %></label>
+  <label><%= h(question.question) %></label>
 
   <% if !is_xref %>
     <!-- ================================================================
          STANDARD TYPEAHEAD  (label = stored value, optional multiple)
          ================================================================ -->
     <% stored_values.each_with_index do |sv, idx| %>
-    <div class="std-row" id="<%= qid %>_row_<%= idx %>">
+    <div class="std-row" id="<%= h(qid) %>_row_<%= idx %>">
       <input
         type="text"
-        name="<%= qid %><%= is_multi ? '[]' : '' %>"
-        id="<%= qid %>_ANSWER_<%= idx %>"
+        name="<%= h(qid) %><%= is_multi ? '[]' : '' %>"
+        id="<%= h(qid) %>_ANSWER_<%= idx %>"
         value="<%= CGI.escapeHTML(sv) %>"
         placeholder="<%= CGI.escapeHTML(std_hint) %>"
         size="60"
@@ -66,13 +66,13 @@
     <% end %>
 
     <% if is_multi %>
-      <button type="button" id="<%= qid %>_add_btn" style="margin-top:4px;">+ <%= CGI.escapeHTML(ui_text('typeahead.add_another')) %></button>
+      <button type="button" id="<%= h(qid) %>_add_btn" style="margin-top:4px;">+ <%= CGI.escapeHTML(ui_text('typeahead.add_another')) %></button>
     <% end %>
 
     <script>
     (function() {
-      const targetForm = '<%= target %>';
-      const qid        = '<%= qid %>';
+      const targetForm = <%= js(target) %>;
+      const qid        = <%= js(qid) %>;
 
       // Attach the suggestion list to every existing row, and to new rows added later.
       // (typeahead.js: the list shows exactly what the server returns.)
@@ -86,11 +86,11 @@
         });
       }
 
-      document.querySelectorAll('[id^="<%= qid %>_ANSWER_"]').forEach(attachStdListener);
+      document.querySelectorAll('[id^="' + CSS.escape(qid) + '_ANSWER_"]').forEach(attachStdListener);
 
       <% if is_multi %>
       let rowCount = <%= stored_values.size %>;
-      document.getElementById('<%= qid %>_add_btn').addEventListener('click', function() {
+      document.getElementById(qid + '_add_btn').addEventListener('click', function() {
         const container = this.parentElement;
         const row = document.createElement('div');
         row.className = 'std-row';
@@ -112,29 +112,29 @@
     <!-- ================================================================
          CROSS-REFERENCE TYPEAHEAD  (search by label, store different value)
          ================================================================ -->
-    <div id="<%= qid %>_container" data-row-count="<%= stored_values.size %>">
+    <div id="<%= h(qid) %>_container" data-row-count="<%= stored_values.size %>">
 
       <% stored_values.each_with_index do |sv, idx| %>
-      <div class="xref-row" id="<%= qid %>_row_<%= idx %>">
+      <div class="xref-row" id="<%= h(qid) %>_row_<%= idx %>">
         <div>
-          <input type="text" id="<%= qid %>_SEARCH_<%= idx %>"
+          <input type="text" id="<%= h(qid) %>_SEARCH_<%= idx %>"
                  placeholder="<%= CGI.escapeHTML(xref_hint) %>"
                  size="50" autocomplete="off">
           <% if is_multi %>
             <button type="button" onclick="this.closest('.xref-row').remove()" style="font-size:0.8em; margin-left:4px;">− <%= CGI.escapeHTML(ui_text('typeahead.remove')) %></button>
           <% end %>
         </div>
-        <div id="<%= qid %>_stored_row_<%= idx %>" class="xref-stored"
+        <div id="<%= h(qid) %>_stored_row_<%= idx %>" class="xref-stored"
              style="<%= sv.empty? ? 'display:none' : '' %>">
           <small><%= CGI.escapeHTML(ui_text('typeahead.stored_value')) %>:&nbsp;</small>
-          <code id="<%= qid %>_DISPLAY_<%= idx %>"><%= CGI.escapeHTML(sv) %></code>
-          <span id="<%= qid %>_LABEL_<%= idx %>" class="xref-label"></span>
-          <button type="button" id="<%= qid %>_CLEAR_<%= idx %>"
+          <code id="<%= h(qid) %>_DISPLAY_<%= idx %>"><%= CGI.escapeHTML(sv) %></code>
+          <span id="<%= h(qid) %>_LABEL_<%= idx %>" class="xref-label"></span>
+          <button type="button" id="<%= h(qid) %>_CLEAR_<%= idx %>"
                   style="margin-left:6px; font-size:0.8em;">✕ <%= CGI.escapeHTML(ui_text('typeahead.clear')) %></button>
         </div>
         <input type="hidden"
-               name="<%= qid %><%= is_multi ? '[]' : '' %>"
-               id="<%= qid %>_ANSWER_<%= idx %>"
+               name="<%= h(qid) %><%= is_multi ? '[]' : '' %>"
+               id="<%= h(qid) %>_ANSWER_<%= idx %>"
                value="<%= CGI.escapeHTML(sv) %>">
       </div>
       <% end %>
@@ -142,16 +142,16 @@
     </div><!-- /#container -->
 
     <% if is_multi %>
-      <button type="button" id="<%= qid %>_add_btn" style="margin-top:4px;">+ <%= CGI.escapeHTML(ui_text('typeahead.add_another')) %></button>
+      <button type="button" id="<%= h(qid) %>_add_btn" style="margin-top:4px;">+ <%= CGI.escapeHTML(ui_text('typeahead.add_another')) %></button>
     <% end %>
 
     <script>
     (function() {
-      const qid        = '<%= qid %>';
-      const targetForm = '<%= target %>';
-      const via        = '<%= via %>';
-      const labelMeth  = '<%= label_meth %>';
-      const xrefHint   = <%= xref_hint.to_json.gsub('</', '<\\/') %>;
+      const qid        = <%= js(qid) %>;
+      const targetForm = <%= js(target) %>;
+      const via        = <%= js(via) %>;
+      const labelMeth  = <%= js(label_meth) %>;
+      const xrefHint   = <%= js(xref_hint) %>;
 
       // Initialise one cross-ref row by its numeric suffix.
       // Each call gets its own suggestion list — no sharing.
@@ -216,7 +216,7 @@
 
       <% if is_multi %>
       // "Add another" builds a fresh row in HTML, appends it, then initialises it
-      document.getElementById('<%= qid %>_add_btn').addEventListener('click', function() {
+      document.getElementById(qid + '_add_btn').addEventListener('click', function() {
         const container = document.getElementById(qid + '_container');
         const suffix    = parseInt(container.dataset.rowCount);
         container.dataset.rowCount = suffix + 1;

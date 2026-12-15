@@ -1,4 +1,4 @@
 <!-- Searching a URL field: a plain text filter (part of the address is enough), not type="url" -->
 <div class="inputtype">
-  <input type="text" name="<%= @question.questionid %>" value="<%= CGI.escapeHTML(@thisval.to_s) %>" id="<%= @question.questionid %>_ANSWER" placeholder="<%= CGI.escapeHTML(ui_text('search.enter_url_part')) %>" style="width: 50%;" />
+  <input type="text" name="<%= h(@question.questionid) %>" value="<%= CGI.escapeHTML(@thisval.to_s) %>" id="<%= h(@question.questionid) %>_ANSWER" placeholder="<%= CGI.escapeHTML(ui_text('search.enter_url_part')) %>" style="width: 50%;" />
 </div>

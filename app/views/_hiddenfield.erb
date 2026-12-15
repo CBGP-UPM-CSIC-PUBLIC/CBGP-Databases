@@ -1,6 +1,6 @@
 <!-- @answerblock [:type, :answers, :lang=, :lang, :ablockid=, :answers=, :type=, :ablockid] -->   
           <div class="inputtype">
-          <!-- <label for="<%= @label  %>_ANSWER" style="font-size: .75em;"></label><br/> -->
-          <input type='hidden' name="<%= @question.questionid  %>" value="<%= @thisval %>" id="<%= @question.questionid  %>_ANSWER" size="<%= @thisval.length %>"/>
+          <!-- <label for="<%= h(@label) %>_ANSWER" style="font-size: .75em;"></label><br/> -->
+          <input type='hidden' name="<%= h(@question.questionid) %>" value="<%= h(@thisval) %>" id="<%= h(@question.questionid) %>_ANSWER" size="<%= h(@thisval.length) %>"/>
           </div>
 

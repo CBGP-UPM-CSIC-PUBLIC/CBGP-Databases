@@ -2,8 +2,8 @@
 <div class="inputtype" style="position: relative;">
   <!-- Text input for typing/search -->
   <input type="text"
-         name="<%= @question.questionid %>[display]" 
-         id="search-input-<%= @question.questionid %>"
+         name="<%= h(@question.questionid) %>[display]" 
+         id="search-input-<%= h(@question.questionid) %>"
          placeholder="<%= CGI.escapeHTML(ui_text('search.categories_type')) %>"
          value=""
          autocomplete="off"
@@ -11,21 +11,21 @@
 
   <!-- Hidden input to hold selected ID (submitted with form) -->
   <input type="hidden"
-         name="<%= @question.questionid %>"
-         id="selected-id-<%= @question.questionid %>"
-         value="<%= @thisval.to_s %>" />
+         name="<%= h(@question.questionid) %>"
+         id="selected-id-<%= h(@question.questionid) %>"
+         value="<%= h(@thisval.to_s) %>" />
 
   <!-- Dropdown container (populated/shown on input) -->
-  <div id="suggestions-<%= @question.questionid %>"
+  <div id="suggestions-<%= h(@question.questionid) %>"
        style="position: absolute; top: 100%; left: 0; right: 0; max-height: 300px; overflow-y: auto; background: white; border: 1px solid #ccc; z-index: 1000; display: none;">
     <ul style="margin: 0; padding: 0; list-style: none;">
       <% 
         options = CBGP::Dataset.flatten_with_path(@hierarchical_data)
       %>
       <% options.each do |opt| %>
-        <li data-id="<%= opt[:id] %>"
+        <li data-id="<%= h(opt[:id]) %>"
             style="padding: 8px; cursor: pointer; border-bottom: 1px solid #eee;">
-          <%= opt[:label] %>
+          <%= h(opt[:label]) %>
         </li>
       <% end %>
     </ul>
@@ -35,9 +35,10 @@
 <script>
 var $j = jQuery.noConflict();
 $j(function() {
-  var input = $j('#search-input-<%= @question.questionid %>');
-  var hidden = $j('#selected-id-<%= @question.questionid %>');
-  var dropdown = $j('#suggestions-<%= @question.questionid %>');
+  var qid = <%= js(@question.questionid.to_s) %>;
+  var input = $j(document.getElementById('search-input-' + qid));
+  var hidden = $j(document.getElementById('selected-id-' + qid));
+  var dropdown = $j(document.getElementById('suggestions-' + qid));
   var items = dropdown.find('li');
 
   // Show dropdown on focus/input
@@ -76,7 +77,8 @@ $j(function() {
 
   // Pre-highlight current value on load (Sinatra-safe: plain Ruby check)
   <% if @thisval.to_s.strip != '' %>
-    var currentItem = items.filter('[data-id="<%= @thisval.to_s %>"]');
+    var currentId = <%= js(@thisval.to_s) %>;
+    var currentItem = items.filter(function() { return this.getAttribute('data-id') === currentId; });
     if (currentItem.length) {
       input.val(currentItem.text());
     }
@@ -85,7 +87,7 @@ $j(function() {
 </script>
 
 <style>
-#suggestions-<%= @question.questionid %> li:hover {
+#suggestions-<%= h(@question.questionid) %> li:hover {
   background-color: #f0f0f0 !important;
 }
 </style>

@@ -6,11 +6,11 @@
             <%  @answerblock.answers.each do |answer| %>
               <div style="clear: both;">
               <!-- answer [:aid, :widget, :answer, :lang, :answerid=, :answerid, :sequence=, :lang=, :sequence, :aid=, :widget=, :answer=, :order=, :order] -->
-                <label for="<%= @answerblock.ablockid  %>_<%= index %>" style="font-size: .85em;"><%= answer.answer %></label>
+                <label for="<%= h(@answerblock.ablockid) %>_<%= index %>" style="font-size: .85em;"><%= h(answer.answer) %></label>
                 <% if answer.answer == @thisval %>
-                  <input type="checkbox" checked = "checked" id="<%= @answerblock.ablockid  %>_<%= index %>" name="<%= @question.questionid  %>[]" value="<%= answer.answerid %>" style="float:left;"><br/>
+                  <input type="checkbox" checked = "checked" id="<%= h(@answerblock.ablockid) %>_<%= index %>" name="<%= h(@question.questionid) %>[]" value="<%= h(answer.answerid) %>" style="float:left;"><br/>
                 <% else %>
-                  <input type="checkbox" id="<%= @answerblock.ablockid  %>_<%= index %>" name="<%= @question.questionid  %>[]" value="<%= answer.answerid %>" style="float:left;"><br/>
+                  <input type="checkbox" id="<%= h(@answerblock.ablockid) %>_<%= index %>" name="<%= h(@question.questionid) %>[]" value="<%= h(answer.answerid) %>" style="float:left;"><br/>
                 <% end %>
                 <% index += 1 %>
               </div>

@@ -50,23 +50,23 @@
   display_value = is_currency ? format_currency(@thisval) : @thisval.to_s
 %>
 <div class="inputtype">
-  <div id="<%= qid %>_container">
+  <div id="<%= h(qid) %>_container">
     <div class="text-input-row" style="display: flex; align-items: center; gap: 10px; margin-bottom: 4px;">
-      <input type="text" id="<%= qid %>_ANSWER" value="<%= display_value %>" readonly size="20"
+      <input type="text" id="<%= h(qid) %>_ANSWER" value="<%= h(display_value) %>" readonly size="20"
              style="vertical-align: middle; background: #eee; color: #555; cursor: not-allowed;" />
       <small style="color: #777;">(calculated automatically)</small>
     </div>
     <div style="margin: 0 0 10px 0;">
-      <small style="color: #777;">Formula: <code><%= formula_text %></code></small>
+      <small style="color: #777;">Formula: <code><%= h(formula_text) %></code></small>
     </div>
   </div>
 </div>
 
 <script>
 (function() {
-  const qid          = '<%= qid %>';
-  const formula      = <%= formula_text.to_json %>;
-  const dependencies = <%= dependencies.to_json %>;
+  const qid          = <%= js(qid) %>;
+  const formula      = <%= js(formula_text) %>;
+  const dependencies = <%= js(dependencies) %>;
   const output       = document.getElementById(qid + '_ANSWER');
   if (!output) return;
 

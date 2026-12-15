@@ -5,65 +5,66 @@
   <% current_label = CBGP::Dataset.find_label_by_id(@hierarchical_data, @thisval.to_s) %>
   <% if current_label %>
     <div style="margin-bottom: 10px; padding: 8px; background-color: #f0f0f0; border-left: 4px solid #7b1fa2; font-weight: bold; color: #114203;">
-      Current selection: <%= current_label %>
+      Current selection: <%= h(current_label) %>
     </div>
   <% else %>
     <div style="margin-bottom: 10px; padding: 8px; background-color: #fff0f0; color: #c00;">
-      Current selection ID: <%= @thisval %> (label not found in tree – possible data inconsistency)
+      Current selection ID: <%= h(@thisval) %> (label not found in tree – possible data inconsistency)
     </div>
   <% end %>
 <% end %>
 
-<div id="treewidget-<%= unique_id %>" style="grid-column: 1 / -1; width: 100%; padding-left: 0 !important; margin-left: 0 !important; border-left: none !important; text-align: left !important;">
-  <input type="text" id="tree-search-<%= unique_id %>" placeholder="<%= CGI.escapeHTML(ui_text('search.categories_search')) %>" style="margin-bottom: 10px; width: 100%; padding: 8px;">
-  <ul id="custom-tree-<%= unique_id %>" style="min-height: 200px; border: 1px solid #ccc; padding: 10px 10px 10px 0 !important; margin: 0 !important; list-style: none !important; font-family: Arial, sans-serif; text-align: left !important;">
+<div id="treewidget-<%= h(unique_id) %>" style="grid-column: 1 / -1; width: 100%; padding-left: 0 !important; margin-left: 0 !important; border-left: none !important; text-align: left !important;">
+  <input type="text" id="tree-search-<%= h(unique_id) %>" placeholder="<%= CGI.escapeHTML(ui_text('search.categories_search')) %>" style="margin-bottom: 10px; width: 100%; padding: 8px;">
+  <ul id="custom-tree-<%= h(unique_id) %>" style="min-height: 200px; border: 1px solid #ccc; padding: 10px 10px 10px 0 !important; margin: 0 !important; list-style: none !important; font-family: Arial, sans-serif; text-align: left !important;">
     <!-- Tree nodes rendered here -->
   </ul>
-  <input type="hidden" name="<%= @question.questionid %>" id="selected-value-<%= unique_id %>" value="<%= @thisval %>">
+  <input type="hidden" name="<%= h(@question.questionid) %>" id="selected-value-<%= h(unique_id) %>" value="<%= h(@thisval) %>">
 
   <style>
     /* Critical: scoped hidden rule (this was missing before) */
-    #custom-tree-<%= unique_id %> .hidden { display: none !important; }
+    #custom-tree-<%= h(unique_id) %> .hidden { display: none !important; }
 
     /* Background reset for all li (prevents inherited backgrounds from bleeding) */
-    #custom-tree-<%= unique_id %> li {
+    #custom-tree-<%= h(unique_id) %> li {
       background-color: transparent !important;
       border-left: none !important;
       box-shadow: none !important;
     }
 
-    #treewidget-<%= unique_id %> { background-color: transparent !important; }
-    #custom-tree-<%= unique_id %>, #custom-tree-<%= unique_id %> li, #custom-tree-<%= unique_id %> .node-text {
+    #treewidget-<%= h(unique_id) %> { background-color: transparent !important; }
+    #custom-tree-<%= h(unique_id) %>, #custom-tree-<%= h(unique_id) %> li, #custom-tree-<%= h(unique_id) %> .node-text {
       text-align: left !important; font-weight: normal !important; margin-left: 0 !important; padding-left: 0 !important;
     }
-    #custom-tree-<%= unique_id %> li {
+    #custom-tree-<%= h(unique_id) %> li {
       cursor: pointer; padding: 4px 8px; border-radius: 4px; transition: all 0.2s; position: relative;
     }
-    #custom-tree-<%= unique_id %> li:hover { background: #f0f0f0 !important; box-shadow: none !important; }
-    #custom-tree-<%= unique_id %> li.open { background: transparent !important; box-shadow: none !important; }
-    #custom-tree-<%= unique_id %> .selected-check { box-shadow: 0 2px 8px rgba(123, 31, 162, 0.5) !important; z-index: 10 !important; margin: 1px !important; border: none !important; }
-    #custom-tree-<%= unique_id %> li.search-match { background: yellow !important; color: black !important; box-shadow: none !important; }
-    #custom-tree-<%= unique_id %> .expander { display: inline-block; width: 12px; margin-right: 5px; font-weight: bold; color: #666; user-select: none; }
-    #custom-tree-<%= unique_id %> .expander:after { content: '▸'; }
-    #custom-tree-<%= unique_id %> li.open .expander:after { content: '▽'; }
-    #custom-tree-<%= unique_id %> ul { padding-left: 20px; border-left: 1px dashed #ddd; margin: 0; }
-    #custom-tree-<%= unique_id %> .check-icon { color: #e1bee7 !important; font-weight: bold !important; margin-right: 4px !important; font-size: 1.2em !important; }
-    #custom-tree-<%= unique_id %> li.single-selected {
+    #custom-tree-<%= h(unique_id) %> li:hover { background: #f0f0f0 !important; box-shadow: none !important; }
+    #custom-tree-<%= h(unique_id) %> li.open { background: transparent !important; box-shadow: none !important; }
+    #custom-tree-<%= h(unique_id) %> .selected-check { box-shadow: 0 2px 8px rgba(123, 31, 162, 0.5) !important; z-index: 10 !important; margin: 1px !important; border: none !important; }
+    #custom-tree-<%= h(unique_id) %> li.search-match { background: yellow !important; color: black !important; box-shadow: none !important; }
+    #custom-tree-<%= h(unique_id) %> .expander { display: inline-block; width: 12px; margin-right: 5px; font-weight: bold; color: #666; user-select: none; }
+    #custom-tree-<%= h(unique_id) %> .expander:after { content: '▸'; }
+    #custom-tree-<%= h(unique_id) %> li.open .expander:after { content: '▽'; }
+    #custom-tree-<%= h(unique_id) %> ul { padding-left: 20px; border-left: 1px dashed #ddd; margin: 0; }
+    #custom-tree-<%= h(unique_id) %> .check-icon { color: #e1bee7 !important; font-weight: bold !important; margin-right: 4px !important; font-size: 1.2em !important; }
+    #custom-tree-<%= h(unique_id) %> li.single-selected {
       background-color: #d4e157 !important; border-left: 4px solid #7b1fa2 !important; box-shadow: 0 2px 4px rgba(123, 31, 162, 0.5) !important;
       color: #114203 !important; font-weight: bold !important; transition: all 0.2s !important;
     }
-    #custom-tree-<%= unique_id %> li.single-selected:before { content: "✓ "; color: #7b1fa2 !important; font-weight: bold !important; margin-right: 5px !important; }
-    #custom-tree-<%= unique_id %> li:hover { background-color: #f0f0f0 !important; }
-    #custom-tree-<%= unique_id %> li.single-selected:hover { background-color: #d4e157 !important; }
+    #custom-tree-<%= h(unique_id) %> li.single-selected:before { content: "✓ "; color: #7b1fa2 !important; font-weight: bold !important; margin-right: 5px !important; }
+    #custom-tree-<%= h(unique_id) %> li:hover { background-color: #f0f0f0 !important; }
+    #custom-tree-<%= h(unique_id) %> li.single-selected:hover { background-color: #d4e157 !important; }
   </style>
 
   <script>
     var $j = jQuery.noConflict();
     $j(function() {
-      var treeData = <%= @hierarchical_data.to_json %>;
-      var $tree = $j('#custom-tree-<%= unique_id %>');
-      var $search = $j('#tree-search-<%= unique_id %>');
-      var $selected = $j('#selected-value-<%= unique_id %>');
+      var treeData = <%= js(@hierarchical_data) %>;
+      var uid = <%= js(unique_id) %>;
+      var $tree = $j(document.getElementById('custom-tree-' + uid));
+      var $search = $j(document.getElementById('tree-search-' + uid));
+      var $selected = $j(document.getElementById('selected-value-' + uid));
 
       // Sorting and validation (exactly as original)
       treeData.sort(function(a, b) {

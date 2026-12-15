@@ -31,15 +31,15 @@
       <div class="error-messages">
         <ul>
           <% @messages.each do |msg| %>
-            <li><%= msg %></li>
+            <li><%= h(msg) %></li>
           <% end %>
         </ul>
       </div>
     <% end %>
       <% if @orcid_job_id %>
-      <div id="orcid-mining-status" data-job-id="<%= @orcid_job_id %>">
+      <div id="orcid-mining-status" data-job-id="<%= h(@orcid_job_id) %>">
         Looking up missing ORCIDs for the newly-loaded authors in the background
-        (about <%= (@orcid_estimate_seconds / 60.0).ceil %> minute(s) estimated)...
+        (about <%= h((@orcid_estimate_seconds / 60.0).ceil) %> minute(s) estimated)...
       </div>
       <script>
         (function () {

@@ -16,14 +16,14 @@
         <strong><%= CGI.escapeHTML(ui_text('curate.panel_title')) %></strong>
         <%= CGI.escapeHTML(ui_text('curate.panel_body')) %>
         <% @curation_targets.each do |label, form| %>
-          <a class="show-all-link" style="margin-left: 12px;" href="/cbgp/dataset/<%= ERB::Util.url_encode(form) %>/<%= ERB::Util.url_encode(@entry.primary_id.to_s) %>"><%= CGI.escapeHTML(label) %></a>
+          <a class="show-all-link" style="margin-left: 12px;" href="/cbgp/dataset/<%= h(ERB::Util.url_encode(form)) %>/<%= h(ERB::Util.url_encode(@entry.primary_id.to_s)) %>"><%= CGI.escapeHTML(label) %></a>
         <% end %>
       </div>
     <% end %>
     <% if @curating_from %>
       <div class="flash-notice curation-panel" role="status">
         <%= CGI.escapeHTML(ui_text('curate.notice', form: @curating_label.to_s)) %>
-        <a class="show-all-link" style="margin-left: 12px;" href="/cbgp/dataset/<%= ERB::Util.url_encode(@curating_from) %>/<%= ERB::Util.url_encode(@entry.primary_id.to_s) %>"><%= CGI.escapeHTML(ui_text('curate.back')) %></a>
+        <a class="show-all-link" style="margin-left: 12px;" href="/cbgp/dataset/<%= h(ERB::Util.url_encode(@curating_from)) %>/<%= h(ERB::Util.url_encode(@entry.primary_id.to_s)) %>"><%= CGI.escapeHTML(ui_text('curate.back')) %></a>
       </div>
       <% if @not_carried && !@not_carried.empty? %>
         <div class="flash-warning" role="alert">
@@ -47,12 +47,12 @@
         </div>
       <% end %>
 
-      <form action="/cbgp/validate-dataset/<%= @database %>" method="post">
+      <form action="/cbgp/validate-dataset/<%= h(@database) %>" method="post">
         <table id="dataset_validate" width="80%">
-          <tr> <th>Add/Edit <%= @database.capitalize %> Entry</th> </tr>
+          <tr> <th>Add/Edit <%= h(@database.capitalize) %> Entry</th> </tr>
           <tr><td>
-            <input type="submit" value="Submit <%= @database.capitalize %> Record"/>
-            <input type="hidden" name="primary_id" value="<%= @entry.primary_id %>">
+            <input type="submit" value="Submit <%= h(@database.capitalize) %> Record"/>
+            <input type="hidden" name="primary_id" value="<%= h(@entry.primary_id) %>">
             <!-- @database (used in the URL/action above) is the dbname (e.g. "project") the
                  record is stored/looked up under; @form is the *specific* form class (e.g.
                  "personnel_project" vs "project") that was actually used to open this form.
@@ -61,13 +61,13 @@
                  from the URL, so the route can rebuild the right restricted questionnaire
                  on redisplay AND look up the right required-fields/defaults for THIS form,
                  not accidentally some other form that happens to share the same dbname. -->
-            <input type="hidden" name="form_class" value="<%= @form %>">
+            <input type="hidden" name="form_class" value="<%= h(@form) %>">
           </td></tr>
           <tr> <td>
           <%= erb :_questionnaire %> 
           </td></tr>
           <tr><td>
-            <input type="submit" value="Submit <%= @database.capitalize %>"/>
+            <input type="submit" value="Submit <%= h(@database.capitalize) %>"/>
           </td></tr>
         </table>
       </form>

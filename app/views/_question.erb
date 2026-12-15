@@ -32,9 +32,9 @@
      mode - "required" has no meaning on a search form (@mode == "search"),
      where every field is optional by definition. -->
 <% required = @mode != 'search' && @question.respond_to?(:required) && @question.required %>
-<div id="<%= label %>" class="field-row" style="clear: both;">
+<div id="<%= h(label) %>" class="field-row" style="clear: both;">
   <h4 class="question-label">
-    <%= label %>
+    <%= h(label) %>
     <% if required %>
       <span class="required-marker" style="color: red; font-weight: bold;" title="This field is required">*</span>
     <% end %>
@@ -75,14 +75,14 @@
       <% else %>
         <%= erb "_search_#{widget}".to_sym %>
       <% end %>
-      <label for="<%= @question.questionid %>_NOT" class="search-negate-label" style="font-size:.75em; margin-left: 8px;">
-        <input type="checkbox" id="<%= @question.questionid %>_NOT"
-               name="<%= @question.questionid %>__not" value="1">
+      <label for="<%= h(@question.questionid) %>_NOT" class="search-negate-label" style="font-size:.75em; margin-left: 8px;">
+        <input type="checkbox" id="<%= h(@question.questionid) %>_NOT"
+               name="<%= h(@question.questionid) %>__not" value="1">
         <%= CGI.escapeHTML(ui_text('search.not_exclude')) %>
       </label>
-      <label for="<%= @question.questionid %>_ORNONE" class="search-negate-label" style="font-size:.75em; margin-left: 8px;">
-        <input type="checkbox" id="<%= @question.questionid %>_ORNONE"
-               name="<%= @question.questionid %>__orempty" value="1">
+      <label for="<%= h(@question.questionid) %>_ORNONE" class="search-negate-label" style="font-size:.75em; margin-left: 8px;">
+        <input type="checkbox" id="<%= h(@question.questionid) %>_ORNONE"
+               name="<%= h(@question.questionid) %>__orempty" value="1">
         <%= CGI.escapeHTML(ui_text('search.or_empty')) %>
       </label>
     <% end %>

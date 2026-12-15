@@ -226,6 +226,20 @@ def cached_label_for_id(id:, language: current_language)
   end
 end
 
+# Escaping for the view templates. Every stored or typed value, and every
+# ontology text, goes through one of these when it is printed into a page:
+#   h(value)  - into HTML text or an attribute value
+#   js(value) - as a whole JavaScript literal inside <script> (a string,
+#               array or object); script_safe also escapes "</" and the
+#               line separators U+2028/U+2029, which end a script or a line.
+def h(value)
+  CGI.escapeHTML(value.to_s)
+end
+
+def js(value)
+  JSON.generate(value, script_safe: true)
+end
+
 # The two XML feeds (/cbgp/active-members, /cbgp/active-emails) print each
 # value as escaped XML text. +feed_text+ prints a stored value as it is;
 # +feed_label+ prints a controlled-vocabulary value as its label, or the

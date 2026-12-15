@@ -13,12 +13,12 @@
         </div>
       <% end %>
 
-      <form action="/cbgp/validate-user-dataset/<%= @database %>" method="post">
+      <form action="/cbgp/validate-user-dataset/<%= h(@database) %>" method="post">
         <table id="dataset_validate" width="80%">
-          <tr> <th>Add/Edit <%= @database.capitalize %> Entry</th> </tr>
+          <tr> <th>Add/Edit <%= h(@database.capitalize) %> Entry</th> </tr>
           <tr><td>
-            <input type="submit" value="Submit <%= @database.capitalize %> Record"/>
-            <input type="hidden" name="primary_id" value="<%= @entry.primary_id %>">
+            <input type="submit" value="Submit <%= h(@database.capitalize) %> Record"/>
+            <input type="hidden" name="primary_id" value="<%= h(@entry.primary_id) %>">
             <!-- @database (used in the URL/action above) is the dbname (e.g. "project") the
                  record is stored/looked up under; @form is the *restricted* UserFacing
                  questionnaire code (e.g. "userproject"). Carried separately so that if this
@@ -28,13 +28,13 @@
                  default lookups use the right form too. Named "form_class" to match the same
                  hidden field on the Admin form (dataset.erb) - one shared name, since both
                  ultimately feed the same lib/dataset_classes.rb methods. -->
-            <input type="hidden" name="form_class" value="<%= @form %>">
+            <input type="hidden" name="form_class" value="<%= h(@form) %>">
           </td></tr>
           <tr> <td>
           <%= erb :_questionnaire %> 
           </td></tr>
           <tr><td>
-            <input type="submit" value="Submit <%= @database.capitalize %>"/>
+            <input type="submit" value="Submit <%= h(@database.capitalize) %>"/>
           </td></tr>
         </table>
       </form>
