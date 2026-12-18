@@ -118,6 +118,19 @@ that w3id.org serves it before pushing this code.
   back to the HTML page. It now asks for the HTML page explicitly.
 
 ### Added
+- **Failure alerts (`FAILURE_ALERT_TO`).** Mark asked that anything going wrong be emailed to the
+  people who run the server. A new `.env` setting lists them, and `lib/failure_alerts.rb` emails
+  them when a page fails with an error, when a database store does not answer (some pages, such as
+  the dashboard's pending requests, quietly showed an empty list instead), when a trigger's email could not be sent (the record is
+  still saved), and when an AI-agent (MCP) tool fails unexpectedly. Until now these were only in
+  the log. A page that fails now shows a short error page in the user's language (three new
+  interface texts in the ontology, `ui_error_*`) instead of a bare "Internal Server Error". The
+  same problem is emailed at most once an hour, and the next email says how often it happened in
+  between. Alerts give the page, the account and where the code failed, never form contents or a
+  page's query string. The documented nightly backup script now alerts the same list (it had its
+  own `BACKUP_ALERT_TO`), and Backup & Migration has a new check that the application is running,
+  which emails once when it stops answering and once when it answers again. Documented in English
+  and Spanish. Needs the matching CBGP-Ontology commit (the error-page texts).
 - **The CBGP ID is assigned automatically when an Alta request is sent.** A new ontology
   annotation, `local:numbers-field`, on a form names a field the form numbers: on a record's
   first save it gets the highest whole number ever stored for that field, in the current or the

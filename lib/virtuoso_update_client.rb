@@ -13,6 +13,15 @@ module CBGP
     body.to_s.dup.force_encoding(Encoding::UTF_8).scrub('?')
   end
 
+  # What an unreachable store raises (refused, reset, timed out, no such
+  # host), as opposed to an answer saying the query was wrong.
+  def self.store_connection_errors
+    errors = [Errno::ECONNREFUSED, Errno::ECONNRESET, Errno::EHOSTUNREACH, Errno::ETIMEDOUT,
+              Net::OpenTimeout, Net::ReadTimeout, SocketError, EOFError]
+    errors << Net::HTTP::Persistent::Error if defined?(Net::HTTP::Persistent::Error)
+    errors
+  end
+
   # SPARQL::Client with readable errors. The gem raises
   # +MalformedQuery.new(response.body + " Processing query #{query}")+ for a 4xx/5xx
   # reply, and that String join is what blows up with the encoding error above,
@@ -27,6 +36,12 @@ module CBGP
         end
         block ? block.call(response) : response
       end
+    rescue SPARQL::Client::ServerError, *CBGP.store_connection_errors => e
+      # The store is down or failing (not a bad query, a 4xx). Several pages
+      # carry on with an empty list when a query fails, so report it here,
+      # where every read passes, and let the caller handle it as before.
+      CBGP::FailureAlerts.store_problem(url.host, url.port, e)
+      raise
     end
   end
 
@@ -56,7 +71,12 @@ module CBGP
     def update(query)
       http = Net::HTTP.new(@uri.host, @uri.port)
 
-      challenge = post(http, query)
+      challenge = begin
+        post(http, query)
+      rescue *CBGP.store_connection_errors => e
+        CBGP::FailureAlerts.store_problem(@uri.host, @uri.port, e)
+        raise
+      end
       raise "Virtuoso did not challenge for auth as expected (got #{challenge.code})" unless challenge.code == '401'
 
       auth_header = @digest_auth.auth_header(@uri, challenge['www-authenticate'], 'POST')

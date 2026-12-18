@@ -21,6 +21,33 @@ def set_routes
     set :session_secret, CBGP_SECRET
     enable :sessions
     use Rack::Session::Cookie, key: 'rack.session', secret: CBGP_SECRET
+    # An error in a page shows the error page below in development too (the
+    # details are in the log and the alert email), not Sinatra's debug page.
+    set :show_exceptions, :after_handler
+  end
+
+  # Any error in a page: the user sees a short page saying so, and the people
+  # who run the server are emailed (FAILURE_ALERT_TO, lib/failure_alerts.rb)
+  # with the page, the account and where the code failed - never the form's
+  # contents or the query string, which can hold personal data.
+  error 500 do
+    boom = env['sinatra.error']
+    if boom
+      CBGP::FailureAlerts.report_exception(boom, context: {
+                                             'Page' => "#{request.request_method} #{request.path_info}",
+                                             'Account' => session[:username] || '(not logged in)'
+                                           })
+    end
+    begin
+      @error_title = ui_text('error.title')
+      @error_body = ui_text('error.body')
+      @error_back = ui_text('error.back')
+      erb :error_page
+    rescue StandardError
+      # The page itself failed (the ontology may be what broke): plain text.
+      content_type 'text/plain', charset: 'utf-8'
+      "Something went wrong. / Algo ha fallado.\n"
+    end
   end
 
   get '/cbgp/stylesheets/:name.css' do

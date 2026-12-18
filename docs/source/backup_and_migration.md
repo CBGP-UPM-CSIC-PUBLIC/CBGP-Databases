@@ -304,12 +304,12 @@ set -uo pipefail
 ENV_FILE="/opt/cbgp-databases/.env"          # wherever this deployment's .env actually lives
 BACKUP_DIR="/var/backups/cbgp-databases"
 KEEP_DAYS=14
-BACKUP_ALERT_TO="it-team@example.org"     # who is told when a backup fails
 # Docker Compose's default container names; override if yours differ (docker ps).
 CURRENT_CONTAINER="${CURRENT_CONTAINER:-cbgp-databases-virtuoso-current-1}"
 HISTORY_CONTAINER="${HISTORY_CONTAINER:-cbgp-databases-virtuoso-history-1}"
 
-# Load VIRTUOSO_PASS / HISTORY_PASS and the NOTIFY_* mail settings from .env.
+# Load VIRTUOSO_PASS / HISTORY_PASS, the NOTIFY_* mail settings and
+# FAILURE_ALERT_TO (who is told when something fails) from .env.
 set -a
 source "$ENV_FILE"
 set +a
@@ -319,16 +319,26 @@ HISTORY_PASS_EFFECTIVE="${HISTORY_PASS:-$VIRTUOSO_PASS}"   # same fallback the a
 STAMP=$(date '+%Y-%m-%d-%H-%M-%S')
 FAILED=0
 
-# Emails BACKUP_ALERT_TO using the same SMTP server/credentials the application
-# itself already sends mail through (see Configuration's "Outgoing email")
-# - no extra mail software needed beyond curl.
+# Emails everyone in FAILURE_ALERT_TO (the same people the application tells
+# about its own failures - see Configuration's "Failure alerts"), through the
+# same SMTP server/credentials the application sends mail with - no extra
+# mail software needed beyond curl.
 alert_failure() {
-  local reason="$1"
+  local reason="$1" rcpt=() address
+  IFS=',' read -ra addresses <<< "${FAILURE_ALERT_TO:-}"
+  for address in "${addresses[@]}"; do
+    address="${address// /}"
+    [ -n "$address" ] && rcpt+=(--mail-rcpt "$address")
+  done
+  if [ "${#rcpt[@]}" -eq 0 ]; then
+    echo "ALERT (not emailed: FAILURE_ALERT_TO is not set in .env): $reason" >&2
+    return
+  fi
   printf 'From: %s\nTo: %s\nSubject: [CBGP] Backup problem on %s - %s\n\n%s\n' \
-    "$NOTIFY_FROM" "$BACKUP_ALERT_TO" "$(hostname)" "$(date '+%Y-%m-%d %H:%M')" "$reason" \
+    "$NOTIFY_FROM" "$FAILURE_ALERT_TO" "$(hostname)" "$(date '+%Y-%m-%d %H:%M')" "$reason" \
     > /tmp/cbgp-backup-alert.txt
   curl -s --ssl-reqd "smtp://${NOTIFY_SMTP_ADDRESS}:${NOTIFY_SMTP_PORT}" \
-    --mail-from "$NOTIFY_FROM" --mail-rcpt "$BACKUP_ALERT_TO" \
+    --mail-from "$NOTIFY_FROM" "${rcpt[@]}" \
     --upload-file /tmp/cbgp-backup-alert.txt \
     --user "${NOTIFY_UN}:${NOTIFY_PW}"
   rm -f /tmp/cbgp-backup-alert.txt
@@ -395,6 +405,48 @@ The user the job runs as must be allowed to use Docker (root, or a member of
 the `docker` group). Each night leaves one dated folder per store under
 `$BACKUP_DIR` (`current/2026-10-06-02-00-00/current_1.bp`, and the same for
 `history/`), and folders older than `KEEP_DAYS` are removed.
+
+### Checking that the application is running
+
+The application emails `FAILURE_ALERT_TO` about its own errors, but a stopped
+application cannot report that it has stopped. A check from outside covers
+that: this script asks the application for its login page and emails
+`FAILURE_ALERT_TO` when it does not answer. It emails once when the
+application stops answering and once when it answers again, not every time
+it runs. If the institute already monitors its servers, use that instead.
+
+```bash
+#!/bin/bash
+# /opt/cbgp-databases/healthcheck.sh
+set -uo pipefail
+set -a; source /opt/cbgp-databases/.env; set +a
+URL="http://127.0.0.1:8000/cbgp/login"        # the port docker-compose.yml publishes
+STATE=/var/tmp/cbgp-healthcheck-down          # exists while the application is down
+
+send() {                                      # send <subject> <text>
+  local rcpt=() address
+  IFS=',' read -ra addresses <<< "${FAILURE_ALERT_TO:-}"
+  for address in "${addresses[@]}"; do
+    address="${address// /}"; [ -n "$address" ] && rcpt+=(--mail-rcpt "$address")
+  done
+  [ "${#rcpt[@]}" -eq 0 ] && { echo "$1 (not emailed: no FAILURE_ALERT_TO)" >&2; return; }
+  printf 'From: %s\nTo: %s\nSubject: [CBGP] %s\n\n%s\n' "$NOTIFY_FROM" "$FAILURE_ALERT_TO" "$1" "$2" |
+    curl -s --ssl-reqd "smtp://${NOTIFY_SMTP_ADDRESS}:${NOTIFY_SMTP_PORT}" --mail-from "$NOTIFY_FROM" \
+      "${rcpt[@]}" --upload-file - --user "${NOTIFY_UN}:${NOTIFY_PW}"
+}
+
+if curl -fsS -o /dev/null --max-time 30 "$URL"; then
+  [ -e "$STATE" ] && rm -f "$STATE" && send "Application answering again on $(hostname)" "$URL answers again."
+else
+  [ -e "$STATE" ] || { touch "$STATE"; send "Application NOT answering on $(hostname)" "$URL did not answer at $(date '+%Y-%m-%d %H:%M'). Check: docker compose ps"; }
+fi
+```
+
+Run it every 10 minutes:
+
+```
+*/10 * * * * /opt/cbgp-databases/healthcheck.sh >> /var/log/cbgp-healthcheck.log 2>&1
+```
 
 The N-Quads export can be scheduled the same way, less often — it is a second
 copy, not the main one. A small script and a weekly cron line (Sunday, 3 AM):

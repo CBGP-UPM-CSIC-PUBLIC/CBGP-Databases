@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="<%= h(current_language) %>">
+  <%= erb :_head %>
+  <body>
+    <div style="clear: both;">
+      <br/><br/>
+      <h1><%= CGI.escapeHTML(@error_title) %></h1>
+      <br/>
+    </div>
+    <div class="centerlist">
+      <p><%= CGI.escapeHTML(@error_body) %></p>
+      <p><a href="/"><%= CGI.escapeHTML(@error_back) %></a></p>
+    </div>
+  </body>
+</html>

@@ -189,10 +189,11 @@ address, on this deployment only; it's a JSON object, kept on one line,
 same convention as `CBGP_USERS`. A key can send to several people: give it a
 list (`["a@example.org","b@example.org"]`) or a comma-separated string
 (`"a@example.org, b@example.org"`). If an ontology trigger references a key
-that isn't listed here, only that one trigger silently fails (logged via
-`warn`, not fatal) — nothing else is affected, the same fail-safe pattern
-as a malformed `has-formulas`/`has-defaults` entry elsewhere in the
-ontology.
+that isn't listed here, only that one trigger fails: the record is still
+saved, the failure is logged and reported to `FAILURE_ALERT_TO` (see
+[Failure alerts](#failure-alerts)), and nothing else is affected, the same
+fail-safe pattern as a malformed `has-formulas`/`has-defaults` entry
+elsewhere in the ontology.
 
 **The email's wording.** A trigger can give its email a subject line in
 each language (`local:trigger-subject` in the ontology), which may name the
@@ -207,10 +208,48 @@ or other personal data**: use the placeholders, which are filled in only in
 the email itself.
 
 All these settings are optional. Without `TRIGGER_RECIPIENTS`, any ontology
-trigger asking for a recipient key simply fails (logged, no email sent).
+trigger asking for a recipient key fails (logged and reported, no email
+sent).
 Without `APP_BASE_URL`, trigger emails' "open this record" links default to
 `http://localhost:4567`, which is only correct for local development — set
 it to this deployment's real external URL in production.
+
+## Failure alerts
+
+```
+FAILURE_ALERT_TO=it-team@example.org,someone@example.org
+```
+
+Who is emailed when something goes wrong, as a comma-separated list. The
+application emails them when:
+
+- a page fails with an error. The person using it sees a short page saying
+  that something went wrong; the email gives the page, the account and where
+  in the code it failed;
+- the database (either Virtuoso store) does not answer, or answers with a
+  server error. Some pages carry on with an empty list when the database
+  fails (the dashboard's pending requests, for example), so this alert is
+  often the only sign of it;
+- a trigger's email could not be sent (for example, its recipient key is
+  missing from `TRIGGER_RECIPIENTS`). The record itself was saved;
+- a tool of the [AI agent access](#ai-agent-access-mcp) fails unexpectedly.
+
+The nightly backup script and the check that the application is running
+(see [Backup & Migration](backup_and_migration.md#scheduling-automatic-backups))
+use the same list, so it is the one place that says who is told about
+failures.
+
+The same problem is emailed at most once an hour, and the next email says
+how many times it happened in between: a database that is down for an hour
+sends one email, not one per page. An alert never contains what was typed
+into a form, or a page's search terms, since they can hold personal data. The
+error message itself can quote a stored value, so send alerts only to people
+who may see the data.
+
+The alerts go through the same mail server as every other email, so a
+problem with the mail server itself can only be logged. Without
+`FAILURE_ALERT_TO`, failures are only logged, and the application says so at
+startup.
 
 ## AI agent access (MCP)
 

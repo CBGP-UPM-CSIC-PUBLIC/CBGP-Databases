@@ -90,4 +90,12 @@ end
 # web address - EmailTrigger has no live Sinatra request to derive one from.
 APP_BASE_URL = ENV.fetch('APP_BASE_URL', 'http://localhost:4567')
 
+# Who is emailed when something goes wrong (lib/failure_alerts.rb): an error
+# in a page, a notification that could not be sent, a failed nightly backup.
+# A comma-separated list. Optional, but without it failures are only logged.
+if ENV['FAILURE_ALERT_TO'].to_s.strip.empty?
+  warn 'FAILURE_ALERT_TO is not set: failures (page errors, unsent notifications) will only be logged, ' \
+       'not emailed. See docs/source/configuration.md.'
+end
+
 warn USERS

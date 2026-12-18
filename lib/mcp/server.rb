@@ -86,6 +86,8 @@ module Mcp
       result_response(id, tool_failure(e.message))
     rescue StandardError => e
       warn "[MCP] #{params['name']} failed: #{e.class}: #{e.message}\n#{e.backtrace.first(5).join("\n")}"
+      # The tool's name only, never its arguments (see above).
+      CBGP::FailureAlerts.report_exception(e, context: { 'Page' => "MCP tool #{params['name']}" })
       result_response(id, tool_failure('The tool failed unexpectedly on the server. Try again once; if it fails again, ' \
                                        'tell the user the data service has a problem and do not guess an answer.'))
     end

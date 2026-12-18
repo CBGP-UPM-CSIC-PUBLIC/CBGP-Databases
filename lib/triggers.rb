@@ -83,6 +83,15 @@ module CBGP
       handler.fire(params: params, dataset: dataset)
     rescue StandardError => e
       warn "[TRIGGERS] #{type} trigger failed for #{dataset.form_type}/#{dataset.primary_id}: #{e.class}: #{e.message}"
+      # The save worked but nobody was told: report it (FAILURE_ALERT_TO). If
+      # the mail server is the problem, this alert fails too and is logged.
+      CBGP::FailureAlerts.report(
+        what: "A #{type} notification could not be sent",
+        details: ["Record: #{dataset.form_type}/#{dataset.primary_id}",
+                  "Recipient key: #{params.is_a?(Hash) ? params[:recipient_key] : '(none)'}",
+                  "Error: #{e.class}: #{e.message.to_s[0, CBGP::FailureAlerts::MESSAGE_CHARACTERS]}"],
+        signature: "trigger:#{type}:#{params.is_a?(Hash) ? params[:recipient_key] : ''}:#{e.class}"
+      )
     end
 
     # Called once per successful save from a route handler (never from the

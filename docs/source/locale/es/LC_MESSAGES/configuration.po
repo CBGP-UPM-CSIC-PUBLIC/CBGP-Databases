@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 20:50+0100\n"
+"POT-Creation-Date: 2026-12-18 12:30+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -273,11 +273,12 @@ msgid ""
 "that system for the right values, the same as for any other application "
 "that sends mail through it."
 msgstr ""
-"Estos son los ajustes del servidor de correo por el que la aplicación envía "
-"sus correos: ajustes normales de un servidor de correo saliente, los que "
-"pida el servidor de correo del propio instituto (o el servicio de envío de "
-"correo). Pida los valores correctos a quien gestione ese sistema, igual que "
-"para cualquier otra aplicación que envíe correo a través de él."
+"Estos son los ajustes del servidor de correo por el que la aplicación "
+"envía sus correos: ajustes normales de un servidor de correo saliente, "
+"los que pida el servidor de correo del propio instituto (o el servicio de"
+" envío de correo). Pida los valores correctos a quien gestione ese "
+"sistema, igual que para cualquier otra aplicación que envíe correo a "
+"través de él."
 
 #: ../../source/configuration.md:148 b45f3499c5a74efe91e2e0c689ebd16f
 msgid ""
@@ -287,11 +288,11 @@ msgid ""
 " a form without a trigger to a `NOTIFY_TO` address; that setting is no "
 "longer used, and the application says so at startup if it is still set."
 msgstr ""
-"Aquí no se indica quién recibe cada correo. Todos los correos que envía la "
-"aplicación son disparadores de la ontología, y las direcciones de cada "
-"disparador se indican en `TRIGGER_RECIPIENTS` (sección siguiente). Las "
-"versiones anteriores enviaban los envíos de un formulario sin disparador a "
-"una dirección `NOTIFY_TO`; ese ajuste ya no se usa, y la aplicación lo "
+"Aquí no se indica quién recibe cada correo. Todos los correos que envía "
+"la aplicación son disparadores de la ontología, y las direcciones de cada"
+" disparador se indican en `TRIGGER_RECIPIENTS` (sección siguiente). Las "
+"versiones anteriores enviaban los envíos de un formulario sin disparador "
+"a una dirección `NOTIFY_TO`; ese ajuste ya no se usa, y la aplicación lo "
 "avisa al arrancar si sigue indicado."
 
 #: ../../source/configuration.md:154 19703e0b43d74626a358a1a1fca11881
@@ -305,10 +306,10 @@ msgid ""
 "triggers` in the ontology documentation. At the time of writing three "
 "triggers are in use:"
 msgstr ""
-"La ontología puede establecer que, al seleccionar una respuesta concreta o "
-"al crear un nuevo registro de un formulario específico, se envíe un correo "
-"electrónico — véase `local:has-triggers` en la documentación de la "
-"ontología. En el momento de escribir esto hay tres disparadores "
+"La ontología puede establecer que, al seleccionar una respuesta concreta "
+"o al crear un nuevo registro de un formulario específico, se envíe un "
+"correo electrónico — véase `local:has-triggers` en la documentación de la"
+" ontología. En el momento de escribir esto hay tres disparadores "
 "(\"triggers\") en uso:"
 
 #: ../../source/configuration.md:167 45ff1c95c5ca4203bed730d348fdc8c9
@@ -362,10 +363,11 @@ msgid ""
 "key can send to several people: give it a list "
 "(`[\"a@example.org\",\"b@example.org\"]`) or a comma-separated string "
 "(`\"a@example.org, b@example.org\"`). If an ontology trigger references a"
-" key that isn't listed here, only that one trigger silently fails (logged"
-" via `warn`, not fatal) — nothing else is affected, the same fail-safe "
-"pattern as a malformed `has-formulas`/`has-defaults` entry elsewhere in "
-"the ontology."
+" key that isn't listed here, only that one trigger fails: the record is "
+"still saved, the failure is logged and reported to `FAILURE_ALERT_TO` "
+"(see [Failure alerts](#failure-alerts)), and nothing else is affected, "
+"the same fail-safe pattern as a malformed `has-formulas`/`has-defaults` "
+"entry elsewhere in the ontology."
 msgstr ""
 "Un disparador por la *creación* de un registro solo se activa con los "
 "envíos desde el lado de Usuario, nunca cuando un administrador añade un "
@@ -379,12 +381,13 @@ msgstr ""
 "puede enviar a varias personas: indique una lista "
 "(`[\"a@example.org\",\"b@example.org\"]`) o una cadena separada por comas"
 " (`\"a@example.org, b@example.org\"`). Si un disparador de la ontología "
-"hace referencia a una clave que no figura aquí, solo ese disparador falla"
-" en silencio (se registra con `warn`, no es fatal) — nada más se ve "
-"afectado, el mismo patrón a prueba de fallos que una entrada `has-"
-"formulas`/`has-defaults` mal formada en otra parte de la ontología."
+"hace referencia a una clave que no figura aquí, solo ese disparador "
+"falla: el registro se guarda igualmente, el fallo se registra y se avisa "
+"a `FAILURE_ALERT_TO` (véase [Avisos de fallos](#failure-alerts)), y nada "
+"más se ve afectado, el mismo patrón a prueba de fallos que una entrada "
+"`has-formulas`/`has-defaults` mal formada en otra parte de la ontología."
 
-#: ../../source/configuration.md:197 b7db0b353d324a15be25c5bc1f52e9da
+#: ../../source/configuration.md:198 b7db0b353d324a15be25c5bc1f52e9da
 #, python-brace-format
 msgid ""
 "**The email's wording.** A trigger can give its email a subject line in "
@@ -412,28 +415,120 @@ msgstr ""
 "contener el nombre, la dirección de correo ni otros datos personales de "
 "nadie**: use los marcadores, que solo se rellenan en el propio correo."
 
-#: ../../source/configuration.md:209 099f7d39c99d4aeea73910828a715ed9
+#: ../../source/configuration.md:210 099f7d39c99d4aeea73910828a715ed9
 msgid ""
 "All these settings are optional. Without `TRIGGER_RECIPIENTS`, any "
-"ontology trigger asking for a recipient key simply fails (logged, no "
-"email sent). Without `APP_BASE_URL`, trigger emails' \"open this record\""
-" links default to `http://localhost:4567`, which is only correct for "
-"local development — set it to this deployment's real external URL in "
+"ontology trigger asking for a recipient key fails (logged and reported, "
+"no email sent). Without `APP_BASE_URL`, trigger emails' \"open this "
+"record\" links default to `http://localhost:4567`, which is only correct "
+"for local development — set it to this deployment's real external URL in "
 "production."
 msgstr ""
 "Todos estos ajustes son opcionales. Sin `TRIGGER_RECIPIENTS`, cualquier "
-"disparador de la ontología que pida una clave de destinatario simplemente"
-" falla (se registra, pero no se envía ningún correo). Sin `APP_BASE_URL`,"
+"disparador de la ontología que pida una clave de destinatario falla (se "
+"registra y se avisa, pero no se envía ningún correo). Sin `APP_BASE_URL`,"
 " los enlaces «abrir este registro» de los correos de los disparadores son"
 " por defecto `http://localhost:4567`, que solo es correcto para el "
 "desarrollo local — en producción, indique la URL externa real de este "
 "despliegue."
 
-#: ../../source/configuration.md:215 41b165e5e28a44929d29a5533b20b867
+#: ../../source/configuration.md:217 3a5b044bc6bb41e7bbf848296411072c
+msgid "Failure alerts"
+msgstr "Avisos de fallos"
+
+#: ../../source/configuration.md:223 f2d162022b4e4a6ab0b6b8eccfc29463
+msgid ""
+"Who is emailed when something goes wrong, as a comma-separated list. The "
+"application emails them when:"
+msgstr ""
+"A quién se avisa por correo cuando algo falla, como lista separada por "
+"comas. La aplicación les escribe cuando:"
+
+#: ../../source/configuration.md:226 74435344e6eb4df6b727a6174610f359
+msgid ""
+"a page fails with an error. The person using it sees a short page saying "
+"that something went wrong; the email gives the page, the account and "
+"where in the code it failed;"
+msgstr ""
+"una página falla con un error. Quien la usa ve una página breve que dice "
+"que algo ha fallado; el correo indica la página, la cuenta y en qué punto"
+" del código falló;"
+
+#: ../../source/configuration.md:229 3bb5c5c4faf14256b42f1cad1350a429
+msgid ""
+"the database (either Virtuoso store) does not answer, or answers with a "
+"server error. Some pages carry on with an empty list when the database "
+"fails (the dashboard's pending requests, for example), so this alert is "
+"often the only sign of it;"
+msgstr ""
+"la base de datos (cualquiera de los dos almacenes Virtuoso) no responde, "
+"o responde con un error del servidor. Algunas páginas siguen adelante con"
+" una lista vacía cuando la base de datos falla (por ejemplo, las "
+"solicitudes pendientes del panel), así que este aviso suele ser la única "
+"señal;"
+
+#: ../../source/configuration.md:233 ce1c03379048461c808eea60ef3d45d7
+msgid ""
+"a trigger's email could not be sent (for example, its recipient key is "
+"missing from `TRIGGER_RECIPIENTS`). The record itself was saved;"
+msgstr ""
+"no se ha podido enviar el correo de un disparador (por ejemplo, porque su"
+" clave de destinatario no figura en `TRIGGER_RECIPIENTS`). El registro sí"
+" se guardó;"
+
+#: ../../source/configuration.md:235 32e68938d04a477bb2f39ac5fed06f13
+msgid "a tool of the [AI agent access](#ai-agent-access-mcp) fails unexpectedly."
+msgstr ""
+"una herramienta del [acceso para agentes de IA](#ai-agent-access-mcp) "
+"falla de forma inesperada."
+
+#: ../../source/configuration.md:237 f82f24e302f840fba4015026710e95b6
+msgid ""
+"The nightly backup script and the check that the application is running "
+"(see [Backup & Migration](backup_and_migration.md#scheduling-automatic-"
+"backups)) use the same list, so it is the one place that says who is told"
+" about failures."
+msgstr ""
+"El script de copia de seguridad nocturna y la comprobación de que la "
+"aplicación está en marcha (véase [Copias de seguridad y "
+"migración](backup_and_migration.md#scheduling-automatic-backups)) usan la"
+" misma lista, así que es el único sitio donde se indica a quién se avisa "
+"de los fallos."
+
+#: ../../source/configuration.md:242 c24858f7e5f9413cbbf5618dce356e44
+msgid ""
+"The same problem is emailed at most once an hour, and the next email says"
+" how many times it happened in between: a database that is down for an "
+"hour sends one email, not one per page. An alert never contains what was "
+"typed into a form, or a page's search terms, since they can hold personal"
+" data. The error message itself can quote a stored value, so send alerts "
+"only to people who may see the data."
+msgstr ""
+"Un mismo problema se avisa como mucho una vez por hora, y el siguiente "
+"correo dice cuántas veces ocurrió entretanto: una base de datos caída "
+"durante una hora envía un correo, no uno por página. Un aviso nunca "
+"contiene lo escrito en un formulario ni los términos de búsqueda de una "
+"página, porque pueden contener datos personales. El propio mensaje de "
+"error puede citar un valor guardado, así que envíe los avisos solo a "
+"personas que puedan ver los datos."
+
+#: ../../source/configuration.md:249 16322764fa6c438490e283c1a7f93858
+msgid ""
+"The alerts go through the same mail server as every other email, so a "
+"problem with the mail server itself can only be logged. Without "
+"`FAILURE_ALERT_TO`, failures are only logged, and the application says so"
+" at startup."
+msgstr ""
+"Los avisos salen por el mismo servidor de correo que los demás correos, "
+"así que un problema del propio servidor de correo solo puede quedar en el"
+" registro. Sin `FAILURE_ALERT_TO`, los fallos solo se registran, y la "
+"aplicación lo indica al arrancar."
+
+#: ../../source/configuration.md:254 41b165e5e28a44929d29a5533b20b867
 msgid "AI agent access (MCP)"
 msgstr "Acceso para agentes de IA (MCP)"
 
-#: ../../source/configuration.md:221 2032d94c971d46ecb1a3c19148decc86
+#: ../../source/configuration.md:260 2032d94c971d46ecb1a3c19148decc86
 msgid ""
 "The application can answer questions for an AI agent (anything that "
 "speaks the Model Context Protocol, such as Hermes) at `POST /mcp`, read-"
@@ -466,11 +561,11 @@ msgstr ""
 "[Consultar los datos mediante un agente de IA](admin/ai_agent.md) para "
 "saber qué puede hacer un agente y cómo conectar uno."
 
-#: ../../source/configuration.md:235 b91eff1833084145980b184c74f5637a
+#: ../../source/configuration.md:274 b91eff1833084145980b184c74f5637a
 msgid "Verbose SPARQL/debug logging"
 msgstr "Registro detallado de SPARQL y depuración"
 
-#: ../../source/configuration.md:237 d5348385b64e462fbdc98737c37a61e4
+#: ../../source/configuration.md:276 d5348385b64e462fbdc98737c37a61e4
 msgid ""
 "Set `CBGP_DEBUG_SPARQL=true` (any truthy string) to re-enable a large "
 "volume of `warn`-based debug logging that is silent by default: full "
@@ -491,11 +586,11 @@ msgstr ""
 "activamente un problema con la forma de una consulta, no para el "
 "funcionamiento habitual."
 
-#: ../../source/configuration.md:245 de9265995b674a4b8451a570563b694a
+#: ../../source/configuration.md:284 de9265995b674a4b8451a570563b694a
 msgid "A note on security"
 msgstr "Una nota sobre seguridad"
 
-#: ../../source/configuration.md:247 c9e97c9cdf12478d945fb2c5aa1ac331
+#: ../../source/configuration.md:286 c9e97c9cdf12478d945fb2c5aa1ac331
 msgid ""
 "Every password and secret on this page — login passwords inside "
 "`CBGP_USERS`, `VIRTUOSO_PASS`, `NOTIFY_PW`, `CBGP_SECRET` — lives *only* "
@@ -514,7 +609,7 @@ msgstr ""
 "otro lugar que controle la aplicación. No hay nada que alguien pueda "
 "reventar y robar, porque nada de eso se guarda allí en primer lugar."
 
-#: ../../source/configuration.md:255 f0b53acf60c343eb9adf42763ba39c74
+#: ../../source/configuration.md:294 f0b53acf60c343eb9adf42763ba39c74
 msgid ""
 "`.env` is the *convenient* way to supply these values — a plain file that"
 " gets read once at startup — not the *only* way, and not a requirement. "
@@ -542,11 +637,11 @@ msgstr ""
 "use normalmente para secretos — la aplicación no sabe, ni le importa, qué"
 " mecanismo se los proporcionó."
 
-#: ../../source/configuration.md:267 973654925b784944a1d41dd2de1d69c7
+#: ../../source/configuration.md:306 973654925b784944a1d41dd2de1d69c7
 msgid "After changing `.env`"
 msgstr "Después de modificar `.env`"
 
-#: ../../source/configuration.md:269 0dbaad5d9e754eba92a842c129d89069
+#: ../../source/configuration.md:308 0dbaad5d9e754eba92a842c129d89069
 msgid ""
 "The application only reads `.env` once, at startup — editing it while the"
 " application is already running has no effect until it's restarted:"
@@ -555,11 +650,11 @@ msgstr ""
 " aplicación ya está en marcha no tiene ningún efecto hasta que se "
 "reinicia:"
 
-#: ../../source/configuration.md:272 bea558bb6aec4465bf2531c0f1c837b6
+#: ../../source/configuration.md:311 bea558bb6aec4465bf2531c0f1c837b6
 msgid "Running natively: stop and re-run `ruby run.rb`."
 msgstr "Ejecución nativa: deténgala y vuelva a ejecutar `ruby run.rb`."
 
-#: ../../source/configuration.md:273 65d3e51f751c462da35d507fdfcbb480
+#: ../../source/configuration.md:312 65d3e51f751c462da35d507fdfcbb480
 msgid ""
 "Running via `docker compose`: `docker compose up -d` again picks up a "
 "changed `.env` automatically (Docker Compose re-creates a container whose"
@@ -569,7 +664,7 @@ msgstr ""
 "recoge automáticamente un `.env` modificado (Docker Compose recrea "
 "cualquier contenedor cuya configuración haya cambiado)."
 
-#: ../../source/configuration.md:277 cd03bd74b83e4f0f84ca682e4cdde380
+#: ../../source/configuration.md:316 cd03bd74b83e4f0f84ca682e4cdde380
 msgid ""
 "Note that this is different from *ontology* changes, which the running "
 "application picks up on the next `/cbgp/refresh` without needing a "

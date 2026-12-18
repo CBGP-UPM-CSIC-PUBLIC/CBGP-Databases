@@ -47,6 +47,10 @@ ENV['VIRTUOSO_USER']         ||= 'test'
 ENV['VIRTUOSO_PASS']         ||= 'test'
 ENV['VIRTUOSO_HISTORY_HOST'] ||= 'localhost:8891'
 ENV['CBGP_KB'] ||= resolve_ontology_source
+# Never email anyone from a spec: a failure alert (lib/failure_alerts.rb)
+# would otherwise go to the addresses in a developer's .env. Specs that test
+# alerts set it themselves. Set before .env is read, which never overrides.
+ENV['FAILURE_ALERT_TO'] = ''
 # Charts use the built-in theme in specs, whatever theme/theme.yml a developer has.
 ENV['CBGP_THEME_FILE'] ||= File.join(__dir__, 'fixtures', 'no-such-theme.yml')
 

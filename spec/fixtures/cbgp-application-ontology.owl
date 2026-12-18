@@ -8093,6 +8093,39 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     
 
 
+    <!-- https://w3id.org/CBGP-App#ui_error_back -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_error_back">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
+        <rdfs:comment xml:lang="en">Link on the error page, back to the start.</rdfs:comment>
+        <rdfs:label xml:lang="en">Back to the start</rdfs:label>
+        <rdfs:label xml:lang="es">Volver al inicio</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#ui_error_body -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_error_body">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
+        <rdfs:comment xml:lang="en">Text of the page shown when an error stops a page from being shown. The people who run the server are emailed about it (FAILURE_ALERT_TO).</rdfs:comment>
+        <rdfs:label xml:lang="en">The page could not be shown because of an error. The people who look after this system are notified automatically. Please try again later.</rdfs:label>
+        <rdfs:label xml:lang="es">No se ha podido mostrar la página por un error. Las personas que mantienen este sistema reciben un aviso automático. Vuelva a intentarlo más tarde.</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#ui_error_title -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_error_title">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
+        <rdfs:comment xml:lang="en">Heading of the page shown when an error stops a page from being shown.</rdfs:comment>
+        <rdfs:label xml:lang="en">Something went wrong</rdfs:label>
+        <rdfs:label xml:lang="es">Algo ha fallado</rdfs:label>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/CBGP-App#ui_request_applied_notice -->
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_request_applied_notice">
