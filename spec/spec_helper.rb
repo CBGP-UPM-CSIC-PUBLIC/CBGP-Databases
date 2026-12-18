@@ -51,6 +51,13 @@ ENV['CBGP_KB'] ||= resolve_ontology_source
 # would otherwise go to the addresses in a developer's .env. Specs that test
 # alerts set it themselves. Set before .env is read, which never overrides.
 ENV['FAILURE_ALERT_TO'] = ''
+# Same reasoning for the rest of a developer's real .env (found 2026-12-18,
+# when .env first held a real mail server and an MCP token): mail goes to a
+# reserved, unresolvable test domain, and no MCP token means no MCP warm-up
+# thread running beside the specs (spec/mcp_routes_spec.rb sets its own).
+ENV['NOTIFY_SMTP_ADDRESS'] = 'smtp.invalid'
+ENV['TRIGGER_RECIPIENTS'] = '{}'
+ENV['MCP_TOKEN'] = ''
 # Charts use the built-in theme in specs, whatever theme/theme.yml a developer has.
 ENV['CBGP_THEME_FILE'] ||= File.join(__dir__, 'fixtures', 'no-such-theme.yml')
 

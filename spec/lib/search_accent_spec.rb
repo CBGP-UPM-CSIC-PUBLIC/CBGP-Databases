@@ -77,6 +77,18 @@ RSpec.describe 'accent-insensitive search' do
       expect('María').to match(regex)
     end
 
+    # Found 2026-12-18: the old hand-written map had no class for z (or s, r,
+    # l, ...), so the MCP and web search for "cuzic" missed "Ćužić".
+    it 'matches letters outside Spanish, such as the z in a Croatian surname' do
+      regex = Regexp.new(accent_insensitive_pattern('cuzic'), Regexp::IGNORECASE)
+
+      expect('Ćužić').to match(regex)
+      expect('Cuzic').to match(regex)
+      expect('Dvořák').to match(Regexp.new(accent_insensitive_pattern('dvorak'), Regexp::IGNORECASE))
+      expect('Łukasz').to match(Regexp.new(accent_insensitive_pattern('lukasz'), Regexp::IGNORECASE))
+      expect('Cuzik').not_to match(regex)
+    end
+
     it 'returns an empty pattern for blank input' do
       expect(accent_insensitive_pattern('')).to eq('')
       expect(accent_insensitive_pattern('   ')).to eq('')

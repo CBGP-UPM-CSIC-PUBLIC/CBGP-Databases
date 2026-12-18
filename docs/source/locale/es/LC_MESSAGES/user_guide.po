@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 20:50+0100\n"
+"POT-Creation-Date: 2026-12-18 16:23+0100\n"
 "PO-Revision-Date: 2026-07-09 17:15+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -250,18 +250,24 @@ msgstr ""
 "fecha de inicio (obligatorios) y, si se quiere, la fecha prevista de fin,"
 " los datos de contacto y notas sobre su financiación."
 
-#: ../../source/user_guide.md:91 a3f57a75aa4544098ebb1d0360422d2b
+#: ../../source/user_guide.md:91 3e030affc4484d8fb08314f462202b83
 msgid ""
 "**Staff: change of category or group** — what changes and the date it "
 "takes effect (both required), with the new category or group. Only fill "
-"in what changes; a field left blank stays as it is."
+"in what changes; a field left blank stays as it is. *This form is "
+"switched off for now*: a change can apply to only part of a person's "
+"time, which the form cannot yet say. Until it returns, tell the personnel"
+" office directly."
 msgstr ""
 "**Personal: cambio de categoría o de grupo** — qué cambia y la fecha en "
 "que el cambio es efectivo (ambos obligatorios), con la nueva categoría o "
 "el nuevo grupo. Rellene solo lo que cambia; un campo que se deja en "
-"blanco se queda como está."
+"blanco se queda como está. *Este formulario está desactivado por ahora*: "
+"un cambio puede aplicarse solo a una parte del tiempo de una persona, y "
+"el formulario todavía no permite indicarlo. Mientras tanto, comuníquelo "
+"directamente a la oficina de personal."
 
-#: ../../source/user_guide.md:94 7ad905ef307e4a5da6a0ce54f2520b6d
+#: ../../source/user_guide.md:97 7ad905ef307e4a5da6a0ce54f2520b6d
 msgid ""
 "**Staff: leaving (Baja)** — the person's end date, and the reason or any "
 "other remarks."
@@ -269,7 +275,7 @@ msgstr ""
 "**Personal: baja** — la fecha de fin de la persona, y el motivo u otras "
 "observaciones."
 
-#: ../../source/user_guide.md:97 d822bb0a56034deea08e9b9ddcc85636
+#: ../../source/user_guide.md:100 d822bb0a56034deea08e9b9ddcc85636
 msgid ""
 "Each form asks for the person's **DNI/NIE/PAS**: it is how the request is"
 " matched to the right person, so type it carefully. Names are shown to "
@@ -280,7 +286,7 @@ msgstr ""
 "cuidado. Los administradores ven los nombres, pero nunca se usan para "
 "encontrar a la persona."
 
-#: ../../source/user_guide.md:101 4b90d0fb38c742b9a9b77ec2e43cfc94
+#: ../../source/user_guide.md:104 4b90d0fb38c742b9a9b77ec2e43cfc94
 msgid ""
 "These forms are **requests**. Sending one does not change the staff list:"
 " an administrator reads it, can correct it, and then applies or rejects "
@@ -294,15 +300,15 @@ msgstr ""
 "requests-joining-changing-leaving)). Solo se añade a una persona nueva, o"
 " se hace un cambio, cuando se aplica la solicitud."
 
-#: ../../source/user_guide.md:106 38303a33ce684fbe822be9a992f153bb
+#: ../../source/user_guide.md:109 38303a33ce684fbe822be9a992f153bb
 msgid "What happens after submitting"
 msgstr "Qué ocurre después de enviar"
 
-#: ../../source/user_guide.md:108 6715b27b168f4886ba027e2e6d8a291b
+#: ../../source/user_guide.md:111 6715b27b168f4886ba027e2e6d8a291b
 msgid "Once a submission passes validation, two things happen right away:"
 msgstr "En cuanto un envío pasa la validación, ocurren dos cosas de inmediato:"
 
-#: ../../source/user_guide.md:110 a2badd9444c34f0b853d157cea38ed06
+#: ../../source/user_guide.md:113 a2badd9444c34f0b853d157cea38ed06
 msgid ""
 "**A new record is created immediately** — a User's submission isn't held "
 "in some separate queue waiting for an administrator to approve it before "
@@ -317,7 +323,7 @@ msgstr ""
 "personal descritos arriba, ese registro es la *solicitud*; la lista de "
 "personal solo cambia cuando un administrador la aplica.)"
 
-#: ../../source/user_guide.md:116 ab26f8d1a1ca40709bc58fb62e09d521
+#: ../../source/user_guide.md:119 ab26f8d1a1ca40709bc58fb62e09d521
 msgid ""
 "**An administrator is emailed automatically**, so someone reviews the new"
 " submission. The email links directly to the new record in the Admin "
@@ -325,14 +331,14 @@ msgid ""
 "(see [Activity triggers](configuration.md#activity-triggers) in "
 "Configuration for how the addresses are set up)."
 msgstr ""
-"**Se envía automáticamente un correo a un administrador**, para que alguien "
-"revise el nuevo envío. El correo enlaza directamente con el nuevo registro "
-"en la interfaz de Administrador; en una comunicación de proyecto también "
-"enumera lo que se envió (véase [Disparadores (\"triggers\") de "
-"actividad](configuration.md#activity-triggers) en Configuración para saber "
-"cómo se configuran las direcciones)."
+"**Se envía automáticamente un correo a un administrador**, para que "
+"alguien revise el nuevo envío. El correo enlaza directamente con el nuevo"
+" registro en la interfaz de Administrador; en una comunicación de "
+"proyecto también enumera lo que se envió (véase [Disparadores "
+"(\"triggers\") de actividad](configuration.md#activity-triggers) en "
+"Configuración para saber cómo se configuran las direcciones)."
 
-#: ../../source/user_guide.md:122 703230f31cbd467d8be07c19bf30bfbb
+#: ../../source/user_guide.md:125 703230f31cbd467d8be07c19bf30bfbb
 msgid ""
 "The screen that appears after a successful submission confirms this and "
 "says it's safe to close the window — there's nothing further to do."
@@ -340,7 +346,7 @@ msgstr ""
 "La pantalla que aparece tras un envío correcto lo confirma e indica que "
 "ya se puede cerrar la ventana con seguridad — no hay nada más que hacer."
 
-#: ../../source/user_guide.md:126 d81c52cc941e4ff982889a35075cdb97
+#: ../../source/user_guide.md:129 d81c52cc941e4ff982889a35075cdb97
 msgid ""
 "Screenshot needed: `docs/source/_static/screenshots/user-thank-you.png` —"
 " the confirmation screen shown after a successful submission."
@@ -349,7 +355,7 @@ msgstr ""
 "thank-you.png` — la pantalla de confirmación mostrada tras un envío "
 "correcto."
 
-#: ../../source/user_guide.md:130 f110ace763db4e4da7159c73a23a73ff
+#: ../../source/user_guide.md:133 f110ace763db4e4da7159c73a23a73ff
 msgid ""
 "![Thank-you screen](_static/screenshots/user-thank-you.png) *The "
 "confirmation screen after a successful submission.*"
@@ -357,11 +363,11 @@ msgstr ""
 "![Pantalla de agradecimiento](_static/screenshots/user-thank-you.png) *La"
 " pantalla de confirmación tras un envío correcto.*"
 
-#: ../../source/user_guide.md:130 47d1051915b64514ae2fc063da304514
+#: ../../source/user_guide.md:133 47d1051915b64514ae2fc063da304514
 msgid "Thank-you screen"
 msgstr "Pantalla de agradecimiento"
 
-#: ../../source/user_guide.md:133 eec2e8c53a8340679fe3cce30c8b2ee7
+#: ../../source/user_guide.md:136 eec2e8c53a8340679fe3cce30c8b2ee7
 msgid ""
 "In short: submitting a form through the User side bootstraps a new record"
 " and lets an administrator know there's something new to look at — it's "

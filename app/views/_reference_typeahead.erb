@@ -39,7 +39,7 @@
   stored_values = [''] if stored_values.empty?
   stored_values = [stored_values.first] unless is_multi
 %>
-<% warn "Rendering typeahead for #{qid} | xref=#{is_xref} multi=#{is_multi} values=#{stored_values.inspect}" %>
+<% debug_log "Rendering typeahead for #{qid} | xref=#{is_xref} multi=#{is_multi} values=#{stored_values.inspect}" %>
 
 <div class="reference-input-wrapper">
   <label><%= h(question.question) %></label>

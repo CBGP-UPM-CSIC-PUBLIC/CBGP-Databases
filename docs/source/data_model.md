@@ -174,7 +174,9 @@ for the other place this session's work touched the data model.
 A form declares which **category** it belongs to with `local:form-category`:
 `Core` for the forms administrators add and edit records with (the ones listed
 under Add Data and Query Data), `UserFacing` for the smaller forms the User
-side offers. Several forms of either category can share one `local:dbname` —
+side offers. Any other value takes a form off both lists without deleting it
+(the institute uses `Disabled`); its records stay readable for
+administrators, and setting the category back offers the form again. Several forms of either category can share one `local:dbname` —
 the five Core project forms and the user-facing project form all store under
 `project` — and a record's `dcterms:type` says which one wrote it.
 

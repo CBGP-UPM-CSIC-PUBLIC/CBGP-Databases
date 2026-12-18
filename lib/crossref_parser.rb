@@ -1,3 +1,4 @@
+require_relative 'debug_log' # debug_log: development output, kept out of a production log
 require 'json'
 module CBGP
   class Parsers
@@ -13,7 +14,7 @@ module CBGP
       cref = nil
       retry_attempts = 0
       begin
-        warn url
+        debug_log url
         json = RestClient.get(url)
         cref = JSON.parse(json)
       rescue StandardError => e

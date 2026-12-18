@@ -173,19 +173,18 @@ RSpec.describe 'curating a submitted record' do
       end
     end
 
+    # Since 2026-12-18 a user account cannot open records at all (only the
+    # user-facing forms, see spec/user_access_spec.rb), so it can neither
+    # curate a record nor see the classification panel.
     context 'as a non-administrator' do
       before { sign_in('test-user') }
 
-      it 'is sent back to the record\'s own form rather than curating it' do
-        get '/cbgp/dataset/european_research_project/sub-1'
-
-        expect(URI(last_response.headers['Location'].to_s).path).to eq('/cbgp/dataset/userproject/sub-1')
-      end
-
-      it 'is not shown the classification panel' do
-        get '/cbgp/dataset/userproject/sub-1'
-
-        expect(last_response.body).not_to include('has not been classified yet')
+      it 'cannot open the record, under any form' do
+        %w[european_research_project userproject].each do |form|
+          get "/cbgp/dataset/#{form}/sub-1"
+          expect(last_response.status).to eq(403), form
+          expect(last_response.body).not_to include('has not been classified yet')
+        end
       end
     end
   end

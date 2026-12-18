@@ -1,3 +1,4 @@
+require_relative 'debug_log' # debug_log: development output, kept out of a production log
 require 'json'
 module CBGP
   class Parsers
@@ -8,7 +9,7 @@ module CBGP
       dcite = nil
       retry_attempts = 0
       begin
-        warn "https://doi.org/#{doi}"
+        debug_log "https://doi.org/#{doi}"
         json = RestClient.get("https://doi.org/#{doi}", headers)
         dcite = JSON.parse(json)
       rescue StandardError => e
@@ -63,11 +64,20 @@ module CBGP
         names_only << aname
       end
 
-      jpath = JsonPath.new('created["date-time"]')
-      results = jpath.on(dcite).first
-      date = '1900-01-01'
-      date = results[0..9] if results # comes back as dateand time - TODO can also be "issued", which is more complex
-      # warn "DCDATE", date, "\n\n"
+      # The publication date is "issued" (date-parts, as in Crossref). Real
+      # DataCite answers can lack "created" altogether - the journal VITIS
+      # (10.5073/VITIS.2019.58.53-57) has only "issued": [[2019, 5, 13]], and
+      # reading "created" alone stored 1900-01-01 for it (found 2026-12-18).
+      date_parts = dcite.dig('issued', 'date-parts', 0)
+      created = dcite.dig('created', 'date-time')
+      date = if date_parts && date_parts[0]
+               y, m, d = date_parts
+               format('%04d-%02d-%02d', y.to_i, (m || 1).to_i, (d || 1).to_i)
+             elsif created
+               created.to_s[0..9]
+             else
+               '1900-01-01'
+             end
 
       jpath = JsonPath.new('DOI')
       doi = jpath.on(dcite).first

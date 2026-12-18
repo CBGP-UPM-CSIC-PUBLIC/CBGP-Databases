@@ -30,6 +30,16 @@ def set_routes
   # who run the server are emailed (FAILURE_ALERT_TO, lib/failure_alerts.rb)
   # with the page, the account and where the code failed - never the form's
   # contents or the query string, which can hold personal data.
+  # A link to a form the ontology does not know (an old bookmark, or a form
+  # renamed since): not a failure of the system, so no alert is sent.
+  error CBGP::UnknownForm do
+    status 404
+    @error_title = ui_text('form_not_found.title')
+    @error_body = ui_text('form_not_found.body')
+    @error_back = ui_text('error.back')
+    erb :error_page
+  end
+
   error 500 do
     boom = env['sinatra.error']
     if boom
@@ -103,13 +113,20 @@ def set_routes
       # '/cbgp/user-dashboard' # Add the new route to public paths
     ]
 
-    # List of path prefixes that require admin (read/write) privileges
-    admin_required_prefixes = [
-      '/cbgp/dashboard', # Form submission / write
-      '/cbgp/validate-dataset',   # Form submission / write
-      '/cbgp/loaders/load',       # DOI loader (writes data)
-      '/cbgp/publications/bulk',  # Bulk publication load (writes data)
-      '/cbgp/requests'            # Applying or rejecting a request (writes data)
+    # A "user" account (the login the whole institute shares) may only use the
+    # user-facing forms: submit a request or a project application, and look
+    # up the names those forms let you pick. Everything else (searching,
+    # reading and editing records, history, loaders) is for administrators.
+    # This is a list of what users MAY open, not of what they may not, so a
+    # page added later is closed to users until someone decides otherwise.
+    # (It used to be the other way round: users could read every record, DNIs
+    # included, and only writes were refused. Changed 2026-12-18, at Mark's
+    # decision, before the shared login was handed out.)
+    user_paths = ['/cbgp/user-dashboard', '/cbgp/user-databases', '/cbgp/logout']
+    user_path_prefixes = [
+      '/cbgp/dataset/user-database/', # an empty user-facing form (checked to be one, in the route)
+      '/cbgp/validate-user-dataset/', # its submission (checked the same way)
+      '/cbgp/reference/'              # the name look-ups those forms declare (checked in the routes)
     ]
     # Skip authentication check for public paths
     return if public_paths.include?(request.path_info)
@@ -119,8 +136,11 @@ def set_routes
     # All other paths require login
     halt(401, erb(:unauthorized)) unless session[:username]
 
-    # Additional role check: write operations require 'admin' role
-    if admin_required_prefixes.any? { |prefix| request.path_info.start_with?(prefix) } && !(session[:role] == 'admin')
+    unless session[:role] == 'admin' ||
+           user_paths.include?(request.path_info) ||
+           user_path_prefixes.any? { |prefix| request.path_info.start_with?(prefix) }
+      # The logo and "/" lead to the administrators' dashboard: send a user to theirs.
+      redirect '/cbgp/user-dashboard' if request.get? && ['/cbgp/dashboard', '/cbgp', '/'].include?(request.path_info)
       halt(403, 'Forbidden: Admin privileges required for this action.')
     end
 
@@ -132,7 +152,7 @@ def set_routes
     new_lang = params['language']&.strip&.downcase
     if %w[en es].include?(new_lang)
       session[:language] = new_lang
-      warn "Language set to '#{new_lang}' for session #{session.object_id}"
+      debug_log "Language set to '#{new_lang}' for session #{session.object_id}"
     else
       session[:language] = 'en' # Fallback
     end
@@ -221,6 +241,8 @@ def set_routes
   # USERS
   get '/cbgp/dataset/user-database/:form' do
     @form = params[:form]
+    raise CBGP::UnknownForm, "#{@form} is not a user-facing form" unless user_facing_form?(@form)
+
     @database = get_dbname_for_form(form: @form)
     @mode = 'edit'
     @questionnaire = generate_questionnaire(questionnaire_type: @form) # questionnaire has all fields and possible answers
@@ -245,6 +267,12 @@ def set_routes
     @database = params[:database]
     @form = params['form_class'].to_s.strip
     @form = @database if @form.empty? # defensive fallback for a stale/hand-crafted request missing the hidden field
+    # Only a user-facing form, and only ever a NEW record: a primary_id in the
+    # post would make the save an edit of that record (any record, of any
+    # form). The user forms never send one; a hand-made post could.
+    raise CBGP::UnknownForm, "#{@form} is not a user-facing form" unless user_facing_form?(@form)
+
+    params['primary_id'] = ''
     @questionnaire = generate_questionnaire(questionnaire_type: @form) # create the fields that will carry the answers provided
     @mode = 'edit' # the HTML form has a query mode and an edit mode.  Select the edit mode
 
@@ -363,7 +391,7 @@ def set_routes
     last_search = session[:last_search]
     if last_search && last_search[:database] == @database
       search_params = last_search[:params] # Now it's plain Hash
-      warn "Re-running search with params: #{search_params.inspect}" # debug
+      debug_log "Re-running search with params: #{search_params.inspect}" # debug
 
       @fields = search_fields_for(@database)
       note_search_kind(search_params)
@@ -686,6 +714,7 @@ def set_routes
     label  = nil if label.empty?
 
     halt 400, { error: 'Missing params' }.to_json if target.empty? || q.empty?
+    halt 403, { error: 'Forbidden' }.to_json unless session[:role] == 'admin' || user_form_reference?(target, via, label)
 
     suggestions = CBGP::Dataset.fetch_reference_suggestions(
       target_form: target,
@@ -721,6 +750,7 @@ def set_routes
     value  = params[:value].to_s.strip
 
     halt 400, { error: 'Missing params' }.to_json if target.empty? || via.empty? || value.empty?
+    halt 403, { error: 'Forbidden' }.to_json unless session[:role] == 'admin' || user_form_reference?(target, via, label)
 
     { label: CBGP::Dataset.fetch_reference_label(target_form: target, via_class: via, label_method: label,
                                                  value: value) }.to_json
@@ -748,10 +778,10 @@ def set_routes
   end
 
   post '/cbgp/loaders/load' do # this routine presumes it is always a DOI
-    warn 'loading publication'
+    debug_log 'loading publication'
     doi = params['doi'] # this routine presumes it is always a DOI
     @database = params['database'] || 'publication'
-    warn "database type #{@database}"
+    debug_log "database type #{@database}"
     @entry = CBGP::Loaders.load_doi(doi: doi)
     @questionnaire = generate_questionnaire(questionnaire_type: @database) # create the fields that will carry the answers provided
     @mode = 'edit' # the HTML form has a query mode and an edit mode.  Select the edit mode
@@ -918,6 +948,29 @@ def set_routes
   helpers do # rubocop:disable Metrics/BlockLength
     def current_language # rubocop:disable Lint/NestedMethodDefinition
       Thread.current[:language] || 'en'
+    end
+
+    # The forms the user side offers: local:form-category "UserFacing" in the
+    # ontology. The user-form routes accept no other form, so a hand-made
+    # address or post cannot open or write an administrators' form.
+    def user_facing_form?(form) # rubocop:disable Lint/NestedMethodDefinition
+      get_databases(type: 'UserFacing').any? { |_label, id| id == form.to_s }
+    end
+
+    # True if a user-facing form declares this name look-up (the target form,
+    # the field whose value is stored, the field shown): the only look-ups a
+    # user account may make. The look-up routes take all three from the
+    # address, so without this a user could ask them for any field of any
+    # record, a birth date or a DNI.
+    def user_form_reference?(target, via, label_method) # rubocop:disable Lint/NestedMethodDefinition
+      wanted = [target.to_s, via.to_s, label_method.to_s]
+      get_databases(type: 'UserFacing').any? do |_label, form|
+        generate_questionnaire(questionnaire_type: form).sections.any? do |section|
+          section.questions.any? do |q|
+            [q.references_target.to_s, q.references_via_class.to_s, q.references_label_method.to_s] == wanted
+          end
+        end
+      end
     end
 
     def load_dataset_for_edit(database:, primary_id:) # rubocop:disable Lint/NestedMethodDefinition

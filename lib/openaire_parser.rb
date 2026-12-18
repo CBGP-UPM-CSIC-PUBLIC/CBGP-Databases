@@ -1,9 +1,10 @@
+require_relative 'debug_log' # debug_log: development output, kept out of a production log
 module CBGP
   class Parsers
     def self.openaire_parser(doi:)
       begin
         # abort
-        warn "https://api.openaire.eu/search/publications?doi=#{doi}&format=json"
+        debug_log "https://api.openaire.eu/search/publications?doi=#{doi}&format=json"
         json = RestClient.get("https://api.openaire.eu/search/publications?doi=#{doi}&format=json")
         oaire = JSON.parse(json)
       rescue StandardError => e
@@ -58,7 +59,7 @@ module CBGP
 
         date = entity['dateofacceptance']['$']
         date = date[0..9] # cut off the zenith time
-        warn 'OADATE', date, "\n\n"
+        debug_log 'OADATE', date, "\n\n"
       end
 
       jpath = JsonPath.new('response.results.result[0].metadata["oaf:entity"]["oaf:result"].journal["@vol"]')
@@ -106,7 +107,7 @@ module CBGP
     def self.openaire_affiliations(pub:, doi:)
       begin
         # abort
-        warn "https://api.openaire.eu/search/publications?doi=#{doi}&format=json"
+        debug_log "https://api.openaire.eu/search/publications?doi=#{doi}&format=json"
         json = RestClient.get("https://api.openaire.eu/search/publications?doi=#{doi}&format=json")
         oaire = JSON.parse(json)
       rescue StandardError => e
@@ -131,7 +132,7 @@ module CBGP
       results = jpath.on(json)
       # Loop through the results and print each legalname
       results.each_with_index do |legalname, index|
-        puts "rel[#{index}].legalname: #{legalname}"
+        debug_log "rel[#{index}].legalname: #{legalname}"
         affiliations << legalname unless affiliations.include? legalname
       end
       affiliations

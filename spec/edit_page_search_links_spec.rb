@@ -97,14 +97,15 @@ RSpec.describe 'search arrows on the edit page', type: :request do
     end
   end
 
+  # Since 2026-12-18 a user account cannot open records at all (only the
+  # user-facing forms, see spec/user_access_spec.rb), so it never sees them.
   context 'as a non-admin' do
-    it 'shows no arrows at all' do
+    it 'cannot open the edit page, so sees no arrows' do
       login('test-user')
       get '/cbgp/dataset/funding_commitment/c-1'
 
-      expect(last_response.status).to eq(200)
+      expect(last_response.status).to eq(403)
       expect(last_response.body).not_to include('field-search-links')
-      expect(last_response.body).not_to include('/cbgp/query-dataset/member?')
     end
   end
 end

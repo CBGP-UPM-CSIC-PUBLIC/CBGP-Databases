@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require_relative 'debug_log' # debug_log: development output, kept out of a production log
 module CBGP
   class Loaders
     # Public: Load a single DOI (existing behavior preserved)
@@ -7,15 +8,15 @@ module CBGP
       messages = []
       # allpubs  = []
 
-      warn "\n\n\nFETCHING DOI #{doi}\n\n\n"
+      debug_log "\n\n\nFETCHING DOI #{doi}\n\n\n"
       result = load_or_fetch_doi(doi: doi, database: database)
 
       if result[:existing]
-        warn "DOI #{doi} already exists in database"
+        debug_log "DOI #{doi} already exists in database"
         messages << "DOI:#{doi} was already in database"
 
       elsif result[:pub]
-        warn "Loaded and saved new publication for DOI #{doi}"
+        debug_log "Loaded and saved new publication for DOI #{doi}"
         messages << "DOI:#{doi} loaded and saved successfully"
       else
         warn "Failed to load DOI #{doi}"
@@ -57,7 +58,7 @@ module CBGP
       member_index = CBGP::Parsers.load_member_index
 
       normalized_dois.each do |doi|
-        warn "\n\n\nFETCHING DOI #{doi}\n\n\n"
+        debug_log "\n\n\nFETCHING DOI #{doi}\n\n\n"
         # One DOI's bad metadata must not stop the rest of the batch: it is
         # reported as failed, with why, and the load goes on (a single empty
         # date once ended a 1667-DOI load at DOI 1641, 2026-12-14).
@@ -215,7 +216,7 @@ module CBGP
         pub = CBGP::Dataset.load_from_graph(graph: graph, database: database)
         next unless same_doi?(pub.doi, doi)
 
-        warn "Found existing graph for DOI #{doi}: #{graph}"
+        debug_log "Found existing graph for DOI #{doi}: #{graph}"
         return { pub: pub, existing: true }
       end
 

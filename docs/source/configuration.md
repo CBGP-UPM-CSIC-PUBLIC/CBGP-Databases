@@ -31,7 +31,8 @@ whatever's typed into the login form (there's no separate user-management
 screen — accounts are managed by editing this value and restarting);
 `role` is either `"admin"` (full read/write access to every form) or
 `"user"` (the public-facing submission forms described in the
-[User Guide](user_guide.md)). Add as many accounts as needed, one entry per
+[User Guide](user_guide.md), and nothing else: a user account cannot search,
+read or change records, so it can be shared by everyone at the institute). Add as many accounts as needed, one entry per
 person.
 
 When the application starts, it writes the accounts it has read, passwords
@@ -280,6 +281,20 @@ It's off by default because printing this on every query is expensive
 enough to visibly slow down a bulk operation (e.g. loading many
 publications by DOI at once) — turn it on only while actively debugging a
 query-shape problem, not for routine operation.
+
+## Development output and personal data
+
+Outside production the application writes a lot of development output to its
+log: what each form posted, which widget each field got, which DOI is being
+fetched. Some of that is personal data (a DNI, a phone number, an address).
+In production (`RACK_ENV=production`, which the Docker image sets) it is not
+written at all, because a server's log is often kept longer, and read by more
+people, than the data it describes. Errors, failure alerts and start-up
+messages are always written.
+
+Set `CBGP_DEBUG=true` to write the development output in production too,
+while chasing a problem, and remove it afterwards; `CBGP_DEBUG=false` turns it
+off in development.
 
 ## A note on security
 

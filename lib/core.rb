@@ -1,13 +1,14 @@
+require_relative 'debug_log' # debug_log: development output, kept out of a production log
 require 'pony'
 require 'open3'
 require 'securerandom'
 require 'set'
 
 def get_databases(type: 'Core', language: $language)
-  warn 'getting databases'
+  debug_log 'getting databases'
   types = get_questionnaire_types_query(type: type, language: language) # [{:questionnaire_type=>"https://w3id.org/CBGP-App#add-member", :questionnaire_label=>"Add/Edit Member"}, {:questionnaire_type=>"https://w3id.org/CBGP-App#add-project", :questionnaire_label=>"Add/Edit Project"}, {:questionnaire_type=>"https://w3id.org/CBGP-App#add-publication", :questionnaire_label=>"Add/Edit Publication"}]
   types = types.map { |hash| [hash[:questionnaire_label], hash[:questionnaire_type].match(/.*#(\S+)/)[1]] }
-  warn types
+  debug_log types
   types
 end
 

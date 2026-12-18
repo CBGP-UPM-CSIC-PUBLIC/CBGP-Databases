@@ -147,6 +147,17 @@ RSpec.describe CBGP::FailureAlerts do
       expect(sent).to be_empty
     end
 
+    # Found 2026-12-18 testing the request forms: an unknown form name in the
+    # address crashed with NoMethodError, a 500 and an alert email.
+    it 'answers a link to a form that does not exist with "not found", and no alert' do
+      ['/cbgp/dataset/user-database/no_such_form', '/cbgp/dataset/no_such_form'].each do |path|
+        get path
+        expect(last_response.status).to eq(404), path
+        expect(last_response.body).to include(CGI.escapeHTML(ui_text('form_not_found.title')))
+      end
+      expect(sent).to be_empty
+    end
+
     it 'shows the error page and emails the page and account, without the query string' do
       get '/cbgp/spec-only-error?name=Garc%C3%ADa'
       expect(last_response.status).to eq(500)

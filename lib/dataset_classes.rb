@@ -1,3 +1,4 @@
+require_relative 'debug_log' # debug_log: development output, kept out of a production log
 require_relative 'queries'
 require_relative 'core'
 require_relative 'ui_text'
@@ -742,7 +743,7 @@ module CBGP
                         key_method
                       end
 
-      warn "[SUGGEST] key_method='#{key_method}', search_questionclass='#{search_questionclass}', search_method='#{search_method}' for #{target_form}"
+      debug_log "[SUGGEST] key_method='#{key_method}', search_questionclass='#{search_questionclass}', search_method='#{search_method}' for #{target_form}"
 
       broad = search_query.nil? || search_query.strip.empty?
 
@@ -845,7 +846,7 @@ module CBGP
       SPARQL
       results = SPARQL.parse(query).execute($ontology)
       method_name = results.first[:method]&.to_s
-      warn "[RESOLVE KEY] For #{target_form_fragment} via #{via_class_fragment} → #{method_name.inspect}"
+      debug_log "[RESOLVE KEY] For #{target_form_fragment} via #{via_class_fragment} → #{method_name.inspect}"
       method_name
     end
 
@@ -1016,7 +1017,7 @@ module CBGP
     # that any caller which genuinely has no form/dbname split (a dbname
     # with only one form) keeps working without having to pass anything new.
     def self.load_from_params_and_write(params:, form: nil)
-      warn "PARAMS: #{params.inspect}"
+      debug_log "PARAMS: #{params.inspect}"
       effective_form = form.to_s.strip.empty? ? params['database'] : form
       # type: effective_form (NOT params['database']) - params['database'] is
       # the shared storage dbname (e.g. "project"), which is no longer itself
@@ -1036,7 +1037,7 @@ module CBGP
         next unless value
         next if value.empty?
 
-        warn "field #{field[:label]} value #{value}"
+        debug_log "field #{field[:label]} value #{value}"
 
         if field[:is_external_primary].downcase == 'true'
           # An identifier (is-primary-id) that already belongs to a record:
@@ -1194,7 +1195,7 @@ module CBGP
     def self.get_primary_id(questionclass:, questionvalue:, dataset_type:, all: false)
       graphuris = execute_search(search_params: { questionclass => questionvalue, "#{questionclass}__exact" => '1' },
                                  dataset_type: dataset_type)
-      warn "Found GraphURIs #{graphuris.inspect}"
+      debug_log "Found GraphURIs #{graphuris.inspect}"
       return graphuris.filter_map { |g| retrieve_dataset_id_from_graph_query(graph: g) }.uniq if all
       return nil if graphuris.empty?
 
@@ -1232,7 +1233,7 @@ module CBGP
     #
     # @return [Object] raw response from the SPARQL update endpoint
     def write_to_db
-      warn 'WRITING DATASET TO DB'
+      debug_log 'WRITING DATASET TO DB'
       self.primary_id = SecureRandom.uuid unless primary_id
       write_dataset_to_db(dataset: self)
     end
@@ -1245,7 +1246,7 @@ module CBGP
     # @param oldid   [String, nil]   if supplied, the old graph is dropped first
     # @return [Object] raw response from the SPARQL update endpoint
     def self.write_to_db(dataset:, oldid: nil)
-      warn 'WRITING DATASET TO DB'
+      debug_log 'WRITING DATASET TO DB'
       dataset.primary_id = SecureRandom.uuid if dataset.primary_id.to_s.strip.empty?
       write_dataset_to_db(dataset: dataset, oldid: oldid)
     end

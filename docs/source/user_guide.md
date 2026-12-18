@@ -90,7 +90,10 @@ Three forms tell the administrators about a change to the staff list:
   funding.
 - **Staff: change of category or group** — what changes and the date it
   takes effect (both required), with the new category or group. Only fill
-  in what changes; a field left blank stays as it is.
+  in what changes; a field left blank stays as it is. *This form is switched
+  off for now*: a change can apply to only part of a person's time, which
+  the form cannot yet say. Until it returns, tell the personnel office
+  directly.
 - **Staff: leaving (Baja)** — the person's end date, and the reason or any
   other remarks.
 

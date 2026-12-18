@@ -12,7 +12,8 @@ matching data directly as JSON. There is no screen for this: each call is
 a web address that returns an answer.
 
 The calls need a logged-in session, like every other page of the
-application (either role will do). Log in once with the same username and
+application, with an administrator account (a user account can only use the
+user-facing forms). Log in once with the same username and
 password as in the browser, and keep the session cookie for the calls that
 follow. In Python:
 

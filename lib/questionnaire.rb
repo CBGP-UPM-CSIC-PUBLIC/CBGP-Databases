@@ -1,3 +1,4 @@
+require_relative 'debug_log' # debug_log: development output, kept out of a production log
 require_relative 'queries'
 require_relative 'core'
 require_relative 'ui_text'
@@ -88,7 +89,7 @@ class Questionnaire
 
   def get_sections
     sects = []
-    warn "getting sections for #{@questionnaire_type}"
+    debug_log "getting sections for #{@questionnaire_type}"
     results = get_questionnaire_sections_query(questionnaire_type: @questionnaire_type) # "add-publications", "add-project" "add-member"
     # SELECT ?sec (str(?seclab) as ?label)  WHERE {
     #   cbgp:#{questionnaire_type} local:has-fields ?sec . #  "add-publications", "add-project" "add-member"
@@ -98,7 +99,7 @@ class Questionnaire
     results.each do |res| # get general information first
       section = res[:sec].to_s # comes in as full URI  e.g. https://w3id.org/CBGP-App#new-publication-questions
       sectionid = section.gsub(/.*\#/, '') # remove everything up to the hash in the URL
-      warn "getting section #{section}" # new-publication-questions
+      debug_log "getting section #{section}" # new-publication-questions
       seclabel = res[:label].to_s
       sects << QuestionnaireSection.new(sectionid: sectionid, sectionlabel: seclabel,
                                         required_fields: @required_fields, formulas: @formulas,

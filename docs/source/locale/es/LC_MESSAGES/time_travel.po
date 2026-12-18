@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 15:46+0100\n"
+"POT-Creation-Date: 2026-12-18 16:23+0100\n"
 "PO-Revision-Date: 2026-07-09 17:26+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -39,28 +39,31 @@ msgid ""
 "address that returns an answer."
 msgstr ""
 "[Historial e instantáneas](admin/history_and_snapshots.md) explicaba que "
-"editar o eliminar un registro nunca hace que se pierdan datos realmente — "
-"se conserva de forma permanente una copia completa de la versión anterior "
-"en una base de datos de historial separada. Esta página describe el pequeño "
-"conjunto de llamadas HTTP de solo lectura que permiten recuperar de verdad "
-"ese historial: dado el identificador de un registro, o una pregunta sobre "
-"un momento (o periodo) del pasado, estas llamadas devuelven los datos "
-"correspondientes directamente en JSON. No hay ninguna pantalla para esto: "
-"cada llamada es una dirección web que devuelve una respuesta."
+"editar o eliminar un registro nunca hace que se pierdan datos realmente —"
+" se conserva de forma permanente una copia completa de la versión "
+"anterior en una base de datos de historial separada. Esta página describe"
+" el pequeño conjunto de llamadas HTTP de solo lectura que permiten "
+"recuperar de verdad ese historial: dado el identificador de un registro, "
+"o una pregunta sobre un momento (o periodo) del pasado, estas llamadas "
+"devuelven los datos correspondientes directamente en JSON. No hay ninguna"
+" pantalla para esto: cada llamada es una dirección web que devuelve una "
+"respuesta."
 
 #: ../../source/time_travel.md:14 db763eaea28e44e9ad38fd69f68507d6
 msgid ""
 "The calls need a logged-in session, like every other page of the "
-"application (either role will do). Log in once with the same username and"
-" password as in the browser, and keep the session cookie for the calls "
-"that follow. In Python:"
+"application, with an administrator account (a user account can only use "
+"the user-facing forms). Log in once with the same username and password "
+"as in the browser, and keep the session cookie for the calls that follow."
+" In Python:"
 msgstr ""
-"Las llamadas necesitan una sesión iniciada, como cualquier otra página de "
-"la aplicación (sirve cualquiera de los dos roles). Inicie sesión una vez "
-"con el mismo usuario y contraseña que en el navegador, y conserve la cookie "
+"Las llamadas necesitan una sesión iniciada, como cualquier otra página de"
+" la aplicación, con una cuenta de administrador (una cuenta de usuario "
+"solo puede usar los formularios para usuarios). Inicie sesión una vez con"
+" el mismo usuario y contraseña que en el navegador, y conserve la cookie "
 "de sesión para las llamadas siguientes. En Python:"
 
-#: ../../source/time_travel.md:28 14ef07bf8aa3493a8c7d4cc4b9dd5bdd
+#: ../../source/time_travel.md:29 14ef07bf8aa3493a8c7d4cc4b9dd5bdd
 msgid ""
 "This is written for whoever is comfortable making an HTTP request — "
 "typically from a Jupyter notebook, but any tool or programming language "
@@ -73,17 +76,17 @@ msgstr ""
 "funciona igual de bien. Al final de esta página hay enlaces a dos "
 "cuadernos de ejemplo listos para ejecutar."
 
-#: ../../source/time_travel.md:33 7fd9d23e4ed44d5fb462e299a8a9e95c
+#: ../../source/time_travel.md:34 7fd9d23e4ed44d5fb462e299a8a9e95c
 msgid "Two kinds of question"
 msgstr "Dos tipos de pregunta"
 
-#: ../../source/time_travel.md:35 ac1d67f3e78345d5a5f78752ae85804c
+#: ../../source/time_travel.md:36 ac1d67f3e78345d5a5f78752ae85804c
 msgid "Everything on this page answers one of two shapes of question:"
 msgstr ""
 "Todo lo que hay en esta página responde a uno de estos dos tipos de "
 "pregunta:"
 
-#: ../../source/time_travel.md:37 97fb892a9dfb406d9b1eb4ac2d056207
+#: ../../source/time_travel.md:38 97fb892a9dfb406d9b1eb4ac2d056207
 msgid ""
 "**\"What is the complete history of *this specific* record?\"** — every "
 "version a single record has ever had, from creation to today (or to its "
@@ -93,7 +96,7 @@ msgstr ""
 " las versiones que ha tenido un único registro, desde su creación hasta "
 "hoy (o hasta su eliminación), en orden."
 
-#: ../../source/time_travel.md:40 9c8d6bab01184ff6b5ea02f1924a00ee
+#: ../../source/time_travel.md:41 9c8d6bab01184ff6b5ea02f1924a00ee
 msgid ""
 "**\"What matched *some condition* during a period of time, and "
 "optionally, what does that add up to?\"** — for example, every project "
@@ -105,7 +108,7 @@ msgstr ""
 " un estado determinado que empezaron dentro de un intervalo de fechas y, "
 "opcionalmente, el total de algún campo numérico de todos ellos."
 
-#: ../../source/time_travel.md:45 e6f40a897c444bfc8e0f1bd9d350995f
+#: ../../source/time_travel.md:46 e6f40a897c444bfc8e0f1bd9d350995f
 msgid ""
 "Both are read this way (not by browsing) precisely because there's no in-"
 "app screen for this yet — see [History & "
@@ -116,11 +119,11 @@ msgstr ""
 "aplicación para esto — véase [Historial e "
 "instantáneas](admin/history_and_snapshots.md#what-this-means-day-to-day)."
 
-#: ../../source/time_travel.md:49 a690d1ad5cb94832865807b3a1b4eabc
+#: ../../source/time_travel.md:50 a690d1ad5cb94832865807b3a1b4eabc
 msgid "Worked example 1: a single record's full history"
 msgstr "Ejemplo resuelto 1: el historial completo de un registro"
 
-#: ../../source/time_travel.md:51 e3f24f087a65404db92c31b74eb1047a
+#: ../../source/time_travel.md:52 e3f24f087a65404db92c31b74eb1047a
 msgid ""
 "*\"Show me everything that's ever been recorded about the member with "
 "ORCID 0000-0002-1234-5678.\"*"
@@ -128,7 +131,7 @@ msgstr ""
 "*«Muéstrame todo lo que se ha registrado alguna vez sobre el miembro con "
 "ORCID 0000-0002-1234-5678.»*"
 
-#: ../../source/time_travel.md:58 f94501ece3d64fdcb395c9e0715a13fc
+#: ../../source/time_travel.md:59 f94501ece3d64fdcb395c9e0715a13fc
 msgid ""
 "The three parts after `/cbgp/history/` are: which kind of record "
 "(`member`), which field identifies it (`member_orcid`), and the value to "
@@ -155,7 +158,7 @@ msgstr ""
 "lo quita de los resultados de búsqueda actuales, no de su propio "
 "historial."
 
-#: ../../source/time_travel.md:69 d66a4e78bda5424ea4d3e0323f470d49
+#: ../../source/time_travel.md:70 d66a4e78bda5424ea4d3e0323f470d49
 msgid ""
 "A shortened example of what comes back (real responses include every "
 "field the ontology defined for that record at each point in time, not "
@@ -165,11 +168,11 @@ msgstr ""
 "todos los campos que la ontología definía para ese registro en cada "
 "momento, no solo estos):"
 
-#: ../../source/time_travel.md:100 82381888f5d249b7bcdd099e056dff9a
+#: ../../source/time_travel.md:101 82381888f5d249b7bcdd099e056dff9a
 msgid "Worked example 2: a question about a period of time"
 msgstr "Ejemplo resuelto 2: una pregunta sobre un periodo de tiempo"
 
-#: ../../source/time_travel.md:102 aff8632cb99d4ee98c9f5671a29425f2
+#: ../../source/time_travel.md:103 aff8632cb99d4ee98c9f5671a29425f2
 msgid ""
 "*\"Across every Awarded project that started in the first half of 2025, "
 "what was the total funding — even counting ones that have since been "
@@ -179,7 +182,7 @@ msgstr ""
 "de 2025, ¿cuál fue la financiación total, incluso contando los que se han"
 " eliminado desde entonces?»*"
 
-#: ../../source/time_travel.md:115 c14b65e595424b7fab55b01929e15e14
+#: ../../source/time_travel.md:116 c14b65e595424b7fab55b01929e15e14
 msgid ""
 "The facet parameters (`project_status=...`, an exact match on the stored "
 "answer, and a date-range field given as `[start]`/`[end]`, which keeps "
@@ -198,28 +201,29 @@ msgid ""
 "and Private kinds share one funding field, so the others contribute "
 "nothing to it)."
 msgstr ""
-"Los parámetros de faceta (`project_status=...`, una coincidencia exacta con "
-"la respuesta guardada, y un campo de rango de fechas dado como "
-"`[start]`/`[end]`, que conserva los registros cuyo valor de ese campo cae "
-"dentro del rango) funcionan exactamente igual que rellenar el formulario de "
-"búsqueda descrito en [Búsqueda y consultas](admin/search_and_queries.md) — "
-"cualquier campo de ese formulario puede usarse aquí como faceta de la misma "
-"manera. `sum_field` es opcional: omítalo para obtener la lista de registros "
-"coincidentes sin total. Como esto lee de la base de datos del historial y "
-"no de la actual, un proyecto que cumplía los criterios y se eliminó después "
-"se sigue encontrando y contando — ese es justo el sentido de guardar el "
-"historial, no un efecto secundario accidental. `project` aquí es el nombre "
-"de almacenamiento compartido por todos los tipos de proyecto (Europeo, "
-"Nacional/Regional, Programa Propio, Privado, Personal), así que la consulta "
-"los abarca a todos; un total solo suma los registros que realmente tienen "
-"el campo sumado (aquí, los tipos Europeo y Privado comparten un campo de "
-"financiación, así que los demás no aportan nada)."
+"Los parámetros de faceta (`project_status=...`, una coincidencia exacta "
+"con la respuesta guardada, y un campo de rango de fechas dado como "
+"`[start]`/`[end]`, que conserva los registros cuyo valor de ese campo cae"
+" dentro del rango) funcionan exactamente igual que rellenar el formulario"
+" de búsqueda descrito en [Búsqueda y "
+"consultas](admin/search_and_queries.md) — cualquier campo de ese "
+"formulario puede usarse aquí como faceta de la misma manera. `sum_field` "
+"es opcional: omítalo para obtener la lista de registros coincidentes sin "
+"total. Como esto lee de la base de datos del historial y no de la actual,"
+" un proyecto que cumplía los criterios y se eliminó después se sigue "
+"encontrando y contando — ese es justo el sentido de guardar el historial,"
+" no un efecto secundario accidental. `project` aquí es el nombre de "
+"almacenamiento compartido por todos los tipos de proyecto (Europeo, "
+"Nacional/Regional, Programa Propio, Privado, Personal), así que la "
+"consulta los abarca a todos; un total solo suma los registros que "
+"realmente tienen el campo sumado (aquí, los tipos Europeo y Privado "
+"comparten un campo de financiación, así que los demás no aportan nada)."
 
-#: ../../source/time_travel.md:148 d38f2414fc0a4170938c1fabba24a5a1
+#: ../../source/time_travel.md:149 d38f2414fc0a4170938c1fabba24a5a1
 msgid "Output format"
 msgstr "Formato de salida"
 
-#: ../../source/time_travel.md:150 327a99520da94d08a0b8990a56a19297
+#: ../../source/time_travel.md:151 327a99520da94d08a0b8990a56a19297
 msgid ""
 "Both endpoints default to JSON-LD (plain JSON with a `@context`, readable"
 " by any JSON tool even without understanding what JSON-LD is). Adding "
@@ -243,11 +247,11 @@ msgstr ""
 " de versiones distintas una vez combinados — los bloques de grafo con "
 "nombre de TriG resuelven exactamente eso."
 
-#: ../../source/time_travel.md:161 1a2456b0294e40ed942b2434dea18aee
+#: ../../source/time_travel.md:162 1a2456b0294e40ed942b2434dea18aee
 msgid "Discovering what fields exist"
 msgstr "Descubrir qué campos existen"
 
-#: ../../source/time_travel.md:163 0d7c6846eec34c9c81f679de481a88ba
+#: ../../source/time_travel.md:164 0d7c6846eec34c9c81f679de481a88ba
 msgid ""
 "*\"What fields does a Project record have, and what are the legal values "
 "for its status field?\"*"
@@ -255,7 +259,7 @@ msgstr ""
 "*«¿Qué campos tiene un registro de Proyecto, y cuáles son los valores "
 "válidos para su campo de estado?»*"
 
-#: ../../source/time_travel.md:170 01ca2e1b001c49f3beff458219018eee
+#: ../../source/time_travel.md:171 01ca2e1b001c49f3beff458219018eee
 msgid ""
 "This returns the same field list and controlled-vocabulary options the "
 "add/edit and search forms themselves are built from (see [Philosophy & "
@@ -268,11 +272,11 @@ msgstr ""
 " útil para escribir una consulta sin tener que abrir antes el formulario "
 "de búsqueda y anotar a mano los nombres de los campos."
 
-#: ../../source/time_travel.md:175 0ee6e80d21f64452a659eb7d08bd1709
+#: ../../source/time_travel.md:176 0ee6e80d21f64452a659eb7d08bd1709
 msgid "Try it yourself"
 msgstr "Pruébalo tú mismo"
 
-#: ../../source/time_travel.md:178 4bac7f378599450ba19e5f51fba65903
+#: ../../source/time_travel.md:179 4bac7f378599450ba19e5f51fba65903
 msgid ""
 "Notebook needed: save a working example as "
 "`docs/source/notebooks/member_history_example.ipynb`, covering worked "
@@ -285,7 +289,7 @@ msgstr ""
 " aquí en esta página (véase `docs/source/notebooks/README.md` para las "
 "instrucciones completas):"
 
-#: ../../source/time_travel.md:189 85a516c7b89c4fe2af2e52018cdeba5f
+#: ../../source/time_travel.md:190 85a516c7b89c4fe2af2e52018cdeba5f
 msgid ""
 "Notebook needed: save a working example as "
 "`docs/source/notebooks/funding_aggregate_example.ipynb`, covering worked "
@@ -297,7 +301,7 @@ msgstr ""
 "ejemplo resuelto 2 anterior, y añade después la siguiente directiva justo"
 " aquí en esta página:"
 
-#: ../../source/time_travel.md:199 54ac2d6de9f44270826b57221aaf5b0f
+#: ../../source/time_travel.md:200 54ac2d6de9f44270826b57221aaf5b0f
 msgid ""
 "Once added, each notebook runs live in the browser (a real Python kernel,"
 " via [JupyterLite](https://jupyterlite.readthedocs.io/)) — a reader can "

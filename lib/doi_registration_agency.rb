@@ -1,3 +1,4 @@
+require_relative 'debug_log' # debug_log: development output, kept out of a production log
 require 'json'
 
 module CBGP
@@ -21,7 +22,7 @@ module CBGP
       return false if clean_doi.empty?
 
       url = "https://doi.org/doiRA/#{clean_doi}"
-      warn "Resolving registration agency for #{clean_doi} via #{url}"
+      debug_log "Resolving registration agency for #{clean_doi} via #{url}"
 
       begin
         body = RestClient.get(url)

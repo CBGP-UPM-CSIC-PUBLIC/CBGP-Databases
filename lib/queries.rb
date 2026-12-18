@@ -1,10 +1,17 @@
 # frozen_string_literal: true
 
+require_relative 'debug_log' # debug_log: development output, kept out of a production log
 require 'linkeddata'
 require 'sparql'
 require 'sparql/client'
+require_relative 'sparql_parse_lock' # the sparql gem's parser is not thread-safe
 require 'securerandom'
 require 'date'
+
+module CBGP
+  # A form name that the ontology does not know (see get_dbname_for_form).
+  class UnknownForm < StandardError; end
+end
 require_relative 'virtuoso_update_client'
 # require 'unicode' # If not already available; Ruby stdlib has String#unicode_normalize, but ensure it's loaded if needed
 
@@ -73,6 +80,11 @@ GET_DBNAME
   warn "database name query\n\n#{qs}\n\n" if ENV['CBGP_DEBUG_SPARQL']
   qs = SPARQL.parse(qs)
   results = qs.execute($ontology)
+  # An unknown form (an old link or bookmark, or a form renamed in the
+  # ontology) used to crash here with NoMethodError, a 500 and a failure
+  # alert; the routes answer this error with a "form not found" page instead.
+  raise CBGP::UnknownForm, "No form called #{form} in the ontology" if results.empty?
+
   results.first[:dbname].to_s
 end
 
@@ -171,7 +183,7 @@ def get_questionnaire_sections_query(questionnaire_type:, language: current_lang
   questionnaire_type = validate_local_name!(questionnaire_type, field: 'questionnaire_type')
   language = validate_local_name!(language, field: 'language')
 
-  warn "\n\nIn get_questionnaire_sections with #{questionnaire_type} and #{language}\n\n\n"
+  debug_log "\n\nIn get_questionnaire_sections with #{questionnaire_type} and #{language}\n\n\n"
 
   # questionnaire_type = Add/Edit publications (#add-publication) has-fields Publication Questions (#new-publication-questions)
 
@@ -689,7 +701,7 @@ def get_label_for_id(id:, language: current_language)
   if res.any? && res.first&.bound?(:label)
     res.first[:label].to_s
   else
-    warn "No label found for id: #{id}"
+    debug_log "No label found for id: #{id}"
     id # Fallback to id
   end
 end
@@ -1215,7 +1227,7 @@ def write_dataset_to_db_query(dataset:, oldid: nil, form: nil, note: nil)
   database = storage_dbname_for(dataset.form_type)
   form = dataset.form_type if form.to_s.strip.empty?
   primary_id = dataset.primary_id
-  warn "WRITE DATASET primary_id is #{primary_id}\n\n"
+  debug_log "WRITE DATASET primary_id is #{primary_id}\n\n"
 
   field_values = dataset.fields.filter_map do |field|
     next unless dataset.respond_to?(field[:method])
@@ -1377,20 +1389,35 @@ def accent_insensitive_pattern(term)
   # First, strip accents to get base term
   base_term = unaccent(term).downcase
 
-  # Expanded mapping for Spanish/Latin common accents (add more if needed, e.g., for other languages)
-  mapping = {
-    'a' => '[aáàäâãåæāăąǎǟǡȁȃȧ]',
-    'e' => '[eéèëêēĕėęěȅȇȩ]',
-    'i' => '[iíìïîĩīĭįıǐȉȋ]',
-    'o' => '[oóòöôõøōŏőǒȍȏȫȭȯ]',
-    'u' => '[uúùüûũūŭůűǔȕȗ]',
-    'n' => '[nñńņňŉǹ]',
-    'c' => '[cçćĉċč]',
-    'y' => '[yýÿŷ]' # Added for completeness (e.g., Spanish surnames)
-  }
-
   # Build pattern: replace each base char with its class or escaped
-  base_term.gsub(/./) { |char| mapping[char] || sparql_regex_escape(char) }
+  base_term.gsub(/./) { |char| ACCENT_CLASSES[char] || sparql_regex_escape(char) }
+end
+
+# One character class per base letter, listing every lowercase Latin letter
+# that Unicode decomposes to it (U+00C0-U+024F, Latin-1 Supplement and
+# Latin Extended-A/B). Built from Unicode rather than typed by hand: the old
+# hand-written list covered only a, e, i, o, u, n, c and y, so a search for
+# "cuzic" could never find "Ćužić" (no class for z), and names with š, ř, ğ,
+# ş and many other letters could not be found without typing the accent.
+# Lowercase is enough: the search regex uses the "i" flag, and Virtuoso folds
+# accented capitals with it (checked 2026-12-18: "álvarez" finds "Álvarez").
+# A few letters do not decompose but are read as a plain letter by people
+# typing a name, so they are added by hand.
+ACCENT_CLASSES = begin
+  variants = Hash.new { |h, k| h[k] = [k] }
+  (0x00C0..0x024F).each do |code|
+    char = code.chr(Encoding::UTF_8)
+    next unless char == char.downcase
+
+    base = unaccent(char)
+    next unless base.length == 1 && base.match?(/\A[a-z]\z/) && base != char
+
+    variants[base] << char
+  end
+  { 'a' => %w[æ], 'o' => %w[ø], 'i' => %w[ı], 'l' => %w[ł], 'd' => %w[đ] }.each do |base, extra|
+    variants[base].concat(extra)
+  end
+  variants.transform_values { |chars| "[#{chars.uniq.join}]" }.freeze
 end
 
 # Escapes a single character for safe use inside a SPARQL FILTER regex(...)

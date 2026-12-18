@@ -50,7 +50,7 @@ services:
       - cbgp-default
 
   cbgp-databases:
-    image: markw/cbgp-databases:0.21.0
+    image: markw/cbgp-databases:0.21.1
     restart: always
     hostname: databases
     depends_on:

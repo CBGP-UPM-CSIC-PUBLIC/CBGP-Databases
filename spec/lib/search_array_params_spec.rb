@@ -13,8 +13,9 @@ RSpec.describe 'build_search_query with Array (repeatable-field) values' do
 
   it 'searches each non-blank value as its own term' do
     q = query('project_pi_nie' => ['00831666D'])
-    expect(q).to include('FILTER regex(STR(?value_0), "00831666d", "i")')
-    expect(q).not_to include('[')
+    expect(q).to include('FILTER regex(STR(?value_0), "00831666[d')
+    # the Array itself must not be stringified into the term (["00831666D"])
+    expect(q).not_to include('["', '[\\"')
   end
 
   it 'requires every given value to match (one condition each)' do

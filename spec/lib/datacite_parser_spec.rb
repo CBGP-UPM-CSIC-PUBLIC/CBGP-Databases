@@ -52,6 +52,25 @@ RSpec.describe 'CBGP::Parsers.datacite_parser' do
     expect(result[:pub].oa).to eq('') # no "copyright" in the fixture -> left unset
   end
 
+  # Real VITIS answer (10.5073/VITIS.2019.58.53-57): no "created", only
+  # "issued". Reading "created" alone stored 1900-01-01.
+  it 'takes the date from "issued" when there is no "created"' do
+    allow(RestClient).to receive(:get)
+      .with('https://doi.org/10.9999/issued-only', anything)
+      .and_return({ title: 'x', DOI: '10.9999/issued-only', issued: { 'date-parts': [[2019, 5, 13]] } }.to_json)
+
+    expect(CBGP::Parsers.datacite_parser(doi: '10.9999/issued-only')[:pub].date).to eq('2019-05-13')
+  end
+
+  it 'prefers the "issued" date to the "created" date, and fills a missing month and day' do
+    allow(RestClient).to receive(:get)
+      .with('https://doi.org/10.9999/both', anything)
+      .and_return({ title: 'x', DOI: '10.9999/both', issued: { 'date-parts': [[2018]] },
+                    created: { 'date-time': '2020-02-02T00:00:00Z' } }.to_json)
+
+    expect(CBGP::Parsers.datacite_parser(doi: '10.9999/both')[:pub].date).to eq('2018-01-01')
+  end
+
   it 'sets open_access to "Yes" from an open copyright string' do
     allow(RestClient).to receive(:get)
       .with('https://doi.org/10.9999/open-example', anything)

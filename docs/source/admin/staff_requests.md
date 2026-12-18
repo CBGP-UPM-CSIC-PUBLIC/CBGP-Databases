@@ -67,6 +67,12 @@ the form is sent": the number is given when the form is sent.
 
 ## A change of category or group (Cambio)
 
+*The Cambio form is switched off for now* (its form category in the ontology
+is `Disabled`): a change can apply to only part of a person's time, for
+example 30%, and the form cannot say so, so an applied Cambio would change
+the whole record. The rest of this section describes how it works when it is
+switched back on.
+
 **The sender** fills in the person's name, surname(s) and DNI/NIE/PAS,
 **what changes** (the category or the group), and **the date the change
 takes effect**, plus the new category or the new group. Fields that do not

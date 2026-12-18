@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 21:39+0100\n"
+"POT-Creation-Date: 2026-12-18 16:23+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -212,7 +212,22 @@ msgstr ""
 msgid "A change of category or group (Cambio)"
 msgstr "Un cambio de categoría o de grupo (cambio)"
 
-#: ../../source/admin/staff_requests.md:70 18b3eec87c664c6296dda0b44f31e556
+#: ../../source/admin/staff_requests.md:70 9613f6f5fcda45d6bb7f2067b00f4033
+msgid ""
+"*The Cambio form is switched off for now* (its form category in the "
+"ontology is `Disabled`): a change can apply to only part of a person's "
+"time, for example 30%, and the form cannot say so, so an applied Cambio "
+"would change the whole record. The rest of this section describes how it "
+"works when it is switched back on."
+msgstr ""
+"*El formulario de Cambio está desactivado por ahora* (su categoría de "
+"formulario en la ontología es `Disabled`): un cambio puede aplicarse solo"
+" a una parte del tiempo de una persona, por ejemplo al 30 %, y el "
+"formulario no permite indicarlo, de modo que un Cambio aplicado cambiaría"
+" el registro entero. El resto de esta sección describe cómo funciona "
+"cuando se vuelva a activar."
+
+#: ../../source/admin/staff_requests.md:76 18b3eec87c664c6296dda0b44f31e556
 msgid ""
 "**The sender** fills in the person's name, surname(s) and DNI/NIE/PAS, "
 "**what changes** (the category or the group), and **the date the change "
@@ -224,7 +239,7 @@ msgstr ""
 "**la fecha en que el cambio es efectivo**, además de la categoría nueva o"
 " el grupo nuevo. Los campos que no cambian se dejan en blanco."
 
-#: ../../source/admin/staff_requests.md:75 0f3797f77c0c4e94b358e83e60e18957
+#: ../../source/admin/staff_requests.md:81 0f3797f77c0c4e94b358e83e60e18957
 msgid ""
 "**You:** open the request. The panel shows the member who has this "
 "DNI/NIE/PAS, with **Apply to this record**. Press it. The member's "
@@ -242,11 +257,11 @@ msgstr ""
 "entrada del historial recoge qué cambió y la fecha en que es efectivo. Un"
 " campo que la solicitud deja en blanco no cambia el valor del miembro."
 
-#: ../../source/admin/staff_requests.md:82 e19a2a0504a44e8bbb65c0a56e637490
+#: ../../source/admin/staff_requests.md:88 e19a2a0504a44e8bbb65c0a56e637490
 msgid "Someone leaves (Baja)"
 msgstr "Una persona se va (baja)"
 
-#: ../../source/admin/staff_requests.md:84 9a17d67e82c14c069f727d60403c5a94
+#: ../../source/admin/staff_requests.md:90 9a17d67e82c14c069f727d60403c5a94
 msgid ""
 "**The sender** fills in the person's name, surname(s) and DNI/NIE/PAS, "
 "the end date, and optionally the reason and other remarks."
@@ -255,7 +270,7 @@ msgstr ""
 "DNI/NIE/PAS de la persona, la fecha de baja y, si quiere, el motivo y "
 "otras observaciones."
 
-#: ../../source/admin/staff_requests.md:87 08793c791ee8463f9d8e3aecd976da42
+#: ../../source/admin/staff_requests.md:93 08793c791ee8463f9d8e3aecd976da42
 msgid ""
 "**You:** open the request and press **Apply to this record**. The "
 "member's status becomes **Historical** and the end date is filled in; the"
@@ -267,11 +282,11 @@ msgstr ""
 " el motivo va a la nota del historial. El miembro no se borra: su "
 "registro y su historial se conservan."
 
-#: ../../source/admin/staff_requests.md:92 0c46dd460a784712aa5b7cc6e5d3a93d
+#: ../../source/admin/staff_requests.md:98 0c46dd460a784712aa5b7cc6e5d3a93d
 msgid "Rejecting a request"
 msgstr "Rechazar una solicitud"
 
-#: ../../source/admin/staff_requests.md:94 2814a96b2f354849985c39b8f620380e
+#: ../../source/admin/staff_requests.md:100 2814a96b2f354849985c39b8f620380e
 msgid ""
 "Press **Reject** in the panel. The request is kept, marked **Rejected**, "
 "and nothing else changes. A rejected Alta request keeps its CBGP ID, and "
@@ -283,7 +298,7 @@ msgstr ""
 "conserva su ID CBGP, y ese número no se da a nadie más (véase [El ID CBGP"
 "](#staff-requests-cbgp-id))."
 
-#: ../../source/admin/staff_requests.md:98 e0889507a456463abafcb3a2ab4bebe2
+#: ../../source/admin/staff_requests.md:104 e0889507a456463abafcb3a2ab4bebe2
 msgid ""
 "A request can be applied or rejected only once. After that the panel "
 "shows its status, and for an applied request a link to the member it "
@@ -293,11 +308,11 @@ msgstr ""
 "recuadro muestra su estado y, si se aplicó, un enlace al miembro que "
 "cambió."
 
-#: ../../source/admin/staff_requests.md:102 fa28241756634fbe9602e44b4251fd40
+#: ../../source/admin/staff_requests.md:108 fa28241756634fbe9602e44b4251fd40
 msgid "When the DNI/NIE/PAS matches a member, or does not"
 msgstr "Cuando el DNI/NIE/PAS coincide con un miembro, o no"
 
-#: ../../source/admin/staff_requests.md:104 0f2337b0b52d4988b28899139a8c2528
+#: ../../source/admin/staff_requests.md:110 0f2337b0b52d4988b28899139a8c2528
 msgid ""
 "This is the case to read carefully. The panel compares the request's "
 "DNI/NIE/PAS with every member's, exactly, and says one of the following."
@@ -306,7 +321,7 @@ msgstr ""
 "DNI/NIE/PAS de la solicitud con el de todos los miembros, exactamente, y "
 "dice una de estas cosas."
 
-#: ../../source/admin/staff_requests.md:107 18b9dbe4b6ee4de2a2ec1f8e75419748
+#: ../../source/admin/staff_requests.md:113 18b9dbe4b6ee4de2a2ec1f8e75419748
 msgid ""
 "**Before you press Create a new record, search the member list by "
 "surname. Someone coming back may have a different document number from "
@@ -317,15 +332,15 @@ msgid ""
 "record and a second CBGP ID. On paper that hardly mattered; here, one "
 "person must have one record, or their history is split in two."
 msgstr ""
-"**Antes de pulsar Crear un registro nuevo, busque en la lista de miembros "
-"por apellido. Alguien que vuelve puede tener un documento distinto del de "
-"la última vez: a menudo, entonces un pasaporte y ahora un NIE.** Si lo "
-"encuentra, abra su registro de miembro, cambie su DNI/NIE/PAS por el número "
-"nuevo, guarde y vuelva a abrir la solicitud: ahora ofrece **Aplicar a este "
-"registro**. Si pulsa **Crear un registro nuevo**, la misma persona tendrá "
-"un segundo registro y un segundo ID CBGP. En papel eso apenas importaba; "
-"aquí, cada persona debe tener un solo registro, o su historial queda "
-"partido en dos."
+"**Antes de pulsar Crear un registro nuevo, busque en la lista de miembros"
+" por apellido. Alguien que vuelve puede tener un documento distinto del "
+"de la última vez: a menudo, entonces un pasaporte y ahora un NIE.** Si lo"
+" encuentra, abra su registro de miembro, cambie su DNI/NIE/PAS por el "
+"número nuevo, guarde y vuelva a abrir la solicitud: ahora ofrece "
+"**Aplicar a este registro**. Si pulsa **Crear un registro nuevo**, la "
+"misma persona tendrá un segundo registro y un segundo ID CBGP. En papel "
+"eso apenas importaba; aquí, cada persona debe tener un solo registro, o "
+"su historial queda partido en dos."
 
 #: ../../source/admin/staff_requests.md 6e3698ec45ba4402b5a96a323b3bc421
 msgid "The panel says"
@@ -354,10 +369,10 @@ msgid ""
 "create a second record for someone who is already in the list. Then press"
 " the button."
 msgstr ""
-"Compruebe antes que el DNI/NIE/PAS está bien escrito y **busque en la lista "
-"de miembros por apellido** (véase arriba). Una errata o un documento nuevo "
-"crearían un segundo registro para alguien que ya está en la lista. Después, "
-"pulse el botón."
+"Compruebe antes que el DNI/NIE/PAS está bien escrito y **busque en la "
+"lista de miembros por apellido** (véase arriba). Una errata o un "
+"documento nuevo crearían un segundo registro para alguien que ya está en "
+"la lista. Después, pulse el botón."
 
 #: ../../source/admin/staff_requests.md dfdb72d70072478791b35c1ca30d7bcb
 msgid "**No record has this DNI/NIE/PAS** (Cambio or Baja)"
@@ -438,7 +453,7 @@ msgstr "Se ha borrado el DNI/NIE/PAS de la solicitud."
 msgid "Type it in, save, and apply."
 msgstr "Escríbalo, guarde y aplique la solicitud."
 
-#: ../../source/admin/staff_requests.md:124 565dafcffaf74239a49fce7d24504715
+#: ../../source/admin/staff_requests.md:130 565dafcffaf74239a49fce7d24504715
 msgid ""
 "For an Alta request whose person already exists, **Create a new record** "
 "is not offered, and the application refuses it (\"a record with this "
@@ -451,7 +466,7 @@ msgstr ""
 "solicitud nunca crea en la lista de miembros un segundo registro con el "
 "mismo DNI/NIE/PAS."
 
-#: ../../source/admin/staff_requests.md:129 f6aab2a2b90c443a9296fd2348aecaf3
+#: ../../source/admin/staff_requests.md:135 f6aab2a2b90c443a9296fd2348aecaf3
 msgid ""
 "The same rule protects the **Member** form itself. If you add a member by"
 " hand with a DNI/NIE/PAS that another member already has, nothing is "
@@ -465,11 +480,11 @@ msgstr ""
 " enlace, **Abrir el registro existente**. Abra ese miembro y edítelo en "
 "su lugar. (Si de verdad es otra persona, compruebe el número.)"
 
-#: ../../source/admin/staff_requests.md:136 7f03b716a6b14e6f8abf6a05b4ccc3fa
+#: ../../source/admin/staff_requests.md:142 7f03b716a6b14e6f8abf6a05b4ccc3fa
 msgid "Making a member Active"
 msgstr "Pasar un miembro a Activo"
 
-#: ../../source/admin/staff_requests.md:138 c43185a7ad8d4a53a6bd30b9c96b7e63
+#: ../../source/admin/staff_requests.md:144 c43185a7ad8d4a53a6bd30b9c96b7e63
 msgid ""
 "A member created from an Alta request starts as **Pending**: they are in "
 "the database, but are not counted as active staff. When the person has "
@@ -479,19 +494,19 @@ msgstr ""
 "**Pendiente de alta**: está en la base de datos, pero no se cuenta como "
 "personal activo. Cuando la persona se haya incorporado de verdad:"
 
-#: ../../source/admin/staff_requests.md:142 619b524490de4ff181608eee4a4b0910
+#: ../../source/admin/staff_requests.md:148 619b524490de4ff181608eee4a4b0910
 msgid "Open the member."
 msgstr "Abra el miembro."
 
-#: ../../source/admin/staff_requests.md:143 0574ca42e822475286713e5daada3d4c
+#: ../../source/admin/staff_requests.md:149 0574ca42e822475286713e5daada3d4c
 msgid "Set **Status** to **Active**."
 msgstr "Ponga **¿Situación?** en **Activo**."
 
-#: ../../source/admin/staff_requests.md:144 ca3312450d13401488a2daaa74e52634
+#: ../../source/admin/staff_requests.md:150 ca3312450d13401488a2daaa74e52634
 msgid "Save."
 msgstr "Guarde."
 
-#: ../../source/admin/staff_requests.md:146 706f033a3cc945f297b160a38933082d
+#: ../../source/admin/staff_requests.md:152 706f033a3cc945f297b160a38933082d
 msgid ""
 "Saving that change sends an email to the person who arranges ID-card "
 "photos. It contains the member's name, surname(s), research group and "
@@ -504,11 +519,11 @@ msgstr ""
 "Solo lo envía el cambio a Activo: volver a guardar el miembro más "
 "adelante no envía nada."
 
-#: ../../source/admin/staff_requests.md:152 6ab3baeaad9343f288c5701a140ff4fe
+#: ../../source/admin/staff_requests.md:158 6ab3baeaad9343f288c5701a140ff4fe
 msgid "The CBGP ID"
 msgstr "El ID CBGP"
 
-#: ../../source/admin/staff_requests.md:154 8b48a8ead05845e4ba56d421e0b732dd
+#: ../../source/admin/staff_requests.md:160 8b48a8ead05845e4ba56d421e0b732dd
 msgid ""
 "**An Alta request gets its CBGP ID when it is sent.** It is the highest "
 "CBGP ID ever used, plus one. Applying the request gives the new member "
@@ -518,7 +533,7 @@ msgstr ""
 "más alto usado hasta entonces, más uno. Al aplicar la solicitud, el "
 "miembro nuevo recibe ese número."
 
-#: ../../source/admin/staff_requests.md:157 b94f72e5e1ec4d9593d05c93b1ff6718
+#: ../../source/admin/staff_requests.md:163 b94f72e5e1ec4d9593d05c93b1ff6718
 msgid ""
 "**Someone coming back keeps the CBGP ID they already had.** The request's"
 " own number is then not used."
@@ -526,7 +541,7 @@ msgstr ""
 "**Quien vuelve conserva el ID CBGP que ya tenía.** El número propio de la"
 " solicitud queda entonces sin usar."
 
-#: ../../source/admin/staff_requests.md:159 35df52d3e00240efa75f33eda86b7a5f
+#: ../../source/admin/staff_requests.md:165 35df52d3e00240efa75f33eda86b7a5f
 msgid ""
 "**A number is never given out twice.** A rejected or deleted request "
 "keeps its number, so the numbers have occasional gaps. A gap means a "
@@ -542,7 +557,7 @@ msgstr ""
 " identificativas, por ejemplo) puede contar con que cada número pertenece"
 " a una sola persona, pero no con que los números sean consecutivos."
 
-#: ../../source/admin/staff_requests.md:165 5c3bbe181f674d368dc71670abb33079
+#: ../../source/admin/staff_requests.md:171 5c3bbe181f674d368dc71670abb33079
 msgid ""
 "**Nobody types a CBGP ID.** It is greyed out on the Member form too. A "
 "member you add there directly gets the next number when you save, and an "

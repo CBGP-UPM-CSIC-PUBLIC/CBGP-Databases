@@ -2412,8 +2412,8 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
     <!-- https://w3id.org/CBGP-App#forms -->
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#forms">
-        <rdfs:comment xml:lang="es">Los registros administrativos del instituto CBGP (Centro de Biotecnología y Genómica de Plantas, UPM-INIA/CSIC): sus miembros (empleados, investigadores, estudiantes y visitantes), los proyectos de investigación y su financiación, los compromisos de financiación (qué parte del coste salarial de cada persona paga cada proyecto) y las publicaciones.</rdfs:comment>
-        <rdfs:comment xml:lang="en">The administrative records of the CBGP institute (Centre for Plant Biotechnology and Genomics, UPM-INIA/CSIC): its members (employees, researchers, students and visitors), research projects and their funding, funding commitments (which share of a person&apos;s salary each project pays) and publications.</rdfs:comment>
+        <rdfs:comment xml:lang="es">Los registros administrativos del instituto CBGP (Centro de Biotecnología y Genómica de Plantas, UPM-CSIC): sus miembros (empleados, investigadores, estudiantes y visitantes), los proyectos de investigación y su financiación, los compromisos de financiación (qué parte del coste salarial de cada persona paga cada proyecto) y las publicaciones.</rdfs:comment>
+        <rdfs:comment xml:lang="en">The administrative records of the CBGP institute (Centre for Plant Biotechnology and Genomics, UPM-CSIC): its members (employees, researchers, students and visitors), research projects and their funding, funding commitments (which share of a person&apos;s salary each project pays) and publications.</rdfs:comment>
         <rdfs:label xml:lang="es">Entrada de datos</rdfs:label>
         <rdfs:label xml:lang="en">Forms</rdfs:label>
     </owl:Class>
@@ -4168,7 +4168,10 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
         <local:apply-may-create rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</local:apply-may-create>
         <local:applies-to rdf:resource="https://w3id.org/CBGP-App#member"/>
         <local:dbname xml:lang="en">memberrequest</local:dbname>
-        <local:form-category xml:lang="en">UserFacing</local:form-category>
+        <!-- Disabled 2026-12-18 (Mark): a change can apply to only part of a person's time (e.g. 30%),
+             which this form cannot say; to be discussed with the personnel office. Set back to
+             "UserFacing" to offer it again. -->
+        <local:form-category xml:lang="en">Disabled</local:form-category>
         <local:has-conditional-requirements rdf:resource="https://w3id.org/CBGP-App#memberrequest_cambio_category_required"/>
         <local:has-conditional-requirements rdf:resource="https://w3id.org/CBGP-App#memberrequest_cambio_group_required"/>
         <local:has-defaults rdf:resource="https://w3id.org/CBGP-App#memberrequest_status_default"/>
@@ -8124,6 +8127,28 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
         <rdfs:label xml:lang="es">Algo ha fallado</rdfs:label>
     </owl:Class>
     
+
+
+    <!-- https://w3id.org/CBGP-App#ui_form_not_found_body -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_form_not_found_body">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
+        <rdfs:comment xml:lang="en">Text of the page shown when a link names a form that does not exist (an old link or bookmark, or a form that has been renamed).</rdfs:comment>
+        <rdfs:label xml:lang="en">There is no form at this address. It may have been renamed. Go back to the start and choose it from the list.</rdfs:label>
+        <rdfs:label xml:lang="es">No hay ningún formulario en esta dirección. Puede que haya cambiado de nombre. Vuelva al inicio y elíjalo de la lista.</rdfs:label>
+    </owl:Class>
+
+
+
+    <!-- https://w3id.org/CBGP-App#ui_form_not_found_title -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_form_not_found_title">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
+        <rdfs:comment xml:lang="en">Heading of the page shown when a link names a form that does not exist.</rdfs:comment>
+        <rdfs:label xml:lang="en">Form not found</rdfs:label>
+        <rdfs:label xml:lang="es">No se encuentra el formulario</rdfs:label>
+    </owl:Class>
+
 
 
     <!-- https://w3id.org/CBGP-App#ui_record_not_found_body -->

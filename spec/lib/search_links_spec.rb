@@ -34,7 +34,7 @@ RSpec.describe 'exact-match search (the link searches)' do
 
   it 'makes only the flagged field exact' do
     q = query('member_name' => 'Ana', 'member_name__exact' => '1', 'member_surnames' => 'gar')
-    expect(q).to include('= "Ana")', 'FILTER regex(STR(?value_1), "g[a')
+    expect(q).to include('= "Ana")', 'FILTER regex(STR(?value_1), "[g')
   end
 
   it 'does not re-parse a stored currency amount as typed input' do

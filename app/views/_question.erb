@@ -52,9 +52,9 @@
       <% end %>
     <% end %>
   </h4>
-  <% warn "Widget for #{@question.questionid}: #{@question.widget}" %>
-  <% warn "Extracted widget: #{widget}" %>
-  <% warn "Cardinality for #{@question.questionid}: #{@question.cardinality}" %>
+  <% debug_log "Widget for #{@question.questionid}: #{@question.widget}" %>
+  <% debug_log "Extracted widget: #{widget}" %>
+  <% debug_log "Cardinality for #{@question.questionid}: #{@question.cardinality}" %>
 
   <!-- Initialize @value based on mode -->
   <% if @mode == 'search' %>
@@ -88,10 +88,10 @@
     <% end %>
   <% else %> <!-- Assume add/edit mode -->
     <% @value = @entry.public_send(@question.objectmethod) || (@question.cardinality == "Multiple" ? [""] : "") %>
-    <% warn "Question #{@question.questionid}: objectmethod=#{@question.objectmethod}, value=#{@value.inspect}" %>
+    <% debug_log "Question #{@question.questionid}: objectmethod=#{@question.objectmethod}, value=#{@value.inspect}" %>
     <% @answerblock = @question.answerblock %>
     <% @hierarchical_data = @question.answertree %>
-    <% warn "ANSWER TREE for ",@answerblock, @hierarchical_data %>
+    <% debug_log "ANSWER TREE for ",@answerblock, @hierarchical_data %>
 
 
 

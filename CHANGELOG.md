@@ -10,6 +10,71 @@ the rest are grouped by theme/date as a best-effort mapping. From this point
 forward, every release ships with a matching `VERSION` file bump and an entry
 here.
 
+## [0.21.1] - 2026-12-18
+
+Fixes found while testing 0.21.0 end to end on a local copy of the production setup, with the
+real data load, before the beta. **Needs the matching CBGP-Ontology commit** (the "form not
+found" page's texts, and the institute's name in the description of the records): push the
+ontology first and check that w3id.org serves it before pushing this code.
+
+### Fixed
+- **Search missed names with letters outside Spanish.** The accent-insensitive search knew the
+  accented forms of only eight letters (a, e, i, o, u, n, c, y), so "cuzic" did not find
+  "Ćužić" (there was nothing for ž), and the same was true for š, ř, ł, ğ, ş and many more. The
+  accented forms are now worked out from Unicode for every Latin letter. Found by the AI agent
+  (MCP) test: a search for a real member returned nothing.
+- **Two publications were dated 1900.** For DataCite DOIs the import read only the "created" date,
+  and some DataCite records (here the journal VITIS) have only "issued". It now takes "issued"
+  first, then "created". The two stored records are corrected through the normal edit path.
+- **Searches could come back empty, and the AI agent's start-up preparation could fail, in the
+  first seconds after a restart.** The SPARQL library's query parser is not safe when two threads
+  use it at once (3 failures in 160 parses with 4 threads), and the app has background threads
+  that read the ontology (the AI agent's preparation at start-up, the ORCID look-ups after a bulk
+  DOI load). Parsing now takes a lock; it takes milliseconds. Found because the test suite started
+  failing at random once the local `.env` held an MCP token.
+- **A link to a form that does not exist stopped the page with an error** and emailed a failure
+  alert. It now shows "Form not found" (status 404), with no alert. Two new interface texts in the
+  ontology (`ui_form_not_found_*`).
+- **The page footer and the description of the records named the institute UPM-INIA/CSIC.** Now
+  UPM-CSIC.
+
+### Security
+- **A user account can now only use the user-facing forms.** The `user` role was documented as
+  "the public-facing submission forms", but in the code it could search and read every record,
+  DNIs, birth dates and personal phone numbers included; only writes were refused. That matters
+  because the institute shares one user login. Users now get the user dashboard, the user-facing
+  forms and the name look-ups those forms declare, and nothing else. The rule is a list of what
+  users may open, so a page added later is closed to them until someone decides otherwise. A user
+  who reaches the administrators' dashboard (the logo, or `/`) is sent to their own.
+- **The user-form route could write any record.** It accepted any form named in the post, and a
+  `primary_id` in the post made the save an edit of that record, so a hand-made post from the
+  shared login could overwrite a member or a project. It now accepts only user-facing forms
+  ("Form not found" otherwise) and always creates a new record.
+- **The name look-ups took the field to show from the address**, so a user could ask them for any
+  field of any record. For a user account they now answer only the look-ups a user-facing form
+  declares.
+- **Form contents, DNIs included, were written to the server's log.** Debug output (what a form
+  posted, each field's value, each DOI fetched) now goes through `debug_log`, which is silent in
+  production unless `CBGP_DEBUG` is turned on. Errors, failure alerts and start-up messages are
+  still logged. See "Development output and personal data" in the configuration docs.
+
+### Changed
+- **The Cambio (change of category or group) request form is switched off** (form category
+  `Disabled` in the ontology) until it can say what share of a person's time a change applies
+  to. Mark: a paper Cambio meant for 30% of one person's time was applied to all of it, so the
+  form as it stands would repeat the mistake. To be discussed with the personnel office.
+- The test suite no longer picks up a developer's real mail server, notification recipients or
+  MCP token from `.env`.
+- `.sass-cache/` (the compiled stylesheet cache) is no longer kept in git.
+
+### Thanks
+Mark decided to run the production setup on the development machine first, "because you are able
+to watch it working", and asked for the AI agent tools to be tested as part of the core code; the
+first search and date problems above came from exactly those tests. He checked each notification
+email as it arrived, decided that user accounts should see only the user-facing forms and that
+personal data must stay out of the log, and switched off the Cambio form from his own experience
+of a change applied to more of a person's time than intended.
+
 ## [0.21.0] - 2026-12-18
 
 **Needs the matching CBGP-Ontology commit** (request forms and their interface text; the CBGP
