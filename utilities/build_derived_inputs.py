@@ -261,7 +261,9 @@ def build_curated_corrections(source_dir, output_dir):
         statuses.append([key, status, baja.date().isoformat(), note])
 
     #    Our own status decisions (Curated/status_decisions.csv, optional) for
-    #    people the administrators could not resolve: person_key, status
+    #    people the administrators could not resolve, or whose baja reached
+    #    them late (still listed in the activos export; applied by
+    #    activos_consolidation_loader.rb): person_key, status
     #    (active/historical), end_date (may be blank: unknown), decided_by,
     #    decided_on, note. The administrators' answer wins if both exist.
     path = f'{curated}/status_decisions.csv'

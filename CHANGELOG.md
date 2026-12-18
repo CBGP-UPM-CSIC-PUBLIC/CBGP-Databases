@@ -158,6 +158,11 @@ that w3id.org serves it before pushing this code.
   both exist), and the personnel loader leaves the end date unset when a decision has none. First
   use: the 3 members no source and no administrator could resolve are Historical, as Mark decided
   (applied on the dev store too; each record gained only the status).
+  The active-staff loader (`activos_consolidation_loader.rb`) now applies them too: the
+  administrators told us a baja is sometimes reported to them late, so someone who has left can
+  still be in the active-staff export. A decision for such a person replaces the "active" the
+  export implies, with the end date given. First use: one member, confirmed by the administrators
+  (applied on the dev store too; the record gained only the status and the end date).
 - **Letters lost by the personnel export are restored.** The history file is Windows-1252, and a
   letter it cannot hold (Czech, Croatian or Turkish letters, for example) was saved as "?". `Curated/text_corrections.csv` lists each
   repair, taken from the institute's xlsx export of the same person, which kept the real text:

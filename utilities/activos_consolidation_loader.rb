@@ -70,6 +70,20 @@ def load_confirmed_same_person
   CSV.read(path, headers: true).map { |r| r['cbgp_id'].to_s.strip }.to_set
 end
 
+# Status decisions (status_curated.csv, built from Curated/status_decisions.csv
+# and the administrators' answers), by normalized document number. This export
+# can be out of date: a baja is sometimes reported to the administrators late,
+# so a person who has left may still be listed here (Damaris, 2026-12-18). A
+# decision for a listed person overrides the 'active' this export implies.
+def load_status_decisions
+  path = "#{DERIVED_DIR}/status_curated.csv"
+  return {} unless File.exist?(path)
+
+  CSV.read(path, headers: true).to_h do |r|
+    [normalize_dni(r['person_key']), { status: r['status'].to_s.strip, end_date: r['end_date'].to_s.strip }]
+  end
+end
+
 # ---- lookup tables, all keyed from files already verified this session ----
 def load_label_dictionary(path)
   dict = {}
@@ -143,9 +157,11 @@ CURATION = []
 
 dni_to_primary_id, cbgp_id_to_primary_ids = load_current_identities
 confirmed_same_person = load_confirmed_same_person
+status_decisions = load_status_decisions
 warn "Existing current-store records indexed: #{dni_to_primary_id.size}; " \
      "same-person pairs confirmed: #{confirmed_same_person.size}"
 joined = 0
+status_overridden = 0
 
 rows = CSV.read("#{DERIVED_DIR}/activos_export.csv", headers: true).map(&:to_h)
 created = 0
@@ -229,6 +245,12 @@ rows.each do |row|
   ds.research_area = rag_code if rag_code
   ds.institution = institution_code if institution_code
   ds.status = 'active'
+  if (decision = status_decisions[dni])
+    ds.status = decision[:status]
+    ds.end_date = decision[:end_date] unless decision[:end_date].empty?
+    status_overridden += 1
+    puts "  status of #{dni} set to #{decision[:status]} #{decision[:end_date]} by a status decision"
+  end
   permanence = yes_no(row['Plaza Fija'], 'permanent_position_yes', 'permanent_position_no')
   ds.permanence = permanence if permanence
   pi = yes_no(row['Jefe de Grupo / servicio'], 'pi_yes', 'pi_no')
@@ -256,5 +278,5 @@ end
 
 puts
 puts "Done. #{updated} existing records updated to the activos current snapshot (#{joined} of them joined by a " \
-     "confirmed CBGP ID), #{created} brand-new records created."
+     "confirmed CBGP ID), #{created} brand-new records created; #{status_overridden} given a decided status."
 puts "#{CURATION.size} items need curation - see #{curation_path}"
