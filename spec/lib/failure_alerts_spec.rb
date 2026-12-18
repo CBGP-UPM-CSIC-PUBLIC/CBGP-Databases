@@ -138,6 +138,15 @@ RSpec.describe CBGP::FailureAlerts do
       post '/cbgp/login', username: 'test-admin', password: 'test'
     end
 
+    it 'answers a link to a record that no longer exists with "not found", and no alert' do
+      allow_any_instance_of(CBGP::DatabasesApp).to receive(:get_record_form).and_return(nil)
+      allow(CBGP::Dataset).to receive(:load_from_primary_id).and_raise(SystemExit, "can't load record with primary id x")
+      get '/cbgp/dataset/member/no-such-record'
+      expect(last_response.status).to eq(404)
+      expect(last_response.body).to include(CGI.escapeHTML(ui_text('record_not_found.title')))
+      expect(sent).to be_empty
+    end
+
     it 'shows the error page and emails the page and account, without the query string' do
       get '/cbgp/spec-only-error?name=Garc%C3%ADa'
       expect(last_response.status).to eq(500)

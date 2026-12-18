@@ -156,7 +156,7 @@ longer used, and the application says so at startup if it is still set.
 ```
 TRIGGER_RECIPIENTS={"new_member_reviewer":"reviewer@example.org","new_project_reviewer":"reviewer@example.org","photo_id_scheduler":["photos@example.org","office@example.org"]}
 EMAIL_SUBJECT_PREFIX=[CBGP]
-APP_BASE_URL=https://admin.cbgp.upm.es
+APP_BASE_URL=https://staff.admin.cbgp.upm.es
 ```
 
 The ontology can declare that selecting a specific answer, or creating a

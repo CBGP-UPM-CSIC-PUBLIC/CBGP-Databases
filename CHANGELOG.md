@@ -10,15 +10,26 @@ the rest are grouped by theme/date as a best-effort mapping. From this point
 forward, every release ships with a matching `VERSION` file bump and an entry
 here.
 
-## [Unreleased]
+## [0.21.0] - 2026-12-18
 
 **Needs the matching CBGP-Ontology commit** (request forms and their interface text; the CBGP
 ID numbering, the photo-ID trigger and its interface text; the Member form's numbering, trigger
 email subjects and email interface text; the project announcement form's trigger; corrected form
-names). Push the ontology first and check
+names; the error and record-not-found pages' texts). Push the ontology first and check
 that w3id.org serves it before pushing this code.
 
 ### Fixed
+- **A link to a record that no longer exists stopped the page with an error.** An old link or
+  bookmark, or a link to a record merged into another, showed the error page and (with the new
+  failure alerts) emailed the people who run the server. It now shows "Record not found" (status
+  404), explaining that the record may have been merged or removed and that its earlier versions
+  are in the history, and sends no alert. Two new interface texts in the ontology
+  (`ui_record_not_found_*`).
+- **A book was not loaded once one of its chapters was.** The publication import's "is this DOI
+  already loaded?" check used the ordinary search, which finds DOIs that *contain* the one asked
+  for, so a book's DOI (`10.1007/978-3-319-05687-6`) counted as loaded after a chapter's
+  (`...-6_15`). The full 1667-DOI reload for the beta skipped 3 books this way. The check now
+  requires the same DOI, ignoring case. The books are loaded.
 - **Names with an accent sent as a separate character were missed by search.** Some publisher
   metadata writes "Jiménez" as "Jime" + a combining accent + "nez" (and í as a dotless ı + accent,
   the LaTeX way). It looks identical, but neither an exact match nor the accent-insensitive search
@@ -289,6 +300,18 @@ that w3id.org serves it before pushing this code.
   intact history, then the whole load redone from scratch for a clean, reproducible result.
 
 ### Changed
+- **A smaller Docker image, run as an ordinary user.** The image is built in two stages on
+  `ruby:3.2.4-slim`: the gems are compiled in the first, and the image that ships has no compilers
+  and none of the unused tools the old one had (`nano`, `cron`, `software-properties-common`).
+  Fewer packages means fewer findings to patch after a Trivy scan. The application runs as user
+  `cbgp`, not root.
+- **The Virtuoso image is pinned** in `docker-compose.yml` to the exact version the data was made
+  with (`7.2.17-r25.1-g2850f18-ubuntu`), not `latest`, so a server cannot pick up a different
+  Virtuoso by surprise and a copy of the data goes to the same version. Backup & Migration uses
+  the same tag.
+- **The publication list for a reload comes from the Scopus export.** `build_derived_inputs.py`
+  writes `scopus_dois.txt` from the institute's Scopus spreadsheet, so a reload no longer depends
+  on a DOI list kept anywhere else.
 - **Form names corrected (ontology labels only; identifiers and stored records unchanged).** The
   project announcement form was called "User Project" in both languages: it is now "Project
   Application" / "Solicitud de proyecto", matching its email subject. "Proyecto Personal" (which
@@ -427,6 +450,26 @@ member case, confirmed the ten pairs (knowing several of the people), asked for 
 personnel guide in bold ("an important thing in this database, that might not have been as
 obviously important when everyone was using paper"), and asked for the pairs he does not know to go
 to HR for validation.
+
+Before the beta load, Mark asked for the save path to be fixed first ("please fix my code first!")
+when a refused value left a record with no live version, and relayed the personnel office's
+answers on all 11 same-person pairs, including a departure reported late, which led to status
+decisions for people still in the active-staff file. He asked for failure alerts to him and IT
+before going further, chose who receives each notification, and noticed in the live test that one
+database outage sent two emails. He had the mail account's reach checked from outside the
+institute network and is raising it with IT. He asked for the MCP tools to be tested as part of
+the core code in every full test, and for a smaller, pinned Docker setup before the production
+build.
+
+### Upgrading
+**New `.env` settings** (see Configuration and `.env.example`): `FAILURE_ALERT_TO` (who is told
+when something fails), `TRIGGER_RECIPIENTS` (who receives each notification; `NOTIFY_TO` is no
+longer used) and `APP_BASE_URL` (this deployment's address, for the links in emails). Push the
+CBGP-Ontology commits first and check that w3id.org serves them. **Rebuild or pull the image**
+(`markw/cbgp-databases:0.21.0`). It now runs as user `cbgp`: a bind mount the application must
+write to would need to be writable by that user (`./theme` is only read). The Virtuoso image is
+now pinned: on a server that already holds data from another Virtuoso version, check the tag
+first (Backup & Migration).
 
 ## [0.20.0] - 2026-10-13
 

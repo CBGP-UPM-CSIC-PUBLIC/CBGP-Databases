@@ -569,7 +569,7 @@ full recovery, do the current-state store and then the history store, from the
    directory it works in must contain *no* database file yet:
    ```bash
    docker run --rm -v "$PWD/virtuoso-data/current:/database" \
-     openlink/virtuoso-opensource-7:latest \
+     openlink/virtuoso-opensource-7:7.2.17-r25.1-g2850f18-ubuntu \
      virtuoso-t +configfile virtuoso.ini +restore-backup current_ +backup-dirs backup
    ```
    The prefix after `+restore-backup` is the one the backup was made with
@@ -633,7 +633,7 @@ it, and copy just `virtuoso.ini` across:
 ```bash
 mkdir /tmp/vt-scratch
 docker run -d --name vt-scratch -e DBA_PASSWORD=scratch -v /tmp/vt-scratch:/database \
-  openlink/virtuoso-opensource-7:latest
+  openlink/virtuoso-opensource-7:7.2.17-r25.1-g2850f18-ubuntu
 sleep 20 && docker rm -f vt-scratch
 sudo cp /tmp/vt-scratch/virtuoso.ini virtuoso-data/current/
 ```
@@ -678,12 +678,13 @@ take a [CSV export](#csv-export) on the old server and load it on the new one
 with a mapping file, instead of copying the stores.
 
 ```{note}
-Use the **same Virtuoso image** on both servers. `docker-compose.yml` asks for
-`openlink/virtuoso-opensource-7:latest`, which can mean different versions on
-different days; a data directory or backup made by one version is safe to open
-with the same or a newer one, but not necessarily with an older one. Compare
-`docker images` on both machines before the move, and pin the exact tag if
-they differ.
+Use the **same Virtuoso image** on both servers. `docker-compose.yml` pins
+one exact version (`openlink/virtuoso-opensource-7:7.2.17-r25.1-g2850f18-ubuntu`), so two servers started from the same
+`docker-compose.yml` run the same Virtuoso. A data directory or backup made by
+one version is safe to open with the same or a newer one, but not necessarily
+with an older one. If the old server's `docker-compose.yml` names a different
+tag, compare `docker images` on both machines before the move. The commands
+on this page use the same tag: change them with it.
 ```
 
 ## One-off data fixes

@@ -7,8 +7,8 @@ author = 'CBGP-UPM-INIA'
 
 # Kept in sync manually with the repo's own VERSION file - see
 # ../installation.md for what this number means (Docker tag, etc.).
-release = '0.9.0'
-version = '0.9.0'
+release = '0.21.0'
+version = '0.21.0'
 
 extensions = [
     'myst_parser',

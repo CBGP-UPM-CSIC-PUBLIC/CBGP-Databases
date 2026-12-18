@@ -8126,6 +8126,28 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     
 
 
+    <!-- https://w3id.org/CBGP-App#ui_record_not_found_body -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_record_not_found_body">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
+        <rdfs:comment xml:lang="en">Text of the page shown when a link names a record that does not exist (an old link, or a record merged into another).</rdfs:comment>
+        <rdfs:label xml:lang="en">There is no record at this address. It may have been merged into another record or removed; its earlier versions are kept in the history. Search for it instead.</rdfs:label>
+        <rdfs:label xml:lang="es">No hay ningún registro en esta dirección. Puede que se haya unido a otro registro o que se haya eliminado; sus versiones anteriores se conservan en el historial. Búsquelo con el buscador.</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#ui_record_not_found_title -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_record_not_found_title">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
+        <rdfs:comment xml:lang="en">Heading of the page shown when a link names a record that does not exist.</rdfs:comment>
+        <rdfs:label xml:lang="en">Record not found</rdfs:label>
+        <rdfs:label xml:lang="es">No se encuentra el registro</rdfs:label>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/CBGP-App#ui_request_applied_notice -->
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_request_applied_notice">

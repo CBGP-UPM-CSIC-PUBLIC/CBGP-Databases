@@ -168,6 +168,13 @@ module CBGP
       CBGP::Dataset.write_to_db(dataset: pub, oldid: pub.primary_id)
     end
 
+    # Whether two DOIs are the same DOI: DOIs ignore case, and either may be
+    # written as a doi.org link.
+    def self.same_doi?(a, b)
+      norm = ->(d) { Array(d).first.to_s.strip.sub(%r{\Ahttps?://(dx\.)?doi\.org/}i, '').downcase }
+      !norm.call(a).empty? && norm.call(a) == norm.call(b)
+    end
+
     # Shared core logic: check existence → parse if new → write
     #
     # @param member_index [Array<Hash>, nil] pre-loaded personnel index (see
@@ -199,12 +206,16 @@ module CBGP
       # restructuring; the mismatch made this duplicate check a silent no-op
       # on every single load, found 2026-08-26 while testing a real bulk
       # load - see CHANGELOG).
-      graphs = execute_search(search_params: { 'publication_doi' => doi }, dataset_type: database)
-
-      if graphs&.any?
-        graph = graphs.first
-        warn "Found existing graph for DOI #{doi}: #{graph}"
+      # The search finds DOIs that CONTAIN this one, so a candidate counts only
+      # if its DOI is this DOI (DOIs ignore case). Without that, a book
+      # (10.1007/978-3-319-05687-6) was "already in database" once one of its
+      # chapters (..._15) was, and was never loaded (2026-12-18 reload).
+      graphs = execute_search(search_params: { 'publication_doi' => doi }, dataset_type: database) || []
+      graphs.each do |graph|
         pub = CBGP::Dataset.load_from_graph(graph: graph, database: database)
+        next unless same_doi?(pub.doi, doi)
+
+        warn "Found existing graph for DOI #{doi}: #{graph}"
         return { pub: pub, existing: true }
       end
 

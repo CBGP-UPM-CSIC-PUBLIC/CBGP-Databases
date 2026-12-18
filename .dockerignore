@@ -23,6 +23,8 @@ data
 launch.json
 generate_html.txt
 HANDOFF*
+STATUS*
+**/__pycache__
 docker-compose.yml
 Dockerfile
 .dockerignore

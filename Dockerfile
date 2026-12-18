@@ -1,41 +1,52 @@
-FROM ruby:3.2.4
+# Two stages, to keep the image that goes to production small (fewer packages
+# for Trivy to flag and to patch): the gems are compiled in a "build" stage,
+# and only the result is copied into a slim runtime image with no compilers.
 
-# Set environment variables
-ENV LANG=en_US.UTF-8 \
-    LANGUAGE=en_US:UTF-8 \
-    LC_ALL=C.UTF-8
+# ---- build: compile the gems ------------------------------------------------
+FROM ruby:3.2.4-slim AS build
 
-RUN echo 'Acquire::ForceIPv4 "true";' > /etc/apt/apt.conf.d/99force-ipv
-# Install system dependencies
-RUN apt-get update -qq && \
-    apt-get install -y --no-install-recommends \
-    build-essential \
-    nano \
-    libxml++2.6-dev \
-    libraptor2-0 \
-    libxslt1-dev \
-    librsvg2-bin \
-    fonts-dejavu-core \
-    locales \
-    software-properties-common \
-    cron && \
-    apt-get clean && \
+RUN echo 'Acquire::ForceIPv4 "true";' > /etc/apt/apt.conf.d/99force-ipv4 && \
+    apt-get update -qq && \
+    apt-get install -y --no-install-recommends build-essential libyaml-dev libssl-dev && \
     rm -rf /var/lib/apt/lists/*
 
-# Install specific Bundler version and set up application directory
-RUN gem update --system --silent && \
-    gem install bundler:2.6.4 --no-document && \
-    mkdir -p /server
+RUN gem install bundler:2.6.4 --no-document
 
 WORKDIR /server
-
-# Copy Gemfile, Gemfile.lock, and .gemspec to support gemspec directive
 COPY Gemfile Gemfile.lock* *.gemspec /server/
 RUN bundle config set --local without 'development test' && \
-    bundle install --jobs=4 --retry=3
+    bundle install --jobs=4 --retry=3 && \
+    rm -rf /usr/local/bundle/cache
 
-# Copy the rest of the application
+# ---- runtime ------------------------------------------------------------------
+FROM ruby:3.2.4-slim
+
+# RACK_ENV=production: Sinatra's production mode, and the settings come only
+# from the environment (docker-compose's env_file), never from a .env file.
+ENV LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    RACK_ENV=production
+
+# What the application itself uses at run time:
+#   libraptor2-0      RDF parsing (the rdf-raptor gem loads it)
+#   librsvg2-bin      rsvg-convert, which turns the MCP charts into PNG images
+#   fonts-dejavu-core a font for the text in those images
+RUN echo 'Acquire::ForceIPv4 "true";' > /etc/apt/apt.conf.d/99force-ipv4 && \
+    apt-get update -qq && \
+    apt-get upgrade -y && \
+    apt-get install -y --no-install-recommends libraptor2-0 librsvg2-bin fonts-dejavu-core && \
+    rm -rf /var/lib/apt/lists/*
+
+COPY --from=build /usr/local/bundle /usr/local/bundle
+
+WORKDIR /server
 COPY . /server
 
-# Set entrypoint
+# Run as an ordinary user, not root. The application writes only its
+# stylesheet cache (.sass-cache) inside /server.
+RUN useradd --system --home-dir /server --shell /usr/sbin/nologin cbgp && \
+    chown -R cbgp:cbgp /server
+USER cbgp
+
+EXPOSE 4567
 ENTRYPOINT ["sh", "/server/entrypoint.sh"]

@@ -8,12 +8,18 @@ services:
   # store is a deliberate design choice (see configuration.rb), preserved
   # here rather than collapsed into graph-level separation.
   #
+  # The Virtuoso image is pinned to one exact version (not "latest"): the
+  # database files are only guaranteed to open in the version that wrote
+  # them, so a server must not pick up a newer Virtuoso by surprise, and a
+  # copy of the data must go to a server running the same version (see
+  # Backup & Migration). Change the tag on purpose, after a backup.
+  #
   # Bind-mounted (not a named Docker volume) so virtuoso.ini and the .db/.log
   # files are all directly visible/editable from the host. Files inside are
   # owned by the container's internal uid, so use `docker exec` (or a
   # throwaway container) rather than editing them directly as your host user.
   virtuoso-current:
-    image: openlink/virtuoso-opensource-7:latest
+    image: openlink/virtuoso-opensource-7:7.2.17-r25.1-g2850f18-ubuntu
     restart: always
     hostname: virtuoso-current
     environment:
@@ -27,7 +33,7 @@ services:
       - cbgp-default
 
   virtuoso-history:
-    image: openlink/virtuoso-opensource-7:latest
+    image: openlink/virtuoso-opensource-7:7.2.17-r25.1-g2850f18-ubuntu
     restart: always
     hostname: virtuoso-history
     environment:
@@ -44,7 +50,7 @@ services:
       - cbgp-default
 
   cbgp-databases:
-    image: markw/cbgp-databases:0.20.0
+    image: markw/cbgp-databases:0.21.0
     restart: always
     hostname: databases
     depends_on:

@@ -24,6 +24,7 @@ RSpec.describe 'CBGP::Loaders.load_or_fetch_doi' do
 
   context 'when a graph for this DOI already exists' do
     it 'loads and returns the existing record without calling any parser or the agency lookup' do
+      pub.doi = doi.upcase # DOIs ignore case
       allow(CBGP::Loaders).to receive(:execute_search)
         .with(hash_including(search_params: { 'publication_doi' => doi }))
         .and_return(['graph://existing'])
@@ -35,6 +36,26 @@ RSpec.describe 'CBGP::Loaders.load_or_fetch_doi' do
 
       result = CBGP::Loaders.load_or_fetch_doi(doi: doi, database: 'publication')
       expect(result).to eq({ pub: pub, existing: true })
+    end
+  end
+
+  # The search finds stored DOIs that CONTAIN the one asked for: a book's DOI
+  # is contained in each of its chapters' DOIs (2026-12-18 reload: 3 books
+  # were skipped as "already in database" after a chapter was loaded).
+  context 'when the only match is a longer DOI that contains this one' do
+    let(:chapter) { CBGP::Dataset.new(type: 'publication').tap { |c| c.doi = "#{doi}_15" } }
+
+    it 'is not taken for this DOI: the DOI is fetched and loaded' do
+      allow(CBGP::Loaders).to receive(:execute_search)
+        .with(hash_including(search_params: { 'publication_doi' => doi }))
+        .and_return(['graph://chapter'])
+      allow(CBGP::Dataset).to receive(:load_from_graph).with(hash_including(graph: 'graph://chapter')).and_return(chapter)
+      allow(CBGP::Parsers).to receive(:match_authors_to_personnel).and_return([])
+      allow(CBGP::Parsers).to receive(:resolve_doi_registration_agency).with(hash_including(doi: doi)).and_return('Crossref')
+      expect(CBGP::Parsers).to receive(:crossref_parser).with(hash_including(doi: doi)).and_return({ pub: pub, authors: [] })
+
+      result = CBGP::Loaders.load_or_fetch_doi(doi: doi, database: 'publication')
+      expect(result[:existing]).to be_falsey
     end
   end
 

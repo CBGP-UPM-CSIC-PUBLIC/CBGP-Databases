@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 12:24+0100\n"
+"POT-Creation-Date: 2026-12-18 14:04+0100\n"
 "PO-Revision-Date: 2026-07-09 20:30+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -1271,29 +1271,35 @@ msgstr ""
 #: ../../source/backup_and_migration.md:681 47958c2103a94b4c9d2b99df14e367fc
 msgid ""
 "Use the **same Virtuoso image** on both servers. `docker-compose.yml` "
-"asks for `openlink/virtuoso-opensource-7:latest`, which can mean "
-"different versions on different days; a data directory or backup made by "
-"one version is safe to open with the same or a newer one, but not "
-"necessarily with an older one. Compare `docker images` on both machines "
-"before the move, and pin the exact tag if they differ."
+"pins one exact version (`openlink/virtuoso-"
+"opensource-7:7.2.17-r25.1-g2850f18-ubuntu`), so two servers started from "
+"the same `docker-compose.yml` run the same Virtuoso. A data directory or "
+"backup made by one version is safe to open with the same or a newer one, "
+"but not necessarily with an older one. If the old server's `docker-"
+"compose.yml` names a different tag, compare `docker images` on both "
+"machines before the move. The commands on this page use the same tag: "
+"change them with it."
 msgstr ""
 "Use la **misma imagen de Virtuoso** en ambos servidores. `docker-"
-"compose.yml` pide `openlink/virtuoso-opensource-7:latest`, que puede "
-"significar versiones distintas en días distintos; un directorio de datos "
-"o una copia hechos con una versión se pueden abrir con seguridad con la "
-"misma o una más nueva, pero no necesariamente con una más antigua. "
-"Compare `docker images` en ambas máquinas antes de la mudanza, y fije la "
-"etiqueta exacta si difieren."
+"compose.yml` fija una versión exacta (`openlink/virtuoso-"
+"opensource-7:7.2.17-r25.1-g2850f18-ubuntu`), así que dos servidores "
+"arrancados con el mismo `docker-compose.yml` ejecutan el mismo Virtuoso. "
+"Un directorio de datos o una copia hechos con una versión se pueden abrir"
+" con seguridad con la misma o una más nueva, pero no necesariamente con "
+"una más antigua. Si el `docker-compose.yml` del servidor antiguo indica "
+"otra etiqueta, compare `docker images` en ambas máquinas antes de la "
+"mudanza. Los comandos de esta página usan la misma etiqueta: cámbielos "
+"con ella."
 
-#: ../../source/backup_and_migration.md:689 16259b69ea2544b2aa6ee3df35d14d97
+#: ../../source/backup_and_migration.md:690 16259b69ea2544b2aa6ee3df35d14d97
 msgid "One-off data fixes"
 msgstr "Correcciones puntuales de datos"
 
-#: ../../source/backup_and_migration.md:691 2134500284064927a925a2dce991fab9
+#: ../../source/backup_and_migration.md:692 2134500284064927a925a2dce991fab9
 msgid "Retyping dates stored as text"
 msgstr "Convertir las fechas guardadas como texto"
 
-#: ../../source/backup_and_migration.md:693 9e2ccd27f60f48539ff773a6df5fad4b
+#: ../../source/backup_and_migration.md:694 9e2ccd27f60f48539ff773a6df5fad4b
 msgid ""
 "Since 2026-10-06 the application stores dates as real dates (`xsd:date`) "
 "and refuses anything that isn't one (see [Data Model](data_model.md#how-"
@@ -1312,7 +1318,7 @@ msgstr ""
 "intervalo de fechas sobre fechas en texto da respuestas erróneas sin "
 "ningún error. Se convierten una sola vez con un script:"
 
-#: ../../source/backup_and_migration.md:707 4182cd41f60343f4823e0bafeb1a1af9
+#: ../../source/backup_and_migration.md:708 4182cd41f60343f4823e0bafeb1a1af9
 msgid ""
 "It reads the same `.env` as the application and works on **both** the "
 "current repository and the history repository. Which fields are dates is "

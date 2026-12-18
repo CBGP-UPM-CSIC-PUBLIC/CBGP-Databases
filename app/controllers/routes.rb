@@ -961,7 +961,17 @@ def set_routes
       end
       @curation_targets = session[:role] == 'admin' && record_form == database ? curation_targets(record_form) : []
 
-      @entry = CBGP::Dataset.load_from_primary_id(database: database, primary_id: clean_identifier)
+      @entry = begin
+        CBGP::Dataset.load_from_primary_id(database: database, primary_id: clean_identifier)
+      rescue SystemExit
+        # No record has this id: an old link or bookmark, or a record merged
+        # into another. Not a failure of the system, so no alert is sent.
+        status 404
+        @error_title = ui_text('record_not_found.title')
+        @error_body = ui_text('record_not_found.body')
+        @error_back = ui_text('error.back')
+        halt erb(:error_page)
+      end
       @related_panels = CBGP::RelatedRecords.panels_for(entry: @entry, type: @database) # ontology-declared; usually empty
       # A record of a request form (lib/requests.rb): its state and the
       # Apply / Reject actions, for administrators only.

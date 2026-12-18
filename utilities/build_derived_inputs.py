@@ -11,6 +11,7 @@ Reads from <source_dir>:
   usuarios_historico_cbgp_*.xlsx       (first matching file)
   usuarios_activos_cbgp_*.xlsx         (first matching file)
   CBGP. ORCID Codes.xlsx
+  Scopus_CBGP_*.xlsx                   (first matching file; optional)
 
 Writes to <output_dir>:
   activos_export.csv              - usuarios_activos, cleaned to plain CSV
@@ -28,6 +29,11 @@ Writes to <output_dir>:
                                      member_research_area_group code
   orcid_codes.csv                 - CBGP ORCID Codes.xlsx, cleaned to plain
                                      CSV (surname, given, orcid)
+  scopus_dois.txt                 - the DOI column of the Scopus export, one
+                                     per line, in the file's order: the
+                                     publications to import (Mark,
+                                     2026-12-18: the reload must not depend
+                                     on a list kept anywhere else)
 """
 import csv
 import datetime
@@ -160,6 +166,30 @@ def build_orcid_codes(source_dir, output_dir):
                 writer.writerow([clean(r[0]), clean(r[1]), clean(r[2])])
                 n += 1
     print(f'wrote {n} rows to {out_path}')
+
+
+def build_scopus_dois(source_dir, output_dir):
+    path = first_match(source_dir, 'Scopus_CBGP_*.xlsx')
+    if not path:
+        print('no Scopus_CBGP_*.xlsx: scopus_dois.txt not written')
+        return
+    wb = openpyxl.load_workbook(path, data_only=True, read_only=True)
+    ws = wb[wb.sheetnames[0]]
+    rows = ws.iter_rows(values_only=True)
+    header = [str(h).strip().lower() if h is not None else '' for h in next(rows)]
+    if 'doi' not in header:
+        sys.exit(f'{path}: no DOI column in its first sheet')
+    column = header.index('doi')
+    dois, seen = [], set()
+    for r in rows:
+        doi = clean(r[column]) if column < len(r) and r[column] is not None else ''
+        if doi and doi.lower() not in seen:
+            seen.add(doi.lower())
+            dois.append(doi)
+    out_path = f'{output_dir}/scopus_dois.txt'
+    with open(out_path, 'w', encoding='utf-8') as f:
+        f.write('\n'.join(dois) + '\n')
+    print(f'wrote {len(dois)} DOIs to {out_path}')
 
 
 # --- Curated corrections (source_dir/Curated/, optional) -------------------
@@ -345,6 +375,7 @@ def main():
     build_activos_export(source_dir, output_dir)
     build_label_dictionaries(source_dir, output_dir)
     build_orcid_codes(source_dir, output_dir)
+    build_scopus_dois(source_dir, output_dir)
     build_curated_corrections(source_dir, output_dir)
 
 
