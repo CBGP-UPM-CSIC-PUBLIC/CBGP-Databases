@@ -304,11 +304,12 @@ set -uo pipefail
 ENV_FILE="/opt/cbgp-databases/.env"          # wherever this deployment's .env actually lives
 BACKUP_DIR="/var/backups/cbgp-databases"
 KEEP_DAYS=14
+BACKUP_ALERT_TO="it-team@example.org"     # who is told when a backup fails
 # Docker Compose's default container names; override if yours differ (docker ps).
 CURRENT_CONTAINER="${CURRENT_CONTAINER:-cbgp-databases-virtuoso-current-1}"
 HISTORY_CONTAINER="${HISTORY_CONTAINER:-cbgp-databases-virtuoso-history-1}"
 
-# Load VIRTUOSO_PASS / HISTORY_PASS / NOTIFY_* from .env.
+# Load VIRTUOSO_PASS / HISTORY_PASS and the NOTIFY_* mail settings from .env.
 set -a
 source "$ENV_FILE"
 set +a
@@ -318,16 +319,16 @@ HISTORY_PASS_EFFECTIVE="${HISTORY_PASS:-$VIRTUOSO_PASS}"   # same fallback the a
 STAMP=$(date '+%Y-%m-%d-%H-%M-%S')
 FAILED=0
 
-# Emails NOTIFY_TO using the same SMTP server/credentials the application
-# itself already sends mail through (see Configuration's "Admin email
-# notifications") - no extra mail software needed beyond curl.
+# Emails BACKUP_ALERT_TO using the same SMTP server/credentials the application
+# itself already sends mail through (see Configuration's "Outgoing email")
+# - no extra mail software needed beyond curl.
 alert_failure() {
   local reason="$1"
   printf 'From: %s\nTo: %s\nSubject: [CBGP] Backup problem on %s - %s\n\n%s\n' \
-    "$NOTIFY_FROM" "$NOTIFY_TO" "$(hostname)" "$(date '+%Y-%m-%d %H:%M')" "$reason" \
+    "$NOTIFY_FROM" "$BACKUP_ALERT_TO" "$(hostname)" "$(date '+%Y-%m-%d %H:%M')" "$reason" \
     > /tmp/cbgp-backup-alert.txt
   curl -s --ssl-reqd "smtp://${NOTIFY_SMTP_ADDRESS}:${NOTIFY_SMTP_PORT}" \
-    --mail-from "$NOTIFY_FROM" --mail-rcpt "$NOTIFY_TO" \
+    --mail-from "$NOTIFY_FROM" --mail-rcpt "$BACKUP_ALERT_TO" \
     --upload-file /tmp/cbgp-backup-alert.txt \
     --user "${NOTIFY_UN}:${NOTIFY_PW}"
   rm -f /tmp/cbgp-backup-alert.txt

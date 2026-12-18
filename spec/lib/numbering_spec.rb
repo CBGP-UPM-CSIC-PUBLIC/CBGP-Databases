@@ -3,7 +3,7 @@
 # Numbered fields (local:numbers-field on a form class): the form gives the
 # field the next number when a record is first saved, and the record keeps
 # that number on every later save. The real ontology numbers the CBGP ID on
-# the Alta request form only; the admin Member form leaves it to be typed.
+# both the Alta request form and the admin Member form: it is never typed.
 # The store is stubbed: lookups and writes never reach Virtuoso.
 RSpec.describe 'numbered fields (local:numbers-field)' do
   before do
@@ -37,9 +37,10 @@ RSpec.describe 'numbered fields (local:numbers-field)' do
   end
 
   describe 'CBGP::Dataset.form_numbered_fields' do
-    it 'lists the CBGP ID for the Alta request form, and nothing for the Member form' do
+    it 'lists the CBGP ID for the Alta request form and for the Member form, and nothing for other forms' do
       expect(CBGP::Dataset.form_numbered_fields(form: 'memberrequest_alta')).to eq(['member_cbgp_id'])
-      expect(CBGP::Dataset.form_numbered_fields(form: 'member')).to eq([])
+      expect(CBGP::Dataset.form_numbered_fields(form: 'member')).to eq(['member_cbgp_id'])
+      expect(CBGP::Dataset.form_numbered_fields(form: 'memberrequest_baja')).to eq([])
     end
 
     it 'is empty, not an error, for a name that is not a class name' do
@@ -71,22 +72,31 @@ RSpec.describe 'numbered fields (local:numbers-field)' do
   end
 
   describe 'saving on the admin Member form' do
-    it 'stores the CBGP ID as typed and never counts' do
-      params = { 'database' => 'member', 'primary_id' => '', 'member_name' => 'Ana', 'member_surnames' => 'Prueba',
-                 'member_dni_nie_pas' => '12345678Z', 'member_cbgp_id' => '42' }
-      expect(save(params, form: 'member')).to eq('42')
+    let(:member_params) do
+      { 'database' => 'member', 'primary_id' => '', 'member_name' => 'Ana', 'member_surnames' => 'Prueba',
+        'member_dni_nie_pas' => '12345678Z', 'member_cbgp_id' => '42' }
+    end
+
+    it 'numbers a new member, ignoring a typed CBGP ID' do
+      expect(save(member_params, form: 'member')).to eq('3331')
+    end
+
+    it "keeps an existing member's CBGP ID, whatever is typed" do
+      allow(CBGP::Dataset).to receive(:stored_field_value)
+        .with(hash_including(database: 'member', primary_id: 'm-9', questionclass: 'member_cbgp_id')).and_return('1200')
+      expect(save(member_params.merge('primary_id' => 'm-9'), form: 'member')).to eq('1200')
       expect(CBGP::Dataset).not_to have_received(:highest_stored_number)
     end
   end
 
   describe 'the form page' do
-    it 'marks the CBGP ID numbered on the Alta form only' do
+    it 'marks the CBGP ID numbered on the Alta and Member forms, so both show it read-only' do
       numbered = lambda do |form|
         q = Questionnaire.new(questionnaire_type: form)
         q.sections.flat_map(&:questions).find { |x| x.questionid == 'member_cbgp_id' }&.numbered
       end
       expect(numbered.call('memberrequest_alta')).to be(true)
-      expect(numbered.call('member')).to be(false)
+      expect(numbered.call('member')).to be(true)
     end
   end
 end

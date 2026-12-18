@@ -490,7 +490,7 @@ def build_transitive_tree(results, abblockid:)
     warn "Warning: abblockid is nil or empty; using default 'root'."
     abblockid = 'root'
   end
-  abblockid_uri = "https://w3id.org/CBGP-App##{abblockid}"
+  abblockid_uri = "#{ONTOLOGY_NAMESPACE}#{abblockid}"
 
   nodes = {}
   children = Hash.new { |h, k| h[k] = [] }
@@ -554,7 +554,7 @@ def build_transitive_tree(results, abblockid:)
   nodes.each do |aid, node|
     next if node[:parent] == '#'
 
-    parent_node = nodes["https://w3id.org/CBGP-App##{node[:parent]}"]
+    parent_node = nodes["#{ONTOLOGY_NAMESPACE}#{node[:parent]}"]
     parent_node[:children] << node if parent_node
   end
 

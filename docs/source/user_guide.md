@@ -114,10 +114,10 @@ Once a submission passes validation, two things happen right away:
    *request*; the staff list itself changes only when an administrator
    applies it.)
 2. **An administrator is emailed automatically**, so someone reviews the
-   new submission — the email lists exactly what was submitted and links
-   directly to the new record in the Admin interface (see the "Admin
-   email notifications" section of [Configuration](configuration.md) for
-   how this address is set up).
+   new submission. The email links directly to the new record in the Admin
+   interface; for a project announcement it also lists what was submitted
+   (see [Activity triggers](configuration.md#activity-triggers) in
+   Configuration for how the addresses are set up).
 
 The screen that appears after a successful submission confirms this and
 says it's safe to close the window — there's nothing further to do.

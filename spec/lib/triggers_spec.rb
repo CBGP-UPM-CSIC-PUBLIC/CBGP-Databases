@@ -47,7 +47,7 @@ RSpec.describe 'activity-based triggers' do
 
     it 'resolves a real Answer class tagged with local:has-triggers to its type/recipient-key' do
       triggers = CBGP::Triggers.triggers_for_answer('consejo_yes')
-      expect(triggers).to eq([{ type: 'email', params: { recipient_key: 'test_recipient', includes: [] } }])
+      expect(triggers).to eq([{ type: 'email', params: { recipient_key: 'test_recipient', includes: [], subjects: {} } }])
     end
 
     it 'returns an empty array for an Answer with no local:has-triggers at all' do
@@ -100,7 +100,7 @@ RSpec.describe 'activity-based triggers' do
 
     it 'resolves a form class tagged with local:has-triggers to its type/recipient-key' do
       triggers = CBGP::Triggers.triggers_for_form('publication')
-      expect(triggers).to eq([{ type: 'email', params: { recipient_key: 'new_publication_reviewer', includes: [] } }])
+      expect(triggers).to eq([{ type: 'email', params: { recipient_key: 'new_publication_reviewer', includes: [], subjects: {} } }])
     end
 
     it 'returns an empty array for a form with no local:has-triggers configured' do
@@ -111,14 +111,18 @@ RSpec.describe 'activity-based triggers' do
   describe 'real production ontology data' do
     it "resolves member's real local:has-triggers (the new-hire form-level example wired up alongside this feature)" do
       triggers = CBGP::Triggers.triggers_for_form('member')
-      expect(triggers).to eq([{ type: 'email', params: { recipient_key: 'new_member_reviewer', includes: [] } }])
+      expect(triggers).to eq([{ type: 'email', params: { recipient_key: 'new_member_reviewer', includes: [],
+                                                                  subjects: { 'en' => 'New request: %{form}',
+                                                                              'es' => 'Nueva solicitud: %{form}' } } }])
     end
 
     it "resolves the real photo-ID trigger on Active, with the fields its email lists" do
       expect(CBGP::Triggers.triggers_for_answer('active')).to eq(
         [{ type: 'email', params: { recipient_key: 'photo_id_scheduler',
                                     includes: %w[member_cbgp_id member_name member_research_area_group
-                                                 member_surnames] } }]
+                                                 member_surnames],
+                                    subjects: { 'en' => 'ID-card photo: %{member_name} %{member_surnames}',
+                                                'es' => 'Foto para la tarjeta identificativa: %{member_name} %{member_surnames}' } } }]
       )
     end
 
@@ -232,32 +236,26 @@ RSpec.describe 'activity-based triggers' do
       let(:old_values) { nil }
       let(:new_approved_value) { nil }
 
-      it 'dispatches a configured form-level trigger and does not call on_no_form_trigger' do
+      it 'dispatches a configured form-level trigger' do
         allow(CBGP::Triggers).to receive(:triggers_for_form).with('member')
                                                             .and_return([{ type: 'email',
                                                                            params: { recipient_key: 'reviewer' } }])
         allow(CBGP::Triggers).to receive(:dispatch)
-        fallback = spy('fallback')
 
-        CBGP::Triggers.check_and_fire(dataset: dataset, on_no_form_trigger: -> { fallback.call })
+        CBGP::Triggers.check_and_fire(dataset: dataset)
 
         expect(CBGP::Triggers).to have_received(:dispatch).with(type: 'email', params: { recipient_key: 'reviewer' },
                                                                 dataset: dataset)
-        expect(fallback).not_to have_received(:call)
       end
 
-      it 'calls on_no_form_trigger when no form-level config exists' do
+      # There is no fallback address any more: every email is an ontology
+      # trigger, so a form without one sends nothing.
+      it 'sends nothing, and does not raise, when the form has no form-level trigger' do
         allow(CBGP::Triggers).to receive(:triggers_for_form).with('member').and_return([])
-        fallback = spy('fallback')
+        allow(MyHelpers).to receive(:_send_notification)
 
-        CBGP::Triggers.check_and_fire(dataset: dataset, on_no_form_trigger: -> { fallback.call })
-
-        expect(fallback).to have_received(:call)
-      end
-
-      it 'does not raise when on_no_form_trigger is omitted' do
-        allow(CBGP::Triggers).to receive(:triggers_for_form).with('member').and_return([])
         expect { CBGP::Triggers.check_and_fire(dataset: dataset) }.not_to raise_error
+        expect(MyHelpers).not_to have_received(:_send_notification)
       end
 
       it 'never checks form-level triggers on an edit (old_values present)' do
@@ -282,15 +280,11 @@ RSpec.describe 'activity-based triggers' do
                                                             .and_return([{ type: 'email',
                                                                            params: { recipient_key: 'reviewer' } }])
         allow(CBGP::Triggers).to receive(:dispatch)
-        fallback = spy('fallback') # even a fallback, if one were mistakenly passed, must not fire either
 
-        CBGP::Triggers.check_and_fire(dataset: dataset, check_form_level: false, on_no_form_trigger: lambda {
-          fallback.call
-        })
+        CBGP::Triggers.check_and_fire(dataset: dataset, check_form_level: false)
 
         expect(CBGP::Triggers).not_to have_received(:triggers_for_form)
         expect(CBGP::Triggers).not_to have_received(:dispatch)
-        expect(fallback).not_to have_received(:call)
       end
     end
 
@@ -342,7 +336,8 @@ RSpec.describe 'activity-based triggers' do
     around do |example|
       original = TRIGGER_RECIPIENTS.dup
       TRIGGER_RECIPIENTS.clear
-      TRIGGER_RECIPIENTS['aaron_key'] = 'aaron@example.org'
+      TRIGGER_RECIPIENTS['aaron_key'] = ['aaron@example.org'] # configuration.rb gives every key a list
+      TRIGGER_RECIPIENTS['team_key'] = ['ana@example.org', 'luis@example.org']
       example.run
       TRIGGER_RECIPIENTS.clear
       TRIGGER_RECIPIENTS.merge!(original)
@@ -354,10 +349,53 @@ RSpec.describe 'activity-based triggers' do
       described_class.fire(params: { recipient_key: 'aaron_key' }, dataset: dataset)
 
       expect(MyHelpers).to have_received(:_send_notification).with(
-        to: 'aaron@example.org',
-        subject: a_string_including('member', 'rec-1'),
-        message: a_string_including('rec-1', APP_BASE_URL)
+        to: ['aaron@example.org'],
+        subject: "#{EMAIL_SUBJECT_PREFIX} #{ui_text('email.subject_default', language: 'en', form: 'Member')}",
+        message: a_string_including(ui_text('email.body_intro', language: 'en', form: 'Member'),
+                                    ui_text('email.open_record', language: 'en'), "#{APP_BASE_URL}/cbgp/dataset/member/rec-1")
       )
+    end
+
+    it 'sends to every address of a key that has several' do
+      allow(MyHelpers).to receive(:_send_notification)
+      described_class.fire(params: { recipient_key: 'team_key' }, dataset: dataset)
+      expect(MyHelpers).to have_received(:_send_notification)
+        .with(hash_including(to: ['ana@example.org', 'luis@example.org']))
+    end
+
+    describe 'the subject line' do
+      let(:member) do
+        m = CBGP::Dataset.new(type: 'member')
+        m.primary_id = 'rec-3'
+        m.name = 'Ada'
+        m.surname = "Love\r\nBcc: x@example.org"
+        m
+      end
+      let(:params) do
+        { includes: %w[member_name member_surnames],
+          subjects: { 'en' => 'Photo: %{member_name} %{member_surnames} (%{form}) %{member_office}',
+                      'es' => 'Foto: %{member_name}' } }
+      end
+
+      it "uses the trigger's subject in the language asked for, after the prefix, with its placeholders filled" do
+        subject = described_class.subject(params, member, 'Member', 'en')
+        expect(subject).to start_with("#{EMAIL_SUBJECT_PREFIX} Photo: Ada Love")
+        expect(subject).to include('(Member)')
+        expect(described_class.subject(params, member, 'Miembro', 'es')).to eq("#{EMAIL_SUBJECT_PREFIX} Foto: Ada")
+      end
+
+      it 'fills a placeholder for a field the trigger does not list with nothing, and removes line breaks' do
+        subject = described_class.subject(params, member, 'Member', 'en')
+        expect(subject).not_to include('%{', "\r", "\n")
+        expect(subject).to end_with('(Member)')
+      end
+
+      it 'falls back to English, then to the default text' do
+        expect(described_class.subject({ includes: [], subjects: { 'en' => 'Only English' } }, member, 'Miembro', 'es'))
+          .to eq("#{EMAIL_SUBJECT_PREFIX} Only English")
+        expect(described_class.subject({ includes: [], subjects: {} }, member, 'Miembro', 'es'))
+          .to eq("#{EMAIL_SUBJECT_PREFIX} #{ui_text('email.subject_default', language: 'es', form: 'Miembro')}")
+      end
     end
 
     it 'lists the fields the trigger names, label and value, in the form order' do
@@ -381,6 +419,22 @@ RSpec.describe 'activity-based triggers' do
         order = %w[member_name member_surnames member_research_area_group member_cbgp_id]
                 .sort_by { |qc| member.fields.index { |f| f[:questionclass] == qc } }
         expect(message.index(labels[order.first])).to be < message.index(labels[order.last])
+      end
+    end
+
+    # "(none)" is interface text too, so a Spanish email says it in Spanish.
+    it 'writes an empty listed field in the email language' do
+      allow(MyHelpers).to receive(:_send_notification)
+      member = CBGP::Dataset.new(type: 'member')
+      member.primary_id = 'rec-3'
+
+      described_class.fire(params: { recipient_key: 'aaron_key', includes: %w[member_cbgp_id] },
+                           dataset: member, language: 'es')
+
+      expect(MyHelpers).to have_received(:_send_notification) do |*args, **kwargs|
+        message = kwargs[:message] || args.first[:message]
+        expect(message).to include(": #{ui_text('email.no_value', language: 'es')}\n")
+        expect(ui_text('email.no_value', language: 'es')).not_to eq(ui_text('email.no_value', language: 'en'))
       end
     end
 
@@ -434,7 +488,7 @@ RSpec.describe 'activity-based triggers' do
       CBGP::Triggers.check_and_fire(dataset: dataset)
 
       expect(CBGP::Triggers).to have_received(:dispatch).once.with(
-        type: 'email', params: { recipient_key: 'e2e_recipient', includes: [] }, dataset: dataset
+        type: 'email', params: { recipient_key: 'e2e_recipient', includes: [], subjects: {} }, dataset: dataset
       )
 
       # A second save where the field is unchanged (already consejo_yes

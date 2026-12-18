@@ -137,8 +137,9 @@ filling in the form sees the field read-only, with a note that the number is
 assigned on sending. Applying the request gives the new member that number.
 When an Alta request is applied to a member who already exists (someone
 coming back), the member keeps the CBGP ID they already have, and the
-request's number goes unused. The admin Member form does not number the
-field: an administrator can still type a CBGP ID there.
+request's number goes unused. The admin Member form numbers the same field
+(`cbgp:member local:numbers-field cbgp:member_cbgp_id`), so a member added
+there directly gets the next number too, and nobody types a CBGP ID.
 
 ## The general recipe
 
@@ -236,6 +237,7 @@ default node, written as in the member example.
   submitted. Applying it fires only the target's *answer* triggers (for
   example, an email sent when a status changes), as an administrator's edit
   would; it does not fire the target form's submission triggers.
-- **The namespace:** today the application reads every form, field and
-  answer from the `https://w3id.org/CBGP-App#` namespace, so an
-  institute's own classes use it too.
+- **The namespace:** the application reads every form, field and answer
+  from the namespace set in `ONTOLOGY_NAMESPACE` (see
+  [Configuration](configuration.md#ontology-namespace-and-graph-names)),
+  so an institution with its own ontology uses its own namespace.

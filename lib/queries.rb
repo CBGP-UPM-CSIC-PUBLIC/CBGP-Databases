@@ -42,7 +42,7 @@ DATABASE_UPDATE = CBGP::VirtuosoUpdateClient.new(endpoint: "http://#{host}/sparq
 HISTORY_DATABASE = CBGP::SparqlClient.new("http://#{history_host}/sparql", headers: { 'Accept' => 'application/sparql-results+json' })
 HISTORY_DATABASE_UPDATE = CBGP::VirtuosoUpdateClient.new(endpoint: "http://#{history_host}/sparql-auth", user: HISTORY_USER, password: HISTORY_PASS)
 
-PREFIXES = "PREFIX cbgp: <https://w3id.org/CBGP-App#>
+PREFIXES = "PREFIX cbgp: <#{ONTOLOGY_NAMESPACE}>
 PREFIX owl: <http://www.w3.org/2002/07/owl#>
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
 PREFIX xml:<http://www.w3.org/XML/1998/namespace>
@@ -506,12 +506,24 @@ def get_trigger_included_fields(trigger:)
   SPARQL
 end
 
+# The subject lines of a trigger's email (local:trigger-subject), one per
+# language.
+#
+# @param trigger [String] the trigger node's full URI
+# @return [Hash{String => String}] language => subject, e.g. { "en" => "New request: %{form}" }
+def get_trigger_subjects(trigger:)
+  trigger = validate_iri_component!(trigger, field: 'trigger')
+  SPARQL.parse(<<~SPARQL).execute($ontology).to_h { |r| [r[:subject].language.to_s.downcase, r[:subject].to_s] }
+    #{PREFIXES}
+    SELECT ?subject WHERE { <#{trigger}> local:trigger-subject ?subject . }
+  SPARQL
+end
+
 # Form-level sibling of get_answer_triggers_query above: local:has-triggers
 # on the FORM class itself means "fires when a record of this form is
 # newly created" (checked by CBGP::Triggers.check_and_fire only when
 # dataset.old_values is nil, i.e. this save was a creation, not an edit) -
-# the same generic mechanism that replaces the old hardcoded
-# notify_new_user_submission call, see lib/triggers.rb.
+# see lib/triggers.rb. Every email the application sends is such a trigger.
 #
 # @param form_class [String] the specific form class fragment, e.g. "member"
 #   - same caveat as get_form_formulas_query: must be the real form class,
@@ -935,6 +947,24 @@ end
 # needs a real datatype; nothing else in the app is tied to a specific field.
 TYPED_LITERAL_DATATYPES = { 'date' => 'xsd:date' }.freeze
 
+# Text with each accented letter as ONE character (Unicode NFC), as every
+# value is stored. Some sources send a letter followed by a separate
+# combining accent ("Jime" + U+0301 + "nez"; seen 2026-12-17 in 60 author
+# names from publisher metadata): it looks the same, but neither an exact
+# match nor the accent-insensitive search (whose pattern expects the
+# accented letter itself) finds it. Composing changes no text a person can
+# see. A dotless i followed by an accent ("ı" + U+0301, how LaTeX-made
+# metadata writes í) has no composed form, so it becomes a plain i first; a
+# dotless i on its own (Turkish "Işık") is left alone. A value that is not
+# valid UTF-8 is passed on unchanged (escape_for_literal deals with it, as
+# before).
+def composed_text(value)
+  str = value.to_s
+  return str unless str.encoding == Encoding::UTF_8 && str.valid_encoding?
+
+  str.gsub(/\u0131(?=[\u0300-\u036f])/, 'i').unicode_normalize(:nfc)
+end
+
 # The SPARQL literal for storing +value+ in a field of class +field_class+:
 # a typed literal for the classes in TYPED_LITERAL_DATATYPES, otherwise a
 # plain escaped string. A value that is not valid for its typed class is
@@ -948,7 +978,7 @@ TYPED_LITERAL_DATATYPES = { 'date' => 'xsd:date' }.freeze
 # @raise [ArgumentError] if a typed class is given an invalid value
 def sparql_literal(value, field_class)
   datatype = TYPED_LITERAL_DATATYPES[field_class.to_s.downcase]
-  return "\"#{escape_for_literal(value)}\"" unless datatype
+  return "\"#{escape_for_literal(composed_text(value))}\"" unless datatype
 
   "\"#{validate_date!(value.to_s.strip)}\"^^#{datatype}"
 end
@@ -1112,7 +1142,9 @@ end
 
 # Builds the SPARQL UPDATE string that inserts a dataset's triples.
 #
-# If +oldid+ is given, the old graph is first snapshotted into the SCD Type 2
+# Every value is checked first (the new version is built once and thrown
+# away), so a refused value raises while the old version is still live. Then,
+# if +oldid+ is given, the old graph is snapshotted into the SCD Type 2
 # history repository and dropped (see +delete_dataset_query+, reason:
 # 'superseded'), then an INSERT DATA block is constructed containing:
 #   - Core typing triples (rdf:type sio:SIO_000089, cbgp:<form_type>)
@@ -1185,6 +1217,25 @@ def write_dataset_to_db_query(dataset:, oldid: nil, form: nil, note: nil)
   primary_id = dataset.primary_id
   warn "WRITE DATASET primary_id is #{primary_id}\n\n"
 
+  field_values = dataset.fields.filter_map do |field|
+    next unless dataset.respond_to?(field[:method])
+
+    value = dataset.public_send(field[:method])
+    next if value.nil? || (value.is_a?(Array) && value.empty?)
+
+    [field, value]
+  end
+
+  # Build the new version once BEFORE superseding anything, and throw it
+  # away: building it checks every value (sparql_literal refuses an invalid
+  # date), so a bad value raises here, while the old version is still the
+  # live one. Superseding first (as this did until 2026-12-17) left a record
+  # with no live version at all when a value was refused: the old one was
+  # already in history, the new one never written. Found when a one-off
+  # merge script passed "" for an empty date field.
+  record_insert_query(database: database, form: form, primary_id: primary_id, field_values: field_values,
+                      created: Time.now.utc.iso8601(6), modified: Time.now.utc.iso8601(6))
+
   captured = nil
   old_values = nil
   if oldid
@@ -1213,15 +1264,6 @@ def write_dataset_to_db_query(dataset:, oldid: nil, form: nil, note: nil)
   # same record (a bulk load, in particular) can otherwise land in the same
   # second.
   timestamp = Time.now.utc.iso8601(6)
-
-  field_values = dataset.fields.filter_map do |field|
-    next unless dataset.respond_to?(field[:method])
-
-    value = dataset.public_send(field[:method])
-    next if value.nil? || (value.is_a?(Array) && value.empty?)
-
-    [field, value]
-  end
 
   # Provenance: dcterms:created is preserved from the prior version on an
   # edit (captured by delete_dataset_query above) rather than reset, so it
@@ -1698,7 +1740,7 @@ def fetch_datasets_raw_data(graph_uris:, database:)
 
   result_set = DATABASE.query(query)
 
-  field_uri_prefix = 'https://w3id.org/CBGP-App#'
+  field_uri_prefix = ONTOLOGY_NAMESPACE
   form_fields = fields.to_h { |f| [f[:questionclass], f] }
 
   # graph => { questionclass => [rows] }, keeping only this form's fields.

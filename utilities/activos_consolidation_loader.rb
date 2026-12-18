@@ -38,20 +38,36 @@ def normalize_person_name(given, surname)
   unaccent("#{given} #{surname}").downcase.gsub(/[.-]/, ' ').gsub(/\s+/, ' ').strip
 end
 
-# ---- existing current-store identity (DNI -> primary_id) ----
-def load_dni_to_primary_id
+# ---- existing current-store identity (DNI -> primary_id, CBGP ID -> primary_ids) ----
+def load_current_identities
   graphs = execute_search(dataset_type: 'member', broad: true) || []
-  return {} if graphs.empty?
+  return [{}, {}] if graphs.empty?
 
   raw = fetch_datasets_raw_data(graph_uris: graphs, database: 'member')
-  map = {}
+  by_dni = {}
+  by_cbgp_id = Hash.new { |h, k| h[k] = [] }
   raw.each do |d|
+    primary_id = d[:dataset].to_s.split('/').last
     dni = normalize_dni(d[:member_dni_nie_pas])
-    next if dni.empty?
-
-    map[dni] = d[:dataset].to_s.split('/').last
+    by_dni[dni] = primary_id unless dni.empty?
+    cbgp_id = Array(d[:member_cbgp_id]).first.to_s.strip
+    by_cbgp_id[cbgp_id] << primary_id unless cbgp_id.empty?
   end
-  map
+  [by_dni, by_cbgp_id]
+end
+
+# CBGP IDs a person who knows the members confirmed as ONE person under two
+# document numbers (Curated/same_person_confirmed.csv, via
+# build_derived_inputs.py). An active person whose document number matches no
+# record, but whose CBGP ID (from this export's own ID_Unico) is on exactly one
+# existing record, is joined to that record ONLY if the ID is confirmed here:
+# e.g. a passport for an earlier stay, an NIE now (Mark, 2026-12-17). An
+# unconfirmed clash gets its own record and goes to the curation report.
+def load_confirmed_same_person
+  path = "#{DERIVED_DIR}/same_person_confirmed.csv"
+  return Set.new unless File.exist?(path)
+
+  CSV.read(path, headers: true).map { |r| r['cbgp_id'].to_s.strip }.to_set
 end
 
 # ---- lookup tables, all keyed from files already verified this session ----
@@ -125,8 +141,11 @@ end
 
 CURATION = []
 
-dni_to_primary_id = load_dni_to_primary_id
-warn "Existing current-store records indexed: #{dni_to_primary_id.size}"
+dni_to_primary_id, cbgp_id_to_primary_ids = load_current_identities
+confirmed_same_person = load_confirmed_same_person
+warn "Existing current-store records indexed: #{dni_to_primary_id.size}; " \
+     "same-person pairs confirmed: #{confirmed_same_person.size}"
+joined = 0
 
 rows = CSV.read("#{DERIVED_DIR}/activos_export.csv", headers: true).map(&:to_h)
 created = 0
@@ -178,6 +197,17 @@ rows.each do |row|
 
   ds = CBGP::Dataset.new(type: 'member')
   existing_primary_id = dni_to_primary_id[dni]
+  if existing_primary_id.nil? && cbgp_id
+    holders = cbgp_id_to_primary_ids.fetch(cbgp_id, [])
+    if holders.size == 1 && confirmed_same_person.include?(cbgp_id)
+      existing_primary_id = holders.first
+      joined += 1
+      puts "  joined #{dni} to the record with CBGP ID #{cbgp_id} (confirmed same person)"
+    elsif !holders.empty?
+      CURATION << { dni: dni, issue: 'CBGP ID already on a record with another document number',
+                    detail: "#{cbgp_id}: the same person? If so, add it to Curated/same_person_confirmed.csv and reload" }
+    end
+  end
   ds.primary_id = existing_primary_id || SecureRandom.uuid
 
   ds.name = row['Nombre'] unless row['Nombre'].to_s.strip.empty?
@@ -225,5 +255,6 @@ CSV.open(curation_path, 'w') do |csv|
 end
 
 puts
-puts "Done. #{updated} existing records updated to the activos current snapshot, #{created} brand-new records created."
+puts "Done. #{updated} existing records updated to the activos current snapshot (#{joined} of them joined by a " \
+     "confirmed CBGP ID), #{created} brand-new records created."
 puts "#{CURATION.size} items need curation - see #{curation_path}"

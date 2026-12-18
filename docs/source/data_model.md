@@ -462,9 +462,10 @@ field the highest whole number ever stored for that Question, in the current
 *or* the history database, plus one; on every later save the record keeps
 the number it has. Whatever the browser posts for the field is ignored, and
 the form shows it read-only. Because the history counts too, a number is
-never given out twice, even after the record holding it is deleted. The same
-Question on another form (here, the admin Member form) is not numbered,
-because numbering belongs to the Form. A numbered field should not also be
+never given out twice, even after the record holding it is deleted.
+Numbering belongs to the Form, not the Question: here both the Alta form and
+the admin Member form number `member_cbgp_id`, and a form that does not
+declare it leaves the same Question an ordinary field. A numbered field should not also be
 calculated by the same form; `check_ontology.rb` reports that, and a
 `local:numbers-field` that is not one of the form's own fields.
 

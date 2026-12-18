@@ -162,7 +162,10 @@ module CBGP
       return if merged.sort == existing.sort
 
       pub.cbgp_author_orcids = merged
-      pub.write_to_db
+      # An edit of an existing publication: replace the old version (it goes
+      # to history), never insert a second set of triples into its graph.
+      # Until 2026-12-17 this was pub.write_to_db, with no oldid.
+      CBGP::Dataset.write_to_db(dataset: pub, oldid: pub.primary_id)
     end
 
     # Shared core logic: check existence → parse if new → write

@@ -43,7 +43,7 @@ RDF_TYPE = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type'.freeze
 SIO = 'http://semanticscience.org/resource/'.freeze
 DCT = 'http://purl.org/dc/terms/'.freeze
 PROV = 'http://www.w3.org/ns/prov#'.freeze
-CBGP_NS_URI = 'https://w3id.org/CBGP-App#'.freeze
+CBGP_NS_URI = ONTOLOGY_NAMESPACE # app/controllers/configuration.rb
 BATCH = 100
 
 out_dir = ARGV[0] or abort 'provide an output directory'

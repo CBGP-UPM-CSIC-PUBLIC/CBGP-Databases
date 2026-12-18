@@ -31,6 +31,11 @@ abort 'must provide input csv file' unless ARGV[0]
 #                           against id_CBGP.csv could not resolve
 #   status_curated.csv      person_key -> status + end date, for the people
 #                           the status-anomaly report listed
+#   same_person_confirmed.csv  CBGP IDs a person who knows the members has
+#                           confirmed as ONE person under two document numbers
+#                           (optional; 2026-12-17)
+#   text_corrections.csv    damaged text -> corrected text, for letters the
+#                           export replaced by "?" (optional; 2026-12-17)
 # person_keys the administrators gave the same CBGP ID are loaded as one
 # person (see merge_into below); a name match never merges anyone.
 
@@ -207,8 +212,12 @@ def resolve_controlled_vocabulary_value(person_key:, primary_id:, field:, value:
   nil
 end
 
-# Sara's export tool doesn't always save UTF-8 (seen: ISO-8859-1, likely a
+# Sara's export tool doesn't always save UTF-8 (seen: Windows-1252, the
 # Windows/Excel default under a Spanish locale) - detect rather than assume.
+# Windows-1252, not ISO-8859-1: the two differ only in bytes 0x80-0x9F, which
+# Windows-1252 uses for letters and punctuation (the file has a "ž", an "–"
+# and a curly quote there) and ISO-8859-1 reads as invisible control
+# characters (a "ž" in one surname was stored as one, 2026-12-17).
 # col_sep is ';', not CSV's default ',' - this export uses semicolons
 # throughout (same Spanish-locale Excel habit: ',' is the decimal separator
 # there, so list exports use ';'). Without col_sep set explicitly, Ruby's
@@ -220,7 +229,7 @@ end
 def read_csv_robustly(path)
   CSV.read(path, headers: true, col_sep: ';')
 rescue CSV::InvalidEncodingError
-  CSV.read(path, headers: true, col_sep: ';', encoding: 'ISO-8859-1:UTF-8')
+  CSV.read(path, headers: true, col_sep: ';', encoding: 'Windows-1252:UTF-8')
 end
 
 # Grouping identity: normalized national id (DNI/NIE/passport), not
@@ -288,7 +297,17 @@ STATUS_ANOMALIES = []
 
 curated_ids = {}
 curated_statuses = {}
+confirmed_same_person = Set.new
+text_corrections = []
 if ARGV[3]
+  corrections_path = File.join(ARGV[3], 'text_corrections.csv')
+  if File.exist?(corrections_path)
+    CSV.foreach(corrections_path, headers: true) { |r| text_corrections << [r['damaged'], r['corrected']] }
+  end
+  confirmed_path = File.join(ARGV[3], 'same_person_confirmed.csv')
+  if File.exist?(confirmed_path)
+    CSV.foreach(confirmed_path, headers: true) { |r| confirmed_same_person << r['cbgp_id'].to_s.strip }
+  end
   CSV.foreach(File.join(ARGV[3], 'cbgp_id_curated.csv'), headers: true) do |r|
     curated_ids[r['person_key']] = r['cbgp_id']
   end
@@ -318,6 +337,30 @@ def latest_dates(person_rows)
 end
 
 rows = read_csv_robustly(ARGV[0]).map(&:to_h)
+
+# Letters the export lost (saved in an encoding without them, each became
+# "?"): the curated replacements, applied to every value before anything else
+# reads it. A replacement that matches nothing is reported, not ignored.
+unless text_corrections.empty?
+  used = Hash.new(0)
+  rows.each do |r|
+    r.each do |header, value|
+      next unless value.is_a?(String)
+
+      text_corrections.each do |damaged, corrected|
+        next unless value.include?(damaged)
+
+        used[damaged] += value.scan(damaged).size
+        value = value.gsub(damaged) { corrected }
+      end
+      r[header] = value
+    end
+  end
+  text_corrections.each do |damaged, corrected|
+    puts "text correction #{damaged.inspect} -> #{corrected.inspect}: #{used[damaged]} replaced"
+    warn "  WARNING: text correction #{damaged.inspect} matched nothing" if used[damaged].zero?
+  end
+end
 
 rows_by_key = {}
 rows.each_with_index do |r, i|
@@ -352,9 +395,12 @@ end
 # "same person": identically named people are common at the institute
 # (Mark, 2026-12-14: identifiers only, never names). Each such key loads
 # without the ID and goes to the curation report, for an administrator to
-# confirm the person (and so the merge) by hand.
+# confirm the person (and so the merge) by hand. Once a person has confirmed
+# it (same_person_confirmed.csv), the keys keep the ID and merge_into below
+# loads them as one person.
 id_from_name.group_by { |k| id_for_key[k] }.each do |shared_id, keys|
   next if keys.size < 2
+  next if confirmed_same_person.include?(shared_id.to_s)
 
   keys.each do |k|
     id_for_key.delete(k)
@@ -364,7 +410,8 @@ id_from_name.group_by { |k| id_for_key[k] }.each do |shared_id, keys|
 end
 
 # One CBGP ID that the ADMINISTRATORS gave several person_keys
-# (cbgp_id_curated.csv) means one person recorded under several document
+# (cbgp_id_curated.csv), or a name-derived one confirmed in
+# same_person_confirmed.csv, means one person recorded under several document
 # numbers (decided with Mark 2026-12-14): a passport and later an NIE, a
 # sponsor's NIE until their own, a typo'd DNI, a row entered twice. Their rows
 # load as ONE person's history, under the key kept by this rule: the one in
@@ -496,8 +543,12 @@ by_person.each do |dni_key, person_rows|
         # The administrators' answer for a person this report once flagged:
         # their status, and the end date they gave (a baja date, or for
         # someone still here, the planned end).
+        # A decision with no end date (Curated/status_decisions.csv: the date
+        # is unknown) leaves the end date unset.
         ds.status = curated_status[:status]
-        ds.public_send("#{method_for_header('member_end_date', member_fields)}=", curated_status[:end_date])
+        unless curated_status[:end_date].to_s.strip.empty?
+          ds.public_send("#{method_for_header('member_end_date', member_fields)}=", curated_status[:end_date])
+        end
       elsif source_says_active || no_end_date_recorded
         reason = if source_says_active
                    'source says active but absent from activos'

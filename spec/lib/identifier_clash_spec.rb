@@ -26,6 +26,10 @@ RSpec.describe 'saving a record whose identifier already exists' do
       @writes << (kwargs.empty? ? args.first : kwargs)
       nil
     end
+    # The Member form numbers member_cbgp_id: a save asks for the record's own
+    # stored number, and a new one for the highest; keep both off the network.
+    allow(CBGP::Dataset).to receive(:highest_stored_number).and_return(3330)
+    allow(CBGP::Dataset).to receive(:stored_field_value).and_return('1200')
   end
 
   def save(params, form: 'member')

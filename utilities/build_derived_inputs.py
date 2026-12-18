@@ -7,7 +7,7 @@ file. Run this before personnel_loader.rb / activos_consolidation_loader.rb.
 Usage: python3 build_derived_inputs.py <source_dir> <output_dir>
 
 Reads from <source_dir>:
-  personal_CBGP_FINAL_MERGED.csv       (ISO-8859-1, semicolon-delimited)
+  personal_CBGP_FINAL_MERGED.csv       (Windows-1252, semicolon-delimited)
   usuarios_historico_cbgp_*.xlsx       (first matching file)
   usuarios_activos_cbgp_*.xlsx         (first matching file)
   CBGP. ORCID Codes.xlsx
@@ -34,6 +34,7 @@ import datetime
 import glob
 import re
 import sys
+import unicodedata
 from collections import Counter, defaultdict
 
 import openpyxl
@@ -44,9 +45,12 @@ def norm_dni(value):
 
 
 def clean(value):
+    """A cell as plain text: Excel's escaped line breaks restored, and each
+    accented letter as one character (NFC), so a search for "gestión" finds a
+    cell that stored "o" + a separate combining accent."""
     if value is None:
         return ''
-    return str(value).replace('_x000D_', '\n').strip()
+    return unicodedata.normalize('NFC', str(value).replace('_x000D_', '\n')).strip()
 
 
 def first_match(source_dir, pattern):
@@ -98,7 +102,7 @@ def build_label_dictionaries(source_dir, output_dir):
         hist_idx[(dni, start)].append((r[12], r[14]))
 
     merged_path = f'{source_dir}/personal_CBGP_FINAL_MERGED.csv'
-    with open(merged_path, encoding='iso-8859-1', newline='') as f:
+    with open(merged_path, encoding='cp1252', newline='') as f:
         merged_rows = list(csv.reader(f, delimiter=';', quotechar='"'))
     header = merged_rows[0]
     dni_i = header.index('member_dni_nie_pas')
@@ -205,6 +209,24 @@ def build_curated_corrections(source_dir, output_dir):
             cbgp_id = id_corrections[cbgp_id][0]
         ids[str(key)] = cbgp_id
 
+    #    Our own ID decisions (Curated/cbgp_id_decisions.csv, optional): person_key,
+    #    cbgp_id, decided_by, decided_on, note - e.g. a second stay recorded under
+    #    another document number, given the ID of the first once a person who
+    #    knows the members said it is the same person. The administrators'
+    #    answer wins if both exist.
+    path = f'{curated}/cbgp_id_decisions.csv'
+    if glob.glob(path):
+        with open(path, encoding='utf-8-sig', newline='') as f:
+            for r in csv.DictReader(f):
+                key, cbgp_id = r['person_key'].strip(), str(r['cbgp_id']).strip()
+                if not cbgp_id.isdigit():
+                    sys.exit(f'cbgp_id_decisions.csv: {cbgp_id!r} is not a CBGP ID')
+                if key in ids:
+                    print(f'  ID decision for {key} ignored: the administrators gave {ids[key]}')
+                    continue
+                ids[key] = int(cbgp_id)
+                notes[key] = f"decided by {r.get('decided_by', '')} on {r.get('decided_on', '')}: {r.get('note', '')}"
+
     # Several person_keys may share one ID: one person recorded under several
     # document numbers. personnel_loader.rb merges them (one rule for IDs from
     # every source). But the curated IDs must not collide with the legacy IDs
@@ -237,12 +259,80 @@ def build_curated_corrections(source_dir, output_dir):
             continue
         status = 'active' if note.upper() == 'ACTIVO' else 'historical'
         statuses.append([key, status, baja.date().isoformat(), note])
+
+    #    Our own status decisions (Curated/status_decisions.csv, optional) for
+    #    people the administrators could not resolve: person_key, status
+    #    (active/historical), end_date (may be blank: unknown), decided_by,
+    #    decided_on, note. The administrators' answer wins if both exist.
+    path = f'{curated}/status_decisions.csv'
+    if glob.glob(path):
+        answered = {s[0] for s in statuses}
+        with open(path, encoding='utf-8-sig', newline='') as f:
+            for r in csv.DictReader(f):
+                key, status = r['person_key'].strip(), r['status'].strip().lower()
+                if status not in ('active', 'historical'):
+                    sys.exit(f'status_decisions.csv: {status!r} is not active or historical')
+                if key in answered:
+                    print(f'  status decision for {key} ignored: the administrators answered')
+                    continue
+                note = f"decided by {r.get('decided_by', '')} on {r.get('decided_on', '')}: {r.get('note', '')}"
+                statuses.append([key, status, r.get('end_date', '').strip(), note])
     with open(f'{output_dir}/status_curated.csv', 'w', newline='', encoding='utf-8') as f:
         writer = csv.writer(f)
         writer.writerow(['person_key', 'status', 'end_date', 'note'])
         writer.writerows(sorted(statuses))
 
-    print(f'curated: {len(ids)} CBGP IDs ({len(notes)} corrected), {len(statuses)} statuses')
+    # 3. Same person, confirmed (Curated/same_person_confirmed.csv, optional): CBGP IDs
+    #    a person who knows the members confirmed belong to ONE person recorded
+    #    under two document numbers, where the ID itself came from a name match
+    #    (id_CBGP.csv has no document numbers) or from the activos export under a
+    #    newer document number. personnel_loader.rb merges such a pair found in
+    #    the history file; activos_consolidation_loader.rb joins an active person
+    #    to the record holding the ID. Unconfirmed pairs are never merged.
+    confirmed = []
+    path = f'{curated}/same_person_confirmed.csv'
+    if glob.glob(path):
+        with open(path, encoding='utf-8-sig', newline='') as f:
+            for r in csv.DictReader(f):
+                cbgp_id = str(r['cbgp_id']).strip()
+                if not cbgp_id.isdigit():
+                    sys.exit(f'same_person_confirmed.csv: {cbgp_id!r} is not a CBGP ID')
+                confirmed.append([int(cbgp_id), r.get('confirmed_by', ''), r.get('confirmed_on', ''),
+                                  r.get('hr_validated', ''), r.get('note', '')])
+    if len({c[0] for c in confirmed}) != len(confirmed):
+        sys.exit('same_person_confirmed.csv lists a CBGP ID twice')
+    with open(f'{output_dir}/same_person_confirmed.csv', 'w', newline='', encoding='utf-8') as f:
+        writer = csv.writer(f)
+        writer.writerow(['cbgp_id', 'confirmed_by', 'confirmed_on', 'hr_validated', 'note'])
+        writer.writerows(sorted(confirmed))
+
+    # 4. Text corrections (Curated/text_corrections.csv, optional): letters the
+    #    export of personal_CBGP_FINAL_MERGED.csv lost, each saved as "?" because
+    #    its encoding (Windows-1252) has no such letter. Columns: damaged, corrected,
+    #    evidence, decided_by, decided_on. personnel_loader.rb replaces each
+    #    damaged text in every value it reads. Each must occur in the file, and
+    #    contain the "?" it repairs, so a correction can't silently miss or overreach.
+    corrections = []
+    path = f'{curated}/text_corrections.csv'
+    if glob.glob(path):
+        with open(f'{source_dir}/personal_CBGP_FINAL_MERGED.csv', encoding='cp1252', newline='') as f:
+            merged_text = f.read()
+        with open(path, encoding='utf-8-sig', newline='') as f:
+            for r in csv.DictReader(f):
+                damaged, corrected = r['damaged'], r['corrected']
+                if '?' not in damaged or '?' in corrected:
+                    sys.exit(f'text_corrections.csv: {damaged!r} -> {corrected!r} must repair a "?"')
+                if damaged not in merged_text:
+                    sys.exit(f'text_corrections.csv: {damaged!r} is not in personal_CBGP_FINAL_MERGED.csv')
+                corrections.append([damaged, corrected, r.get('evidence', ''),
+                                    r.get('decided_by', ''), r.get('decided_on', '')])
+    with open(f'{output_dir}/text_corrections.csv', 'w', newline='', encoding='utf-8') as f:
+        writer = csv.writer(f)
+        writer.writerow(['damaged', 'corrected', 'evidence', 'decided_by', 'decided_on'])
+        writer.writerows(corrections)
+
+    print(f'curated: {len(ids)} CBGP IDs ({len(notes)} corrected), {len(statuses)} statuses, '
+          f'{len(confirmed)} same-person pairs confirmed, {len(corrections)} text corrections')
 
 
 def main():

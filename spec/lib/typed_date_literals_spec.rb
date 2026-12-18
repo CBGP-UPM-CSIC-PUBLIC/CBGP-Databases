@@ -25,6 +25,17 @@ RSpec.describe 'typed date literals at write time' do
       expect(sparql_literal('x', nil)).to eq('"x"')
     end
 
+    it 'stores an accent sent as a separate combining mark as one composed letter (NFC)' do
+      decomposed = "Jime\u0301nez"
+      expect(sparql_literal(decomposed, 'string')).to eq('"Jiménez"')
+      expect(sparql_literal('Jiménez', 'string')).to eq('"Jiménez"')
+    end
+
+    it 'turns a dotless i with a separate accent into í, and leaves a plain dotless i alone' do
+      expect(sparql_literal("Mar\u0131\u0301a", 'string')).to eq('"María"')
+      expect(sparql_literal('Işık', 'string')).to eq('"Işık"')
+    end
+
     it 'refuses a date-class value that is not a real calendar date, rather than storing a string' do
       expect { sparql_literal('2026-02-30', 'date') }.to raise_error(ArgumentError, /Invalid date/)
       expect { sparql_literal('next week', 'date') }.to raise_error(ArgumentError, /Invalid date/)

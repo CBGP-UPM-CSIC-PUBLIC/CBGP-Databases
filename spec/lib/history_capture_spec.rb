@@ -154,6 +154,20 @@ RSpec.describe 'SCD Type 2 history capture' do
       expect(query).to include('dcterms:created "2020-01-01T00:00:00Z"')
     end
 
+    it 'refuses an invalid value BEFORE moving the old version to history' do
+      # Superseding first left a record with no live version when a value was
+      # refused (2026-12-17: a one-off script passed "" for an empty date).
+      date_field = dataset.fields.find { |f| f[:class] == 'date' }
+      skip 'no date field on this form' unless date_field
+      dataset.public_send("#{date_field[:method]}=", '')
+      allow(self).to receive(:fetch_datasets_raw_data).and_return([{ project_title: 'Old Title' }])
+      allow(self).to receive(:delete_dataset_query).and_return(created: '2020-01-01T00:00:00Z')
+
+      expect { write_dataset_to_db_query(dataset: dataset, oldid: 'abc-123') }
+        .to raise_error(ArgumentError, /Invalid date/)
+      expect(self).not_to have_received(:delete_dataset_query)
+    end
+
     it 'writes a fresh dcterms:created for a brand-new record (no oldid)' do
       query = write_dataset_to_db_query(dataset: dataset, oldid: nil)[:query]
       expect(query).to match(/dcterms:created "\d{4}-\d{2}-\d{2}T/)

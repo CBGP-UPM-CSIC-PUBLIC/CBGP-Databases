@@ -76,6 +76,28 @@ application; see [Data Model](data_model.md#interface-text-lives-in-the-ontology
 After editing the ontology, the manual refresh mentioned above is what makes
 a running application pick the change up.
 
+### Ontology namespace and graph names
+
+```
+ONTOLOGY_NAMESPACE=https://w3id.org/CBGP-App#
+GRAPH_BASE_URI=http://admin.cbgp.upm.es/graphs/datasets/
+```
+
+`ONTOLOGY_NAMESPACE` is the namespace of the ontology's forms, fields and
+answers: the application reads every one of them as this namespace plus a
+class name. `GRAPH_BASE_URI` is the start of the name of every record's graph
+in the store (`GRAPH_BASE_URI` + dbname + `/context/` + the record's id). The
+values above are the defaults, this Centre's own; an institution with its own
+ontology sets its namespace here, and nothing in the code needs to change. The
+namespace must end in `#` and the graph base in `/`; the application refuses
+to start otherwise.
+
+**Set both once, before any data is loaded.** Every stored record is named
+with them. Changing either on a store that already holds data leaves that data
+under the old names, invisible to the application. To move existing data to
+new names, export it first (`utilities/export_store_csv.rb`) and load it again
+under the new settings (see [Backup & Migration](backup_and_migration.md)).
+
 ## Virtuoso connection
 
 ```
@@ -105,10 +127,9 @@ unusual case where the history store needs *different* credentials than
 the current-state one — leave them unset (the normal case) and they
 quietly reuse `VIRTUOSO_USER`/`VIRTUOSO_PASS`.
 
-## Admin email notifications
+## Outgoing email
 
 ```
-NOTIFY_TO=admin@example.org
 NOTIFY_FROM=cbgp-databases@example.org
 NOTIFY_UN=change-me
 NOTIFY_PW=change-me
@@ -118,32 +139,38 @@ NOTIFY_SMTP_STARTTLS=true
 NOTIFY_SMTP_AUTH=login
 ```
 
-Whenever someone submits a form through the public-facing User side of the
-application (see [User Guide](user_guide.md)), an email goes out to
-`NOTIFY_TO` so an administrator knows there's something new to review.
-`NOTIFY_TO` accepts either a single address or a comma-separated list, for
-notifying more than one person. The remaining `NOTIFY_SMTP_*`/`NOTIFY_UN`/
-`NOTIFY_PW` values are ordinary outgoing-mail-server settings — whatever an
-institute's own mail server (or mail-sending service) requires; ask
-whoever manages that system for the right values, the same as configuring
-any other application to send mail through it.
+These are the settings of the mail server the application sends its email
+through: ordinary outgoing-mail-server settings, whatever an institute's own
+mail server (or mail-sending service) requires. Ask whoever manages that
+system for the right values, the same as for any other application that
+sends mail through it.
+
+Who receives an email is not set here. Every email the application sends
+is an ontology trigger, and each trigger's addresses are set in
+`TRIGGER_RECIPIENTS` (next section). Earlier versions sent submissions on
+a form without a trigger to a `NOTIFY_TO` address; that setting is no
+longer used, and the application says so at startup if it is still set.
 
 ## Activity triggers
 
 ```
-TRIGGER_RECIPIENTS={"new_member_reviewer":"reviewer@example.org","photo_id_scheduler":"photos@example.org"}
+TRIGGER_RECIPIENTS={"new_member_reviewer":"reviewer@example.org","new_project_reviewer":"reviewer@example.org","photo_id_scheduler":["photos@example.org","office@example.org"]}
+EMAIL_SUBJECT_PREFIX=[CBGP]
 APP_BASE_URL=https://admin.cbgp.upm.es
 ```
 
 The ontology can declare that selecting a specific answer, or creating a
 new record of a specific form, should send an email — see
 `local:has-triggers` in the ontology documentation. At the time of writing
-two triggers are in use:
+three triggers are in use:
 
 - `new_member_reviewer` is emailed whenever a staff request (Alta, Cambio,
   Baja; see [User
   Guide](user_guide.md#telling-the-administrators-about-staff-joining-changing-or-leaving))
   is sent.
+- `new_project_reviewer` is emailed whenever a member announces a project
+  application (see [User Guide](user_guide.md#announcing-a-project-application)).
+  The email lists what the member filled in.
 - `photo_id_scheduler` is emailed whenever a member's status becomes
   **Active**, so that the person's ID-card photo can be arranged. The email
   lists the member's name, surname(s), research group and CBGP ID: a trigger
@@ -159,13 +186,27 @@ address — the ontology is synced
 publicly (w3id.org, GitHub Pages), so no real person's email address can
 live in it. `TRIGGER_RECIPIENTS` is where each key actually resolves to an
 address, on this deployment only; it's a JSON object, kept on one line,
-same convention as `CBGP_USERS`. If an ontology trigger references a key
+same convention as `CBGP_USERS`. A key can send to several people: give it a
+list (`["a@example.org","b@example.org"]`) or a comma-separated string
+(`"a@example.org, b@example.org"`). If an ontology trigger references a key
 that isn't listed here, only that one trigger silently fails (logged via
 `warn`, not fatal) — nothing else is affected, the same fail-safe pattern
 as a malformed `has-formulas`/`has-defaults` entry elsewhere in the
 ontology.
 
-Both settings are optional. Without `TRIGGER_RECIPIENTS`, any ontology
+**The email's wording.** A trigger can give its email a subject line in
+each language (`local:trigger-subject` in the ontology), which may name the
+form (`%{form}`) and fields the trigger lists (`%{member_name}`), filled in
+when the email is sent. `EMAIL_SUBJECT_PREFIX` (default `[CBGP]`; empty for
+none) goes in front of every subject. A trigger without a subject gets a
+standard one ("Action needed: " and the form's name). The rest of the
+email's text is interface text in the ontology too. The email is written in
+the language of the person whose action sent it. Because the ontology is
+public, **its trigger texts must never contain a person's name, email address
+or other personal data**: use the placeholders, which are filled in only in
+the email itself.
+
+All these settings are optional. Without `TRIGGER_RECIPIENTS`, any ontology
 trigger asking for a recipient key simply fails (logged, no email sent).
 Without `APP_BASE_URL`, trigger emails' "open this record" links default to
 `http://localhost:4567`, which is only correct for local development — set

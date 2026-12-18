@@ -235,18 +235,11 @@ def set_routes
       halt erb :user_dataset, layout: :database_layout
     end
 
-    # Every submission through this route came from a UserFacing form, so
-    # check for an ontology-declared form-level trigger (local:has-triggers
-    # on @form - see lib/triggers.rb). If this form doesn't have one
-    # configured yet, on_no_form_trigger preserves the original,
-    # unconditional "admins get a heads-up" behavior exactly as before -
-    # form-agnostic, so this covers any future UserFacing form (e.g.
-    # incoming Staff registration) with no changes needed here.
-    link = "#{request.base_url}/cbgp/dataset/#{@database}/#{@entry.primary_id}"
-    CBGP::Triggers.check_and_fire(
-      dataset: @entry,
-      on_no_form_trigger: -> { notify_new_user_submission(dataset: @entry, link: link) }
-    )
+    # Every submission through this route came from a UserFacing form: fire
+    # the form's ontology-declared triggers (local:has-triggers on @form, see
+    # lib/triggers.rb). A form without one emails nobody; check_ontology.rb
+    # warns about that.
+    CBGP::Triggers.check_and_fire(dataset: @entry)
 
     halt erb :thankyou, layout: :database_layout
   end

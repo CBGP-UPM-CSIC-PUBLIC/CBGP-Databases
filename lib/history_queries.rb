@@ -35,7 +35,7 @@ require 'bigdecimal'
 ##############################################################################
 
 TIME_MACHINE_PREFIXES = {
-  cbgp: 'https://w3id.org/CBGP-App#',
+  cbgp: ONTOLOGY_NAMESPACE,
   sio: 'http://semanticscience.org/resource/',
   dcterms: 'http://purl.org/dc/terms/',
   prov: 'http://www.w3.org/ns/prov#',

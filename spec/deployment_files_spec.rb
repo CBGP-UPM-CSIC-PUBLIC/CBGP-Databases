@@ -23,7 +23,9 @@ RSpec.describe 'deployment files' do
   end
 
   it 'lists every setting the code reads (so the template cannot drift)' do
-    ignored = %w[RACK_ENV] # set by the web server, not by the deployer
+    # RACK_ENV is set by the web server, not by the deployer. NOTIFY_TO is
+    # retired: read only to warn that an older .env still sets it.
+    ignored = %w[RACK_ENV NOTIFY_TO]
     missing = keys_read_by_code - ignored - env_example_keys
     expect(missing).to eq([]), "not in .env.example: #{missing.join(', ')}"
   end

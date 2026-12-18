@@ -104,9 +104,18 @@ its status, and for an applied request a link to the member it changed.
 This is the case to read carefully. The panel compares the request's
 DNI/NIE/PAS with every member's, exactly, and says one of the following.
 
+**Before you press Create a new record, search the member list by surname.
+Someone coming back may have a different document number from last time:
+often a passport then, and an NIE now.** If you find them, open their
+member record, change its DNI/NIE/PAS to the new number, save, and open the
+request again: it now offers **Apply to this record**. Pressing **Create a
+new record** instead gives the same person a second record and a second
+CBGP ID. On paper that hardly mattered; here, one person must have one
+record, or their history is split in two.
+
 | The panel says | What it means | What to do |
 |---|---|---|
-| **Create a new record: Member** (Alta only) | No member has this DNI/NIE/PAS: a new person. | Check that the DNI/NIE/PAS is typed correctly first. A typo would create a second record for someone who is already in the list. Then press the button. |
+| **Create a new record: Member** (Alta only) | No member has this DNI/NIE/PAS: a new person. | Check that the DNI/NIE/PAS is typed correctly, and **search the member list by surname** (see above). A typo or a new document number would create a second record for someone who is already in the list. Then press the button. |
 | **No record has this DNI/NIE/PAS** (Cambio or Baja) | The number is mistyped, or the person is not in the member list. | Search the member list by surname. If you find the person, correct the DNI/NIE/PAS on the request, save, and apply. If they are really not in the list, add them first (on the Member form), then apply. Otherwise, reject the request. |
 | **A record already has this DNI/NIE/PAS**, with one member and **Apply to this record** | For a Cambio or a Baja: the normal case. For an Alta: this person is already in the member list. | Open the member to check it is the same person. For an Alta, this is usually someone **coming back**: press **Apply to this record**. The member keeps the CBGP ID they already had, their details are updated from the request, and their status becomes **Pending**. If the request was simply sent twice, reject the copy. |
 | **Several records have this DNI/NIE/PAS, which should not happen** | The member list has duplicates of one person. | Open each one and apply the request to the right one. Then ask the database administrator to merge the duplicates. |
@@ -153,7 +162,6 @@ member again later sends nothing.
   number. Whoever uses the CBGP IDs (for ID cards, for instance) can rely on
   each number belonging to one person only, but not on the numbers being
   consecutive.
-- **On the Member form you can still type a CBGP ID**, for instance for
-  someone who joined before the Alta form existed. Type it carefully: the
-  next Alta request continues from the highest number in the database, so
-  a mistyped, much larger number would make all later numbers jump ahead.
+- **Nobody types a CBGP ID.** It is greyed out on the Member form too. A
+  member you add there directly gets the next number when you save, and an
+  existing member keeps theirs.

@@ -421,13 +421,12 @@ Two cases are worth knowing:
   on each number belonging to one person only, not on the numbers being
   consecutive.
 
-On the admin **Member** form the CBGP ID is an ordinary field: an
-administrator can still type one there (for example, to enter a person
-who joined before the Alta form existed). A number typed there counts too:
-the next Alta request continues from the highest number in the database.
-So type it carefully. A mistyped, much larger number makes later requests
-jump ahead, and correcting it afterwards does not bring the sequence back,
-because the old value stays in the history.
+The CBGP ID is never typed, on any form. On the admin **Member** form it is
+read-only too: a member added there directly gets the next number when the
+record is first saved, and an existing member keeps theirs. A member who has
+no CBGP ID yet (some past members do) gets the next number the first time
+their record is saved. The numbers of people who joined before this existed
+were loaded from the institute's records, not typed.
 
 ### Making a member Active sends the photo email
 

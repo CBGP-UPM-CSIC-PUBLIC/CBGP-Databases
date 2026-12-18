@@ -55,7 +55,9 @@ module CBGP
       results = yield
       results.map do |row|
         includes = row[:t] ? get_trigger_included_fields(trigger: row[:t].to_s) : []
-        { type: row[:type].to_s, params: { recipient_key: row[:recipient_key]&.to_s, includes: includes } }
+        subjects = row[:t] ? get_trigger_subjects(trigger: row[:t].to_s) : {}
+        { type: row[:type].to_s,
+          params: { recipient_key: row[:recipient_key]&.to_s, includes: includes, subjects: subjects } }
       end
     rescue StandardError
       [] # unknown/invalid class, or malformed ontology data - fail open, never block a save
@@ -72,8 +74,7 @@ module CBGP
       REGISTRY[type.to_s] = handler
     end
 
-    # Fire-and-forget, matching notify_new_user_submission's own precedent
-    # (lib/helpers.rb) - a bad config or downstream failure is logged,
+    # Fire-and-forget: a bad config or downstream failure is logged,
     # never raised, never blocks the save that already succeeded.
     def self.dispatch(type:, params:, dataset:)
       handler = REGISTRY[type.to_s]
@@ -88,11 +89,6 @@ module CBGP
     # shared write path - see module doc comment above).
     #
     # @param dataset [CBGP::Dataset] the just-written dataset
-    # @param on_no_form_trigger [Proc, nil] invoked (only on a creation) if
-    #   no ontology form-level trigger is configured for this form - lets a
-    #   specific route preserve an existing default (see the user-facing
-    #   route's use of notify_new_user_submission as this fallback) without
-    #   that default silently applying to routes that never asked for it.
     # @param check_form_level [Boolean] whether to check form-level ("on
     #   creation") triggers at all. There is only ONE ontology form class
     #   per dbname (e.g. cbgp:member) shared by both the admin and
@@ -100,17 +96,15 @@ module CBGP
     #   directly too (GET /cbgp/dataset/:database), which is also a
     #   "creation" as far as dataset.old_values is concerned. A form-level
     #   trigger is meant for "a User registered themselves," not "an admin
-    #   created a record," so the admin route passes false here - this
-    #   restores the exact asymmetry the old hardcoded
-    #   notify_new_user_submission already had (only ever called from the
-    #   User-facing route). Answer-level (transition) triggers below are
+    #   created a record," so the admin route passes false here. A form
+    #   with no form-level trigger sends no email on creation: there is no
+    #   fallback address, every email is declared in the ontology.
+    #   Answer-level (transition) triggers below are
     #   NOT gated by this - those are legitimately meant to fire from admin
     #   edits too (e.g. Damaris approving a record).
-    def self.check_and_fire(dataset:, on_no_form_trigger: nil, check_form_level: true)
+    def self.check_and_fire(dataset:, check_form_level: true)
       if check_form_level && dataset.old_values.nil? # this save created the record
-        form_triggers = triggers_for_form(dataset.form_type)
-        form_triggers.each { |t| dispatch(type: t[:type], params: t[:params], dataset: dataset) }
-        on_no_form_trigger&.call if form_triggers.empty?
+        triggers_for_form(dataset.form_type).each { |t| dispatch(type: t[:type], params: t[:params], dataset: dataset) }
       end
 
       dataset.fields.each do |field|
@@ -129,31 +123,60 @@ module CBGP
   end
 
   class EmailTrigger
-    def self.fire(params:, dataset:)
-      recipient = TRIGGER_RECIPIENTS.fetch(params[:recipient_key])
-      subject = "[CBGP] Action needed: #{dataset.form_type} #{dataset.primary_id}"
+    # The email is written in the language of whoever's action fired it, like
+    # the rest of the interface. Recipients: TRIGGER_RECIPIENTS[key], a list.
+    def self.fire(params:, dataset:, language: current_language)
+      recipients = TRIGGER_RECIPIENTS.fetch(params[:recipient_key])
+      raise KeyError, "no address for #{params[:recipient_key].inspect}" if Array(recipients).empty?
+
+      form = cached_label_for_id(id: dataset.form_type, language: language).to_s
       link = "#{APP_BASE_URL}/cbgp/dataset/#{dataset.form_type}/#{dataset.primary_id}"
-      body = "Record #{dataset.primary_id} (#{dataset.form_type}) just transitioned into a state requiring action.\n" \
-             "#{included_lines(params[:includes], dataset)}" \
-             "Open: #{link}"
-      MyHelpers._send_notification(to: recipient, subject: subject, message: body)
+      body = "#{ui_text('email.body_intro', language: language, form: form)}\n" \
+             "#{included_lines(params[:includes], dataset, language)}" \
+             "#{ui_text('email.open_record', language: language)} #{link}"
+      MyHelpers._send_notification(to: recipients, subject: subject(params, dataset, form, language), message: body)
+    end
+
+    # EMAIL_SUBJECT_PREFIX, then the trigger's own subject in this language
+    # (or English, or the default text), its %{form} and %{field}
+    # placeholders filled in. Line breaks are removed: a value must not be
+    # able to add a header.
+    def self.subject(params, dataset, form, language)
+      subjects = params[:subjects] || {}
+      template = subjects[language] || subjects['en'] || ui_text('email.subject_default', language: language, form: form)
+      wanted = Array(params[:includes])
+      text = template.gsub(/%\{(\w+)\}/) do
+        name = Regexp.last_match(1)
+        next form if name == 'form'
+
+        wanted.include?(name) ? field_text(dataset, name).to_s : ''
+      end
+      [EMAIL_SUBJECT_PREFIX, text].reject(&:empty?).join(' ').gsub(/[\r\n]+/, ' ').squeeze(' ').strip
     end
 
     # "Label: value" for each field the trigger lists (local:trigger-includes-
     # field), in the form's field order, shown as everywhere else (an answer
-    # by its label); "(none)" for a blank one. A listed field the record's
-    # form does not have is skipped.
-    def self.included_lines(questionclasses, dataset)
+    # by its label); the interface text email.no_value ("(none)") for a blank
+    # one. A listed field the record's form does not have is skipped.
+    def self.included_lines(questionclasses, dataset, language = current_language)
       wanted = Array(questionclasses)
       return '' if wanted.empty?
 
       dataset.fields.filter_map do |field|
         next unless wanted.include?(field[:questionclass]) && field[:method]
 
-        value = dataset.public_send(field[:method])
-        shown = blank_field_value?(value) ? '(none)' : Array(value).map { |v| resolve_display_value(field, v) }.join(', ')
-        "#{field[:label]}: #{shown}\n"
+        "#{field[:label]}: #{field_text(dataset, field[:questionclass]) || ui_text('email.no_value', language: language)}\n"
       end.join
+    end
+
+    # A field's value as shown everywhere else (an answer by its label);
+    # nil when blank or when the record's form has no such field.
+    def self.field_text(dataset, questionclass)
+      field = dataset.fields.find { |f| f[:questionclass] == questionclass && f[:method] }
+      return nil unless field
+
+      value = dataset.public_send(field[:method])
+      blank_field_value?(value) ? nil : Array(value).map { |v| resolve_display_value(field, v) }.join(', ')
     end
   end
   Triggers.register('email', EmailTrigger)

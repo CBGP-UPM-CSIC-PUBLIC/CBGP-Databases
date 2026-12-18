@@ -13,10 +13,53 @@ here.
 ## [Unreleased]
 
 **Needs the matching CBGP-Ontology commit** (request forms and their interface text; the CBGP
-ID numbering, the photo-ID trigger and its interface text). Push the ontology first and check
+ID numbering, the photo-ID trigger and its interface text; the Member form's numbering, trigger
+email subjects and email interface text; the project announcement form's trigger; corrected form
+names). Push the ontology first and check
 that w3id.org serves it before pushing this code.
 
 ### Fixed
+- **Names with an accent sent as a separate character were missed by search.** Some publisher
+  metadata writes "Jiménez" as "Jime" + a combining accent + "nez" (and í as a dotless ı + accent,
+  the LaTeX way). It looks identical, but neither an exact match nor the accent-insensitive search
+  found it: a search for one author missed 1 of 13 copies of his name. The save now stores every
+  text value composed (Unicode NFC, in `sparql_literal`), for forms and loaders alike; the 23
+  affected publications in the dev store were rewritten, one checked first.
+- **The bulk DOI load's background ORCID step added authors to a publication without replacing
+  it.** When it finds a member's ORCID, it adds that ORCID to the member's publications; it saved
+  each one as a new record into the existing record's graph (no old version given), so the change
+  had no history entry and the record gained a second created and modified date. It now saves an
+  edit, as the script version of the same job already did. Not seen in the data: tonight's import
+  did not take this path, and both stores have no record with two such dates. Found while answering
+  Mark's question about how exposed the DOI bulk load is to a failed save.
+- **A save whose value was refused could leave the record with no live version.** Saving an
+  edit moved the old version into history first and only then built the new one, which is where
+  an invalid value (such as an empty date) is refused: the old version was gone and the new one
+  never written. Every value is now checked before anything is moved. Web form saves check their
+  input earlier, so this mainly threatened utility scripts; it was found when one did exactly
+  this to a member record during a data fix (restored the same evening). Mark asked for it to be
+  fixed before anything else.
+- **The personnel loader read the history file as ISO-8859-1; it is Windows-1252.** The two differ
+  only in bytes 0x80-0x9F, which Windows-1252 uses for letters and punctuation: a "ž" in a surname
+  was stored as an invisible control character, and dashes and curly quotes were lost the same way.
+- **An accented letter could be stored as two characters** (a letter, then a separate accent),
+  which an exact-match search does not find. Cells from the xlsx exports are now normalized (NFC).
+- **A person who came back under a new document number got two records with one CBGP ID.** Three
+  people had a passport for an earlier stay and an NIE now. The history file had the passport (its
+  CBGP ID found by name in `id_CBGP.csv`) and the active-staff export the NIE (its CBGP ID from
+  `ID_Unico`). The personnel loader's check for a name-matched ID on two document numbers looks only
+  inside the history file, and the active-staff loader finds a person only by document number, so
+  neither saw the clash. Seven more same-name pairs had been held back unmerged on purpose, waiting
+  for confirmation.
+  - `Curated/same_person_confirmed.csv` (outside git, with the administrators' other answers) lists
+    CBGP IDs a person has confirmed as one person; `build_derived_inputs.py` passes it on.
+  - `personnel_loader.rb` merges a confirmed name-matched pair, as it already did for an ID the
+    administrators gave twice.
+  - `activos_consolidation_loader.rb` joins an active person whose document number matches no
+    record to the one record holding their CBGP ID, if that ID is confirmed. An unconfirmed clash
+    still creates a record, and now goes to the curation report.
+  - Dev store reloaded: the ten pairs are ten people, each with both document numbers in their
+    history, and no CBGP ID is on two records.
 - **Stored values could run as script on an administrator's page.** The widget templates printed
   typed and stored values unescaped (`value="<%= @thisval %>"` and similar), so a value containing
   `"` or `<` sent through a user-facing form broke out of the attribute. Every value printed by the
@@ -81,7 +124,9 @@ that w3id.org serves it before pushing this code.
   history store, plus one, and it keeps that number on every later save. The Alta form numbers
   `member_cbgp_id`; the field is read-only there, with a note (`ui_entry_number_assigned`) that
   the number is assigned on sending, and anything posted for it is ignored. The admin Member form
-  does not number it, so a CBGP ID can still be typed there.
+  numbers the same field, so nobody types a CBGP ID anywhere: a member added there directly, or
+  an existing member with no CBGP ID, gets the next number on the record's first save after this
+  change, and a member with a number keeps it.
   - Saves that number a field run one at a time (`NUMBERING_LOCK`), so two requests sent at once
     cannot get the same number.
   - Applying an Alta to a member who already has a CBGP ID (someone coming back) keeps their
@@ -98,6 +143,44 @@ that w3id.org serves it before pushing this code.
 - Tested end to end in the app: three Alta requests got 3331, 3332 and 3333 (a forged 9999 was
   ignored); a rejected one kept its number; applying one created a Pending member with 3331;
   setting it Active sent one email with the four fields, through a local capture-only mail server.
+- **`utilities/assign_placeholder_cbgp_ids.rb`: a low CBGP ID for past members whose ID was never
+  found.** Run last in a reload. Each Historical member without a CBGP ID gets the lowest number
+  never stored (the lowest ID in use is 206, so these come from 1 upward), in a fixed order (start
+  date, end date, surnames, name, DNI/NIE/PAS) so a reload gives the same numbers, with a history
+  note saying the number was assigned during the load. Left blank, such a member would get the next
+  high number the first time the record was saved. An Active member without an ID is reported, not
+  numbered, and so is anyone whose same-person pair is still unconfirmed (`--pending`, the
+  personnel loader's report). New numbers are still highest + 1. After the dev reload: 17 members,
+  IDs 1-17 (16 once one turned out to be a returning member with a real ID); one record was written
+  first and its whole state compared before and after.
+- **Our own status decisions are part of the reload (`Curated/status_decisions.csv`).**
+  `build_derived_inputs.py` adds them to the curated statuses (the administrators' answer wins if
+  both exist), and the personnel loader leaves the end date unset when a decision has none. First
+  use: the 3 members no source and no administrator could resolve are Historical, as Mark decided
+  (applied on the dev store too; each record gained only the status).
+- **Letters lost by the personnel export are restored.** The history file is Windows-1252, and a
+  letter it cannot hold (Czech, Croatian or Turkish letters, for example) was saved as "?". `Curated/text_corrections.csv` lists each
+  repair, taken from the institute's xlsx export of the same person, which kept the real text:
+  the personnel loader applies it to every value it reads, and `build_derived_inputs.py` refuses a
+  repair that matches nothing. Mark asked for every obvious fix, not just the two names he had
+  seen; the xlsx check found a third name and showed one guessed letter was wrong.
+- **Our own CBGP ID decisions are part of the reload (`Curated/cbgp_id_decisions.csv`).** A
+  document number given an ID by us, not by the administrators (whose answer wins if both exist);
+  the loader merges two document numbers with one ID as one person. First use: a 2025 stay that
+  had no ID (its damaged surname matched nothing) is the same visiting student as a 2024 stay with
+  ID 3173, as Mark decided.
+
+- **Trigger emails have a subject per trigger, set in the ontology.** A new annotation,
+  `local:trigger-subject`, gives a trigger's subject line once per language; it may use `%{form}`
+  and the fields the trigger lists (`%{member_name}`), filled in when the email is sent. A trigger
+  without one gets "Action needed: " and the form's name. `EMAIL_SUBJECT_PREFIX` (default
+  `[CBGP]`, empty for none) goes in front of every subject. The email's other lines are interface
+  text in the ontology too, and the email is written in the language of the person whose action
+  sent it. `check_ontology.rb` reports subject placeholders that differ between languages or name
+  a field the trigger does not list. Because the ontology is public, the annotation's own comment
+  and the docs say trigger texts must never contain personal data.
+- **A trigger's recipient key can send to several people.** A `TRIGGER_RECIPIENTS` value may be a
+  JSON list or a comma-separated string.
 - **Member request forms: Alta, Cambio and Baja.** Staff ask, on a user-facing form, for a person
   to be added, changed (category or group, with the date it takes effect) or removed. Each request
   is kept as its own record (`memberrequest`) until an administrator applies it; the member record
@@ -187,7 +270,54 @@ that w3id.org serves it before pushing this code.
   one on 704 real member records before being caught; recovered from each record's own
   intact history, then the whole load redone from scratch for a clean, reproducible result.
 
+### Changed
+- **Form names corrected (ontology labels only; identifiers and stored records unchanged).** The
+  project announcement form was called "User Project" in both languages: it is now "Project
+  Application" / "Solicitud de proyecto", matching its email subject. "Proyecto Personal" (which
+  reads as "personal project") is now "Proyecto de Personal"; "Commision" is "Commission" in 7
+  English labels; "Investigacion" is "Investigación". The Spanish manual's 10 mentions of the
+  form follow. Mark asked for all of these after they were pointed out.
+- **Every email is now an ontology trigger; `NOTIFY_TO` is retired.** A user-facing submission on
+  a form with no trigger used to go to the fixed `NOTIFY_TO` address, with code-built text. Only
+  the project announcement form (`userproject`) still used that path. It now has its own trigger,
+  `userproject_new_submission_trigger` (recipient key `new_project_reviewer`), which lists the
+  form's fields; so every email is declared the same way and addressed through
+  `TRIGGER_RECIPIENTS`.
+  - The fallback (`notify_new_user_submission`, `on_no_form_trigger`) is removed. A form without a
+    trigger sends no email, and `check_ontology.rb` now warns about a user-facing form with none
+    (`user_form_without_trigger`).
+  - `NOTIFY_TO` is no longer required. If an older `.env` still sets it, the application says at
+    startup that it is ignored. **On upgrade, move its address to `new_project_reviewer` in
+    `TRIGGER_RECIPIENTS`.** The other `NOTIFY_*` settings (the mail server) are unchanged.
+  - An empty listed field reads "(none)" in the email's language (interface text
+    `ui_email_no_value`); it was English in every email.
+  - The backup script in Backup & Migration emails its failures to its own `BACKUP_ALERT_TO`.
+  - Checked live with a capture-only mail server: an English and a Spanish announcement each sent
+    one email to both addresses of a comma-separated key, and its link opened the record with its
+    Curate panel. The test records were deleted afterwards.
+- **The ontology namespace and the graph-name base are settings, not code.** `ONTOLOGY_NAMESPACE`
+  (default `https://w3id.org/CBGP-App#`) and `GRAPH_BASE_URI` (default
+  `http://admin.cbgp.upm.es/graphs/datasets/`) replace the literals in `lib/queries.rb`,
+  `lib/core.rb`, `lib/history_queries.rb` and `utilities/export_store_csv.rb`; another
+  institution's ontology now needs no code change. The application refuses to start on a value
+  that is not an http(s) IRI ending in `#` or `/`. `spec/no_hardcoded_namespace_spec.rb` fails if
+  either literal reappears in code under `lib/` or `app/`. Checked live with the ontology
+  rewritten to another namespace: the forms, search and dashboard behaved the same.
+- The `member_cbgp_id` comment saying these IDs are "not the automatically generated ones" is
+  removed from the ontology: staff never see record UUIDs, so it could only confuse.
+
 ### Documentation
+- **Staff Requests**: in bold, before creating a new member from an Alta, search the member list
+  by surname, because someone coming back may have a new document number (a passport then, an NIE
+  now). Otherwise the same person gets a second record and a second CBGP ID.
+- **Configuration**: the namespace settings (set once, before any data is loaded), email subjects
+  and their prefix, recipient lists, and the rule that trigger texts carry no personal data. "Admin
+  email notifications" is now "Outgoing email": the mail-server settings only, since who receives
+  each email is set per trigger. **User Guide**: what the email after a submission contains.
+  **Data Entry**, **Staff Requests**, **Request Forms** and **Data Model**: the CBGP ID is never
+  typed. `.env.example` lists the new settings. English and Spanish.
+
+Earlier in this release:
 - **New page, Staff Requests: the Personnel Office's Guide** (Admin Guide), written for the
   personnel office and translated into Spanish. It covers Alta, Cambio and Baja, first from the
   sender's side and then the office's, setting a member Active, the CBGP ID, and a decision table
@@ -259,6 +389,26 @@ rejected if that is the outcome. His question whether numbering needed its own w
 settled where the declaration lives (on the form, since the CBGP ID question is shared with the
 admin Member form). He chose the photo email's contents, and asked for the documentation to
 explain why a number is sometimes skipped, for the colleague who uses the IDs.
+
+Mark then made the CBGP ID always automatic ("should always be auto-generated and not
+user-editable"), and asked for the list of members still without one, with their status, to
+request a patch; it showed all of them are past members. He had the ontology comment about
+generated IDs removed, since staff never see those. He proposed configurable email subjects,
+agreed they belong on each trigger in the ontology, and added the rule that no trigger text may
+hold personal data because the ontology is public. He asked for every hard-coded namespace to
+become a setting, to keep the code generic, and for a trigger to reach several addresses, in
+anticipation of the Admin team asking for it. He also recorded the personnel office's decision
+that project PDFs are sent by email, so no upload feature is needed. His question "isn't
+NOTIFY_TO and email-to the same thing?" exposed two ways of addressing the same kind of email; he
+decided to unify them at once ("If I was confused, everyone will be confused!"), which retired
+`NOTIFY_TO`. He decided that past members with no CBGP ID get low, unused numbers, as a
+solution to offer the Admin team rather than a problem to hand them, and asked for the format to be
+double-checked (plain numbers, like every stored ID, not zero-padded). His question about why three
+CBGP IDs were each on two records led to the loader gap above: he recognised it as the returning
+member case, confirmed the ten pairs (knowing several of the people), asked for the warning in the
+personnel guide in bold ("an important thing in this database, that might not have been as
+obviously important when everyone was using paper"), and asked for the pairs he does not know to go
+to HR for validation.
 
 ## [0.20.0] - 2026-10-13
 
