@@ -10,6 +10,14 @@ the rest are grouped by theme/date as a best-effort mapping. From this point
 forward, every release ships with a matching `VERSION` file bump and an entry
 here.
 
+## [Unreleased]
+
+### Changed
+- Documentation (Spanish): Sara reviewed the Spanish text of the Configuration
+  and Backup and migration pages; the compiled catalogues (`.mo`) now match
+  her edits.
+- Python cache folders (`__pycache__/`) are no longer offered to git.
+
 ## [0.21.1] - 2026-12-18
 
 Fixes found while testing 0.21.0 end to end on a local copy of the production setup, with the

@@ -15,3 +15,4 @@ virtuoso-data/
 
 # Compiled stylesheet cache written by Sass at run time; rebuilt when missing.
 .sass-cache/
+__pycache__/
