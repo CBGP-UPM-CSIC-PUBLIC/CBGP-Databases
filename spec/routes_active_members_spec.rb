@@ -138,6 +138,18 @@ RSpec.describe 'active-members / active-emails feeds', type: :request do
       expect(last_response.body).to include('<tlf_despacho>910 000 000</tlf_despacho>')
     end
 
+    # Beta feedback 2026-12-21 (Gonzalo): <id> carried the record's internal
+    # identifier. The web pipeline needs the CBGP ID, the number the old
+    # system called ID_Unico and the website uses in its member links.
+    it 'gives the CBGP ID as <id>, not the internal record identifier' do
+      member.cbgp_id = '3173'
+
+      get '/cbgp/active-members'
+
+      expect(last_response.body).to include('<id>3173</id>')
+      expect(last_response.body).not_to include('abc-123')
+    end
+
     it 'escapes stored text, so the feed stays well-formed XML' do
       member.surname = 'Smith & Jones <Lab>'
 

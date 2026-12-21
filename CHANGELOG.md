@@ -10,7 +10,20 @@ the rest are grouped by theme/date as a best-effort mapping. From this point
 forward, every release ships with a matching `VERSION` file bump and an entry
 here.
 
-## [Unreleased]
+## [0.21.2] - 2026-12-21
+
+First fix from the beta test.
+
+### Fixed
+- The active-members XML feed (`/cbgp/active-members`) now gives each
+  member's CBGP ID as `<id>`. It gave the record's internal identifier, which
+  the institute's web pipeline cannot use: the website identifies a person by
+  the CBGP ID (the old system's `ID_Unico`), and new members' IDs continue
+  that same sequence.
+
+Thanks to the institute's IT team for testing the feed during the beta and
+reporting the problem, and to Mark Wilkinson for confirming that the web
+pipeline never needs the internal identifier.
 
 ### Changed
 - Documentation (Spanish): Sara reviewed the Spanish text of the Configuration

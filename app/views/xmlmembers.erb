@@ -2,7 +2,7 @@
  
 <% @datasets.each do |d| %>
     <intermedia>
-        <id><%= feed_text(d.primary_id) %></id>
+        <id><%= feed_text(d.cbgp_id) %></id>
         <nombre><%= feed_text(d.name) %></nombre>
         <apellidos><%= feed_text(d.surname) %></apellidos>
         <email1><%= feed_text(d.institutional_mail) %></email1>
