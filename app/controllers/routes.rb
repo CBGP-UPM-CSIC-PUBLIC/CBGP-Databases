@@ -132,6 +132,8 @@ def set_routes
     return if public_paths.include?(request.path_info)
     # The MCP endpoint is for agents, not browsers: it checks its own bearer token (app/controllers/mcp_routes.rb)
     return if request.path_info == '/mcp'
+    # The pictures its tools draw are opened without a login too: the link's random UUID is the key (mcp_routes.rb)
+    return if Mcp::ImageStore.path?(request.path_info)
 
     # All other paths require login
     halt(401, erb(:unauthorized)) unless session[:username]

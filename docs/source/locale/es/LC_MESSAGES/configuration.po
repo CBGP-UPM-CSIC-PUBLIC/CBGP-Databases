@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 16:23+0100\n"
+"POT-Creation-Date: 2026-12-22 12:36+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -291,11 +291,13 @@ msgid ""
 " a form without a trigger to a `NOTIFY_TO` address; that setting is no "
 "longer used, and the application says so at startup if it is still set."
 msgstr ""
-"Aquí no se configura quién recibe un correo electrónico. Cada correo electrónico que envía la aplicación"
-" es un disparador de ontología, y las direcciones de cada disparador se configuran en"
-" `TRIGGER_RECIPIENTS` (siguiente sección). Las versiones anteriores enviaban los envíos realizados"
-" en un formulario sin disparador a una dirección `NOTIFY_TO`; esa configuración ya no"
-" se utiliza, y la aplicación lo indica al iniciarse si aún está configurada."
+"Aquí no se configura quién recibe un correo electrónico. Cada correo "
+"electrónico que envía la aplicación es un disparador de ontología, y las "
+"direcciones de cada disparador se configuran en `TRIGGER_RECIPIENTS` "
+"(siguiente sección). Las versiones anteriores enviaban los envíos "
+"realizados en un formulario sin disparador a una dirección `NOTIFY_TO`; "
+"esa configuración ya no se utiliza, y la aplicación lo indica al "
+"iniciarse si aún está configurada."
 
 #: ../../source/configuration.md:155 19703e0b43d74626a358a1a1fca11881
 msgid "Activity triggers"
@@ -415,7 +417,8 @@ msgstr ""
 "correo se escribe en el idioma de la persona cuya acción lo envió. Como "
 "la ontología es pública, **sus textos de los disparadores nunca deben "
 "contener el nombre, la dirección de correo ni otros datos personales de "
-"nadie**: use los marcadores de lugar (\"placeholders\"), que solo se rellenan en el propio correo."
+"nadie**: use los marcadores de lugar (\"placeholders\"), que solo se "
+"rellenan en el propio correo."
 
 #: ../../source/configuration.md:211 099f7d39c99d4aeea73910828a715ed9
 msgid ""
@@ -424,7 +427,8 @@ msgid ""
 "no email sent). Without `APP_BASE_URL`, trigger emails' \"open this "
 "record\" links default to `http://localhost:4567`, which is only correct "
 "for local development — set it to this deployment's real external URL in "
-"production."
+"production. The AI agent's pictures need it too (see [AI agent access"
+"](#ai-agent-access-mcp))."
 msgstr ""
 "Todos estos ajustes son opcionales. Sin `TRIGGER_RECIPIENTS`, cualquier "
 "disparador de la ontología que pida una clave de destinatario falla (se "
@@ -432,21 +436,23 @@ msgstr ""
 " los enlaces «abrir este registro» de los correos de los disparadores son"
 " por defecto `http://localhost:4567`, que solo es correcto para el "
 "desarrollo local — en producción, indique la URL externa real de este "
-"despliegue."
+"despliegue. Las imágenes del agente de IA también la necesitan (véase "
+"[Acceso para agentes de IA](#ai-agent-access-mcp))."
 
-#: ../../source/configuration.md:218 3a5b044bc6bb41e7bbf848296411072c
+#: ../../source/configuration.md:219 3a5b044bc6bb41e7bbf848296411072c
 msgid "Failure alerts"
 msgstr "Avisos de fallos"
 
-#: ../../source/configuration.md:224 f2d162022b4e4a6ab0b6b8eccfc29463
+#: ../../source/configuration.md:225 f2d162022b4e4a6ab0b6b8eccfc29463
 msgid ""
 "Who is emailed when something goes wrong, as a comma-separated list. The "
 "application emails them when:"
 msgstr ""
-"Esto hace referencia a quién se avisa por correo cuando algo falla, escrito como una lista separada por "
-"comas. La aplicación les escribe cuando:"
+"Esto hace referencia a quién se avisa por correo cuando algo falla, "
+"escrito como una lista separada por comas. La aplicación les escribe "
+"cuando:"
 
-#: ../../source/configuration.md:227 74435344e6eb4df6b727a6174610f359
+#: ../../source/configuration.md:228 74435344e6eb4df6b727a6174610f359
 msgid ""
 "a page fails with an error. The person using it sees a short page saying "
 "that something went wrong; the email gives the page, the account and "
@@ -456,7 +462,7 @@ msgstr ""
 "que algo ha fallado; el correo indica la página, la cuenta y en qué punto"
 " del código falló;"
 
-#: ../../source/configuration.md:230 3bb5c5c4faf14256b42f1cad1350a429
+#: ../../source/configuration.md:231 3bb5c5c4faf14256b42f1cad1350a429
 msgid ""
 "the database (either Virtuoso store) does not answer, or answers with a "
 "server error. Some pages carry on with an empty list when the database "
@@ -469,7 +475,7 @@ msgstr ""
 "solicitudes pendientes del panel), así que este aviso suele ser la única "
 "señal;"
 
-#: ../../source/configuration.md:234 ce1c03379048461c808eea60ef3d45d7
+#: ../../source/configuration.md:235 ce1c03379048461c808eea60ef3d45d7
 msgid ""
 "a trigger's email could not be sent (for example, its recipient key is "
 "missing from `TRIGGER_RECIPIENTS`). The record itself was saved;"
@@ -478,13 +484,13 @@ msgstr ""
 " clave de destinatario no figura en `TRIGGER_RECIPIENTS`). El registro sí"
 " se guardó;"
 
-#: ../../source/configuration.md:236 32e68938d04a477bb2f39ac5fed06f13
+#: ../../source/configuration.md:237 32e68938d04a477bb2f39ac5fed06f13
 msgid "a tool of the [AI agent access](#ai-agent-access-mcp) fails unexpectedly."
 msgstr ""
 "una herramienta del [acceso para agentes de IA](#ai-agent-access-mcp) "
 "falla de forma inesperada."
 
-#: ../../source/configuration.md:238 f82f24e302f840fba4015026710e95b6
+#: ../../source/configuration.md:239 f82f24e302f840fba4015026710e95b6
 msgid ""
 "The nightly backup script and the check that the application is running "
 "(see [Backup & Migration](backup_and_migration.md#scheduling-automatic-"
@@ -497,7 +503,7 @@ msgstr ""
 " misma lista, así que es el único sitio donde se indica a quién se avisa "
 "de los fallos."
 
-#: ../../source/configuration.md:243 c24858f7e5f9413cbbf5618dce356e44
+#: ../../source/configuration.md:244 c24858f7e5f9413cbbf5618dce356e44
 msgid ""
 "The same problem is emailed at most once an hour, and the next email says"
 " how many times it happened in between: a database that is down for an "
@@ -514,7 +520,7 @@ msgstr ""
 "error puede citar un valor guardado, así que envíe los avisos solo a "
 "personas que puedan ver los datos."
 
-#: ../../source/configuration.md:250 16322764fa6c438490e283c1a7f93858
+#: ../../source/configuration.md:251 16322764fa6c438490e283c1a7f93858
 msgid ""
 "The alerts go through the same mail server as every other email, so a "
 "problem with the mail server itself can only be logged. Without "
@@ -523,14 +529,14 @@ msgid ""
 msgstr ""
 "Los avisos salen por el mismo servidor de correo que los demás correos, "
 "así que un problema del propio servidor de correo solo puede quedar en el"
-" registro. Sin `FAILURE_ALERT_TO`, los fallos solo se quedarán reflejados, y la "
-"aplicación lo indicará al arrancar."
+" registro. Sin `FAILURE_ALERT_TO`, los fallos solo se quedarán "
+"reflejados, y la aplicación lo indicará al arrancar."
 
-#: ../../source/configuration.md:255 41b165e5e28a44929d29a5533b20b867
+#: ../../source/configuration.md:256 41b165e5e28a44929d29a5533b20b867
 msgid "AI agent access (MCP)"
 msgstr "Acceso para agentes de IA (MCP)"
 
-#: ../../source/configuration.md:261 2032d94c971d46ecb1a3c19148decc86
+#: ../../source/configuration.md:262 2032d94c971d46ecb1a3c19148decc86
 msgid ""
 "The application can answer questions for an AI agent (anything that "
 "speaks the Model Context Protocol, such as Hermes) at `POST /mcp`, read-"
@@ -551,10 +557,10 @@ msgstr ""
 "programa que hable el Protocolo de Contexto de Modelo, como Hermes) en "
 "`POST /mcp`, solo en modo lectura. **Está desactivado mientras no se "
 "defina `MCP_TOKEN`**: si el ajuste falta o está vacío, el punto de acceso"
-" rechaza todas las peticiones (no significa «sin contraseña»). El "
-"agente se identifica enviando la misma cadena en una cabecera "
-"`Authorization: Bearer <token>`, en lugar del inicio de sesión que usa "
-"una persona. Se puede generar un valor con `ruby -rsecurerandom -e 'puts "
+" rechaza todas las peticiones (no significa «sin contraseña»). El agente "
+"se identifica enviando la misma cadena en una cabecera `Authorization: "
+"Bearer <token>`, en lugar del inicio de sesión que usa una persona. Se "
+"puede generar un valor con `ruby -rsecurerandom -e 'puts "
 "SecureRandom.hex(32)'`, y se debe tratar como cualquier otro secreto de "
 "esta página. Para cambiarlo hay que volver a crear el contenedor (véase "
 "[Después de modificar `.env`](#after-changing-env)). Todo el despliegue "
@@ -563,11 +569,69 @@ msgstr ""
 "[Consultar los datos mediante un agente de IA](admin/ai_agent.md) para "
 "saber qué puede hacer un agente y cómo conectar uno."
 
-#: ../../source/configuration.md:275 b91eff1833084145980b184c74f5637a
+#: ../../source/configuration.md:276 c9cd2707bc0943fcba3ad207ed26c0a6
+msgid "Where the agent's pictures are kept"
+msgstr "Dónde se guardan las imágenes del agente"
+
+#: ../../source/configuration.md:282 ae43e722cd9a4e76aab6ec80e5f8b76c
+msgid ""
+"The timelines and charts the agent draws are saved as PNG files on this "
+"server, and the agent gives the person a short link to each one: "
+"`APP_BASE_URL` + `/mcp/images/<random code>.png`. A link keeps working "
+"after the chat page is reloaded and after the application restarts, for "
+"**one year**; then the picture is deleted (pictures can show personal "
+"data) and the link says so. Anyone who has a link can open it without "
+"logging in: the random code is the key, and the server is only reachable "
+"inside the institute's network. Without `APP_BASE_URL` there is no "
+"address to link to, so the picture is only attached to the chat, where "
+"some agents (Hermes among them) lose it on a page reload; the application"
+" reports this as a failure."
+msgstr ""
+"Las cronologías y los gráficos que dibuja el agente se guardan como "
+"archivos PNG en este servidor, y el agente da a la persona un enlace "
+"corto a cada uno: `APP_BASE_URL` + `/mcp/images/<código aleatorio>.png`. "
+"Un enlace sigue funcionando después de recargar la página del chat y "
+"después de reiniciar la aplicación, durante **un año**; después la imagen"
+" se borra (las imágenes pueden mostrar datos personales) y el enlace lo "
+"indica. Cualquiera que tenga un enlace puede abrirlo sin iniciar sesión: "
+"el código aleatorio es la llave, y el servidor solo es accesible desde la"
+" red del instituto. Sin `APP_BASE_URL` no hay dirección a la que enlazar,"
+" así que la imagen solo se adjunta al chat, donde algunos agentes (Hermes"
+" entre ellos) la pierden al recargar la página; la aplicación lo notifica"
+" como un fallo."
+
+#: ../../source/configuration.md:293 ef8919a910ee4b11a00d119d496e1aca
+msgid ""
+"`MCP_IMAGE_DIR` is optional. The default is the `mcp-images` folder of "
+"the application, which `docker-compose.yml` mounts from the folder of the"
+" same name next to it, so the pictures survive a new container. The "
+"application runs as user 999 in the container, so create that folder "
+"once, owned by that user, before the first `docker compose up` (otherwise"
+" Docker creates it owned by root, nothing can be saved, and a failure "
+"alert says so):"
+msgstr ""
+"`MCP_IMAGE_DIR` es opcional. Por defecto es la carpeta `mcp-images` de la"
+" aplicación, que `docker-compose.yml` monta desde la carpeta del mismo "
+"nombre que está a su lado, de modo que las imágenes sobreviven a un "
+"contenedor nuevo. La aplicación se ejecuta como el usuario 999 dentro del"
+" contenedor, así que cree esa carpeta una vez, con ese usuario como "
+"propietario, antes del primer `docker compose up` (si no, Docker la crea "
+"con root como propietario, no se puede guardar nada y una alerta de fallo"
+" lo indica):"
+
+#: ../../source/configuration.md:304 d54ae39a9aba4ab981978f8e5e193966
+msgid ""
+"Leave the folder out of backups unless you want the pictures back: they "
+"are redrawn on request."
+msgstr ""
+"No incluya la carpeta en las copias de seguridad, salvo que quiera "
+"recuperar las imágenes: se vuelven a dibujar cuando se piden."
+
+#: ../../source/configuration.md:307 b91eff1833084145980b184c74f5637a
 msgid "Verbose SPARQL/debug logging"
 msgstr "Registro detallado de SPARQL y depuración"
 
-#: ../../source/configuration.md:277 d5348385b64e462fbdc98737c37a61e4
+#: ../../source/configuration.md:309 d5348385b64e462fbdc98737c37a61e4
 msgid ""
 "Set `CBGP_DEBUG_SPARQL=true` (any truthy string) to re-enable a large "
 "volume of `warn`-based debug logging that is silent by default: full "
@@ -581,18 +645,18 @@ msgstr ""
 "reactivar un gran volumen de registros de depuración basados en `warn` "
 "que por defecto están en silencio: el texto completo de las consultas "
 "SPARQL generadas, volcados de conjuntos de resultados en bruto y rastros "
-"del caché interno de campos. Está desactivado por defecto porque "
-"imprimir esto en cada consulta es lo bastante costoso como para "
-"ralentizar visiblemente una operación masiva (p. ej., cargar muchas "
-"publicaciones por DOI de una vez) — actívelo solo mientras se depura "
-"activamente un problema con la forma de una consulta, no para el "
-"funcionamiento habitual."
+"del caché interno de campos. Está desactivado por defecto porque imprimir"
+" esto en cada consulta es lo bastante costoso como para ralentizar "
+"visiblemente una operación masiva (p. ej., cargar muchas publicaciones "
+"por DOI de una vez) — actívelo solo mientras se depura activamente un "
+"problema con la forma de una consulta, no para el funcionamiento "
+"habitual."
 
-#: ../../source/configuration.md:285 dc9371422b014a6d9fd712629b52dbd1
+#: ../../source/configuration.md:317 dc9371422b014a6d9fd712629b52dbd1
 msgid "Development output and personal data"
 msgstr "Salida de desarrollo y datos personales"
 
-#: ../../source/configuration.md:287 33d23762474a489abf9b306532f58152
+#: ../../source/configuration.md:319 33d23762474a489abf9b306532f58152
 msgid ""
 "Outside production the application writes a lot of development output to "
 "its log: what each form posted, which widget each field got, which DOI is"
@@ -607,11 +671,11 @@ msgstr ""
 " qué DOI se está consultando. Parte de ello son datos personales (un DNI,"
 " un número de teléfono, una dirección). En producción "
 "(`RACK_ENV=production`, que fija la imagen de Docker) no se escribe en "
-"absoluto, porque el registro de un servidor suele guardarse más tiempo, y es"
-" leído por más personas, que los datos que describe. Los errores, los "
+"absoluto, porque el registro de un servidor suele guardarse más tiempo, y"
+" es leído por más personas, que los datos que describe. Los errores, los "
 "avisos de fallo y los mensajes de arranque se escriben siempre."
 
-#: ../../source/configuration.md:295 72e5ff8111024d999fd05f3070f64a9e
+#: ../../source/configuration.md:327 72e5ff8111024d999fd05f3070f64a9e
 msgid ""
 "Set `CBGP_DEBUG=true` to write the development output in production too, "
 "while chasing a problem, and remove it afterwards; `CBGP_DEBUG=false` "
@@ -621,11 +685,11 @@ msgstr ""
 "desarrollo mientras busca un problema, y quítelo después; "
 "`CBGP_DEBUG=false` la desactiva en desarrollo."
 
-#: ../../source/configuration.md:299 de9265995b674a4b8451a570563b694a
+#: ../../source/configuration.md:331 de9265995b674a4b8451a570563b694a
 msgid "A note on security"
 msgstr "Una nota sobre seguridad"
 
-#: ../../source/configuration.md:301 c9e97c9cdf12478d945fb2c5aa1ac331
+#: ../../source/configuration.md:333 c9e97c9cdf12478d945fb2c5aa1ac331
 msgid ""
 "Every password and secret on this page — login passwords inside "
 "`CBGP_USERS`, `VIRTUOSO_PASS`, `NOTIFY_PW`, `CBGP_SECRET` — lives *only* "
@@ -641,10 +705,11 @@ msgstr ""
 "aplicación lee una vez al arrancar. No hay ninguna base de datos de "
 "usuarios y contraseñas dentro de la propia aplicación: ni tabla de "
 "cuentas, ni contraseñas cifradas, nada guardado en Virtuoso ni en ningún "
-"otro lugar que controle la aplicación. No hay nada a lo que alguien pueda "
-"acceder y robar la información, porque nada de eso se guarda allí en primer lugar."
+"otro lugar que controle la aplicación. No hay nada a lo que alguien pueda"
+" acceder y robar la información, porque nada de eso se guarda allí en "
+"primer lugar."
 
-#: ../../source/configuration.md:309 f0b53acf60c343eb9adf42763ba39c74
+#: ../../source/configuration.md:341 f0b53acf60c343eb9adf42763ba39c74
 msgid ""
 "`.env` is the *convenient* way to supply these values — a plain file that"
 " gets read once at startup — not the *only* way, and not a requirement. "
@@ -672,11 +737,11 @@ msgstr ""
 "use normalmente para secretos — la aplicación no sabe, ni le importa, qué"
 " mecanismo se los proporcionó."
 
-#: ../../source/configuration.md:321 973654925b784944a1d41dd2de1d69c7
+#: ../../source/configuration.md:353 973654925b784944a1d41dd2de1d69c7
 msgid "After changing `.env`"
 msgstr "Después de modificar `.env`"
 
-#: ../../source/configuration.md:323 0dbaad5d9e754eba92a842c129d89069
+#: ../../source/configuration.md:355 0dbaad5d9e754eba92a842c129d89069
 msgid ""
 "The application only reads `.env` once, at startup — editing it while the"
 " application is already running has no effect until it's restarted:"
@@ -685,11 +750,11 @@ msgstr ""
 " aplicación ya está en marcha no tiene ningún efecto hasta que se "
 "reinicia:"
 
-#: ../../source/configuration.md:326 bea558bb6aec4465bf2531c0f1c837b6
+#: ../../source/configuration.md:358 bea558bb6aec4465bf2531c0f1c837b6
 msgid "Running natively: stop and re-run `ruby run.rb`."
 msgstr "Ejecución nativa: deténgala y vuelva a ejecutar `ruby run.rb`."
 
-#: ../../source/configuration.md:327 65d3e51f751c462da35d507fdfcbb480
+#: ../../source/configuration.md:359 65d3e51f751c462da35d507fdfcbb480
 msgid ""
 "Running via `docker compose`: `docker compose up -d` again picks up a "
 "changed `.env` automatically (Docker Compose re-creates a container whose"
@@ -699,7 +764,7 @@ msgstr ""
 "recoge automáticamente un `.env` modificado (Docker Compose recrea "
 "cualquier contenedor cuya configuración haya cambiado)."
 
-#: ../../source/configuration.md:331 cd03bd74b83e4f0f84ca682e4cdde380
+#: ../../source/configuration.md:363 cd03bd74b83e4f0f84ca682e4cdde380
 msgid ""
 "Note that this is different from *ontology* changes, which the running "
 "application picks up on the next `/cbgp/refresh` without needing a "

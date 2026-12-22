@@ -43,8 +43,8 @@ RSpec.describe 'deployment files' do
   describe '.dockerignore' do
     let(:lines) { File.readlines(File.join(root, '.dockerignore')).map(&:strip).reject { |l| l.empty? || l.start_with?('#') } }
 
-    it 'keeps the real .env, the local database and git history out of the image' do
-      expect(lines).to include('.env', '.env.*', 'virtuoso-data', '.git')
+    it 'keeps the real .env, the local database, the MCP pictures and git history out of the image' do
+      expect(lines).to include('.env', '.env.*', 'virtuoso-data', 'mcp-images', '.git')
     end
 
     it 'does not exclude anything the application needs to run' do

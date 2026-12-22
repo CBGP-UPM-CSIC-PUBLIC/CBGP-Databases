@@ -13,6 +13,9 @@ docs/build/
 # Local Virtuoso database files (bind-mounted container data, never commit DB content)
 virtuoso-data/
 
+# Pictures drawn by the MCP tools (personal data; kept a year, see lib/mcp/image_store.rb)
+mcp-images/
+
 # Compiled stylesheet cache written by Sass at run time; rebuilt when missing.
 .sass-cache/
 __pycache__/

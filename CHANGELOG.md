@@ -10,6 +10,36 @@ the rest are grouped by theme/date as a best-effort mapping. From this point
 forward, every release ships with a matching `VERSION` file bump and an entry
 here.
 
+## [Unreleased]
+
+### Fixed
+- **The agent's timelines and charts vanished from the chat after a page reload.**
+  `render_timeline`, `chart_over_time` and `chart_breakdown` sent their PNG as an MCP image
+  block. Hermes saves such a block in a cache it clears, so after a reload the chat showed only a
+  file name. The three tools now save the PNG on this server and return `image_url`, a short link
+  (`APP_BASE_URL/mcp/images/<random UUID>.png`), with the markdown line the agent should copy into
+  its answer. The link opens without a login (the random UUID is the key, and the server is only
+  reachable on the institute network), keeps working after a reload and after the container
+  restarts or is replaced, and the picture is deleted after one year, since it can show personal
+  data; an expired link says so (410). The image block is no longer sent, which also makes the
+  result much smaller. If a picture cannot be kept (no `APP_BASE_URL`, or a folder the
+  application cannot write), the tool attaches the image as before and a failure alert says why.
+
+### Deploying this version
+- Create the picture folder next to `docker-compose.yml`, owned by the container's user, before
+  recreating the container: `sudo install -d -o 999 -g 999 mcp-images`. The compose file mounts it
+  at `/server/mcp-images`; the Dockerfile now fixes the user's id at 999 (what it already was).
+- Check that `.env` sets `APP_BASE_URL` to the public address.
+- New image tag (the Dockerfile changed). After deploying, `/reload-mcp` in Hermes and open a new
+  chat: the tool descriptions changed.
+
+### Thanks
+- Mark Wilkinson diagnosed the problem: he compared the CBGP Hermes with the FLAIR-GG one, where
+  pictures written into the mounted workspace persist, and found that only the image cache was
+  being cleared. He also made the design calls: link only, no image block; anyone with the link
+  may open it; keep pictures for one year; and give all the drawing tools the link, not just
+  the timeline.
+
 ## [0.21.2] - 2026-12-21
 
 First fix from the beta test.

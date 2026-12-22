@@ -284,8 +284,54 @@ RSpec.describe Mcp::Tools::RenderTimeline, 'outputs' do
     [content, JSON.parse(content.first[:text])]
   end
 
-  context 'when a PNG can be made' do
-    before { allow(Mcp::Widgets::Raster).to receive(:png).and_return(png) }
+  def address(url)
+    allow(ENV).to receive(:[]).and_call_original
+    allow(ENV).to receive(:[]).with('APP_BASE_URL').and_return(url)
+  end
+
+  context 'when a PNG can be made and kept on the server' do
+    before do
+      allow(Mcp::Widgets::Raster).to receive(:png).and_return(png)
+      address('https://staff.example.org')
+    end
+
+    it 'gives a short link to the PNG by default, no image block, and the markdown to show it' do
+      content, summary = run
+      expect(content.map { |b| b[:type] }).to eq(%w[text])
+      expect(summary['image_url']).to match(%r{\Ahttps://staff\.example\.org/mcp/images/\h{8}-\h{4}-\h{4}-\h{4}-\h{12}\.png\z})
+      expect(summary['attached']).to eq('html' => false, 'png' => false)
+      expect(summary['note']).to include("![Timeline](#{summary['image_url']})", 'never paste HTML')
+    end
+
+    it 'keeps the PNG itself, so the link opens it' do
+      _, summary = run('output' => 'png')
+      key = summary['image_url'][%r{images/(.+)\.png}, 1]
+      expect(File.binread(Mcp::ImageStore.find(key))).to eq(png)
+    end
+
+    it 'attaches the widget and links the PNG for both' do
+      content, summary = run('output' => 'both')
+      expect(content.map { |b| b[:type] }).to eq(%w[text resource])
+      expect(summary['attached']).to eq('html' => true, 'png' => false)
+      expect(summary['note']).to include('Download SVG', summary['image_url'])
+    end
+
+    it 'attaches only the widget for html, and neither rasterizes nor links' do
+      expect(Mcp::Widgets::Raster).not_to receive(:png)
+      content, summary = run('output' => 'html')
+      expect(content.map { |b| b[:type] }).to eq(%w[text resource])
+      expect(summary).not_to have_key('image_url')
+      expect(summary['attached']).to eq('html' => true, 'png' => false)
+    end
+  end
+
+  context 'when a PNG can be made but not kept (no public address)' do
+    before do
+      allow(Mcp::Widgets::Raster).to receive(:png).and_return(png)
+      address('')
+      allow(Mcp::ImageStore).to receive(:warn)
+      allow(CBGP::FailureAlerts).to receive(:report)
+    end
 
     it 'attaches the widget and a PNG image for both' do
       content, summary = run('output' => 'both')
@@ -304,15 +350,8 @@ RSpec.describe Mcp::Tools::RenderTimeline, 'outputs' do
     it 'attaches only the PNG by default, and tells the model not to paste markup' do
       content, summary = run
       expect(content.map { |b| b[:type] }).to eq(%w[text image])
-      expect(summary['attached']).to eq('html' => false, 'png' => true)
+      expect(summary).not_to have_key('image_url')
       expect(summary['note']).to include('PNG', 'never paste HTML')
-    end
-
-    it 'attaches only the widget for html, and never rasterizes' do
-      expect(Mcp::Widgets::Raster).not_to receive(:png)
-      content, summary = run('output' => 'html')
-      expect(content.map { |b| b[:type] }).to eq(%w[text resource])
-      expect(summary['attached']).to eq('html' => true, 'png' => false)
     end
   end
 

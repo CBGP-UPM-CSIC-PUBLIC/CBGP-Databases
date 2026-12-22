@@ -261,6 +261,8 @@ RSpec.describe Mcp::Tools::ChartOverTime do
     end
     allow(Mcp::Aggregation).to receive(:run).and_return(data)
     allow(Mcp::Widgets::Raster).to receive(:png).and_return(png)
+    allow(ENV).to receive(:[]).and_call_original
+    allow(ENV).to receive(:[]).with('APP_BASE_URL').and_return('https://staff.example.org')
   end
 
   def run(extra = {})
@@ -268,13 +270,26 @@ RSpec.describe Mcp::Tools::ChartOverTime do
     [content, JSON.parse(content.first[:text])]
   end
 
-  it 'gives a PNG image by default, the cheapest way to deliver a picture: no page, just the image and a short text' do
+  it 'gives a short link to a PNG kept on the server by default, the cheapest way to deliver a picture: no page, no image block' do
+    content, summary = run
+    expect(content.map { |b| b[:type] }).to eq(%w[text])
+    expect(summary['image_url']).to match(%r{\Ahttps://staff\.example\.org/mcp/images/\h{8}-\h{4}-\h{4}-\h{4}-\h{12}\.png\z})
+    expect(File.binread(Mcp::ImageStore.find(summary['image_url'][%r{images/(.+)\.png}, 1]))).to eq(png)
+    expect(summary['attached']).to eq('html' => false, 'png' => false)
+    expect(summary['note']).to include("![Chart](#{summary['image_url']})", 'shape report', 'output html')
+    expect(content.first[:text].length).to be < 2000 # what the model reads stays small
+  end
+
+  it 'attaches the PNG as an image instead when it cannot be kept (no public address)' do
+    allow(ENV).to receive(:[]).with('APP_BASE_URL').and_return(nil)
+    allow(Mcp::ImageStore).to receive(:warn)
+    allow(CBGP::FailureAlerts).to receive(:report)
     content, summary = run
     expect(content.map { |b| b[:type] }).to eq(%w[text image])
     expect(content.last).to eq(type: 'image', data: Base64.strict_encode64(png), mimeType: 'image/png')
+    expect(summary).not_to have_key('image_url')
     expect(summary['attached']).to eq('html' => false, 'png' => true)
     expect(summary['note']).to include('PNG image', 'shape report', 'output html')
-    expect(content.first[:text].length).to be < 1500 # what the model reads stays small
   end
 
   it 'draws the PNG at twice the picture\'s own width, whichever shape' do
@@ -320,10 +335,11 @@ RSpec.describe Mcp::Tools::ChartOverTime do
     expect(html).to include('Datos a fecha', 'Descargar los datos')
   end
 
-  it 'attaches both the page and the image for both' do
+  it 'attaches the page and links the PNG for both' do
     content, summary = run('output' => 'both')
-    expect(content.map { |b| b[:type] }).to eq(%w[text resource image])
-    expect(summary['attached']).to eq('html' => true, 'png' => true)
+    expect(content.map { |b| b[:type] }).to eq(%w[text resource])
+    expect(summary['attached']).to eq('html' => true, 'png' => false)
+    expect(summary['note']).to include('interactive page', summary['image_url'])
   end
 
   it 'falls back to the page when no PNG can be made on the server, and says so' do

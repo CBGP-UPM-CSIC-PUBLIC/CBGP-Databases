@@ -213,7 +213,8 @@ trigger asking for a recipient key fails (logged and reported, no email
 sent).
 Without `APP_BASE_URL`, trigger emails' "open this record" links default to
 `http://localhost:4567`, which is only correct for local development — set
-it to this deployment's real external URL in production.
+it to this deployment's real external URL in production. The AI agent's
+pictures need it too (see [AI agent access](#ai-agent-access-mcp)).
 
 ## Failure alerts
 
@@ -271,6 +272,37 @@ sit behind the institute's network barrier; the token is the backstop if that
 barrier is ever misconfigured. See
 [Asking questions through an AI agent](admin/ai_agent.md) for what an agent can do
 and how to connect one.
+
+### Where the agent's pictures are kept
+
+```
+MCP_IMAGE_DIR=/server/mcp-images
+```
+
+The timelines and charts the agent draws are saved as PNG files on this server,
+and the agent gives the person a short link to each one:
+`APP_BASE_URL` + `/mcp/images/<random code>.png`. A link keeps working after the
+chat page is reloaded and after the application restarts, for **one year**; then
+the picture is deleted (pictures can show personal data) and the link says so.
+Anyone who has a link can open it without logging in: the random code is the key,
+and the server is only reachable inside the institute's network. Without
+`APP_BASE_URL` there is no address to link to, so the picture is only attached to
+the chat, where some agents (Hermes among them) lose it on a page reload; the
+application reports this as a failure.
+
+`MCP_IMAGE_DIR` is optional. The default is the `mcp-images` folder of the
+application, which `docker-compose.yml` mounts from the folder of the same name
+next to it, so the pictures survive a new container. The application runs as
+user 999 in the container, so create that folder once, owned by that user,
+before the first `docker compose up` (otherwise Docker creates it owned by
+root, nothing can be saved, and a failure alert says so):
+
+```
+sudo install -d -o 999 -g 999 mcp-images
+```
+
+Leave the folder out of backups unless you want the pictures back: they are
+redrawn on request.
 
 ## Verbose SPARQL/debug logging
 

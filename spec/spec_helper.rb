@@ -100,6 +100,13 @@ require_relative '../lib/mcp/theme'
 require_relative '../lib/mcp/widgets/timeline'
 Dir[File.join(__dir__, '../lib/mcp/tools/*.rb')].sort.each { |file| require file }
 
+# Pictures the MCP tools keep (lib/mcp/image_store.rb) go to a throwaway folder, never the application's own
+# mcp-images/: the dev .env sets APP_BASE_URL, so a tool spec would otherwise write there.
+require 'tmpdir'
+require 'fileutils'
+ENV['MCP_IMAGE_DIR'] = Dir.mktmpdir('cbgp-spec-mcp-images')
+at_exit { FileUtils.rm_rf(ENV['MCP_IMAGE_DIR']) }
+
 RSpec.configure do |config|
   config.expect_with :rspec do |expectations|
     expectations.include_chain_clauses_in_custom_matcher_descriptions = true

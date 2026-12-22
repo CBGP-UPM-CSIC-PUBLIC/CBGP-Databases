@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 14:43+0100\n"
+"POT-Creation-Date: 2026-12-22 12:36+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -172,8 +172,8 @@ msgid ""
 " group), including fields no longer on a form"
 msgstr ""
 "Buscar registros por un valor que tienen ahora *o que tuvieron antes* "
-"(quién estuvo alguna vez en un grupo), incluidos campos que ya no están en "
-"un formulario"
+"(quién estuvo alguna vez en un grupo), incluidos campos que ya no están "
+"en un formulario"
 
 #: ../../source/admin/ai_agent.md 6d75ac48d2994aa0ba453eed0328b22e
 msgid "`aggregate`"
@@ -356,17 +356,20 @@ msgid ""
 "Every chart is drawn in two shapes from the same data, sized so the "
 "finished image has exactly that proportion, title and caption included: a"
 " wide **slide** (16:9) and a **report** column (3:2) for a Word document."
-" By default the agent hands the chart over as a **PNG image** in the "
-"shape asked for (ask for \"the report shape\" for a Word column), which "
-"you download like any picture; an image is also the cheapest way to "
-"deliver a chart (see below). If you want the interactive page instead, "
-"ask for it: it shows one shape, and under it are links to download "
-"**both** as SVG (a vector file that opens in any drawing or slide "
-"program) and as PNG, and the **numbers** behind the chart as a tab-"
-"separated file that opens in Excel. The page's own PNG link appears only "
-"where the page is allowed to run its small script: in a saved copy of the"
-" page, or one opened on its own, but not inside a chat window that blocks"
-" scripts."
+" By default the agent hands the chart over as a **PNG picture** in the "
+"shape asked for (ask for \"the report shape\" for a Word column): the "
+"picture is kept on this server and the agent shows it with a short link, "
+"which you open or download like any picture. The link still works after "
+"the chat page is reloaded, for one year (see "
+"[Configuration](../configuration.md#ai-agent-access-mcp)). A link is also"
+" the cheapest way to deliver a chart (see below). If you want the "
+"interactive page instead, ask for it: it shows one shape, and under it "
+"are links to download **both** as SVG (a vector file that opens in any "
+"drawing or slide program) and as PNG, and the **numbers** behind the "
+"chart as a tab-separated file that opens in Excel. The page's own PNG "
+"link appears only where the page is allowed to run its small script: in a"
+" saved copy of the page, or one opened on its own, but not inside a chat "
+"window that blocks scripts."
 msgstr ""
 "Cada gráfico se dibuja en dos formatos a partir de los mismos datos, "
 "dimensionados de modo que la imagen final tenga exactamente esa "
@@ -374,18 +377,21 @@ msgstr ""
 "(16:9) y una columna de **informe** (3:2) para un documento de Word. Por "
 "defecto el agente entrega el gráfico como una **imagen PNG** en el "
 "formato pedido (se puede pedir «el formato de informe» para una columna "
-"de Word), que se descarga como cualquier imagen; una imagen es además la "
-"forma más barata de entregar un gráfico (véase más abajo). Si se prefiere"
-" la página interactiva, basta pedirla: muestra un formato, y debajo hay "
-"enlaces para descargar **ambos** como SVG (un archivo vectorial que se "
-"abre en cualquier programa de dibujo o de presentaciones) y como PNG, y "
-"los **datos** del gráfico como archivo separado por tabuladores que se "
-"abre en Excel. El enlace PNG de la propia página aparece solo donde la "
-"página puede ejecutar su pequeño script: en una copia guardada de la "
-"página, o abierta por separado, pero no dentro de una ventana de chat que"
-" bloquee scripts."
+"de Word): la imagen se guarda en este servidor y el agente la muestra con"
+" un enlace corto, que se abre o se descarga como cualquier imagen. El "
+"enlace sigue funcionando después de recargar la página del chat, durante "
+"un año (véase [Configuración](../configuration.md#ai-agent-access-mcp)). "
+"Un enlace es además la forma más barata de entregar un gráfico (véase más"
+" abajo). Si se prefiere la página interactiva, basta pedirla: muestra un "
+"formato, y debajo hay enlaces para descargar **ambos** como SVG (un "
+"archivo vectorial que se abre en cualquier programa de dibujo o de "
+"presentaciones) y como PNG, y los **datos** del gráfico como archivo "
+"separado por tabuladores que se abre en Excel. El enlace PNG de la propia"
+" página aparece solo donde la página puede ejecutar su pequeño script: en"
+" una copia guardada de la página, o abierta por separado, pero no dentro "
+"de una ventana de chat que bloquee scripts."
 
-#: ../../source/admin/ai_agent.md:125 4fb5b901094f467cbfacec09b4d12873
+#: ../../source/admin/ai_agent.md:127 4fb5b901094f467cbfacec09b4d12873
 msgid ""
 "The same applies to **timelines**: bars for things with a start and an "
 "end, a diamond for a single date, a bar that runs on to today for "
@@ -397,23 +403,27 @@ msgstr ""
 "lo que sigue en curso, una línea discontinua que marca hoy y filas "
 "agrupadas en bandas con nombre."
 
-#: ../../source/admin/ai_agent.md:128 42ad0f69fb524cff8fc88b63ad7c55ff
+#: ../../source/admin/ai_agent.md:130 42ad0f69fb524cff8fc88b63ad7c55ff
 msgid ""
 "Making a PNG on the server needs the `rsvg-convert` program and a font. "
 "The supplied Docker image includes both (`librsvg2-bin` and `fonts-"
 "dejavu-core`); on a server without them the chart quietly comes as the "
-"interactive page instead."
+"interactive page instead. On a server without `APP_BASE_URL` the PNG is "
+"attached to the chat instead of linked, and some agents lose it when the "
+"page is reloaded."
 msgstr ""
 "Generar un PNG en el servidor requiere el programa `rsvg-convert` y una "
 "tipografía. La imagen Docker suministrada incluye ambos (`librsvg2-bin` y"
 " `fonts-dejavu-core`); en un servidor que no los tenga, el gráfico llega,"
-" sin avisar, como página interactiva."
+" sin avisar, como página interactiva. En un servidor sin `APP_BASE_URL` "
+"el PNG se adjunta al chat en lugar de enlazarse, y algunos agentes lo "
+"pierden al recargar la página."
 
-#: ../../source/admin/ai_agent.md:131 a653c5d8fbbe41cb897a4f5097eb735e
+#: ../../source/admin/ai_agent.md:135 a653c5d8fbbe41cb897a4f5097eb735e
 msgid "Branding the charts"
 msgstr "Imagen de marca de los gráficos"
 
-#: ../../source/admin/ai_agent.md:133 2570ef9f91ae4218a7bb05c7d3c967d9
+#: ../../source/admin/ai_agent.md:137 2570ef9f91ae4218a7bb05c7d3c967d9
 msgid ""
 "Colours, font and a footer line come from a small file, not from the code"
 " and not from the ontology. Copy `theme/theme.example.yml` to "
@@ -429,7 +439,7 @@ msgstr ""
 "compose monta la carpeta (`./theme:/server/theme:ro`); se puede indicar "
 "otra ubicación con `CBGP_THEME_FILE`."
 
-#: ../../source/admin/ai_agent.md:146 ca0326764f9e48cfac8961fcffc352ff
+#: ../../source/admin/ai_agent.md:150 ca0326764f9e48cfac8961fcffc352ff
 msgid ""
 "**`series`** are the colours of the categories of a chart, in order (up "
 "to 24). The default starts with CBGP green (`#007336`, `#68af27` and the "
@@ -443,7 +453,7 @@ msgstr ""
 "colores elegidos para distinguirse de los verdes y entre sí, también para"
 " personas daltónicas: ocho categorías no pueden ser todas verdes."
 
-#: ../../source/admin/ai_agent.md:149 02001ff58db74db3bc036bdcb4a86891
+#: ../../source/admin/ai_agent.md:153 02001ff58db74db3bc036bdcb4a86891
 msgid ""
 "**`categories`** fixes the colour of a named category, wherever it "
 "appears, so \"European\" is the same colour in every chart. The name "
@@ -453,7 +463,7 @@ msgstr ""
 "que aparezca, de modo que «European» sea del mismo color en todos los "
 "gráficos. El nombre ignora mayúsculas y acentos."
 
-#: ../../source/admin/ai_agent.md:151 23bf4e55af6947d3b175442b9b74d6f5
+#: ../../source/admin/ai_agent.md:155 23bf4e55af6947d3b175442b9b74d6f5
 msgid ""
 "**`colors`** are the page colours; `dark` takes the same keys for a "
 "viewer whose system is in dark mode (a dark brand colour is lightened "
@@ -466,7 +476,7 @@ msgstr ""
 "desaparezca). El texto sobre una barra de color es blanco o casi negro, "
 "según lo que se lea mejor sobre ese color."
 
-#: ../../source/admin/ai_agent.md:154 35aeeaf8f650431eb2c2c93706dbda27
+#: ../../source/admin/ai_agent.md:158 35aeeaf8f650431eb2c2c93706dbda27
 msgid ""
 "**`footer`** is printed under every chart, and inside the downloaded SVG "
 "and PNG."
@@ -474,7 +484,7 @@ msgstr ""
 "**`footer`** se imprime bajo cada gráfico, y también dentro del SVG y del"
 " PNG descargados."
 
-#: ../../source/admin/ai_agent.md:156 c51dfd00da0b4c36860f73609cdce0c6
+#: ../../source/admin/ai_agent.md:160 c51dfd00da0b4c36860f73609cdce0c6
 msgid ""
 "The file is untrusted text that ends up inside pictures, so every value "
 "is checked: colours must be `#rgb` or `#rrggbb`, the font a plain list of"
@@ -489,11 +499,11 @@ msgstr ""
 "en el registro, de modo que un error tipográfico nunca impide dibujar un "
 "gráfico."
 
-#: ../../source/admin/ai_agent.md:160 040178307d8643ac9c4ae35f276dca2e
+#: ../../source/admin/ai_agent.md:164 040178307d8643ac9c4ae35f276dca2e
 msgid "What the tools cost"
 msgstr "Qué cuestan las herramientas"
 
-#: ../../source/admin/ai_agent.md:162 b24a760637c945fa91afc1c1a173a077
+#: ../../source/admin/ai_agent.md:166 b24a760637c945fa91afc1c1a173a077
 msgid ""
 "The agent is billed by the amount of text it reads, so each tool has a "
 "cost, and there are two kinds. The figures below are measured on this "
@@ -508,7 +518,7 @@ msgstr ""
 "caracteres divididos entre cuatro, que es aproximado, así que conviene "
 "leerlas como **tamaños relativos**."
 
-#: ../../source/admin/ai_agent.md:166 398cc820e23849a48ab845d3771c2b77
+#: ../../source/admin/ai_agent.md:170 398cc820e23849a48ab845d3771c2b77
 msgid ""
 "**Fixed cost.** The definition of every tool (name, description, "
 "parameters) is sent to the model with *every* request it makes, and "
@@ -616,28 +626,29 @@ msgstr "todas las herramientas juntas"
 msgid "~7860"
 msgstr "~7860"
 
-#: ../../source/admin/ai_agent.md:184 228a19a8afe24dee928c655ceb244b6e
+#: ../../source/admin/ai_agent.md:188 228a19a8afe24dee928c655ceb244b6e
 msgid ""
 "**Cost per call.** A call returns a short text for the model (a few "
 "hundred tokens at most). A chart or timeline can also return a *page*. "
 "Some agent programs keep that page in the conversation and send it again "
 "with every later request, so a page can be the largest cost of a "
-"conversation about a chart; an image attachment, by contrast, is kept as "
-"a file and the model reads only its name, which is why a PNG image is the"
-" default. The middle column is what a page would cost if it were passed "
-"on. A page is about four times the size of one picture, because it "
-"carries the picture and downloadable copies of both shapes."
+"conversation about a chart; a picture, by contrast, is kept on this "
+"server and the model reads only its short link, which is why a PNG link "
+"is the default. The middle column is what a page would cost if it were "
+"passed on. A page is about four times the size of one picture, because it"
+" carries the picture and downloadable copies of both shapes."
 msgstr ""
 "**Coste por llamada.** Una llamada devuelve un texto breve para el modelo"
 " (unos pocos cientos de tokens como mucho). Un gráfico o una cronología "
 "puede devolver además una *página*. Algunos programas de agente conservan"
 " esa página en la conversación y la reenvían con cada petición posterior,"
 " de modo que una página puede ser el mayor coste de una conversación "
-"sobre un gráfico; una imagen adjunta, en cambio, se guarda como archivo y"
-" el modelo solo lee su nombre, y por eso la imagen PNG es la opción "
-"predeterminada. La columna central es lo que costaría una página si se "
-"pasara al modelo. Una página tiene unas cuatro veces el tamaño de una "
-"imagen, porque lleva la imagen y copias descargables de los dos formatos."
+"sobre un gráfico; una imagen, en cambio, se guarda en este servidor y el "
+"modelo solo lee su enlace corto, y por eso el enlace a un PNG es la "
+"opción predeterminada. La columna central es lo que costaría una página "
+"si se pasara al modelo. Una página tiene unas cuatro veces el tamaño de "
+"una imagen, porque lleva la imagen y copias descargables de los dos "
+"formatos."
 
 #: ../../source/admin/ai_agent.md 7012fa227694439bbeaa1732066239a0
 msgid "Call"
@@ -656,16 +667,18 @@ msgid "One SVG file"
 msgstr "Un archivo SVG"
 
 #: ../../source/admin/ai_agent.md b96425b31fbe4f92ae07f35fda9d04f7
-msgid "any chart as a PNG attachment (the default)"
-msgstr "cualquier gráfico como imagen PNG adjunta (la opción predeterminada)"
+msgid "any chart or timeline as a PNG link (the default)"
+msgstr ""
+"cualquier gráfico o cronología como enlace a un PNG (la opción "
+"predeterminada)"
 
 #: ../../source/admin/ai_agent.md 9d741aaed33f488bbf500d5d895f34b7
-msgid "~150"
-msgstr "~150"
+msgid "~250"
+msgstr "~250"
 
 #: ../../source/admin/ai_agent.md 1aef54fd81344808a56786e62845402d
-msgid "- (a file; the model reads only its name)"
-msgstr "- (un archivo; el modelo solo lee su nombre)"
+msgid "- (kept on the server; the model reads only its link)"
+msgstr "- (se guarda en el servidor; el modelo solo lee su enlace)"
 
 #: ../../source/admin/ai_agent.md 6cd56eb05e8d4128bc72f8b31beb8922
 msgid "-"
@@ -788,31 +801,30 @@ msgstr "~80"
 msgid "~2590"
 msgstr "~2590"
 
-#: ../../source/admin/ai_agent.md:198 8ea59d98034e445faf01c73399749854
+#: ../../source/admin/ai_agent.md:202 8ea59d98034e445faf01c73399749854
 msgid ""
 "What drives the cost, in order: the **number of categories** (series) in "
 "a chart, then the number of points on the axis, then the kind of chart "
 "(bars are the cheapest, lines a little more, stacked charts the most). A "
-"PNG attachment is an image and costs as one. To keep costs down: ask for "
-"fewer categories (`top_n` merges the smallest into \"Other\"), keep "
-"charts as image attachments rather than interactive pages unless the page"
-" is needed, and do not add a tool for something an existing one can "
-"already do."
+"PNG link costs only its text. To keep costs down: ask for fewer "
+"categories (`top_n` merges the smallest into \"Other\"), keep charts as "
+"PNG links rather than interactive pages unless the page is needed, and do"
+" not add a tool for something an existing one can already do."
 msgstr ""
 "Lo que más influye en el coste, por orden: el **número de categorías** "
 "(series) de un gráfico, luego el número de puntos del eje y luego el tipo"
 " de gráfico (las barras son lo más barato, las líneas algo más y los "
-"gráficos apilados lo más caro). Para contener el coste: pedir menos "
-"categorías (`top_n` reúne las más pequeñas en «Otros»), dejar los "
-"gráficos como imágenes adjuntas y no como páginas interactivas salvo que "
-"haga falta la página, y no añadir una herramienta para algo que una "
-"existente ya puede hacer."
+"gráficos apilados lo más caro). Un enlace a un PNG solo cuesta su texto. "
+"Para contener el coste: pedir menos categorías (`top_n` reúne las más "
+"pequeñas en «Otros»), dejar los gráficos como enlaces a PNG y no como "
+"páginas interactivas salvo que haga falta la página, y no añadir una "
+"herramienta para algo que una existente ya puede hacer."
 
-#: ../../source/admin/ai_agent.md:203 09f0a9b72cbf4cb8bb0341ed8700fb5c
+#: ../../source/admin/ai_agent.md:207 09f0a9b72cbf4cb8bb0341ed8700fb5c
 msgid "Languages"
 msgstr "Idiomas"
 
-#: ../../source/admin/ai_agent.md:205 ac70252c1f2343e6b7b886ead6e578e1
+#: ../../source/admin/ai_agent.md:209 ac70252c1f2343e6b7b886ead6e578e1
 msgid ""
 "Questions can be asked in English or Spanish. A value can be named in "
 "either: a category called \"Catedrático\" and one called \"Full "
@@ -824,11 +836,11 @@ msgstr ""
 "otra llamada «Full professor» son el mismo valor para el agente. Las "
 "fechas pueden escribirse como `today` o `hoy`."
 
-#: ../../source/admin/ai_agent.md:209 7e6c20cfa9fd4f96917fc96d81b6bdd7
+#: ../../source/admin/ai_agent.md:213 7e6c20cfa9fd4f96917fc96d81b6bdd7
 msgid "Good to know"
 msgstr "Conviene saber"
 
-#: ../../source/admin/ai_agent.md:211 b14a1806e26144b08254a48b1e52232e
+#: ../../source/admin/ai_agent.md:215 b14a1806e26144b08254a48b1e52232e
 msgid ""
 "The agent is a language model: it can misread a question. Counts and "
 "lists come from the database, but which records it decides to count is "
@@ -840,7 +852,7 @@ msgstr ""
 "registros decide contar es criterio suyo, y por eso las descripciones "
 "anteriores fijan definiciones como «personal actual»."
 
-#: ../../source/admin/ai_agent.md:214 bebb9898b0c149c0969f6d9992e6806a
+#: ../../source/admin/ai_agent.md:218 bebb9898b0c149c0969f6d9992e6806a
 msgid ""
 "The application does not store what an agent asks. Its log records only "
 "which tool ran and how long it took (and, if something breaks inside the "
@@ -855,7 +867,7 @@ msgstr ""
 "conservar su propio historial de conversación; eso queda fuera de esta "
 "aplicación."
 
-#: ../../source/admin/ai_agent.md:219 e0053d333f6d43d1b321c96ab8aa9ac6
+#: ../../source/admin/ai_agent.md:223 e0053d333f6d43d1b321c96ab8aa9ac6
 msgid ""
 "The same records are reachable through the search pages, so the agent "
 "shows nothing that a logged-in administrator cannot already see."
@@ -893,4 +905,7 @@ msgstr ""
 
 #~ msgid "~7190"
 #~ msgstr "~7190"
+
+#~ msgid "~150"
+#~ msgstr "~150"
 

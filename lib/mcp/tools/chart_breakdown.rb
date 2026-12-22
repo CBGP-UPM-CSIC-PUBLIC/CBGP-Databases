@@ -21,7 +21,7 @@ module Mcp
         within each bar, use stacked for absolute numbers). More than 12 categories on the axis: the smallest are merged
         into "Other". shape: slide (16:9, default) or report (3:2); the other is always offered as a download.
         The picture has a caption saying what was asked and as of when, and download links (SVG, PNG, the numbers).
-        By default the chart comes as a PNG image the user can download. Set output html only if the user wants the interactive
+        By default the result gives image_url, a short link to the chart as a PNG: show it as the note says. Set output html only if the user wants the interactive
         page (hover details, SVG downloads in both shapes, the numbers); set shape report for a Word column.
 
         Examples:
@@ -38,7 +38,7 @@ module Mcp
       param :title, type: 'string', description: 'Heading of the chart'
       param :y_label, type: 'string', description: 'What the numbers are, shown above the axis (default: derived)'
       param :top_n, type: 'integer', description: 'Most split categories shown, the rest merged into Other (default 8)'
-      param :output, type: 'string', enum: ChartSupport::OUTPUTS, description: 'png (default): an image attachment, the cheapest. html: the interactive page with downloads. both'
+      param :output, type: 'string', enum: ChartSupport::OUTPUTS, description: 'png (default): a link to a PNG picture, the cheapest. html: the interactive page with downloads. both'
 
       def self.run(args)
         groups = Array(args['group_by']).flatten.compact.map(&:to_s).reject { |g| g.strip.empty? }
