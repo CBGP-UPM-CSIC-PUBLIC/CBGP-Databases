@@ -10,7 +10,9 @@ the rest are grouped by theme/date as a best-effort mapping. From this point
 forward, every release ships with a matching `VERSION` file bump and an entry
 here.
 
-## [Unreleased]
+## [0.22.0] - 2026-12-22
+
+The AI agent's pictures now last: a short link instead of an attachment that Hermes loses on a page reload.
 
 ### Fixed
 - **The agent's timelines and charts vanished from the chat after a page reload.**
@@ -30,7 +32,7 @@ here.
   recreating the container: `sudo install -d -o 999 -g 999 mcp-images`. The compose file mounts it
   at `/server/mcp-images`; the Dockerfile now fixes the user's id at 999 (what it already was).
 - Check that `.env` sets `APP_BASE_URL` to the public address.
-- New image tag (the Dockerfile changed). After deploying, `/reload-mcp` in Hermes and open a new
+- New image tag `markw/cbgp-databases:0.22.0` (the Dockerfile changed). After deploying, `/reload-mcp` in Hermes and open a new
   chat: the tool descriptions changed.
 
 ### Thanks
