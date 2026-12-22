@@ -12,6 +12,8 @@ utilities/.env
 
 # Local database files (bind-mounted into the Virtuoso containers, never code)
 virtuoso-data
+# Pictures drawn by the MCP tools (personal data), mounted at run time
+mcp-images
 
 # Not needed to run the application
 .git

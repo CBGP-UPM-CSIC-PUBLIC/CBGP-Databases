@@ -115,8 +115,10 @@ field (for example members without a start date). A chart pasted into a report c
 
 Every chart is drawn in two shapes from the same data, sized so the finished image has exactly that proportion, title and
 caption included: a wide **slide** (16:9) and a **report** column (3:2) for a Word document. By default the agent hands the
-chart over as a **PNG image** in the shape asked for (ask for "the report shape" for a Word column), which you download like
-any picture; an image is also the cheapest way to deliver a chart (see below). If you want the interactive page instead, ask
+chart over as a **PNG picture** in the shape asked for (ask for "the report shape" for a Word column): the picture is kept on
+this server and the agent shows it with a short link, which you open or download like any picture. The link still works after
+the chat page is reloaded, for one year (see [Configuration](../configuration.md#ai-agent-access-mcp)). A link is also the
+cheapest way to deliver a chart (see below). If you want the interactive page instead, ask
 for it: it shows one shape, and under it are links to download **both** as SVG (a vector file that opens in any drawing or
 slide program) and as PNG, and the **numbers** behind the chart as a tab-separated file that opens in Excel. The page's own
 PNG link appears only where the page is allowed to run its small script: in a saved copy of the page, or one opened on its
@@ -127,6 +129,8 @@ to today for something still going, a dashed line marking today, rows grouped in
 
 Making a PNG on the server needs the `rsvg-convert` program and a font. The supplied Docker image includes both
 (`librsvg2-bin` and `fonts-dejavu-core`); on a server without them the chart quietly comes as the interactive page instead.
+On a server without `APP_BASE_URL` the PNG is attached to the chat instead of linked, and some agents lose it when the page is
+reloaded.
 
 ## Branding the charts
 
@@ -181,11 +185,11 @@ not that tool is used. This is why the descriptions are kept short and why a new
 | get_record | ~270 |
 | all tools together | ~7860 |
 
-**Cost per call.** A call returns a short text for the model (a few hundred tokens at most). A chart or timeline can also return a *page*. Some agent programs keep that page in the conversation and send it again with every later request, so a page can be the largest cost of a conversation about a chart; an image attachment, by contrast, is kept as a file and the model reads only its name, which is why a PNG image is the default. The middle column is what a page would cost if it were passed on. A page is about four times the size of one picture, because it carries the picture and downloadable copies of both shapes.
+**Cost per call.** A call returns a short text for the model (a few hundred tokens at most). A chart or timeline can also return a *page*. Some agent programs keep that page in the conversation and send it again with every later request, so a page can be the largest cost of a conversation about a chart; a picture, by contrast, is kept on this server and the model reads only its short link, which is why a PNG link is the default. The middle column is what a page would cost if it were passed on. A page is about four times the size of one picture, because it carries the picture and downloadable copies of both shapes.
 
 | Call | Text the model reads | Page (if the client passes it on) | One SVG file |
 |---|---|---|---|
-| any chart as a PNG attachment (the default) | ~150 | - (a file; the model reads only its name) | - |
+| any chart or timeline as a PNG link (the default) | ~250 | - (kept on the server; the model reads only its link) | - |
 | chart_over_time, bars, 12 years, 1 series | ~120 | ~4770 | ~1140 |
 | chart_over_time, lines, 12 years, 2 series | ~140 | ~5540 | ~1340 |
 | chart_over_time, stacked, 12 years, 2 series | ~140 | ~7750 | ~1950 |
@@ -196,8 +200,8 @@ not that tool is used. This is why the descriptions are kept short and why a new
 | render_timeline, 7 rows | ~80 | ~2590 | - |
 
 What drives the cost, in order: the **number of categories** (series) in a chart, then the number of points on the axis, then the
-kind of chart (bars are the cheapest, lines a little more, stacked charts the most). A PNG attachment is an image and costs
-as one. To keep costs down: ask for fewer categories (`top_n` merges the smallest into "Other"), keep charts as image attachments
+kind of chart (bars are the cheapest, lines a little more, stacked charts the most). A PNG link costs only its text. To keep
+costs down: ask for fewer categories (`top_n` merges the smallest into "Other"), keep charts as PNG links
 rather than interactive pages unless the page is needed, and do not add a tool for something an existing one can already do.
 
 ## Languages

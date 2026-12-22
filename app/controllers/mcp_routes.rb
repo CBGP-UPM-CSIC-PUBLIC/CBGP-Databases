@@ -2,6 +2,7 @@
 
 require 'json'
 require 'rack/utils'
+require_relative '../../lib/mcp/image_store'
 
 # The HTTP face of the MCP layer (lib/mcp): one JSON-RPC endpoint, POST /mcp,
 # for an agent (not a browser), so it sits outside the session login and is
@@ -34,6 +35,21 @@ module Mcp
         else
           JSON.generate(response)
         end
+      end
+
+      # A picture an MCP tool drew, by the link the tool gave (Mcp::ImageStore). No login and no token: the user's
+      # browser opens it from the agent's chat, and the random UUID is the key (Mark's decision, 2026-12-22).
+      app.get Mcp::ImageStore::ROUTE do |key|
+        found = Mcp::ImageStore.find(key)
+        halt 404, { 'Content-Type' => 'text/plain' }, 'There is no picture under this link.' if found == :missing
+        if found == :expired
+          halt 410, { 'Content-Type' => 'text/plain' },
+               "This picture was deleted #{Mcp::ImageStore::RETENTION_DAYS} days after it was drawn. Ask the agent to draw it again."
+        end
+
+        headers 'X-Content-Type-Options' => 'nosniff'
+        cache_control :private, max_age: 86_400 # a picture never changes, but it shows personal data: no shared caches
+        send_file found, type: 'image/png', disposition: 'inline'
       end
 
       # Streamable HTTP lets a client open an event stream with GET; this

@@ -43,8 +43,12 @@ WORKDIR /server
 COPY . /server
 
 # Run as an ordinary user, not root. The application writes only its
-# stylesheet cache (.sass-cache) inside /server.
-RUN useradd --system --home-dir /server --shell /usr/sbin/nologin cbgp && \
+# stylesheet cache (.sass-cache) and the MCP tools' pictures (mcp-images/,
+# mounted from the host by docker-compose.yml) inside /server. The user id is
+# fixed at 999 (what useradd gave before) so the host folder can be owned by it:
+# sudo install -d -o 999 -g 999 mcp-images
+RUN useradd --system --uid 999 --home-dir /server --shell /usr/sbin/nologin cbgp && \
+    mkdir -p /server/mcp-images && \
     chown -R cbgp:cbgp /server
 USER cbgp
 

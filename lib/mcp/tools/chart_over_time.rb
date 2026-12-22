@@ -1,11 +1,11 @@
 # frozen_string_literal: true
 
-require 'base64'
 require 'digest'
 require_relative '../records'
 require_relative '../aggregation'
 require_relative '../widgets/chart'
 require_relative '../widgets/raster'
+require_relative '../image_store'
 require_relative 'aggregate'
 
 module Mcp
@@ -68,17 +68,19 @@ module Mcp
         lines
       end
 
-      # png (the default) attaches the chart as an image: the agent program keeps a file and the model reads only
-      # its name, which is by far the cheapest way to deliver a picture. html is the interactive page with
-      # downloads (both shapes as SVG and PNG, the numbers): the whole page becomes part of the conversation.
+      # png (the default) saves the chart as a PNG on this server and gives the model a short link to show (see
+      # Mcp::ImageStore), by far the cheapest way to deliver a picture; if it cannot be kept, the PNG is attached as
+      # an image instead. html is the interactive page with downloads (both shapes as SVG and PNG, the numbers): the
+      # whole page becomes part of the conversation.
       def response(drawn, data, table, style, output)
         png = Widgets::Raster.png(drawn[:svg], width: png_width(drawn[:svg])) if %w[png both].include?(output)
+        url, image = ImageStore.deliver(png)
         blocks = []
         blocks << { type: 'resource', resource: { uri: "ui://chart/#{Digest::SHA1.hexdigest(drawn[:html])[0, 12]}", mimeType: 'text/html', text: drawn[:html] } } unless output == 'png' && png
-        blocks << { type: 'image', data: Base64.strict_encode64(png), mimeType: 'image/png' } if png
+        blocks << image if image
         summary = { style: style, shape: drawn[:shape], x: table.x_labels, series: table.series.map { |s| { label: s[:label], values: s[:values].map { |v| v.round(2) } } },
-                    measure: data[:measure], as_of: data[:as_of], excluded: data[:excluded],
-                    attached: { html: !(output == 'png' && png), png: !png.nil? }, note: note_for(output, png, drawn[:shape]) }.compact
+                    measure: data[:measure], as_of: data[:as_of], excluded: data[:excluded], image_url: url,
+                    attached: { html: !(output == 'png' && png), png: !image.nil? }, note: note_for(output, png, drawn[:shape], url) }.compact
         Result.new(summary, blocks)
       end
 
@@ -87,9 +89,15 @@ module Mcp
         (svg[/width="(\d+)"/, 1] || 960).to_i * 2
       end
 
-      def note_for(output, png, shape)
+      def note_for(output, png, shape, url = nil)
         other = shape == 'slide' ? 'report' : 'slide'
-        if png && output == 'png'
+        if url && output == 'png'
+          "#{ImageStore.link_note(url, 'Chart')} The chart has shape #{shape}. Describe it in a sentence and mention anything under excluded. " \
+            "Ask for shape #{other} for the other proportion (slide 16:9 for presentations, report 3:2 for a Word column); ask for output html " \
+            'for an interactive page with SVG downloads, both shapes and the numbers.'
+        elsif url
+          "The chart is attached as an interactive page, with download links for SVG and PNG (slide and report shapes) and for the numbers. #{ImageStore.link_note(url, 'Chart')}"
+        elsif png && output == 'png'
           "The chart is attached as a PNG image (shape #{shape}). Describe it in a sentence and mention anything under excluded. Ask for shape #{other} for the other proportion " \
             '(slide 16:9 for presentations, report 3:2 for a Word column); ask for output html for an interactive page with SVG downloads, both shapes and the numbers.'
         elsif png
@@ -117,7 +125,7 @@ module Mcp
         shape: slide (16:9, default) or report (3:2); the other is always offered as a download. top_n: how many categories
         to show (default 8); the smallest are merged into "Other".
         The picture has a caption saying what was asked and as of when, and download links (SVG, PNG, the numbers).
-        By default the chart comes as a PNG image the user can download. Set output html only if the user wants the interactive
+        By default the result gives image_url, a short link to the chart as a PNG: show it as the note says. Set output html only if the user wants the interactive
         page (hover details, SVG downloads in both shapes, the numbers); set shape report for a Word column.
 
         Examples:
@@ -137,7 +145,7 @@ module Mcp
       param :title, type: 'string', description: 'Heading of the chart'
       param :y_label, type: 'string', description: 'What the numbers are, shown above the axis (default: derived)'
       param :top_n, type: 'integer', description: 'Most categories shown, the rest merged into Other (default 8)'
-      param :output, type: 'string', enum: ChartSupport::OUTPUTS, description: 'png (default): an image attachment, the cheapest. html: the interactive page with downloads. both'
+      param :output, type: 'string', enum: ChartSupport::OUTPUTS, description: 'png (default): a link to a PNG picture, the cheapest. html: the interactive page with downloads. both'
 
       def self.run(args)
         raise ToolError, 'over_time is required for this chart: say how the years are laid out (mode by_date, active_at_end, active_during or spread). For numbers without years use chart_breakdown.' if args['over_time'].nil?

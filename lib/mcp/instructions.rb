@@ -30,7 +30,8 @@ module Mcp
    10. Counts or totals BY CATEGORY or BY YEAR (projects per status, people per year, funding per year): use
        aggregate, never count records by hand.
    11. Any chart, graph or plot: use chart_breakdown (by category, as things are now) or chart_over_time (by year).
-       They fetch the data, draw it in the institute's colours and attach a PNG image. NEVER write plotting code,
+       They fetch the data, draw it in the institute's colours and give image_url, a link to the PNG: show it as the
+       result's note says, copying the link exactly. NEVER write plotting code,
        save files or draw a picture yourself, and never use matplotlib or similar. Call ONE tool at a time.
 
     HOW TO COMBINE TOOLS

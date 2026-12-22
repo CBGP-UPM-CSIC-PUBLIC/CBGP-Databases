@@ -50,7 +50,7 @@ services:
       - cbgp-default
 
   cbgp-databases:
-    image: markw/cbgp-databases:0.21.2
+    image: markw/cbgp-databases:0.22.0
     restart: always
     hostname: databases
     depends_on:
@@ -71,8 +71,11 @@ services:
       - 127.0.0.1:8000:4567
     # Branding for charts: edit theme/theme.yml (copy theme/theme.example.yml) next to this file; it is
     # read again whenever it changes, no restart needed. Missing = the built-in CBGP look.
+    # Pictures the MCP tools draw (timelines, charts), kept for a year so their links last: owned by the
+    # container's user, so create it once with `sudo install -d -o 999 -g 999 mcp-images` before the first up.
     volumes:
       - ./theme:/server/theme:ro
+      - ./mcp-images:/server/mcp-images
     networks:
       - cbgp-default
 
