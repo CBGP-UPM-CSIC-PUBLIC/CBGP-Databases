@@ -216,6 +216,47 @@ Without `APP_BASE_URL`, trigger emails' "open this record" links default to
 it to this deployment's real external URL in production. The AI agent's
 pictures need it too (see [AI agent access](#ai-agent-access-mcp)).
 
+## Printable documents
+
+```
+DOCUMENT_TEMPLATES_DIR=/templates
+```
+
+A form can offer documents to print from its records, such as the Alta
+sheet that a new member and their PI sign (see `local:has-documents` in the
+[Data Model](data_model.md#printable-documents-has-documents)).
+Each document is a **template**: a PDF with form boxes, made in LibreOffice
+and kept in the private CBGP-Paper-Forms repository, whose README explains
+how to make one. The ontology names only the template's file name;
+`DOCUMENT_TEMPLATES_DIR` is the folder on this server where the application
+looks for it. `docker-compose.yml` sets it to `/templates` and mounts the
+`paper-forms` folder next to it there, read-only.
+
+**Templates go live by hand.** Nothing copies them from the repository
+automatically. When a new or changed template has been reviewed, someone
+with access to the server copies its `.pdf` into `paper-forms/`. The
+application reads the folder on every request, so there is no restart.
+Until then, the document's link opens a page saying the template is not
+available, naming the file.
+
+**Checking a template.** The dashboard links to *Printable documents*, a
+page listing every document the forms offer, whether its template is on
+this server, and any box whose name matches no field of the form (such a
+box prints empty). Look at it after copying a template.
+
+The filling is done by `lib/fill_pdf.py`, which needs Python with the
+`pypdf` and `reportlab` packages. The Docker image has them. To run the
+application outside Docker, point `DOCUMENT_PYTHON` at a Python that has
+them, for example a virtualenv:
+
+```
+DOCUMENT_PYTHON=/path/to/venv/bin/python
+```
+
+The printed values are drawn onto the page and the form boxes are removed,
+so they cannot be edited afterwards. The application does not store the
+PDFs it produces; the browser is told not to keep a copy either.
+
 ## Failure alerts
 
 ```

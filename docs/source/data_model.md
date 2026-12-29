@@ -479,6 +479,51 @@ PREFIX local: <urn:local:>
 SELECT ?field WHERE { cbgp:memberrequest_alta local:numbers-field ?field }
 ```
 
+### Printable documents (has-documents)
+
+A form can offer documents to print from any of its records. The member
+form offers the Alta sheet:
+
+```turtle
+cbgp:member local:has-documents cbgp:member_alta_sheet .
+
+cbgp:member_alta_sheet rdfs:subClassOf cbgp:document-definition ;
+    rdfs:label "Alta sheet (for signature)"@en , "Hoja de alta (para firmar)"@es ;
+    local:document-template "hoja_alta.pdf" .
+```
+
+The label is the link's text. `local:document-template` is the template's
+**file name only**; the folder it lives in belongs to the deployment
+(`DOCUMENT_TEMPLATES_DIR`, see [Configuration](configuration.md#printable-documents)),
+so the public ontology never names a server path. A document is always
+offered, whatever the record's state: printing is a person's decision.
+
+Nothing else links the document to the form's fields: the template does. Each
+form box in the template is named after what goes in it:
+
+| Box name | What is printed |
+|---|---|
+| `member_name` | the field's value, as shown everywhere else: an answer by its label, dates as dd/mm/yyyy |
+| `member_gender=female` | a tick box, ticked when the record has that answer |
+| `doc_date` | the day the document is printed |
+
+Answer labels are in the template's own language (the language the PDF
+declares), not the language of whoever prints it. A box whose name matches
+no field, or names an answer the field does not have, prints empty; the
+template-check page lists them. Renaming a field in the ontology therefore
+never breaks a document: its box prints empty until the template is updated.
+
+```sparql
+PREFIX cbgp: <https://w3id.org/CBGP-App#>
+PREFIX local: <urn:local:>
+
+# Which documents does each form offer, and from which template?
+SELECT ?form ?document ?template WHERE {
+  ?form local:has-documents ?document .
+  ?document local:document-template ?template .
+}
+```
+
 Querying the *content* of a record never needs to know any of this — a
 field's value is stored and read the same reified way regardless of
 whether that form happened to require it, default it, calculate it, or number it.

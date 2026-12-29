@@ -341,6 +341,44 @@ def set_routes
     load_dataset_for_edit(database: params[:database], primary_id: params[:primary_id]) # look to helpers
   end
 
+  # A printable document of one record (lib/documents.rb), e.g. the Alta sheet
+  # to be signed: filled from the record, shown in the browser for printing,
+  # never stored. Admin only (not in the user paths of the before filter).
+  get '/cbgp/document/:form/:primary_id/:document' do
+    form = params[:form]
+    document = CBGP::Documents.find(form: form, id: params[:document])
+    halt document_missing_page(params[:document]) unless document
+
+    entry = begin
+      CBGP::Dataset.load_from_primary_id(database: form, primary_id: params[:primary_id])
+    rescue SystemExit
+      status 404
+      @error_title = ui_text('record_not_found.title')
+      @error_body = ui_text('record_not_found.body')
+      @error_back = ui_text('error.back')
+      halt erb(:error_page)
+    end
+
+    pdf, file_name = CBGP::Documents.render(dataset: entry, form: form, document: document)
+    content_type 'application/pdf'
+    # Holds personal data: no copy kept by the browser or anything in between.
+    cache_control :private, :no_store
+    headers['Content-Disposition'] = %(inline; filename="#{file_name}")
+    pdf
+  rescue CBGP::Documents::TemplateMissing => e
+    document_missing_page(e.file)
+  end
+
+  # Every printable document the forms offer, and whether each template is on
+  # this server and matches the form's fields. Admin only.
+  get '/cbgp/documents' do
+    @documents_dir_unset = CBGP::Documents.templates_dir.empty?
+    @document_checks = CBGP::Documents.all.map do |form, document|
+      { form: form, document: document, result: CBGP::Documents.check(form: form, document: document) }
+    end
+    erb :documents, layout: :database_layout
+  end
+
   # Requests (lib/requests.rb): apply a pending request to the existing record
   # it shares an identifier with (params target), or create a new record from
   # it (params create=1, only where the form allows it); or reject it.
@@ -1031,7 +1069,19 @@ def set_routes
       # A record of a request form (lib/requests.rb): its state and the
       # Apply / Reject actions, for administrators only.
       @request_panel = session[:role] == 'admin' ? CBGP::Requests.panel_for(form: @database, entry: @entry) : nil
+      # The documents this form offers to print (lib/documents.rb), whatever the record's state.
+      @documents = session[:role] == 'admin' ? CBGP::Documents.for_form(@database) : []
       erb :dataset, layout: :database_layout
+    end
+
+    # The page saying a document's template is not on this server: a missed
+    # copy step, not a failure of the system, so no alert is sent.
+    def document_missing_page(file) # rubocop:disable Lint/NestedMethodDefinition
+      status 404
+      @error_title = ui_text('document.missing_title')
+      @error_body = ui_text('document.missing_body', file: file.to_s)
+      @error_back = ui_text('error.back')
+      erb :error_page
     end
 
     # Sets what the results page needs to say about the search itself:

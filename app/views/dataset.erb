@@ -11,6 +11,15 @@
       <%= erb :_request_panel %>
     <% end %>
 
+    <% if session[:role] == 'admin' && @documents && !@documents.empty? && !@entry.primary_id.to_s.strip.empty? %>
+      <div class="flash-notice documents-panel" role="status">
+        <strong><%= CGI.escapeHTML(ui_text('documents.panel_title')) %></strong>
+        <% @documents.each do |document| %>
+          <a class="show-all-link" style="margin-left: 12px;" target="_blank" rel="noopener" href="/cbgp/document/<%= h(ERB::Util.url_encode(@database)) %>/<%= h(ERB::Util.url_encode(@entry.primary_id.to_s)) %>/<%= h(ERB::Util.url_encode(document.id)) %>"><%= CGI.escapeHTML(document.label) %></a>
+        <% end %>
+      </div>
+    <% end %>
+
     <% if session[:role] == 'admin' && @curation_targets && !@curation_targets.empty? %>
       <div class="flash-notice curation-panel" role="status">
         <strong><%= CGI.escapeHTML(ui_text('curate.panel_title')) %></strong>

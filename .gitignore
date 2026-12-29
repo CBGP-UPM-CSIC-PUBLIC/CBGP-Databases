@@ -16,6 +16,9 @@ virtuoso-data/
 # Pictures drawn by the MCP tools (personal data; kept a year, see lib/mcp/image_store.rb)
 mcp-images/
 
+# Printable-document templates copied from the PRIVATE CBGP-Paper-Forms repository (mounted at /templates)
+paper-forms/
+
 # Compiled stylesheet cache written by Sass at run time; rebuilt when missing.
 .sass-cache/
 __pycache__/

@@ -556,6 +556,53 @@ def get_form_triggers_query(form_class:)
   qs.execute($ontology)
 end
 
+# The printable documents a form offers (local:has-documents, see the
+# document-definition class comment in the ontology): each one's class, its
+# template FILE NAME (local:document-template) and its label in +language+
+# and in English (the fallback). The folder the file lives in is never in
+# the ontology: it comes from the deployment (DOCUMENT_TEMPLATES_DIR).
+def get_form_documents_query(form_class:, language: 'en')
+  form_class = validate_local_name!(form_class, field: 'form_class')
+  language = language.to_s.match?(/\A[a-z]{2,3}\z/) ? language.to_s : 'en'
+  qs = <<~GET_FORM_DOCUMENTS
+    #{PREFIXES}
+    SELECT ?d ?template ?label ?label_en WHERE {
+      cbgp:#{form_class} local:has-documents ?d .
+      ?d local:document-template ?template .
+      OPTIONAL { ?d rdfs:label ?label . FILTER (lang(?label) = '#{language}') }
+      OPTIONAL { ?d rdfs:label ?label_en . FILTER (lang(?label_en) = 'en') }
+    }
+  GET_FORM_DOCUMENTS
+  SPARQL.parse(qs).execute($ontology)
+end
+
+# True if +answer+ is one of the answers of the answer block +block+ (a
+# field's local:answer-block), at any depth (tree-selector answers nest).
+def answer_in_block?(answer:, block:)
+  answer = validate_local_name!(answer.to_s, field: 'answer')
+  block = validate_local_name!(block.to_s.split('#').last, field: 'block')
+  result = SPARQL.parse(<<~ANSWER_IN_BLOCK).execute($ontology)
+    #{PREFIXES}
+    ASK { cbgp:#{answer} rdfs:subClassOf+ cbgp:#{block} }
+  ANSWER_IN_BLOCK
+  # ASK gives an RDF::Literal::Boolean, and RDF::Literal::FALSE is truthy in Ruby.
+  result.respond_to?(:true?) ? result.true? : result == true
+end
+
+# Every (form, document) pair the ontology declares, for the page that
+# checks the templates.
+def get_all_documents_query
+  qs = <<~GET_ALL_DOCUMENTS
+    #{PREFIXES}
+    SELECT ?form ?d WHERE {
+      ?form rdfs:subClassOf cbgp:forms ;
+            local:has-documents ?d .
+      ?d local:document-template ?template .
+    }
+  GET_ALL_DOCUMENTS
+  SPARQL.parse(qs).execute($ontology)
+end
+
 # Fetches the related-records panels a form (or every form sharing a
 # dbname) declares: local:has-related-records, a sibling of
 # has-defaults/has-formulas/has-triggers. A panel lists the records of

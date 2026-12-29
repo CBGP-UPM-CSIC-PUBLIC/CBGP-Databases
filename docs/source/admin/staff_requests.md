@@ -154,6 +154,27 @@ photos. It contains the member's name, surname(s), research group and CBGP
 ID, and a link to the member. Only the change to Active sends it: saving the
 member again later sends nothing.
 
+(staff-requests-alta-sheet)=
+## Printing the Alta sheet for signature
+
+Every member's page has a **Print:** line at the top, with a link to the
+**Alta sheet (for signature)**. It is always there, whatever the member's
+status: print it whenever you need it.
+
+1. Open the member.
+2. Click **Alta sheet (for signature)**. The sheet opens in a new tab,
+   filled with the member's details.
+3. Print it, or save it and sign it in a PDF reader such as Adobe Acrobat.
+   The member and their PI sign it, and you file it as the official copy.
+
+The details on the sheet cannot be changed. If one is wrong, correct the
+member's record, save, and print the sheet again. The application does not
+keep the sheets it prints.
+
+If the link says **Template not available**, the sheet's template has not
+been copied to the server yet: ask whoever looks after the server (see
+[Printable documents](../configuration.md#printable-documents)).
+
 (staff-requests-cbgp-id)=
 ## The CBGP ID
 

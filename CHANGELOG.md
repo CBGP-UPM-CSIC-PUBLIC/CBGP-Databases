@@ -12,7 +12,50 @@ here.
 
 ## [Unreleased]
 
+## [0.23.0] - 2026-12-29
+
+Printable documents: the Alta sheet, filled from the member's record and printed for signature.
+
+### Added
+- **Printable documents: the Alta sheet, to be signed on paper.** Every member's page now has a
+  **Print:** line with a link to the *Alta sheet (for signature)*: the member's details on one A4
+  page, which the member and their PI sign (by hand, or on top of the page in a PDF reader) and the
+  Personnel Office files as the official copy. Generic, like the rest of the engine: a form declares
+  its documents in the ontology (`local:has-documents`, under the new `document-definition` class),
+  each with a label (the link text) and a template **file name** (`local:document-template`). The
+  template is a PDF with form boxes, made in LibreOffice and kept in the new private repository
+  **CBGP-Paper-Forms**; each box is named after what goes in it (`member_name`, a tick box
+  `member_gender=female`, `doc_date`). Answer labels come in the template's own language, dates as
+  dd/mm/yyyy. `lib/fill_pdf.py` (pypdf + reportlab) fills it and **fixes the values on the page**:
+  they are drawn in an embedded Unicode font (so names like Ćužić or Dvořák print as written) and
+  the boxes are removed, so nothing can be edited afterwards; a correction means correcting the
+  record and printing again. Nothing is stored, and the browser is told not to keep a copy.
+  Administrators only.
+- **A page that checks the templates** (*Printable documents*, linked from the dashboard): every
+  document the forms offer, whether its template is on this server, and any box whose name matches
+  no field, or no answer of that field (such a box prints empty).
+- `DOCUMENT_TEMPLATES_DIR`: the folder the templates are read from. `docker-compose.yml` sets it to
+  `/templates` and mounts `./paper-forms` there, read-only. **Templates go live by hand**: after
+  review, someone with access to the server copies the approved `.pdf` into that folder; nothing
+  updates it automatically. A missing template gives a clear "Template not available" page naming
+  the file, instead of the link silently disappearing. `DOCUMENT_PYTHON` (optional) runs the filler
+  with another Python, e.g. a virtualenv outside Docker.
+- The Docker image adds `python3-pypdf` and `python3-reportlab` (Debian packages); the font is the
+  DejaVu Sans it already had for the charts. CI installs the same packages.
+
+Design decisions by Mark Wilkinson, who also supplied the real-world process (who prints, who signs,
+how signatures are added, where the sheet is filed): a generic engine feature rather than a separate
+app; templates made in LibreOffice by the admin team and kept in a private CBGP repository (he named
+it); values locked; the sheet always printable, whatever the record's state ("clicking the button is
+a human decision"); templates deployed by hand after review ("nothing happens without someone
+deciding that it will happen"); every ontology class under a parent class (the three triggers moved
+under the new `trigger-definition`). He also stopped a detour into measuring package footprints in
+favour of the usual plan-then-build process.
+
 ### Tests
+- 32 new examples for the printable documents (`spec/lib/documents_spec.rb`,
+  `spec/documents_routes_spec.rb`), with an invented fixture template. Those that run the filler need
+  a Python with pypdf and reportlab: skipped locally without one, a failure on CI.
 - **21 tests failed after the ontology made "External code" required on every project form**
   (CBGP-Ontology `33ddd6a`, Sara, at Laura's request). The tests' sample projects now include
   `project_external_code`, the Research form's expected required set lists it, and the offline

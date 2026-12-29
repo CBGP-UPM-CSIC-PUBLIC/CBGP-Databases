@@ -90,6 +90,18 @@ end
 # web address - EmailTrigger has no live Sinatra request to derive one from.
 APP_BASE_URL = ENV.fetch('APP_BASE_URL', 'http://localhost:4567')
 
+# The folder holding the printable-document templates (lib/documents.rb):
+# the approved .pdf files of the private CBGP-Paper-Forms repository, copied
+# there by hand. The ontology names only each template's FILE NAME, never a
+# folder. Optional: without it, a document's button says the template is not
+# available. docker-compose.yml sets it to /templates (the paper-forms mount).
+DOCUMENT_TEMPLATES_DIR = ENV.fetch('DOCUMENT_TEMPLATES_DIR', '').strip
+
+# The Python that runs lib/fill_pdf.py (it needs pypdf and reportlab). The
+# Docker image has them in the system python3; set this only to use another
+# one, e.g. a virtualenv when running the app outside Docker.
+DOCUMENT_PYTHON = ENV.fetch('DOCUMENT_PYTHON', 'python3').strip
+
 # Who is emailed when something goes wrong (lib/failure_alerts.rb): an error
 # in a page, a notification that could not be sent, a failed nightly backup.
 # A comma-separated list. Optional, but without it failures are only logged.

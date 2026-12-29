@@ -1,0 +1,43 @@
+
+    <!-- The printable documents the forms offer, and the state of each template (lib/documents.rb). -->
+    <div class="databases" style="max-width: 1000px; margin: 0 auto;">
+      <h1><%= CGI.escapeHTML(ui_text('documents.check_title')) %></h1>
+      <p><%= CGI.escapeHTML(ui_text('documents.check_intro')) %></p>
+
+      <% if @documents_dir_unset %>
+        <div class="flash-warning" role="alert"><%= CGI.escapeHTML(ui_text('documents.dir_unset')) %></div>
+      <% end %>
+
+      <% if @document_checks.empty? %>
+        <p><%= CGI.escapeHTML(ui_text('documents.none')) %></p>
+      <% else %>
+        <table class="pending-requests" width="100%">
+          <tr>
+            <th><%= CGI.escapeHTML(ui_text('documents.col_document')) %></th>
+            <th><%= CGI.escapeHTML(ui_text('documents.col_form')) %></th>
+            <th><%= CGI.escapeHTML(ui_text('documents.col_template')) %></th>
+            <th><%= CGI.escapeHTML(ui_text('documents.col_status')) %></th>
+          </tr>
+          <% @document_checks.each do |check| %>
+            <% result = check[:result] %>
+            <tr>
+              <td><%= CGI.escapeHTML(check[:document].label) %></td>
+              <td><%= CGI.escapeHTML(record_type_label(check[:form])) %></td>
+              <td><code><%= CGI.escapeHTML(check[:document].template) %></code></td>
+              <td>
+                <% case result[:status] %>
+                <% when :ok %>
+                  <%= CGI.escapeHTML(ui_text('documents.status_ok', count: result[:count])) %>
+                <% when :unknown %>
+                  <span class="flash-warning" style="display: inline-block;"><%= CGI.escapeHTML(ui_text('documents.status_unknown', names: result[:unknown].join(', '))) %></span>
+                <% when :unreadable %>
+                  <span class="flash-warning" style="display: inline-block;"><%= CGI.escapeHTML(ui_text('documents.status_unreadable')) %></span>
+                <% else %>
+                  <span class="flash-warning" style="display: inline-block;"><%= CGI.escapeHTML(ui_text('documents.status_missing')) %></span>
+                <% end %>
+              </td>
+            </tr>
+          <% end %>
+        </table>
+      <% end %>
+    </div>

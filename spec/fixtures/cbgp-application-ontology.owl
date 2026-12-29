@@ -95,6 +95,12 @@
     
 
 
+    <!-- urn:local:document-template -->
+
+    <owl:AnnotationProperty rdf:about="urn:local:document-template"/>
+    
+
+
     <!-- urn:local:form-category -->
 
     <owl:AnnotationProperty rdf:about="urn:local:form-category"/>
@@ -134,6 +140,12 @@
     <!-- urn:local:has-defaults -->
 
     <owl:AnnotationProperty rdf:about="urn:local:has-defaults"/>
+    
+
+
+    <!-- urn:local:has-documents -->
+
+    <owl:AnnotationProperty rdf:about="urn:local:has-documents"/>
     
 
 
@@ -2036,6 +2048,16 @@
     
 
 
+    <!-- https://w3id.org/CBGP-App#document-definition -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#document-definition">
+        <rdfs:comment xml:lang="en">A printable document that a form offers on its records (for example, a sheet to be signed on paper), declared via local:has-documents on the form. local:document-template is the FILE NAME of a fillable PDF template; the folder holding the templates is set by the deployment (DOCUMENT_TEMPLATES_DIR), never here. The rdfs:label (en/es) is the button text. The template&apos;s boxes are named after field identifiers (a checkbox as field=answer); the engine fills them from the record, fixes the values on the page and returns the PDF without storing it. A document is always offered on the record&apos;s page, whatever the record&apos;s state: printing is a human decision. A definition can be shared by several forms. No form-specific logic lives in code.</rdfs:comment>
+        <rdfs:label xml:lang="es">Definición de documento imprimible</rdfs:label>
+        <rdfs:label xml:lang="en">Printable document definition</rdfs:label>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/CBGP-App#dominica -->
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#dominica">
@@ -3343,6 +3365,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
         <rdfs:label xml:lang="es">Miembro</rdfs:label>
         <local:dbname xml:lang="en">member</local:dbname>
         <local:form-category xml:lang="en">Core</local:form-category>
+        <local:has-documents rdf:resource="https://w3id.org/CBGP-App#member_alta_sheet"/>
         <local:has-fields rdf:resource="https://w3id.org/CBGP-App#new-member-questions"/>
         <local:has-related-records rdf:resource="https://w3id.org/CBGP-App#member_commitments_panel"/>
         <local:has-triggers rdf:resource="https://w3id.org/CBGP-App#member_new_submission_trigger"/>
@@ -3354,6 +3377,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
     <!-- https://w3id.org/CBGP-App#member_active_photo_trigger -->
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#member_active_photo_trigger">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#trigger-definition"/>
         <rdfs:comment xml:lang="en">When a member&apos;s status becomes Active, emails whoever schedules the ID-card photo, with the details they need. The recipient key is resolved to an address in the deployment&apos;s TRIGGER_RECIPIENTS, never here.</rdfs:comment>
         <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#member_cbgp_id"/>
         <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#member_name"/>
@@ -3382,6 +3406,19 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
         <local:question-order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">33</local:question-order>
         <local:widget-cardinality>Single</local:widget-cardinality>
         <local:widget-type rdf:resource="https://w3id.org/CBGP-App#radio"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#member_alta_sheet -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#member_alta_sheet">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#document-definition"/>
+        <rdfs:comment xml:lang="en">The Alta sheet: the member&apos;s details on one printed page, signed by the member and their PI and filed by Administration as the official copy. The template is hoja_alta.pdf in the private CBGP-Paper-Forms repository.</rdfs:comment>
+        <rdfs:comment xml:lang="es">La hoja de alta: los datos del miembro en una página impresa, que firman la persona y su IP y que Administración archiva como copia oficial. La plantilla es hoja_alta.pdf, del repositorio privado CBGP-Paper-Forms.</rdfs:comment>
+        <rdfs:label xml:lang="en">Alta sheet (for signature)</rdfs:label>
+        <rdfs:label xml:lang="es">Hoja de alta (para firmar)</rdfs:label>
+        <local:document-template>hoja_alta.pdf</local:document-template>
     </owl:Class>
     
 
@@ -3766,6 +3803,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
     <!-- https://w3id.org/CBGP-App#member_new_submission_trigger -->
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#member_new_submission_trigger">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#trigger-definition"/>
         <local:trigger-recipient-key>new_member_reviewer</local:trigger-recipient-key>
         <local:trigger-subject xml:lang="en">New request: %{form}</local:trigger-subject>
         <local:trigger-subject xml:lang="es">Nueva solicitud: %{form}</local:trigger-subject>
@@ -5861,6 +5899,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
     <owl:Class rdf:about="https://w3id.org/CBGP-App#private_research_project_internal_code">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-private-research-project-questions"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-project-questions"/>
+        <rdfs:comment xml:lang="en">For private research projects, the internal code must coincide with the external code.</rdfs:comment>
         <rdfs:label xml:lang="es">Código interno</rdfs:label>
         <rdfs:label xml:lang="en">Internal code</rdfs:label>
         <local:answer-block rdf:resource="https://w3id.org/CBGP-App#FREE"/>
@@ -5870,18 +5909,6 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
         <local:question-order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">18</local:question-order>
         <local:widget-cardinality>Single</local:widget-cardinality>
         <local:widget-type rdf:resource="https://w3id.org/CBGP-App#text"/>
-    </owl:Class>
-    
-
-
-    <!-- https://w3id.org/CBGP-App#private_research_project_internal_code_default -->
-
-    <owl:Class rdf:about="https://w3id.org/CBGP-App#private_research_project_internal_code_default">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#pre-populated-answer"/>
-        <rdfs:label xml:lang="es">Código interno por defecto de proyecto de investigación privado</rdfs:label>
-        <rdfs:label xml:lang="en">Private research project internal code default</rdfs:label>
-        <local:default-for-field rdf:resource="https://w3id.org/CBGP-App#private_research_project_internal_code"/>
-        <local:default-value rdf:resource="https://w3id.org/CBGP-App#project_external_code"/>
     </owl:Class>
     
 
@@ -7886,6 +7913,16 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     
 
 
+    <!-- https://w3id.org/CBGP-App#trigger-definition -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#trigger-definition">
+        <rdfs:comment xml:lang="en">A side effect fired by a save, declared via local:has-triggers either on a form (fires when a new record of that form is submitted) or on an answer (fires when a record&apos;s field changes to that answer). local:trigger-type says what kind of side effect (today: email). local:trigger-recipient-key is a key that the deployment resolves to addresses (TRIGGER_RECIPIENTS), never an address here. local:trigger-subject (en/es) is the message subject, with %{field} placeholders; local:trigger-includes-field lists the fields whose values the message carries. The ontology is public, so a trigger definition never contains personal data: recipients are keys, and record values arrive only through placeholders. No form-specific logic lives in code.</rdfs:comment>
+        <rdfs:label xml:lang="es">Definición de disparador</rdfs:label>
+        <rdfs:label xml:lang="en">Trigger definition</rdfs:label>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/CBGP-App#trinidad_tobago -->
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#trinidad_tobago">
@@ -8017,6 +8054,17 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     
 
 
+    <!-- https://w3id.org/CBGP-App#ui_dashboard_documents_link -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_dashboard_documents_link">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
+        <rdfs:comment xml:lang="en">Dashboard link to the page that checks the printable-document templates.</rdfs:comment>
+        <rdfs:label xml:lang="es">Documentos imprimibles (comprobar las plantillas)</rdfs:label>
+        <rdfs:label xml:lang="en">Printable documents (check the templates)</rdfs:label>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/CBGP-App#ui_dashboard_pending_requests -->
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_dashboard_pending_requests">
@@ -8079,6 +8127,171 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
         <rdfs:comment xml:lang="en">Name, in the Query list, of the search that covers every kind of project form (they all store under the name project).</rdfs:comment>
         <rdfs:label xml:lang="en">Projects (all types)</rdfs:label>
         <rdfs:label xml:lang="es">Proyectos (todos los tipos)</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#ui_document_missing_body -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_document_missing_body">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
+        <rdfs:comment xml:lang="en">Page shown when a printable document is requested but its template is not on the server. %{file} is the template file name.</rdfs:comment>
+        <rdfs:label xml:lang="es">La plantilla %{file} no está en este servidor. Una persona con acceso al servidor debe copiarla en la carpeta de plantillas (vea el repositorio CBGP-Paper-Forms).</rdfs:label>
+        <rdfs:label xml:lang="en">The template %{file} is not on this server. Someone with access to the server must copy it into the templates folder (see the CBGP-Paper-Forms repository).</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#ui_document_missing_title -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_document_missing_title">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
+        <rdfs:comment xml:lang="en">Heading of the page shown when a printable document is requested but its template is not on the server.</rdfs:comment>
+        <rdfs:label xml:lang="es">Plantilla no disponible</rdfs:label>
+        <rdfs:label xml:lang="en">Template not available</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#ui_documents_check_intro -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_documents_check_intro">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
+        <rdfs:comment xml:lang="en">Introduction of the page that checks the printable-document templates.</rdfs:comment>
+        <rdfs:label xml:lang="es">Cada documento imprimible que ofrece un formulario, si su plantilla está en este servidor y qué cuadros de la plantilla no coinciden con ningún campo del formulario (esos cuadros salen vacíos).</rdfs:label>
+        <rdfs:label xml:lang="en">Each printable document a form offers, whether its template is on this server, and any box in the template whose name matches no field of the form (such a box prints empty).</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#ui_documents_check_title -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_documents_check_title">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
+        <rdfs:comment xml:lang="en">Heading of the page that checks the printable-document templates.</rdfs:comment>
+        <rdfs:label xml:lang="es">Documentos imprimibles</rdfs:label>
+        <rdfs:label xml:lang="en">Printable documents</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#ui_documents_col_document -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_documents_col_document">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
+        <rdfs:comment xml:lang="en">Column heading on the template-check page.</rdfs:comment>
+        <rdfs:label xml:lang="es">Documento</rdfs:label>
+        <rdfs:label xml:lang="en">Document</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#ui_documents_col_form -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_documents_col_form">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
+        <rdfs:comment xml:lang="en">Column heading on the template-check page.</rdfs:comment>
+        <rdfs:label xml:lang="es">Formulario</rdfs:label>
+        <rdfs:label xml:lang="en">Form</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#ui_documents_col_status -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_documents_col_status">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
+        <rdfs:comment xml:lang="en">Column heading on the template-check page.</rdfs:comment>
+        <rdfs:label xml:lang="es">Estado</rdfs:label>
+        <rdfs:label xml:lang="en">Status</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#ui_documents_col_template -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_documents_col_template">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
+        <rdfs:comment xml:lang="en">Column heading on the template-check page.</rdfs:comment>
+        <rdfs:label xml:lang="es">Plantilla</rdfs:label>
+        <rdfs:label xml:lang="en">Template</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#ui_documents_dir_unset -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_documents_dir_unset">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
+        <rdfs:comment xml:lang="en">Shown on the template-check page when the server has no templates folder configured (DOCUMENT_TEMPLATES_DIR).</rdfs:comment>
+        <rdfs:label xml:lang="es">Este servidor no tiene configurada la carpeta de plantillas (DOCUMENT_TEMPLATES_DIR), así que no se encuentra ninguna plantilla.</rdfs:label>
+        <rdfs:label xml:lang="en">This server has no templates folder configured (DOCUMENT_TEMPLATES_DIR), so no template can be found.</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#ui_documents_none -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_documents_none">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
+        <rdfs:comment xml:lang="en">Shown on the template-check page when no form offers a printable document.</rdfs:comment>
+        <rdfs:label xml:lang="es">Ningún formulario ofrece documentos imprimibles.</rdfs:label>
+        <rdfs:label xml:lang="en">No form offers a printable document.</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#ui_documents_panel_title -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_documents_panel_title">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
+        <rdfs:comment xml:lang="en">Caption before the links to a record&apos;s printable documents, on the record page.</rdfs:comment>
+        <rdfs:label xml:lang="es">Imprimir:</rdfs:label>
+        <rdfs:label xml:lang="en">Print:</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#ui_documents_status_missing -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_documents_status_missing">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
+        <rdfs:comment xml:lang="en">Template-check status: the template file is not in the templates folder.</rdfs:comment>
+        <rdfs:label xml:lang="es">La plantilla no está en este servidor</rdfs:label>
+        <rdfs:label xml:lang="en">The template is not on this server</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#ui_documents_status_ok -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_documents_status_ok">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
+        <rdfs:comment xml:lang="en">Template-check status: every box is recognised. %{count} is the number of boxes.</rdfs:comment>
+        <rdfs:label xml:lang="es">Lista: %{count} cuadros, todos reconocidos</rdfs:label>
+        <rdfs:label xml:lang="en">Ready: %{count} boxes, all recognised</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#ui_documents_status_unknown -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_documents_status_unknown">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
+        <rdfs:comment xml:lang="en">Template-check status: some boxes match no field. %{names} lists their names.</rdfs:comment>
+        <rdfs:label xml:lang="es">Cuadros que no coinciden con ningún campo (salen vacíos): %{names}</rdfs:label>
+        <rdfs:label xml:lang="en">Boxes that match no field (they print empty): %{names}</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#ui_documents_status_unreadable -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_documents_status_unreadable">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
+        <rdfs:comment xml:lang="en">Template-check status: the template file could not be read as a fillable PDF.</rdfs:comment>
+        <rdfs:label xml:lang="es">No se pudo leer la plantilla. ¿Es un PDF exportado con campos de formulario?</rdfs:label>
+        <rdfs:label xml:lang="en">The template could not be read. Is it a PDF exported with form fields?</rdfs:label>
     </owl:Class>
     
 
@@ -8974,6 +9187,7 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <!-- https://w3id.org/CBGP-App#userproject_new_submission_trigger -->
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#userproject_new_submission_trigger">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#trigger-definition"/>
         <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#european_private_research_project_total_funding"/>
         <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#personnel_project_total_funding"/>
         <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#project_application_url"/>

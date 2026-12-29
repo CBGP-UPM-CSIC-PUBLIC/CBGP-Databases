@@ -50,7 +50,7 @@ services:
       - cbgp-default
 
   cbgp-databases:
-    image: markw/cbgp-databases:0.22.0
+    image: markw/cbgp-databases:0.23.0
     restart: always
     hostname: databases
     depends_on:
@@ -67,15 +67,22 @@ services:
     environment:
       - VIRTUOSO_HOST=virtuoso-current:8890
       - VIRTUOSO_HISTORY_HOST=virtuoso-history:8890
+      # Where the app looks for printable-document templates (the paper-forms mount below).
+      - DOCUMENT_TEMPLATES_DIR=/templates
     ports:
       - 127.0.0.1:8000:4567
     # Branding for charts: edit theme/theme.yml (copy theme/theme.example.yml) next to this file; it is
     # read again whenever it changes, no restart needed. Missing = the built-in CBGP look.
     # Pictures the MCP tools draw (timelines, charts), kept for a year so their links last: owned by the
     # container's user, so create it once with `sudo install -d -o 999 -g 999 mcp-images` before the first up.
+    # Templates for the printable documents (e.g. the Alta sheet): the approved .pdf files from the private
+    # CBGP-Paper-Forms repository, COPIED here by hand after review - nothing updates this folder by itself, so
+    # no sheet changes until someone decides it should. Read on every request: no restart after a copy.
+    # Read-only for the app. Missing folder or file = the sheet's button says the template is not available.
     volumes:
       - ./theme:/server/theme:ro
       - ./mcp-images:/server/mcp-images
+      - ./paper-forms:/templates:ro
     networks:
       - cbgp-default
 

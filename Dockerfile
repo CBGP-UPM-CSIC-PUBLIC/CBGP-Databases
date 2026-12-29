@@ -30,11 +30,14 @@ ENV LANG=C.UTF-8 \
 # What the application itself uses at run time:
 #   libraptor2-0      RDF parsing (the rdf-raptor gem loads it)
 #   librsvg2-bin      rsvg-convert, which turns the MCP charts into PNG images
-#   fonts-dejavu-core a font for the text in those images
+#   fonts-dejavu-core a font for the text in those images, and in printed documents
+#   python3-pypdf, python3-reportlab
+#                     lib/fill_pdf.py, which fills the printable-document templates
 RUN echo 'Acquire::ForceIPv4 "true";' > /etc/apt/apt.conf.d/99force-ipv4 && \
     apt-get update -qq && \
     apt-get upgrade -y && \
-    apt-get install -y --no-install-recommends libraptor2-0 librsvg2-bin fonts-dejavu-core && \
+    apt-get install -y --no-install-recommends libraptor2-0 librsvg2-bin fonts-dejavu-core \
+                                               python3-pypdf python3-reportlab && \
     rm -rf /var/lib/apt/lists/*
 
 COPY --from=build /usr/local/bundle /usr/local/bundle

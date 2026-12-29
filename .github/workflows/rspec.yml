@@ -19,6 +19,10 @@ jobs:
           ruby-version: '3.2.4'
           bundler-cache: true
 
+      # What lib/fill_pdf.py needs (printable documents), as in the Docker image.
+      - name: Install the PDF filler's Python packages
+        run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends python3-pypdf python3-reportlab fonts-dejavu-core
+
       - name: Run RSpec
         run: bundle exec rspec --format progress --format json --out "$RUNNER_TEMP/rspec_results.json"
 
