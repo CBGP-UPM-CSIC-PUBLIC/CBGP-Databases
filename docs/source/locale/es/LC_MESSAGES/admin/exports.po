@@ -42,7 +42,7 @@ msgstr ""
 "Toda lista de resultados de búsqueda descrita en [Búsqueda y "
 "consultas](search_and_queries.md) tiene un enlace \"Descargar como "
 "Excel\" encima, que aparece en cuanto una búsqueda devuelve al menos un "
-"resultado. Descarga todos los resultados mostrados en ese momento, con "
+"resultado. Esto permite descargar todos los resultados mostrados en ese momento, con "
 "todas las columnas que se ven en pantalla, como un único archivo llamado "
 "`cbgp-search-results-<base-de-datos>-<fecha>.tsv`."
 
