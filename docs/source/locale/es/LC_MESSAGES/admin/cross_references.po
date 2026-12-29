@@ -186,7 +186,7 @@ msgid ""
 msgstr ""
 "**Un campo puede aceptar más de un enlace.** Una publicación con varios "
 "autores, por ejemplo, ofrece un conjunto repetible de estas búsquedas, "
-"una por autor — el mismo comportamiento de \"añadir otra entrada\\! "
+"una por autor — el mismo comportamiento de \"añadir otra entrada\" "
 "mencionado en [Entrada de datos](data_entry.md)."
 
 #: ../../source/admin/cross_references.md:71 adfee1eddea948f48456c3f74297cfb9
