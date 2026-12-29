@@ -105,6 +105,7 @@ RSpec.describe 'per-form calculated fields' do
         'project_application_url' => 'https://example.org/call/TEST-CODE',
         'project_call_for_proposal_title' => 'Test Call',
         'project_internal_code' => 'TEST-INTERNAL',
+        'project_external_code' => 'TEST-EXTERNAL',
         'project_pi_nie' => '12345678Z',
         'project_start_date' => '2026-01-01',
         'project_end_date' => '2026-12-31'

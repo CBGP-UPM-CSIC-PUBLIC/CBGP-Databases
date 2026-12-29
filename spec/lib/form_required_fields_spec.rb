@@ -41,6 +41,7 @@ RSpec.describe 'per-form required fields' do
         'project_affiliation',
         'project_application_url',
         'project_call_for_proposal_title',
+        'project_external_code',
         'project_funding_institution',
         'project_funding_type',
         'project_internal_code',
@@ -84,6 +85,7 @@ RSpec.describe 'per-form required fields' do
         'project_application_url' => 'https://example.org/call/TEST-CODE',
         'project_call_for_proposal_title' => 'Test Call',
         'project_internal_code' => 'TEST-INTERNAL',
+        'project_external_code' => 'TEST-EXTERNAL',
         'project_start_date' => '2026-01-01',
         'project_end_date' => '2026-12-31'
       }
@@ -101,6 +103,7 @@ RSpec.describe 'per-form required fields' do
         'project_affiliation' => 'affiliation_upm',
         'project_application_url' => 'https://example.org/call/TEST-CODE',
         'project_internal_code' => 'TEST-INTERNAL',
+        'project_external_code' => 'TEST-EXTERNAL',
         'project_start_date' => '2026-01-01',
         'project_end_date' => '2026-12-31'
       }

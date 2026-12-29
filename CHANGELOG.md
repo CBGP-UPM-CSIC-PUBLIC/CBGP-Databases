@@ -10,6 +10,17 @@ the rest are grouped by theme/date as a best-effort mapping. From this point
 forward, every release ships with a matching `VERSION` file bump and an entry
 here.
 
+## [Unreleased]
+
+### Tests
+- **21 tests failed after the ontology made "External code" required on every project form**
+  (CBGP-Ontology `33ddd6a`, Sara, at Laura's request). The tests' sample projects now include
+  `project_external_code`, the Research form's expected required set lists it, and the offline
+  copy of the ontology (`spec/fixtures/cbgp-application-ontology.owl`) is refreshed to match
+  the live one. The ontology itself was fine (it passes `check_ontology.rb`); only the tests
+  were behind. Suite: 1625 examples, 0 failures.
+- Removed `RSpect test error.zip` (the CI log Sara committed so we could see the failures).
+
 ## [0.22.0] - 2026-12-22
 
 The AI agent's pictures now last: a short link instead of an attachment that Hermes loses on a page reload.

@@ -2235,6 +2235,7 @@
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_affiliation"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_application_url"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_call_for_proposal_title"/>
+        <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_external_code"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_funding_institution"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_funding_type"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_internal_code"/>
@@ -3350,6 +3351,22 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
     
 
 
+    <!-- https://w3id.org/CBGP-App#member_active_photo_trigger -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#member_active_photo_trigger">
+        <rdfs:comment xml:lang="en">When a member&apos;s status becomes Active, emails whoever schedules the ID-card photo, with the details they need. The recipient key is resolved to an address in the deployment&apos;s TRIGGER_RECIPIENTS, never here.</rdfs:comment>
+        <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#member_cbgp_id"/>
+        <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#member_name"/>
+        <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#member_research_area_group"/>
+        <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#member_surnames"/>
+        <local:trigger-recipient-key>photo_id_scheduler</local:trigger-recipient-key>
+        <local:trigger-subject xml:lang="es">Foto para la tarjeta identificativa: %{member_name} %{member_surnames}</local:trigger-subject>
+        <local:trigger-subject xml:lang="en">ID-card photo: %{member_name} %{member_surnames}</local:trigger-subject>
+        <local:trigger-type>email</local:trigger-type>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/CBGP-App#member_alta_form_motive -->
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#member_alta_form_motive">
@@ -3746,22 +3763,6 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
     
 
 
-    <!-- https://w3id.org/CBGP-App#member_active_photo_trigger -->
-
-    <owl:Class rdf:about="https://w3id.org/CBGP-App#member_active_photo_trigger">
-        <rdfs:comment xml:lang="en">When a member&apos;s status becomes Active, emails whoever schedules the ID-card photo, with the details they need. The recipient key is resolved to an address in the deployment&apos;s TRIGGER_RECIPIENTS, never here.</rdfs:comment>
-        <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#member_name"/>
-        <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#member_surnames"/>
-        <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#member_research_area_group"/>
-        <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#member_cbgp_id"/>
-        <local:trigger-recipient-key>photo_id_scheduler</local:trigger-recipient-key>
-        <local:trigger-subject xml:lang="en">ID-card photo: %{member_name} %{member_surnames}</local:trigger-subject>
-        <local:trigger-subject xml:lang="es">Foto para la tarjeta identificativa: %{member_name} %{member_surnames}</local:trigger-subject>
-        <local:trigger-type>email</local:trigger-type>
-    </owl:Class>
-    
-
-
     <!-- https://w3id.org/CBGP-App#member_new_submission_trigger -->
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#member_new_submission_trigger">
@@ -4024,8 +4025,8 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#memberrequest-baja-fields">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#fields"/>
-        <rdfs:label xml:lang="en">Member request fields (Baja)</rdfs:label>
         <rdfs:label xml:lang="es">Campos de solicitud de personal (Baja)</rdfs:label>
+        <rdfs:label xml:lang="en">Member request fields (Baja)</rdfs:label>
     </owl:Class>
     
 
@@ -4034,8 +4035,8 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#memberrequest-cambio-fields">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#fields"/>
-        <rdfs:label xml:lang="en">Member request fields (change of category or group)</rdfs:label>
         <rdfs:label xml:lang="es">Campos de solicitud de personal (cambio de categoría o grupo)</rdfs:label>
+        <rdfs:label xml:lang="en">Member request fields (change of category or group)</rdfs:label>
     </owl:Class>
     
 
@@ -4046,17 +4047,17 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#forms"/>
         <rdfs:comment xml:lang="en">A request, submitted by or for a person joining the institute, to add them as a member. An administrator applies it: it creates the member record (or updates it, for someone returning), which starts as Pending.</rdfs:comment>
         <rdfs:comment xml:lang="es">Una solicitud, presentada por o para una persona que se incorpora al instituto, para darla de alta como miembro. La administración la aplica: crea el registro del miembro (o lo actualiza, si la persona vuelve), que empieza como Pendiente de alta.</rdfs:comment>
-        <rdfs:label xml:lang="en">Staff: new hire (Alta)</rdfs:label>
         <rdfs:label xml:lang="es">Personal: alta (nueva incorporación)</rdfs:label>
-        <local:apply-may-create rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</local:apply-may-create>
+        <rdfs:label xml:lang="en">Staff: new hire (Alta)</rdfs:label>
         <local:applies-to rdf:resource="https://w3id.org/CBGP-App#member"/>
+        <local:apply-may-create rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">true</local:apply-may-create>
         <local:dbname xml:lang="en">memberrequest</local:dbname>
         <local:form-category xml:lang="en">UserFacing</local:form-category>
         <local:has-apply-settings rdf:resource="https://w3id.org/CBGP-App#memberrequest_alta_sets_pending"/>
         <local:has-defaults rdf:resource="https://w3id.org/CBGP-App#memberrequest_status_default"/>
         <local:has-fields rdf:resource="https://w3id.org/CBGP-App#user-member-fields"/>
-        <local:numbers-field rdf:resource="https://w3id.org/CBGP-App#member_cbgp_id"/>
         <local:has-triggers rdf:resource="https://w3id.org/CBGP-App#member_new_submission_trigger"/>
+        <local:numbers-field rdf:resource="https://w3id.org/CBGP-App#member_cbgp_id"/>
         <local:request-status-field rdf:resource="https://w3id.org/CBGP-App#memberrequest_status"/>
         <local:request-target-field rdf:resource="https://w3id.org/CBGP-App#memberrequest_applied_to"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#member_category"/>
@@ -4084,13 +4085,13 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
     <!-- https://w3id.org/CBGP-App#memberrequest_applied_to -->
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#memberrequest_applied_to">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#user-member-fields"/>
-        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#memberrequest-cambio-fields"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#memberrequest-baja-fields"/>
-        <rdfs:comment xml:lang="en">The identifier of the member record this request was applied to. Set by the application.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#memberrequest-cambio-fields"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#user-member-fields"/>
         <rdfs:comment xml:lang="es">El identificador del registro de miembro al que se aplicó esta solicitud. Lo pone la aplicación.</rdfs:comment>
-        <rdfs:label xml:lang="en">Applied to record</rdfs:label>
+        <rdfs:comment xml:lang="en">The identifier of the member record this request was applied to. Set by the application.</rdfs:comment>
         <rdfs:label xml:lang="es">Aplicada al registro</rdfs:label>
+        <rdfs:label xml:lang="en">Applied to record</rdfs:label>
         <local:answer-block rdf:resource="https://w3id.org/CBGP-App#FREE"/>
         <local:is-primary-id rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</local:is-primary-id>
         <local:method>applied_to</local:method>
@@ -4108,10 +4109,10 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#forms"/>
         <rdfs:comment xml:lang="en">A request recording that a member is leaving the institute. An administrator applies it to the member record that has the same DNI/NIE/passport, which then becomes Historical with this end date.</rdfs:comment>
         <rdfs:comment xml:lang="es">Una solicitud que registra que un miembro deja el instituto. La administración la aplica al registro de miembro con el mismo DNI/NIE/pasaporte, que pasa a Histórico con esta fecha de baja.</rdfs:comment>
-        <rdfs:label xml:lang="en">Staff: leaving (Baja)</rdfs:label>
         <rdfs:label xml:lang="es">Personal: baja</rdfs:label>
-        <local:apply-may-create rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</local:apply-may-create>
+        <rdfs:label xml:lang="en">Staff: leaving (Baja)</rdfs:label>
         <local:applies-to rdf:resource="https://w3id.org/CBGP-App#member"/>
+        <local:apply-may-create rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</local:apply-may-create>
         <local:dbname xml:lang="en">memberrequest</local:dbname>
         <local:form-category xml:lang="en">UserFacing</local:form-category>
         <local:has-apply-settings rdf:resource="https://w3id.org/CBGP-App#memberrequest_baja_sets_historical"/>
@@ -4132,8 +4133,8 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#memberrequest_baja_reason">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#memberrequest-baja-fields"/>
-        <rdfs:label xml:lang="en">Reason for leaving and other remarks</rdfs:label>
         <rdfs:label xml:lang="es">Motivo de la baja y otras observaciones</rdfs:label>
+        <rdfs:label xml:lang="en">Reason for leaving and other remarks</rdfs:label>
         <local:answer-block rdf:resource="https://w3id.org/CBGP-App#FREE"/>
         <local:is-primary-id rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</local:is-primary-id>
         <local:method>baja_reason</local:method>
@@ -4161,16 +4162,13 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#memberrequest_cambio">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#forms"/>
-        <rdfs:comment xml:lang="en">A request to change an existing member's category or group. An administrator applies it to the member record that has the same DNI/NIE/passport.</rdfs:comment>
+        <rdfs:comment xml:lang="en">A request to change an existing member&apos;s category or group. An administrator applies it to the member record that has the same DNI/NIE/passport.</rdfs:comment>
         <rdfs:comment xml:lang="es">Una solicitud para cambiar la categoría o el grupo de un miembro existente. La administración la aplica al registro de miembro con el mismo DNI/NIE/pasaporte.</rdfs:comment>
-        <rdfs:label xml:lang="en">Staff: change of category or group</rdfs:label>
         <rdfs:label xml:lang="es">Personal: cambio de categoría o de grupo</rdfs:label>
-        <local:apply-may-create rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</local:apply-may-create>
+        <rdfs:label xml:lang="en">Staff: change of category or group</rdfs:label>
         <local:applies-to rdf:resource="https://w3id.org/CBGP-App#member"/>
+        <local:apply-may-create rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</local:apply-may-create>
         <local:dbname xml:lang="en">memberrequest</local:dbname>
-        <!-- Disabled 2026-12-18 (Mark): a change can apply to only part of a person's time (e.g. 30%),
-             which this form cannot say; to be discussed with the personnel office. Set back to
-             "UserFacing" to offer it again. -->
         <local:form-category xml:lang="en">Disabled</local:form-category>
         <local:has-conditional-requirements rdf:resource="https://w3id.org/CBGP-App#memberrequest_cambio_category_required"/>
         <local:has-conditional-requirements rdf:resource="https://w3id.org/CBGP-App#memberrequest_cambio_group_required"/>
@@ -4192,8 +4190,8 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#memberrequest_cambio_category_required">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#conditional-requirement"/>
-        <rdfs:label xml:lang="en">The new category is required for a change of category</rdfs:label>
         <rdfs:label xml:lang="es">La nueva categoría es obligatoria en un cambio de categoría</rdfs:label>
+        <rdfs:label xml:lang="en">The new category is required for a change of category</rdfs:label>
         <local:conditional-requirement-field rdf:resource="https://w3id.org/CBGP-App#member_category"/>
         <local:conditional-requirement-when-answer rdf:resource="https://w3id.org/CBGP-App#change_kind_category"/>
         <local:conditional-requirement-when-field rdf:resource="https://w3id.org/CBGP-App#memberrequest_change_kind"/>
@@ -4205,8 +4203,8 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#memberrequest_cambio_group_required">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#conditional-requirement"/>
-        <rdfs:label xml:lang="en">The new group is required for a change of group</rdfs:label>
         <rdfs:label xml:lang="es">El nuevo grupo es obligatorio en un cambio de grupo</rdfs:label>
+        <rdfs:label xml:lang="en">The new group is required for a change of group</rdfs:label>
         <local:conditional-requirement-field rdf:resource="https://w3id.org/CBGP-App#member_research_area_group"/>
         <local:conditional-requirement-when-answer rdf:resource="https://w3id.org/CBGP-App#change_kind_group"/>
         <local:conditional-requirement-when-field rdf:resource="https://w3id.org/CBGP-App#memberrequest_change_kind"/>
@@ -4218,8 +4216,8 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#memberrequest_change_kind">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#memberrequest-cambio-fields"/>
-        <rdfs:label xml:lang="en">What changes</rdfs:label>
         <rdfs:label xml:lang="es">Qué cambia</rdfs:label>
+        <rdfs:label xml:lang="en">What changes</rdfs:label>
         <local:answer-block rdf:resource="https://w3id.org/CBGP-App#change_kind"/>
         <local:is-primary-id rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</local:is-primary-id>
         <local:method>change_kind</local:method>
@@ -4235,7 +4233,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#memberrequest_effective_date">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#memberrequest-cambio-fields"/>
-        <rdfs:comment xml:lang="en">Kept on the request and written into the member record's history note when the request is applied: the member form has no field for the date of a change.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Kept on the request and written into the member record&apos;s history note when the request is applied: the member form has no field for the date of a change.</rdfs:comment>
         <rdfs:comment xml:lang="es">Se guarda en la solicitud y se anota en el historial del miembro al aplicarla: el formulario de miembro no tiene un campo para la fecha de un cambio.</rdfs:comment>
         <rdfs:label xml:lang="en">Date the change takes effect</rdfs:label>
         <rdfs:label xml:lang="es">Fecha en que el cambio es efectivo</rdfs:label>
@@ -4253,13 +4251,13 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
     <!-- https://w3id.org/CBGP-App#memberrequest_status -->
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#memberrequest_status">
-        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#user-member-fields"/>
-        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#memberrequest-cambio-fields"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#memberrequest-baja-fields"/>
-        <rdfs:comment xml:lang="en">Where a member request stands: pending, applied to a member record, or rejected. Set by the application (Apply / Reject on the request page), never typed.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#memberrequest-cambio-fields"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#user-member-fields"/>
         <rdfs:comment xml:lang="es">En qué punto está una solicitud de personal: pendiente, aplicada a un registro de miembro o rechazada. La pone la aplicación (Aplicar / Rechazar en la página de la solicitud); no se escribe a mano.</rdfs:comment>
-        <rdfs:label xml:lang="en">Request status</rdfs:label>
+        <rdfs:comment xml:lang="en">Where a member request stands: pending, applied to a member record, or rejected. Set by the application (Apply / Reject on the request page), never typed.</rdfs:comment>
         <rdfs:label xml:lang="es">Estado de la solicitud</rdfs:label>
+        <rdfs:label xml:lang="en">Request status</rdfs:label>
         <local:answer-block rdf:resource="https://w3id.org/CBGP-App#request_status"/>
         <local:is-primary-id rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</local:is-primary-id>
         <local:method>request_status</local:method>
@@ -4275,8 +4273,8 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#memberrequest_status_default">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#pre-populated-answer"/>
-        <rdfs:label xml:lang="en">Member request status default</rdfs:label>
         <rdfs:label xml:lang="es">Estado por defecto de una solicitud de personal</rdfs:label>
+        <rdfs:label xml:lang="en">Member request status default</rdfs:label>
         <local:default-for-field rdf:resource="https://w3id.org/CBGP-App#memberrequest_status"/>
         <local:default-value rdf:resource="https://w3id.org/CBGP-App#request_status_pending"/>
     </owl:Class>
@@ -4529,6 +4527,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_affiliation"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_application_url"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_call_for_proposal_title"/>
+        <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_external_code"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_funding_institution"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_funding_type"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_internal_code"/>
@@ -5013,8 +5012,8 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#pending">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#status"/>
-        <rdfs:label xml:lang="en">Pending</rdfs:label>
         <rdfs:label xml:lang="es">Pendiente de alta</rdfs:label>
+        <rdfs:label xml:lang="en">Pending</rdfs:label>
         <local:answer-order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">0</local:answer-order>
     </owl:Class>
     
@@ -5082,6 +5081,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#beneficiary_nie"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_affiliation"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_application_url"/>
+        <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_external_code"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_funding_entity"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_internal_code"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_pi_nie"/>
@@ -5833,6 +5833,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_affiliation"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_application_url"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_call_for_proposal_title"/>
+        <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_external_code"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_funding_institution"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_funding_type"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_internal_code"/>
@@ -5851,6 +5852,36 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
         <rdfs:label xml:lang="es">Fórmula para los costes indirectos del CBGP de Proyectos de Investigación Privados</rdfs:label>
         <local:formula-expression>private_research_project_total_overheads * 0.6</local:formula-expression>
         <local:formula-for-field rdf:resource="https://w3id.org/CBGP-App#project_cbgp_overheads"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#private_research_project_internal_code -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#private_research_project_internal_code">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-private-research-project-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-project-questions"/>
+        <rdfs:label xml:lang="es">Código interno</rdfs:label>
+        <rdfs:label xml:lang="en">Internal code</rdfs:label>
+        <local:answer-block rdf:resource="https://w3id.org/CBGP-App#FREE"/>
+        <local:is-primary-id rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</local:is-primary-id>
+        <local:method>int_project_code</local:method>
+        <local:object-class>String</local:object-class>
+        <local:question-order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">18</local:question-order>
+        <local:widget-cardinality>Single</local:widget-cardinality>
+        <local:widget-type rdf:resource="https://w3id.org/CBGP-App#text"/>
+    </owl:Class>
+    
+
+
+    <!-- https://w3id.org/CBGP-App#private_research_project_internal_code_default -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#private_research_project_internal_code_default">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#pre-populated-answer"/>
+        <rdfs:label xml:lang="es">Código interno por defecto de proyecto de investigación privado</rdfs:label>
+        <rdfs:label xml:lang="en">Private research project internal code default</rdfs:label>
+        <local:default-for-field rdf:resource="https://w3id.org/CBGP-App#private_research_project_internal_code"/>
+        <local:default-value rdf:resource="https://w3id.org/CBGP-App#project_external_code"/>
     </owl:Class>
     
 
@@ -5930,6 +5961,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_affiliation"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_application_url"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_call_for_proposal_title"/>
+        <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_external_code"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_funding_institution"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_funding_type"/>
         <local:requires-field rdf:resource="https://w3id.org/CBGP-App#project_internal_code"/>
@@ -6293,6 +6325,28 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
     
 
 
+    <!-- https://w3id.org/CBGP-App#project_external_code -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#project_external_code">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-european-research-project-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-national-regional-research-project-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-personnel-project-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-private-research-project-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-programa-propio-research-project-questions"/>
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-project-questions"/>
+        <rdfs:label xml:lang="es">Código externo</rdfs:label>
+        <rdfs:label xml:lang="en">External code</rdfs:label>
+        <local:answer-block rdf:resource="https://w3id.org/CBGP-App#FREE"/>
+        <local:is-primary-id rdf:datatype="http://www.w3.org/2001/XMLSchema#boolean">false</local:is-primary-id>
+        <local:method>ext_project_code</local:method>
+        <local:object-class>String</local:object-class>
+        <local:question-order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">70</local:question-order>
+        <local:widget-cardinality>Single</local:widget-cardinality>
+        <local:widget-type rdf:resource="https://w3id.org/CBGP-App#text"/>
+    </owl:Class>
+    
+
+
     <!-- https://w3id.org/CBGP-App#project_funded_contracted_researcher -->
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#project_funded_contracted_researcher">
@@ -6387,7 +6441,6 @@ PERSONNEL projects</rdfs:comment>
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-european-research-project-questions"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-national-regional-research-project-questions"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-personnel-project-questions"/>
-        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-private-research-project-questions"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-programa-propio-research-project-questions"/>
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#new-project-questions"/>
         <rdfs:label xml:lang="es">Código interno</rdfs:label>
@@ -6998,8 +7051,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#request_status">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#answers"/>
-        <rdfs:label xml:lang="en">Request status</rdfs:label>
         <rdfs:label xml:lang="es">Estado de la solicitud</rdfs:label>
+        <rdfs:label xml:lang="en">Request status</rdfs:label>
     </owl:Class>
     
 
@@ -7008,8 +7061,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#request_status_applied">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#request_status"/>
-        <rdfs:label xml:lang="en">Applied</rdfs:label>
         <rdfs:label xml:lang="es">Aplicada</rdfs:label>
+        <rdfs:label xml:lang="en">Applied</rdfs:label>
         <local:answer-order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</local:answer-order>
         <local:request-state>applied</local:request-state>
     </owl:Class>
@@ -7020,8 +7073,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#request_status_pending">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#request_status"/>
-        <rdfs:label xml:lang="en">Pending</rdfs:label>
         <rdfs:label xml:lang="es">Pendiente</rdfs:label>
+        <rdfs:label xml:lang="en">Pending</rdfs:label>
         <local:answer-order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</local:answer-order>
         <local:request-state>pending</local:request-state>
     </owl:Class>
@@ -7032,8 +7085,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#request_status_rejected">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#request_status"/>
-        <rdfs:label xml:lang="en">Rejected</rdfs:label>
         <rdfs:label xml:lang="es">Rechazada</rdfs:label>
+        <rdfs:label xml:lang="en">Rejected</rdfs:label>
         <local:answer-order rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</local:answer-order>
         <local:request-state>rejected</local:request-state>
     </owl:Class>
@@ -7980,8 +8033,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_dashboard_request_date">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">Column of the pending-requests list.</rdfs:comment>
-        <rdfs:label xml:lang="en">Submitted</rdfs:label>
         <rdfs:label xml:lang="es">Presentada</rdfs:label>
+        <rdfs:label xml:lang="en">Submitted</rdfs:label>
     </owl:Class>
     
 
@@ -7991,8 +8044,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_dashboard_request_type">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">Column of the pending-requests list.</rdfs:comment>
-        <rdfs:label xml:lang="en">Type</rdfs:label>
         <rdfs:label xml:lang="es">Tipo</rdfs:label>
+        <rdfs:label xml:lang="en">Type</rdfs:label>
     </owl:Class>
     
 
@@ -8057,8 +8110,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_email_open_record">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">In a trigger email, before the link to the record.</rdfs:comment>
-        <rdfs:label xml:lang="en">Open the record:</rdfs:label>
         <rdfs:label xml:lang="es">Abrir el registro:</rdfs:label>
+        <rdfs:label xml:lang="en">Open the record:</rdfs:label>
     </owl:Class>
     
 
@@ -8068,8 +8121,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_email_subject_default">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">Subject of a trigger email whose trigger has no local:trigger-subject. %{form} is the name of the record&apos;s form.</rdfs:comment>
-        <rdfs:label xml:lang="en">Action needed: %{form}</rdfs:label>
         <rdfs:label xml:lang="es">Acción necesaria: %{form}</rdfs:label>
+        <rdfs:label xml:lang="en">Action needed: %{form}</rdfs:label>
     </owl:Class>
     
 
@@ -8079,8 +8132,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_entry_number_assigned">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">Shown in place of a field the form numbers automatically (local:numbers-field) while the record has no number yet.</rdfs:comment>
-        <rdfs:label xml:lang="es">Se asigna automáticamente al enviar el formulario</rdfs:label>
         <rdfs:label xml:lang="en">Assigned automatically when the form is sent</rdfs:label>
+        <rdfs:label xml:lang="es">Se asigna automáticamente al enviar el formulario</rdfs:label>
     </owl:Class>
     
 
@@ -8112,8 +8165,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_error_body">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">Text of the page shown when an error stops a page from being shown. The people who run the server are emailed about it (FAILURE_ALERT_TO).</rdfs:comment>
-        <rdfs:label xml:lang="en">The page could not be shown because of an error. The people who look after this system are notified automatically. Please try again later.</rdfs:label>
         <rdfs:label xml:lang="es">No se ha podido mostrar la página por un error. Las personas que mantienen este sistema reciben un aviso automático. Vuelva a intentarlo más tarde.</rdfs:label>
+        <rdfs:label xml:lang="en">The page could not be shown because of an error. The people who look after this system are notified automatically. Please try again later.</rdfs:label>
     </owl:Class>
     
 
@@ -8123,8 +8176,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_error_title">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">Heading of the page shown when an error stops a page from being shown.</rdfs:comment>
-        <rdfs:label xml:lang="en">Something went wrong</rdfs:label>
         <rdfs:label xml:lang="es">Algo ha fallado</rdfs:label>
+        <rdfs:label xml:lang="en">Something went wrong</rdfs:label>
     </owl:Class>
     
 
@@ -8134,10 +8187,10 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_form_not_found_body">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">Text of the page shown when a link names a form that does not exist (an old link or bookmark, or a form that has been renamed).</rdfs:comment>
-        <rdfs:label xml:lang="en">There is no form at this address. It may have been renamed. Go back to the start and choose it from the list.</rdfs:label>
         <rdfs:label xml:lang="es">No hay ningún formulario en esta dirección. Puede que haya cambiado de nombre. Vuelva al inicio y elíjalo de la lista.</rdfs:label>
+        <rdfs:label xml:lang="en">There is no form at this address. It may have been renamed. Go back to the start and choose it from the list.</rdfs:label>
     </owl:Class>
-
+    
 
 
     <!-- https://w3id.org/CBGP-App#ui_form_not_found_title -->
@@ -8148,7 +8201,7 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
         <rdfs:label xml:lang="en">Form not found</rdfs:label>
         <rdfs:label xml:lang="es">No se encuentra el formulario</rdfs:label>
     </owl:Class>
-
+    
 
 
     <!-- https://w3id.org/CBGP-App#ui_record_not_found_body -->
@@ -8156,8 +8209,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_record_not_found_body">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">Text of the page shown when a link names a record that does not exist (an old link, or a record merged into another).</rdfs:comment>
-        <rdfs:label xml:lang="en">There is no record at this address. It may have been merged into another record or removed; its earlier versions are kept in the history. Search for it instead.</rdfs:label>
         <rdfs:label xml:lang="es">No hay ningún registro en esta dirección. Puede que se haya unido a otro registro o que se haya eliminado; sus versiones anteriores se conservan en el historial. Búsquelo con el buscador.</rdfs:label>
+        <rdfs:label xml:lang="en">There is no record at this address. It may have been merged into another record or removed; its earlier versions are kept in the history. Search for it instead.</rdfs:label>
     </owl:Class>
     
 
@@ -8167,8 +8220,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_record_not_found_title">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">Heading of the page shown when a link names a record that does not exist.</rdfs:comment>
-        <rdfs:label xml:lang="en">Record not found</rdfs:label>
         <rdfs:label xml:lang="es">No se encuentra el registro</rdfs:label>
+        <rdfs:label xml:lang="en">Record not found</rdfs:label>
     </owl:Class>
     
 
@@ -8178,8 +8231,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_request_applied_notice">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">Shown after applying a request.</rdfs:comment>
-        <rdfs:label xml:lang="en">The request was applied. This is the record it changed.</rdfs:label>
         <rdfs:label xml:lang="es">Se ha aplicado la solicitud. Este es el registro que ha cambiado.</rdfs:label>
+        <rdfs:label xml:lang="en">The request was applied. This is the record it changed.</rdfs:label>
     </owl:Class>
     
 
@@ -8189,8 +8242,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_request_applied_to">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">Before the link to the record a request was applied to.</rdfs:comment>
-        <rdfs:label xml:lang="en">Applied to:</rdfs:label>
         <rdfs:label xml:lang="es">Aplicada a:</rdfs:label>
+        <rdfs:label xml:lang="en">Applied to:</rdfs:label>
     </owl:Class>
     
 
@@ -8200,8 +8253,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_request_apply_existing">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">Button: apply a request to the matching record.</rdfs:comment>
-        <rdfs:label xml:lang="en">Apply to this record</rdfs:label>
         <rdfs:label xml:lang="es">Aplicar a este registro</rdfs:label>
+        <rdfs:label xml:lang="en">Apply to this record</rdfs:label>
     </owl:Class>
     
 
@@ -8211,8 +8264,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_request_create_new">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">Button: create a new record from a request.</rdfs:comment>
-        <rdfs:label xml:lang="en">Create a new record: %{form}</rdfs:label>
         <rdfs:label xml:lang="es">Crear un registro nuevo: %{form}</rdfs:label>
+        <rdfs:label xml:lang="en">Create a new record: %{form}</rdfs:label>
     </owl:Class>
     
 
@@ -8222,8 +8275,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_request_error_cannot_create">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">Reason: create was asked for on a form that does not allow it.</rdfs:comment>
-        <rdfs:label xml:lang="en">this kind of request cannot create a new record.</rdfs:label>
         <rdfs:label xml:lang="es">este tipo de solicitud no puede crear un registro nuevo.</rdfs:label>
+        <rdfs:label xml:lang="en">this kind of request cannot create a new record.</rdfs:label>
     </owl:Class>
     
 
@@ -8244,8 +8297,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_request_error_no_match">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">Reason: the chosen record does not match the request.</rdfs:comment>
-        <rdfs:label xml:lang="en">that record does not share an identifier with this request.</rdfs:label>
         <rdfs:label xml:lang="es">ese registro no comparte ningún identificador con esta solicitud.</rdfs:label>
+        <rdfs:label xml:lang="en">that record does not share an identifier with this request.</rdfs:label>
     </owl:Class>
     
 
@@ -8255,8 +8308,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_request_error_not_pending">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">Reason: the request was already applied or rejected.</rdfs:comment>
-        <rdfs:label xml:lang="en">this request is no longer pending.</rdfs:label>
         <rdfs:label xml:lang="es">esta solicitud ya no está pendiente.</rdfs:label>
+        <rdfs:label xml:lang="en">this request is no longer pending.</rdfs:label>
     </owl:Class>
     
 
@@ -8266,8 +8319,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_request_history_note">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">Start of the history note of a record changed by a request.</rdfs:comment>
-        <rdfs:label xml:lang="en">Applied from the request %{form}</rdfs:label>
         <rdfs:label xml:lang="es">Aplicado desde la solicitud %{form}</rdfs:label>
+        <rdfs:label xml:lang="en">Applied from the request %{form}</rdfs:label>
     </owl:Class>
     
 
@@ -8288,8 +8341,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_request_no_identifier">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">A request without any identifier value.</rdfs:comment>
-        <rdfs:label xml:lang="en">This request has no %{field}, so it cannot be matched to a record.</rdfs:label>
         <rdfs:label xml:lang="es">Esta solicitud no tiene %{field}, así que no se puede asociar a ningún registro.</rdfs:label>
+        <rdfs:label xml:lang="en">This request has no %{field}, so it cannot be matched to a record.</rdfs:label>
     </owl:Class>
     
 
@@ -8299,8 +8352,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_request_no_match">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">A request that matches no record and may not create one.</rdfs:comment>
-        <rdfs:label xml:lang="en">No record has this %{field}. If it is wrong, correct it on this request and save, then apply.</rdfs:label>
         <rdfs:label xml:lang="es">Ningún registro tiene este %{field}. Si es incorrecto, corríjalo en esta solicitud y guarde; después, aplíquela.</rdfs:label>
+        <rdfs:label xml:lang="en">No record has this %{field}. If it is wrong, correct it on this request and save, then apply.</rdfs:label>
     </owl:Class>
     
 
@@ -8310,8 +8363,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_request_not_applied">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">Shown when applying or rejecting a request is refused.</rdfs:comment>
-        <rdfs:label xml:lang="en">Nothing was changed: %{reason}</rdfs:label>
         <rdfs:label xml:lang="es">No se ha cambiado nada: %{reason}</rdfs:label>
+        <rdfs:label xml:lang="en">Nothing was changed: %{reason}</rdfs:label>
     </owl:Class>
     
 
@@ -8321,8 +8374,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_request_open_record">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">Link text to the record a request was applied to.</rdfs:comment>
-        <rdfs:label xml:lang="en">open the record</rdfs:label>
         <rdfs:label xml:lang="es">abrir el registro</rdfs:label>
+        <rdfs:label xml:lang="en">open the record</rdfs:label>
     </owl:Class>
     
 
@@ -8343,8 +8396,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_request_reject">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">Button: reject a request.</rdfs:comment>
-        <rdfs:label xml:lang="en">Reject</rdfs:label>
         <rdfs:label xml:lang="es">Rechazar</rdfs:label>
+        <rdfs:label xml:lang="en">Reject</rdfs:label>
     </owl:Class>
     
 
@@ -8354,8 +8407,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_request_rejected_notice">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">Shown after rejecting a request.</rdfs:comment>
-        <rdfs:label xml:lang="en">The request was rejected.</rdfs:label>
         <rdfs:label xml:lang="es">Se ha rechazado la solicitud.</rdfs:label>
+        <rdfs:label xml:lang="en">The request was rejected.</rdfs:label>
     </owl:Class>
     
 
@@ -8365,8 +8418,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_request_save_first">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">Reminder above the Apply buttons.</rdfs:comment>
-        <rdfs:label xml:lang="en">Applying uses the request as last saved: save any correction first.</rdfs:label>
         <rdfs:label xml:lang="es">Al aplicar se usa la solicitud tal como se guardó por última vez: guarde antes cualquier corrección.</rdfs:label>
+        <rdfs:label xml:lang="en">Applying uses the request as last saved: save any correction first.</rdfs:label>
     </owl:Class>
     
 
@@ -8387,8 +8440,8 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_request_state">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">The request status, on the request page.</rdfs:comment>
-        <rdfs:label xml:lang="en">Status: %{state}</rdfs:label>
         <rdfs:label xml:lang="es">Estado: %{state}</rdfs:label>
+        <rdfs:label xml:lang="en">Status: %{state}</rdfs:label>
     </owl:Class>
     
 
@@ -8423,7 +8476,7 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
         <rdfs:label xml:lang="en">another record already has %{value}, so nothing was saved. To change that record, open it; if this is a different person or thing, check the value.</rdfs:label>
         <rdfs:label xml:lang="es">ya existe otro registro con %{value}, así que no se ha guardado nada. Para modificar ese registro, ábralo; si se trata de otra persona u otra cosa, compruebe el valor.</rdfs:label>
     </owl:Class>
-
+    
 
 
     <!-- https://w3id.org/CBGP-App#ui_save_open_existing -->
@@ -8431,10 +8484,10 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <owl:Class rdf:about="https://w3id.org/CBGP-App#ui_save_open_existing">
         <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#ui-text"/>
         <rdfs:comment xml:lang="en">Link to the existing record, after the error ui_save_identifier_taken.</rdfs:comment>
-        <rdfs:label xml:lang="en">Open the existing record</rdfs:label>
         <rdfs:label xml:lang="es">Abrir el registro existente</rdfs:label>
+        <rdfs:label xml:lang="en">Open the existing record</rdfs:label>
     </owl:Class>
-
+    
 
 
     <!-- https://w3id.org/CBGP-App#ui_search_all_shown -->
@@ -8921,15 +8974,15 @@ honest, same as it already is for every other field on that form.</rdfs:comment>
     <!-- https://w3id.org/CBGP-App#userproject_new_submission_trigger -->
 
     <owl:Class rdf:about="https://w3id.org/CBGP-App#userproject_new_submission_trigger">
-        <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#project_title"/>
-        <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#project_pi_nie"/>
-        <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#project_main_copi_nie"/>
-        <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#project_call_for_proposal_title"/>
-        <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#project_application_url"/>
-        <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#project_status"/>
         <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#european_private_research_project_total_funding"/>
         <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#personnel_project_total_funding"/>
+        <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#project_application_url"/>
+        <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#project_call_for_proposal_title"/>
         <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#project_comments"/>
+        <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#project_main_copi_nie"/>
+        <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#project_pi_nie"/>
+        <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#project_status"/>
+        <local:trigger-includes-field rdf:resource="https://w3id.org/CBGP-App#project_title"/>
         <local:trigger-recipient-key>new_project_reviewer</local:trigger-recipient-key>
         <local:trigger-subject xml:lang="en">New project application: %{project_title}</local:trigger-subject>
         <local:trigger-subject xml:lang="es">Nueva solicitud de proyecto: %{project_title}</local:trigger-subject>

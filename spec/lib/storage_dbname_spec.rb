@@ -58,7 +58,7 @@ RSpec.describe 'storage dbname of written records' do
         'beneficiary_nie' => '12345678Z', 'project_pi_nie' => '12345678Z',
         'personnel_project_total_funding' => '1000.00', 'project_funding_entity' => 'F',
         'project_affiliation' => 'affiliation_upm', 'project_application_url' => 'https://example.org/call/C',
-        'project_internal_code' => 'A-1',
+        'project_internal_code' => 'A-1', 'project_external_code' => 'EXT-1',
         'project_start_date' => '2026-01-01', 'project_end_date' => '2026-12-31'
       }
     end

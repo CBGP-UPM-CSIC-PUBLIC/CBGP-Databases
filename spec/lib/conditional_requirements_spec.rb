@@ -90,7 +90,7 @@ RSpec.describe 'conditional requirements' do
         'project_funding_institution' => 'placeholder', 'project_funding_type' => 'public_european_commision',
         'project_affiliation' => 'affiliation_upm',
         'project_application_url' => 'https://example.org/call/TEST', 'project_call_for_proposal_title' => 'Call',
-        'project_internal_code' => 'TEST-1' }
+        'project_internal_code' => 'TEST-1', 'project_external_code' => 'EXT-1' }
     end
 
     def save(extra)

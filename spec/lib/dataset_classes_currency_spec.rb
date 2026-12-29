@@ -77,7 +77,8 @@ RSpec.describe CBGP::Dataset do
         'project_application_url' => 'https://example.org/call/TEST-CODE',
         'project_start_date' => '2026-01-01',
         'project_end_date' => '2026-12-31',
-        'project_internal_code' => 'TEST-INTERNAL'
+        'project_internal_code' => 'TEST-INTERNAL',
+        'project_external_code' => 'TEST-EXTERNAL'
       }
     end
 
