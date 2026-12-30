@@ -12,6 +12,12 @@ here.
 
 ## [Unreleased]
 
+## [0.24.0] - 2026-12-30
+
+One vocabulary for identifiers and requests (breaking: run
+`utilities/rename_request_vocabulary.rb` after upgrading, and reload the MCP server in Hermes), the
+Baja sheet, a clearer Accept/Reject panel, and new Workflows and Glossary pages.
+
 ### Added
 - **The Baja sheet, to be signed on paper.** The member page's **Print:** line now offers two
   sheets: *Alta sheet (for signature)* and *Baja sheet (for signature)* (ontology:

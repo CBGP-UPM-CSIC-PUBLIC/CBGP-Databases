@@ -28,6 +28,10 @@ launch.json
 generate_html.txt
 HANDOFF*
 STATUS*
+# Local working notes (internal names, hosts, open security points)
+TODO*
+.ruby-lsp
+.vscode
 **/__pycache__
 docker-compose.yml
 Dockerfile
