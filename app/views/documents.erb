@@ -1,7 +1,7 @@
 
     <!-- The printable documents the forms offer, and the state of each template (lib/documents.rb). -->
-    <div class="databases" style="max-width: 1000px; margin: 0 auto;">
-      <h1><%= CGI.escapeHTML(ui_text('documents.check_title')) %></h1>
+    <h1><%= CGI.escapeHTML(ui_text('documents.check_title')) %></h1>
+    <div class="databases centerlist" style="max-width: 1000px;">
       <p><%= CGI.escapeHTML(ui_text('documents.check_intro')) %></p>
 
       <% if @documents_dir_unset %>

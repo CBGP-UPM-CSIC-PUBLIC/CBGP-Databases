@@ -772,3 +772,71 @@ table th:first-child, table td:first-child {
   padding: 3px 10px;
   font-size: 0.85em;
 }
+
+/* Dashboard: the three cards (Loaders, Add Data, Query Data) share one row
+   and one width, whatever the length of the names in their drop-downs. */
+.dashboard-cards {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.dashboard-cards form {
+  flex: 1 1 0;
+  min-width: 260px;
+  margin: 50px 0;
+}
+
+.dashboard-cards table {
+  width: 100%;
+  table-layout: fixed;
+}
+
+.dashboard-cards select {
+  max-width: 100%;
+}
+
+/* Dashboard: the links below the cards sit on the dark green page */
+.dashboard-links {
+  text-align: center;
+  margin: 12px auto;
+  color: #fff;
+}
+
+.dashboard-links a,
+.dashboard-links a:visited {
+  color: #cfe9a8;
+}
+
+.dashboard-links a:hover,
+.dashboard-links a:focus {
+  color: #fff;
+}
+
+/* A table inside a white box (pending requests, printable documents) */
+.centerlist table.pending-requests {
+  border-collapse: collapse;
+}
+
+.centerlist table.pending-requests th,
+.centerlist table.pending-requests td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+.centerlist table.pending-requests th {
+  background-color: #f2f2f2;
+  color: #114203;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.centerlist table.pending-requests tr:nth-child(even) td {
+  background-color: #E8F5E9;
+}

@@ -27,6 +27,11 @@ here.
   change / group change) or the gender tick boxes: one sheet per process, and changes (*Cambios*)
   get no sheet for now, because Administration handles them directly, often with complex funding.
 - A form's Print links are listed in label order, so they always appear in the same order.
+- Dashboard and printable-documents page legibility (requested by Mark Wilkinson): the links below
+  the dashboard cards (printable documents, Gonzalo's XML lists) are light on the dark green instead
+  of dark blue; the three cards (now *Loaders*, *Add Data*, *Query Data*) share one row, one height
+  and one width; the printable-documents table, and the dashboard's pending-requests table, sit in a
+  white box like the other pages instead of black text on the green.
 
 ### Docs
 - Staff requests guide: printing the Alta and Baja sheets; data model example shows both sheets.

@@ -15,15 +15,15 @@
       <br/>
     </div>
 
-    <div class="databases" style="text-align: center;">
+    <div class="databases dashboard-cards">
       <div style="float: right;">
         <!-- Optional: Add user info or logout -->
       </div>
 
       <!-- Loaders  -->
-      <form action="/cbgp/loaders" method="POST" style="display: inline-block; margin-right: 20px;">
-        <table id="load_data" width="30%">
-          <tr><th>Data Loaders</th></tr>
+      <form action="/cbgp/loaders" method="POST">
+        <table id="load_data">
+          <tr><th>Loaders</th></tr>
           <tr><td>
             <% @loaders = ["DOI"] %>
             <select name="loader" id="select_loader">
@@ -39,8 +39,8 @@
       </form>
 
       <!-- Form for Adding New Data -->
-      <form action="/cbgp/databases" method="POST" style="display: inline-block; margin-right: 20px;">
-        <table id="add_new_data" width="30%">
+      <form action="/cbgp/databases" method="POST">
+        <table id="add_new_data">
           <tr><th>Add Data</th></tr>
           <tr><td>
             <select name="form" id="use_form">
@@ -56,8 +56,8 @@
       </form>
 
       <!-- Form for Querying Existing Data (GET to search form) -->
-      <form action="/cbgp/search-dataset" method="GET" style="display: inline-block;">
-        <table id="query_existing_data" width="30%">
+      <form action="/cbgp/search-dataset" method="GET">
+        <table id="query_existing_data">
           <tr><th>Query Data</th></tr>
           <tr><td>
             <select name="database" id="query_database">
@@ -74,7 +74,7 @@
     </div>
 
     <% if @pending_requests && !@pending_requests.empty? %>
-      <div style="clear: both; margin: 24px auto; max-width: 900px;">
+      <div class="centerlist" style="clear: both; max-width: 900px;">
         <h2><%= CGI.escapeHTML(ui_text('dashboard.pending_requests')) %> (<%= h(@pending_requests.size) %>)</h2>
         <table class="pending-requests" width="100%">
           <tr>
@@ -93,18 +93,14 @@
       </div>
     <% end %>
 
-    <div style="clear: both; text-align: center; margin: 12px auto;">
+    <div class="dashboard-links" style="clear: both;">
       <a href="/cbgp/documents"><%= CGI.escapeHTML(ui_text('dashboard.documents_link')) %></a>
     </div>
 
-    <div style="clear: both;">
-      <center>
+    <div class="dashboard-links" style="clear: both;">
       <b>Enlaces para Gonzalo para documentos XML</b><br/><br/>
-      <div style="color: white;">
-        <a href="/cbgp/active-emails">Listo de Email</a><br/>
-        <a href="/cbgp/active-members">Listo de Miembros</a>
-        </div><br/>
-      </center>
+      <a href="/cbgp/active-emails">Listo de Email</a><br/>
+      <a href="/cbgp/active-members">Listo de Miembros</a>
     </div>
 
     <script src="http://ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js"></script>
