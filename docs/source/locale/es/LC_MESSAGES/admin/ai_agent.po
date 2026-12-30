@@ -152,7 +152,7 @@ msgid ""
 "a project's people"
 msgstr ""
 "Seguir relaciones: los proyectos, compromisos y publicaciones de una "
-"persona; las personas de un proyecto"
+"persona; las personas de un proyecto..."
 
 #: ../../source/admin/ai_agent.md cb915d8480454e5496291a5bda1c18c2
 msgid "`record_history`"
@@ -194,7 +194,7 @@ msgstr "`chart_over_time`"
 #: ../../source/admin/ai_agent.md ad9102db59bc4196994c3a8f85e116c3
 msgid "Draw how a number changes over the years, split by category"
 msgstr ""
-"Dibujar cómo cambia una cifra a lo largo de los años, dividida por "
+"Representar cómo cambia una cifra a lo largo de los años, dividida por "
 "categoría"
 
 #: ../../source/admin/ai_agent.md b852604f5528471b9a4bd4d0aa3bf9f4
@@ -203,7 +203,7 @@ msgstr "`chart_breakdown`"
 
 #: ../../source/admin/ai_agent.md 854d6c6ee10c46c894e1ddb5ba7fa9f6
 msgid "Draw what a number is made up of, by category"
-msgstr "Dibujar de qué se compone una cifra, por categoría"
+msgstr "Representar de qué se compone una cifra, por categoría"
 
 #: ../../source/admin/ai_agent.md 995d8cd0816d45909f648cd2ae1f3021
 msgid "`render_timeline`"
@@ -211,7 +211,7 @@ msgstr "`render_timeline`"
 
 #: ../../source/admin/ai_agent.md 86c9cdb54183440dbc2fafd044c65e89
 msgid "Draw a timeline of dated facts the agent gathered"
-msgstr "Dibujar una cronología de hechos fechados que el agente ha reunido"
+msgstr "Representar una cronología de hechos fechados que el agente ha reunido"
 
 #: ../../source/admin/ai_agent.md:61 d64aefcce4e44f94b9894974d68d60d5
 msgid ""
@@ -232,7 +232,7 @@ msgid ""
 "Only the staff-facing forms are offered. Forms that members use to submit"
 " information are not, because nobody queries them."
 msgstr ""
-"Solo se ofrecen los formularios del personal. Los formularios que usan "
+"Solo se ofrecen los formularios de los administradores. Los formularios que usan "
 "los miembros para enviar información no se ofrecen, porque nadie los "
 "consulta."
 
@@ -265,7 +265,7 @@ msgstr ""
 
 #: ../../source/admin/ai_agent.md:78 5e42fe688b19415199a98d50a42d4a33
 msgid "one `rdfs:comment` on each form says what its records are."
-msgstr "un `rdfs:comment` en cada formulario dice qué son sus registros."
+msgstr "un `rdfs:comment` en cada formulario indica qué son sus registros."
 
 #: ../../source/admin/ai_agent.md:92 7f7c1cc0ba0f45ff8105c0ca5ebdd2c6
 msgid ""
@@ -317,7 +317,7 @@ msgid ""
 msgstr ""
 "**`chart_over_time`** responde a «¿cómo ha cambiado X a lo largo de los "
 "años, por categoría?»: plantilla a final de cada año, financiación por "
-"año y por fuente, artículos por año. Barras, barras apiladas, barras al "
+"año y por fuente, artículos por año... Usa barras, barras apiladas, barras al "
 "100 % (proporciones), líneas o áreas."
 
 #: ../../source/admin/ai_agent.md:108 b30f84e34ea74d63a059a438c0e6209c
@@ -326,8 +326,8 @@ msgid ""
 "by category, funding mix, members by nationality."
 msgstr ""
 "**`chart_breakdown`** responde a «¿de qué se compone X?»: equilibrio de "
-"género por categoría, composición de la financiación, miembros por "
-"nacionalidad."
+"género por categoría, composición de la financiación, miembros según su "
+"nacionalidad..."
 
 #: ../../source/admin/ai_agent.md:110 264eaa3e0b444c91b425e27a5a85b259
 msgid ""
@@ -344,9 +344,9 @@ msgstr ""
 "No se le dan cifras a la herramienta. Se le da la *pregunta* (qué "
 "registros, qué contar o sumar, cómo dividirlos, cómo se distribuyen los "
 "años) y el servidor calcula las cifras y dibuja el gráfico, de modo que "
-"ningún modelo de lenguaje vuelve a teclear una cifra y la misma pregunta "
-"da siempre el mismo gráfico. Cada gráfico lleva un **pie** que dice qué "
-"se preguntó, a qué fecha, cuántos registros se leyeron y cuántos se "
+"ninguna cifra es nunca reintroducida por un modelo de lenguaje y la misma pregunta "
+"genera siempre el mismo gráfico. Cada gráfico lleva un **pie** que dice qué "
+"se preguntó, en qué fecha, cuántos registros se leyeron y cuántos se "
 "excluyeron por faltar un dato necesario (por ejemplo, miembros sin fecha "
 "de inicio). Un gráfico pegado en un informe puede reconstruirse el año "
 "siguiente a partir de su pie."
@@ -382,7 +382,7 @@ msgstr ""
 "enlace sigue funcionando después de recargar la página del chat, durante "
 "un año (véase [Configuración](../configuration.md#ai-agent-access-mcp)). "
 "Un enlace es además la forma más barata de entregar un gráfico (véase más"
-" abajo). Si se prefiere la página interactiva, basta pedirla: muestra un "
+" abajo). Si se prefiere la página interactiva, basta con pedirla: se muestra un "
 "formato, y debajo hay enlaces para descargar **ambos** como SVG (un "
 "archivo vectorial que se abre en cualquier programa de dibujo o de "
 "presentaciones) y como PNG, y los **datos** del gráfico como archivo "
@@ -400,7 +400,7 @@ msgid ""
 msgstr ""
 "Lo mismo vale para las **cronologías**: barras para lo que tiene inicio y"
 " fin, un rombo para una fecha única, una barra que llega hasta hoy para "
-"lo que sigue en curso, una línea discontinua que marca hoy y filas "
+"lo que sigue en curso, una línea discontinua que marca el día de hoy y filas "
 "agrupadas en bandas con nombre."
 
 #: ../../source/admin/ai_agent.md:130 42ad0f69fb524cff8fc88b63ad7c55ff
@@ -421,7 +421,7 @@ msgstr ""
 
 #: ../../source/admin/ai_agent.md:135 a653c5d8fbbe41cb897a4f5097eb735e
 msgid "Branding the charts"
-msgstr "Imagen de marca de los gráficos"
+msgstr "Personalizar los gráficos"
 
 #: ../../source/admin/ai_agent.md:137 2570ef9f91ae4218a7bb05c7d3c967d9
 msgid ""
@@ -432,11 +432,11 @@ msgid ""
 "(`./theme:/server/theme:ro`); another location can be named with "
 "`CBGP_THEME_FILE`."
 msgstr ""
-"Los colores, la tipografía y una línea de pie proceden de un pequeño "
+"Los colores, la tipografía y un pie de imagen proceden de un pequeño "
 "archivo, no del código ni de la ontología. Se copia "
 "`theme/theme.example.yml` a `theme/theme.yml`, se edita, y el siguiente "
 "gráfico que se dibuje lo usa, sin reiniciar. En Docker, el archivo "
-"compose monta la carpeta (`./theme:/server/theme:ro`); se puede indicar "
+"*compose* monta la carpeta (`./theme:/server/theme:ro`); se puede indicar "
 "otra ubicación con `CBGP_THEME_FILE`."
 
 #: ../../source/admin/ai_agent.md:150 ca0326764f9e48cfac8961fcffc352ff
@@ -647,7 +647,7 @@ msgstr ""
 "modelo solo lee su enlace corto, y por eso el enlace a un PNG es la "
 "opción predeterminada. La columna central es lo que costaría una página "
 "si se pasara al modelo. Una página tiene unas cuatro veces el tamaño de "
-"una imagen, porque lleva la imagen y copias descargables de los dos "
+"una imagen, porque lleva la imagen y copias descargables en los dos "
 "formatos."
 
 #: ../../source/admin/ai_agent.md 7012fa227694439bbeaa1732066239a0
@@ -813,12 +813,12 @@ msgid ""
 msgstr ""
 "Lo que más influye en el coste, por orden: el **número de categorías** "
 "(series) de un gráfico, luego el número de puntos del eje y luego el tipo"
-" de gráfico (las barras son lo más barato, las líneas algo más y los "
-"gráficos apilados lo más caro). Un enlace a un PNG solo cuesta su texto. "
+" de gráfico (las barras son lo más barato, las líneas algo más caras y los "
+"gráficos apilados es lo más caro). Un enlace a un PNG solo cuesta su texto. "
 "Para contener el coste: pedir menos categorías (`top_n` reúne las más "
 "pequeñas en «Otros»), dejar los gráficos como enlaces a PNG y no como "
-"páginas interactivas salvo que haga falta la página, y no añadir una "
-"herramienta para algo que una existente ya puede hacer."
+"páginas interactivas salvo que sea necesario, y no añadir una "
+"herramienta para algo que una ya existente puede hacer."
 
 #: ../../source/admin/ai_agent.md:207 09f0a9b72cbf4cb8bb0341ed8700fb5c
 msgid "Languages"
