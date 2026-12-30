@@ -139,8 +139,8 @@ msgid ""
 "that you have **applied for a project**. The project form asks for the "
 "basics:"
 msgstr ""
-"Lo principal para lo que se usa el lado de Usuario es avisar a los "
-"administradores de que ha **solicitado un proyecto**. El formulario de "
+"El principal uso del lado de Usuario es avisar a los "
+"administradores de que se ha **solicitado un proyecto**. El formulario de "
 "proyecto pide lo básico:"
 
 #: ../../source/user_guide.md:53 b3afc52e896b41d2a49c11de95ed9ade
@@ -161,7 +161,7 @@ msgstr ""
 "aparece (los acentos no importan, y la lista muestra a cada persona como "
 "apellido y nombre). Es **obligatorio**, y es la forma en que los "
 "administradores saben quién es el responsable de lo que se está "
-"comunicando. Se puede indicar a más de una persona, y de la misma manera "
+"comunicando. Se puede introducir más de una persona como IP, y de la misma manera, "
 "se puede añadir un **co-IP**."
 
 #: ../../source/user_guide.md:60 3b23c85ef6fc49cb87885338bdd50638
