@@ -32,6 +32,15 @@ here.
 - Staff requests guide: printing the Alta and Baja sheets; data model example shows both sheets.
   Spanish translations updated. Also recompiled two Spanish catalogues Sara had updated without
   recompiling (`admin/search_and_queries`, `backup_and_migration`).
+- Spanish docs repaired. `philosophy.po` had not parsed since 2026-12-16 (lines that had lost their
+  quote marks), so the Spanish philosophy page still showed its older translation; `installation.po`
+  and `backup_and_migration.po` had quotes garbled to backslashes (`\cron\`, once in an English
+  line). Fixed the quoting and three glued words without changing the translation's wording, and
+  recompiled every out-of-date catalogue (`philosophy`, `index`, `installation`,
+  `backup_and_migration`, `admin/data_entry`, `admin/index`), so Sara's December revisions now
+  show. Source references in four catalogues no longer carry an absolute path from one machine. All
+  Spanish catalogues now pass `msgfmt -c` and match their compiled files. Requested by Mark
+  Wilkinson.
 
 Design by Mark Wilkinson: he spotted that the first Alta sheet mixed three processes (Alta, Baja,
 Cambio) in its *Motivo* boxes, and decided one sheet per process, Cambios left to Administration,

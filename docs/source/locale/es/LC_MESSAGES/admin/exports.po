@@ -19,17 +19,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/exports.md:1
+#: ../../source/admin/exports.md:1
 #: 75a1f4539f1f4d6ea16a08211293fbc1
 msgid "Exports"
 msgstr "Exportaciones"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/exports.md:3
+#: ../../source/admin/exports.md:3
 #: 05b27885d83c47e3ae98c0b554851350
 msgid "Downloading search results"
 msgstr "Descargar los resultados de una búsqueda"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/exports.md:5
+#: ../../source/admin/exports.md:5
 #: 8ee68fc273d5422d97233168c601158e
 msgid ""
 "Every search result list described in [Search & "
@@ -46,7 +46,7 @@ msgstr ""
 "todas las columnas que se ven en pantalla, como un único archivo llamado "
 "`cbgp-search-results-<base-de-datos>-<fecha>.tsv`."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/exports.md:13
+#: ../../source/admin/exports.md:13
 #: 92d89eda6b584f3db1709db2ab4db154
 msgid ""
 "Screenshot needed: `docs/source/_static/screenshots/admin-export-"
@@ -57,7 +57,7 @@ msgstr ""
 "export-link.png` — una tabla de resultados de búsqueda con el enlace "
 "\"Descargar como Excel\" visible encima."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/exports.md:18
+#: ../../source/admin/exports.md:18
 #: 4fa576bd12574a1b9d9ab5073b844c78
 msgid ""
 "![Download to Excel link](../_static/screenshots/admin-export-link.png) "
@@ -67,12 +67,12 @@ msgstr ""
 "link.png) *El enlace de descarga, mostrado encima de un conjunto de "
 "resultados de búsqueda.*"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/exports.md:18
+#: ../../source/admin/exports.md:18
 #: 08774c5e61b44643baf79f550ce42ca6
 msgid "Download to Excel link"
 msgstr "Enlace de descarga como Excel"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/exports.md:21
+#: ../../source/admin/exports.md:21
 #: 2cc0e0273d864375b6bb77cf80fb0629
 msgid ""
 "The downloaded file opens directly in Excel (or any other spreadsheet "
@@ -97,12 +97,12 @@ msgstr ""
 "ambigüedad, así que Excel lee correctamente todas las columnas sin "
 "importar la configuración regional con la que se esté ejecutando."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/exports.md:32
+#: ../../source/admin/exports.md:32
 #: 0910bfe6761948e4a2732a59d3ac3565
 msgid "Currency in spreadsheets"
 msgstr "Moneda en las hojas de cálculo"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/exports.md:34
+#: ../../source/admin/exports.md:34
 #: 597dd441d9364e7e9759810dd8c7a02a
 msgid ""
 "Every currency value in an export is written out already formatted the "
@@ -125,7 +125,7 @@ msgstr ""
 "números escritos de la otra manera — no cambia nada de los datos "
 "subyacentes, sólo cómo se muestran."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/exports.md:45
+#: ../../source/admin/exports.md:45
 #: fea3c3f902dd4d3b9eaddf022290169f
 msgid ""
 "Because the exported number is already formatted as text (to guarantee it"
@@ -143,12 +143,12 @@ msgstr ""
 "cualquier hoja de cálculo — soluciona esto si hace falta hacer más "
 "cálculos."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/exports.md:53
+#: ../../source/admin/exports.md:53
 #: bae98575471448899051b87210912074
 msgid "What gets exported"
 msgstr "Qué se exporta"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/admin/exports.md:55
+#: ../../source/admin/exports.md:55
 #: 9da21a56104a4bab8bb49eb1f61fa41a
 msgid ""
 "The export contains exactly the columns currently shown in the results "

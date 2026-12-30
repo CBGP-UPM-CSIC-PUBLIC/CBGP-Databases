@@ -19,12 +19,12 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/installation.md:1
+#: ../../source/installation.md:1
 #: c5ad70070d4d456580f9b7a87a22d1bc
 msgid "Installation"
 msgstr "Instalación"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/installation.md:3
+#: ../../source/installation.md:3
 #: 83923e10025142169e39927b02c216ef
 msgid ""
 "This page covers getting a working copy of the application running, end "
@@ -44,12 +44,12 @@ msgstr ""
 "ya que la base de datos debe existir antes de que la aplicación pueda "
 "arrancarse."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/installation.md:11
+#: ../../source/installation.md:11
 #: d25db0922c114ffa807c5c69351a54c6
 msgid "The two-store database"
 msgstr "La base de datos de dos almacenes"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/installation.md:13
+#: ../../source/installation.md:13
 #: 641cb5927e034dc58da3ff37bccc76b2
 msgid ""
 "This application stores data in [Virtuoso](https://vos.openlink.co.uk/), "
@@ -60,7 +60,7 @@ msgstr ""
 "[Virtuoso](https://vos.openlink.co.uk/), una base de datos de grafos, y "
 "necesita **dos instancias de Virtuoso independientes**, no una:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/installation.md:16
+#: ../../source/installation.md:16
 #: a7988bbcf7c14074beaaf250fe0c6a44
 msgid ""
 "A **current-state store** — every record as it exists right now. This is "
@@ -69,7 +69,7 @@ msgstr ""
 "Un **almacén de estado actual** — cada registro tal como existe ahora "
 "mismo. Es el que la aplicación lee y escribe en el uso ordinario."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/installation.md:18
+#: ../../source/installation.md:18
 #: 43040ca68c7e41789d4d8d4c456c825a
 msgid ""
 "A **history store** — a permanent, append-only record of every prior "
@@ -87,7 +87,7 @@ msgstr ""
 "un segundo almacén independiente que debe existir antes de que la "
 "aplicación pueda arrancar."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/installation.md:26
+#: ../../source/installation.md:26
 #: 96ed05ae2c444e948672afb359d8eb13
 msgid ""
 "They're kept physically separate — two Virtuoso processes, not one "
@@ -107,7 +107,7 @@ msgstr ""
 "proceso de Virtuoso es un único almacén de grafos, sin un concepto de "
 "repositorio independiente en el que apoyarse."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/installation.md:35
+#: ../../source/installation.md:35
 #: 9b40a0f05692425cba5858ee5afd9ba9
 msgid ""
 "Before 2026-08-25 this application used GraphDB instead. The switch was "
@@ -126,12 +126,12 @@ msgstr ""
 "a ese punto del historial de git— el archivo compose solo para GraphDB que antes "
 "convivía con este se ha eliminado desde entonces del repositorio."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/installation.md:44
+#: ../../source/installation.md:44
 #: 5d7e6b40da8d4217bdacc4367d10865a
 msgid "No repository-creation step needed"
 msgstr "No hace falta ningún paso de creación de repositorios"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/installation.md:46
+#: ../../source/installation.md:46
 #: 0bf3a40cf4364f4db8578dd6c257bc92
 msgid ""
 "Unlike GraphDB, Virtuoso doesn't ask for a one-time \"create a "
@@ -146,12 +146,12 @@ msgstr ""
 "arranca. Levantar los dos contenedores (siguiente sección) es todo el "
 "paso de configuración; no hay que hacer nada más."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/installation.md:52
+#: ../../source/installation.md:52
 #: 6556b896a0cf4ce8b514cad1f115a96c
 msgid "Running via Docker"
 msgstr "Ejecución con Docker"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/installation.md:54
+#: ../../source/installation.md:54
 #: 8e70623404634844beff93cb7e0835c0
 msgid ""
 "The application ships as a Docker image; `docker-compose.yml` in this "
@@ -163,7 +163,7 @@ msgstr ""
 "juntos — el Virtuoso de estado actual, el Virtuoso de historial y la "
 "propia aplicación:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/installation.md:62
+#: ../../source/installation.md:62
 #: 625db5e9921a480f81212f1a53e65297
 msgid ""
 "Both Virtuoso containers are configured with **bind-mounted** host "
@@ -192,7 +192,7 @@ msgstr ""
 "contenedor que monte la misma ruta) en lugar de funcionar con el usuario "
 "normal."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/installation.md:74
+#: ../../source/installation.md:74
 #: 9e62c4dd3a424340ba5df7b31f2800e8
 msgid ""
 "Each Virtuoso container's `dba` superuser password comes from `.env` "
@@ -208,7 +208,7 @@ msgstr ""
 "se establece la primera vez que arranca cada contenedor y no se cambia "
 "automáticamente al editar `.env` más tarde."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/installation.md:81
+#: ../../source/installation.md:81
 #: 2ea4931a2c9e4495b33cf1ac7a7a1ee4
 msgid ""
 "Screenshot needed: `docs/source/_static/screenshots/docker-compose-"
@@ -220,7 +220,7 @@ msgstr ""
 "mostrando `docker compose up -d` completándose con éxito, con los tres "
 "contenedores indicados como iniciados/en buen estado."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/installation.md:86
+#: ../../source/installation.md:86
 #: 6203e9b5e9fe43968998e1896ef58bae
 msgid ""
 "![docker compose up succeeding](_static/screenshots/docker-compose-"
@@ -229,17 +229,17 @@ msgstr ""
 "![docker compose up correcto](_static/screenshots/docker-compose-up.png) "
 "*Un `docker compose up -d` correcto.*"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/installation.md:86
+#: ../../source/installation.md:86
 #: e86905147a54442ebf62c2b37c98b281
 msgid "docker compose up succeeding"
 msgstr "docker compose up correcto"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/installation.md:89
+#: ../../source/installation.md:89
 #: 86d5e9ee5b724f73a5b2107464ec2001
 msgid "Choosing a version"
 msgstr "Elegir una versión"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/installation.md:91
+#: ../../source/installation.md:91
 #: 12981294a5884864bb2951568873277c
 msgid ""
 "The application's version number appears in three places that are always "
@@ -261,7 +261,7 @@ msgstr ""
 "compose.yml`, volver a ejecutar `docker compose up -d`), no algo que "
 "ocurra automáticamente en segundo plano."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/installation.md:100
+#: ../../source/installation.md:100
 #: a56f33b9ab1447e7a57dcc45bd709e9a
 msgid ""
 "To decide which version to run: read `CHANGELOG.md` in the repository "
@@ -280,7 +280,7 @@ msgstr ""
 "versión concreta y conocida como correcta; no hace falta cambiarlo a "
 "menos que se quiera una versión más nueva."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/installation.md:108
+#: ../../source/installation.md:108
 #: 636b0e98efd74a0d93df4321ef760f3c
 msgid ""
 "This documentation describes the application as it is in the repository's"
@@ -297,7 +297,7 @@ msgstr ""
 "la etiqueta de imagen de `docker-compose.yml`) no lo tendrá hasta que se "
 "publique una versión nueva y se actualice la etiqueta."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/installation.md:117
+#: ../../source/installation.md:117
 #: 1e973885b2c84b3ab02d05a672508347
 msgid ""
 "This application is under active development, and its version numbering "
@@ -309,7 +309,7 @@ msgstr ""
 "Esta aplicación está en desarrollo activo, y su numeración de versiones "
 "sigue una convención de \"la incrementamos y la describimos cada vez que "
 "se publica algo significativo\", en lugar de un contrato estricto de "
-"versionado semántico — la entrada del \changelog\ es la fuente fiable de lo"
+"versionado semántico — la entrada del \"changelog\" es la fuente fiable de lo"
 " que realmente contiene una versión determinada."
 
 #~ msgid "This page is a placeholder — content coming soon."

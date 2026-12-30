@@ -20,16 +20,16 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/index.md:8
+#: ../../source/index.md:8
 msgid "Contents"
 msgstr "Contenido"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/index.md:1
+#: ../../source/index.md:1
 #: 6a2605fc8a394733ad5bbc93b86e217c
 msgid "CBGP-Databases"
 msgstr "Bases de datos del CBGP"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/index.md:3
+#: ../../source/index.md:3
 #: 3befd7869fea45ac87e9faba4d1ca330
 msgid ""
 "An ontology-driven, metaprogrammed database platform for running a "

@@ -19,17 +19,17 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:1
+#: ../../source/philosophy.md:1
 #: faab4d4b399e4db5bd343fc5b0c26e78
 msgid "Philosophy & Design"
 msgstr "Filosofía y Diseño"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:3
+#: ../../source/philosophy.md:3
 #: 193c9c7d59fa4aa1a189f7ecb11d5ee5
 msgid "The one-sentence version"
 msgstr "Resumido en una frase"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:5
+#: ../../source/philosophy.md:5
 #: 31153d043ea444b4a1e80c0d66684280
 msgid ""
 "Every field, every dropdown, every form, every language label in this "
@@ -47,7 +47,7 @@ msgstr ""
 "\"¿qué campos tiene un Proyecto, y cómo debo representarlos?\". Nunca "
 "se fija la respuesta de antemano en el código."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:12
+#: ../../source/philosophy.md:12
 #: f032b4cf285f435594dc4806745bcf58
 msgid ""
 "That single design choice is what lets the people who actually understand"
@@ -61,12 +61,12 @@ msgstr ""
 "desplegable o reformulen una etiqueta, simplemente editando la ontología,"
 " sin necesidad de publicar una nueva versión del software."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:17
+#: ../../source/philosophy.md:17
 #: 557ffd1624be4c8d874e36b701ee0df2
 msgid "Why this exists"
 msgstr "El porqué de esto"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:19
+#: ../../source/philosophy.md:19
 #: ca68c900f9b24220b4241d22c20366e4
 msgid ""
 "The institute's real data is genuinely complicated and keeps changing "
@@ -80,14 +80,14 @@ msgid ""
 msgstr ""
 "Los datos reales del instituto son verdaderamente complicados y cambian constantemente de "
 "forma: a una persona pueden pagarle desde más de un proyecto a la vez, los roles y "
-"las afiliaciones cambian a lo largo de la carrera profesional, se pueden agregar nuevas reglas de financiamiento o que se necesite un nuevo tipo de"
-"registro. El software tradicional maneja ese tipo de"
-"cambio con un programador: alguien edita el código, lo prueba y lo implementa."
+"las afiliaciones cambian a lo largo de la carrera profesional, se pueden agregar nuevas reglas de financiamiento o que se necesite un nuevo tipo de "
+"registro. El software tradicional maneja ese tipo de "
+"cambio con un programador: alguien edita el código, lo prueba y lo implementa. "
 "Eso es un verdadero cuello de botella: cada pequeño cambio depende del "
-tiempo de un desarrollador, y hay que confiar en que cada desarrollador que toque el sistema “
-no vaya a romper algo más sin darse cuenta."
+"tiempo de un desarrollador, y hay que confiar en que cada desarrollador que toque el sistema "
+"no vaya a romper algo más sin darse cuenta."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:28
+#: ../../source/philosophy.md:28
 #: ca9efeaf1f8244de858247ce39410ef3
 msgid ""
 "This system was built to remove that bottleneck entirely for the *shape* "
@@ -110,12 +110,12 @@ msgstr ""
 "debería requerir esa intervención de un programador. Y con este sistema, no lo "
 "requiere."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:37
+#: ../../source/philosophy.md:37
 #: 58a350e43677447f85c49a39c54b4835
 msgid "How it actually works, without the code"
 msgstr "Cómo funciona realmente, sin entrar en el código"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:39
+#: ../../source/philosophy.md:39
 #: 4de97bd571e043c5b9a2b4279b66f09c
 msgid ""
 "Behind the scenes, the ontology is written in "
@@ -144,9 +144,9 @@ msgstr ""
 "qué campos son obligatorios, qué opciones de menú desplegable existen y cómo se "
 "denominan en cada idioma, y qué campos son en realidad referencias a un "
 "registro en una tabla *diferente* (por ejemplo, el campo \"IP\" (Investigador Principal) de un proyecto es en realidad una "
-"búsqueda en la tabla Miembros).
+"búsqueda en la tabla Miembros)."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:53
+#: ../../source/philosophy.md:53
 #: eeb9a858fb4e481394b38b85b97ee415
 msgid ""
 "When an administrator opens a form, the application asks the ontology "
@@ -156,17 +156,17 @@ msgid ""
 "no waiting for a new version of the software."
 msgstr ""
 "Cuando un administrador abre un formulario, la aplicación le pregunta a la ontología "
-"\«¿cómo se ve un Proyecto en este momento?\», recibe esa lista de "
+"«¿cómo se ve un Proyecto en este momento?», recibe esa lista de "
 "campos e instrucciones, y genera la página en ese mismo instante. Si se agrega un campo a "
 "la ontología, este aparece en el formulario la próxima vez que alguien lo cargue — "
 "sin necesidad de esperar a una nueva versión del software."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:59
+#: ../../source/philosophy.md:59
 #: 492b0305663c42ed838b3a347dbe1f4f
 msgid "Strict separation of code from structure"
 msgstr "Separación estricta entre el código y la estructura"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:61
+#: ../../source/philosophy.md:61
 #: 51ef460ac15e43f4b1fd5a50ae0f7adf
 msgid ""
 "It's worth being precise about what this means, because it's easy to "
@@ -182,17 +182,17 @@ msgid ""
 msgstr ""
 "Debemos ser precisos sobre lo que esto significa, porque es fácil "
 "quedarse corto: el código de la aplicación no contiene la palabra "
-"\Proyecto\, ni \Miembro\, ni el nombre de ningún campo, en ninguna parte "
+"«Proyecto», ni «Miembro», ni el nombre de ningún campo, en ninguna parte "
 "del código. Si mañana se eliminara toda la sección de Proyectos de la "
 "ontología y se reemplazara con algo que describiera, por ejemplo, "
 " equipo de laboratorio, el mismo código comenzaría a mostrar "
-"formularios de seguimiento de equipo sin cambiar ni una sola línea."
-"El código es un motor genérico para \leer la definición de una clase a partir de\
+"formularios de seguimiento de equipo sin cambiar ni una sola línea. "
+"El código es un motor genérico para «leer la definición de una clase a partir de "
 "la ontología, mostrarla, validar los envíos y guardar y recuperar los "
-"registros que coincidan con ella.\” La ontología es el único lugar que "
+"registros que coincidan con ella». La ontología es el único lugar que "
 "especifica lo que el instituto está registrando realmente."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:72
+#: ../../source/philosophy.md:72
 #: 3e2ca9ee3ad043579d33976deacb7bf8
 msgid ""
 "This is also why the system can safely be handed to people who don't "
@@ -207,12 +207,12 @@ msgstr ""
 "el servidor como sí lo haría un cambio en el código, ya que las rutas de código en sí mismas"
 " nunca cambian."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:78
+#: ../../source/philosophy.md:78
 #: 4af9205c7c9b4bb2b76ab466f47692ca
 msgid "Multilingual by the same mechanism, not as an afterthought"
 msgstr "Multilingüe desde el diseño, no como un parche"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:80
+#: ../../source/philosophy.md:80
 #: 31f1de8822444f4886873bc08ed2b579
 msgid ""
 "Every label, every dropdown option, and every help tooltip in the "
@@ -235,7 +235,7 @@ msgstr ""
 "tercera etiqueta a cada clase de la ontología,y no en construir una "
 "función nueva."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:89
+#: ../../source/philosophy.md:89
 #: 0828f38075ea42c28f886fbb698f131c
 msgid ""
 "The same goes for the smaller pieces of text around the fields — the "
@@ -254,12 +254,12 @@ msgstr ""
 "interfaz todavía están escritas directamente en la aplicación en inglés; "
 "se están trasladando a medida que se modifican."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:96
+#: ../../source/philosophy.md:96
 #: d7b5bdb8dadf4bf1b6ced9cbb9008be7
 msgid "Is this novel? Where it sits relative to other approaches"
 msgstr "¿Es esto novedoso? Cómo se sitúa frente a otros enfoques"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:98
+#: ../../source/philosophy.md:98
 #: f0a65e9b9d3b469ba2f5a297d47d3c0d
 msgid ""
 "Generating a database and a CRUD (create/read/update/delete) interface "
@@ -282,7 +282,7 @@ msgstr ""
 "es \"más cercano de lo que se podría pensar, pero no igual a nada de uso "
 "extendido\":"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:107
+#: ../../source/philosophy.md:107
 #: ac15163609ab4431a9a83f5cc07c56c7
 msgid ""
 "**Rails/Django scaffolding** generates code and database tables *from* a "
@@ -300,7 +300,7 @@ msgstr ""
 "atajo de productividad para programadores, no una herramienta que se "
 "entrega a alguien que no programa."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:113
+#: ../../source/philosophy.md:113
 #: 7d2f1a2a3ebf483cbe7065158aab0ade
 msgid ""
 "**Low-code platforms** (Airtable, NocoDB, and similar) do let non-"
@@ -315,7 +315,7 @@ msgstr ""
 "nivel superficial. Pero el esquema que usan es interno y exclusivo de esa"
 " plataforma — no es una descripción portátil y basada en estándares. "
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:118
+#: ../../source/philosophy.md:118
 #: 554c304a31934fc69b46290023c35a37
 msgid ""
 "**[CEDAR Workbench](https://arxiv.org/abs/1905.06480)** (Stanford/Center "
@@ -342,7 +342,7 @@ msgstr ""
 "define el formulario. En nuestro caso, no existe en absoluto esa capa de "
 "plantilla independiente: la ontología de dominio *es* la plantilla."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:128
+#: ../../source/philosophy.md:128
 #: 2d77da8ab8cb45f397e38005335a3297
 msgid ""
 "**[VIVO](https://www.w3.org/community/vivo/)**, the ontology-based "
@@ -371,7 +371,7 @@ msgstr ""
 "anotación directamente sobre las *mismas* clases del dominio. Es decir, "
 "un solo archivo de ontología, y no dos asociados."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:139
+#: ../../source/philosophy.md:139
 #: fb49e88519b544b7a190c95cf9310534
 msgid ""
 "**Wikibase** (the software behind Wikidata) drives its entity-editing "
@@ -395,7 +395,7 @@ msgstr ""
 "propiedades tipadas) en lugar de una jerarquía completa de clases OWL con"
 " listas de campos, orden y árboles de respuestas multilingües por clase."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:148
+#: ../../source/philosophy.md:148
 #: a353f765db0f4f74af0e80d68b1e8a4f
 msgid ""
 "**[SHACL](https://www.w3.org/TR/shacl/) combined with the [DASH "
@@ -433,7 +433,7 @@ msgstr ""
 "clases OWL simples y un pequeño vocabulario `local:` hecho a medida en "
 "lugar de SHACL/DASH."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:164
+#: ../../source/philosophy.md:164
 #: 7366bbe89cb946d4b7ef9c51217996fc
 msgid ""
 "Put together: the idea of using a schema to drive a form is old, and the "
@@ -467,12 +467,12 @@ msgstr ""
 "ampliamente conocidos — lo cual es tanto una invitación a seguir "
 "buscando, como una afirmación de originalidad."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:178
+#: ../../source/philosophy.md:178
 #: 2bdc83f55e274db981a747c4cef83aac
 msgid "Why not adopt SHACL/DASH directly?"
 msgstr "¿Por qué no adoptar SHACL/DASH directamente?"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:180
+#: ../../source/philosophy.md:180
 #: 6788f53c8aa74820b0defad6c6b7547d
 msgid ""
 "Given how close SHACL plus the DASH vocabulary comes to this project's "
@@ -488,7 +488,7 @@ msgstr ""
 "sobre para qué sirve SHACL y otra sobre lo que este sistema necesitaba "
 "además:"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:186
+#: ../../source/philosophy.md:186
 #: e84078baca0947b3bd2682b88472bf59
 msgid ""
 "**SHACL solves a different primary problem than this system needed "
@@ -520,7 +520,7 @@ msgstr ""
 "reutilizarlo también para las anotaciones de interfaz significaba el uso de "
 "un solo lenguaje de modelado en todo el sistema, y no dos."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:198
+#: ../../source/philosophy.md:198
 #: 77b9127bfd6547b2abfa348b31bb491e
 msgid ""
 "**The data storage pattern underneath predates, and doesn't match, how "
@@ -556,7 +556,7 @@ msgstr ""
 "mecanismo de historial) o bien escribir shapes que, de todos modos, no se"
 " parecerían al SHACL idiomático."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:213
+#: ../../source/philosophy.md:213
 #: 2125e54782fa4dae8f8fe86be63edfb1
 msgid ""
 "None of that rules out SHACL for the future — a SHACL shapes file "
@@ -574,12 +574,12 @@ msgstr ""
 " enfoque de ontología + vocabulario `local:` como lo que realmente "
 "controla la aplicación en ejecución."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:220
+#: ../../source/philosophy.md:220
 #: 979057e2d13f418d9ad330f3cb9fb1d2
 msgid "A reusable pattern, not a one-off"
 msgstr "Un patrón reutilizable, no algo puntual"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:222
+#: ../../source/philosophy.md:222
 #: 8fb1fbc3b460448998f8ebc25f283077
 msgid ""
 "None of the application code described above knows anything about "
@@ -606,17 +606,17 @@ msgstr ""
 "de un museo — cualquier cosa que pueda describirse como un conjunto de "
 "registros tipados con campos — sin escribir código de aplicación nuevo. "
 "La ontología es lo único que habría que cambiar. Esa reutilización es un "
-"objetivo de diseño deliberado, no una casualidad: crear un motor que \lea una ontología, "
-"la represente, almacene lo que devuelve y permita que un mecanismo de historial independiente»
-"capture cada cambio\ exactamente una vez, y que pueda servir a muchos "
-"diferentes dominios a lo largo del tiempo".
+"objetivo de diseño deliberado, no una casualidad: crear un motor que «lea una ontología, "
+"la represente, almacene lo que devuelve y permita que un mecanismo de historial independiente "
+"capture cada cambio» exactamente una vez, y que pueda servir a muchos "
+"diferentes dominios a lo largo del tiempo."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:236
+#: ../../source/philosophy.md:236
 #: b1f4b1c8f1f547c5b2e291441ddc262f
 msgid "Further reading"
 msgstr "Para más información..."
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:238
+#: ../../source/philosophy.md:238
 #: 7cb50091ac1141bfad261246670b3c72
 msgid ""
 "[VIVO Open Research Networking Community "
@@ -625,24 +625,24 @@ msgstr ""
 "[VIVO Open Research Networking Community "
 "Group](https://www.w3.org/community/vivo/)"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:239
+#: ../../source/philosophy.md:239
 #: 628da724380d494da64c59b1264c45a6
 msgid "[The CEDAR Workbench (arXiv)](https://arxiv.org/abs/1905.06480)"
 msgstr "[The CEDAR Workbench (arXiv)](https://arxiv.org/abs/1905.06480)"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:240
+#: ../../source/philosophy.md:240
 #: 43141bf160ae4d2fb0f5e05c7aadc4e7
 msgid "[SHACL (W3C Recommendation)](https://www.w3.org/TR/shacl/)"
 msgstr "[SHACL (Recomendación del W3C)](https://www.w3.org/TR/shacl/)"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:241
+#: ../../source/philosophy.md:241
 #: 673a39502c8049678f08773eee5ce5d7
 msgid "[Form Generation using SHACL and DASH](https://datashapes.org/forms.html)"
 msgstr ""
 "[Generación de formularios con SHACL y "
 "DASH](https://datashapes.org/forms.html)"
 
-#: ../../../../../../home/osboxes/CODE/CBGP-Databases/docs/source/philosophy.md:242
+#: ../../source/philosophy.md:242
 #: c8e66207b2774c54a6a761fafa064b41
 msgid ""
 "[Schímatos: A SHACL-Based Web-Form Generator for Knowledge Graph "
