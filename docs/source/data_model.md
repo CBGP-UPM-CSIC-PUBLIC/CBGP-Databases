@@ -482,10 +482,10 @@ SELECT ?field WHERE { cbgp:memberrequest_alta local:numbers-field ?field }
 ### Printable documents (has-documents)
 
 A form can offer documents to print from any of its records. The member
-form offers the Alta sheet:
+form offers the Alta and Baja sheets; this is the Alta sheet:
 
 ```turtle
-cbgp:member local:has-documents cbgp:member_alta_sheet .
+cbgp:member local:has-documents cbgp:member_alta_sheet , cbgp:member_baja_sheet .
 
 cbgp:member_alta_sheet rdfs:subClassOf cbgp:document-definition ;
     rdfs:label "Alta sheet (for signature)"@en , "Hoja de alta (para firmar)"@es ;

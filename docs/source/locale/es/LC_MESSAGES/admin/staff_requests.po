@@ -9,7 +9,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 17:54+0100\n"
+"POT-Creation-Date: 2026-12-30 05:56+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -496,7 +496,7 @@ msgstr ""
 "personal activo. Cuando la persona se haya incorporado de verdad:"
 
 #: ../../source/admin/staff_requests.md:148
-#: ../../source/admin/staff_requests.md:164 8e86ed3faf1145c89493b29ccca8d25e
+#: ../../source/admin/staff_requests.md:165 8e86ed3faf1145c89493b29ccca8d25e
 #: 9025956a97854da2b86a05d5057e7724
 msgid "Open the member."
 msgstr "Abra el miembro."
@@ -523,28 +523,30 @@ msgstr ""
 "adelante no envía nada."
 
 #: ../../source/admin/staff_requests.md:158 b8ca8a273e8f424c85ed6a7928bd2a6c
-msgid "Printing the Alta sheet for signature"
-msgstr "Imprimir la hoja de alta para firmar"
+msgid "Printing the Alta and Baja sheets for signature"
+msgstr "Imprimir las hojas de alta y de baja para firmar"
 
 #: ../../source/admin/staff_requests.md:160 4c85efaba9ab4eb6b4cfbf89be563319
 msgid ""
-"Every member's page has a **Print:** line at the top, with a link to the "
-"**Alta sheet (for signature)**. It is always there, whatever the member's"
-" status: print it whenever you need it."
+"Every member's page has a **Print:** line at the top, with two links: "
+"**Alta sheet (for signature)** and **Baja sheet (for signature)**. They "
+"are always there, whatever the member's status: print a sheet whenever "
+"you need it."
 msgstr ""
-"La página de cada miembro tiene arriba una línea **Imprimir:** con un "
-"enlace a la **Hoja de alta (para firmar)**. Está siempre, sea cual sea la"
-" situación del miembro: imprímala cuando la necesite."
+"La página de cada miembro tiene arriba una línea **Imprimir:** con dos "
+"enlaces: **Hoja de alta (para firmar)** y **Hoja de baja (para firmar)**."
+" Están siempre, sea cual sea la situación del miembro: imprima una hoja "
+"cuando la necesite."
 
-#: ../../source/admin/staff_requests.md:165 4c11c291228846cb9a1146e3cfd94218
+#: ../../source/admin/staff_requests.md:166 4c11c291228846cb9a1146e3cfd94218
 msgid ""
-"Click **Alta sheet (for signature)**. The sheet opens in a new tab, "
-"filled with the member's details."
+"Click the sheet you need. It opens in a new tab, filled with the member's"
+" details."
 msgstr ""
-"Pulse **Hoja de alta (para firmar)**. La hoja se abre en una pestaña "
-"nueva, rellena con los datos del miembro."
+"Pulse la hoja que necesite. Se abre en una pestaña nueva, rellena con los"
+" datos del miembro."
 
-#: ../../source/admin/staff_requests.md:167 278e6cfb7f34480a93fdd9d5000ceacb
+#: ../../source/admin/staff_requests.md:168 278e6cfb7f34480a93fdd9d5000ceacb
 msgid ""
 "Print it, or save it and sign it in a PDF reader such as Adobe Acrobat. "
 "The member and their PI sign it, and you file it as the official copy."
@@ -552,7 +554,7 @@ msgstr ""
 "Imprímala, o guárdela y fírmela en un lector de PDF como Adobe Acrobat. "
 "La firman la persona y su IP, y usted la archiva como copia oficial."
 
-#: ../../source/admin/staff_requests.md:170 fb1511b23cc14d21ab2b33c8bbcd000b
+#: ../../source/admin/staff_requests.md:171 fb1511b23cc14d21ab2b33c8bbcd000b
 msgid ""
 "The details on the sheet cannot be changed. If one is wrong, correct the "
 "member's record, save, and print the sheet again. The application does "
@@ -562,7 +564,36 @@ msgstr ""
 "la ficha del miembro, guárdela y vuelva a imprimir la hoja. La aplicación"
 " no guarda las hojas que imprime."
 
-#: ../../source/admin/staff_requests.md:174 3298847537e24bf6bd14dea5a16210dc
+#: ../../source/admin/staff_requests.md:175 6f0b54f57bc545f49faf8028b2b43c33
+msgid ""
+"A sheet prints what is saved in the member's record, not what is on your "
+"screen: if you have just changed something, save it first, then print."
+msgstr ""
+"La hoja imprime lo que está guardado en la ficha del miembro, no lo que "
+"se ve en pantalla: si acaba de cambiar algo, guárdelo primero y después "
+"imprima."
+
+#: ../../source/admin/staff_requests.md:178 dcd6e316d8d94ef9a7b631cb9e8d6679
+msgid ""
+"The Baja sheet shows the end date only once it is in the member's record:"
+" applying the Baja request puts it there, or you can enter it yourself "
+"and save. The member's status makes no difference. The reason for leaving"
+" is in the Baja request, not in the member's record, so the sheet leaves "
+"a space to write it by hand."
+msgstr ""
+"La hoja de baja muestra la fecha de baja solo cuando ya está en la ficha "
+"del miembro: la pone ahí la aplicación de la solicitud de baja, o puede "
+"escribirla usted y guardar. La situación del miembro no influye. El "
+"motivo de la baja está en la solicitud de baja, no en la ficha del "
+"miembro, así que la hoja deja un espacio para escribirlo a mano."
+
+#: ../../source/admin/staff_requests.md:184 e0d63415ee9741fa9a0f42189fbe49b7
+msgid "Changes (of category, group or funding) have no sheet for now."
+msgstr ""
+"Los cambios (de categoría, de grupo o de financiación) no tienen hoja por"
+" ahora."
+
+#: ../../source/admin/staff_requests.md:186 3298847537e24bf6bd14dea5a16210dc
 msgid ""
 "If the link says **Template not available**, the sheet's template has not"
 " been copied to the server yet: ask whoever looks after the server (see "
@@ -573,11 +604,11 @@ msgstr ""
 "(véase [Documentos imprimibles](../configuration.md#printable-"
 "documents))."
 
-#: ../../source/admin/staff_requests.md:179 be3fae5da99046549e7a884517890c2f
+#: ../../source/admin/staff_requests.md:191 be3fae5da99046549e7a884517890c2f
 msgid "The CBGP ID"
 msgstr "El ID CBGP"
 
-#: ../../source/admin/staff_requests.md:181 30ad405849f641a6b18310b8fc92b823
+#: ../../source/admin/staff_requests.md:193 30ad405849f641a6b18310b8fc92b823
 msgid ""
 "**An Alta request gets its CBGP ID when it is sent.** It is the highest "
 "CBGP ID ever used, plus one. Applying the request gives the new member "
@@ -587,7 +618,7 @@ msgstr ""
 "más alto usado hasta entonces, más uno. Al aplicar la solicitud, el "
 "miembro nuevo recibe ese número."
 
-#: ../../source/admin/staff_requests.md:184 3e4329a58e894ec7a6f86fdf9fdf0820
+#: ../../source/admin/staff_requests.md:196 3e4329a58e894ec7a6f86fdf9fdf0820
 msgid ""
 "**Someone coming back keeps the CBGP ID they already had.** The request's"
 " own number is then not used."
@@ -595,7 +626,7 @@ msgstr ""
 "**Quien vuelve conserva el ID CBGP que ya tenía.** El número propio de la"
 " solicitud queda entonces sin usar."
 
-#: ../../source/admin/staff_requests.md:186 8969cad149f945f98c036148fabf60ef
+#: ../../source/admin/staff_requests.md:198 8969cad149f945f98c036148fabf60ef
 msgid ""
 "**A number is never given out twice.** A rejected or deleted request "
 "keeps its number, so the numbers have occasional gaps. A gap means a "
@@ -611,7 +642,7 @@ msgstr ""
 " identificativas, por ejemplo) puede contar con que cada número pertenece"
 " a una sola persona, pero no con que los números sean consecutivos."
 
-#: ../../source/admin/staff_requests.md:192 338326f9b0d64824a34452b857880b48
+#: ../../source/admin/staff_requests.md:204 338326f9b0d64824a34452b857880b48
 msgid ""
 "**Nobody types a CBGP ID.** It is greyed out on the Member form too. A "
 "member you add there directly gets the next number when you save, and an "

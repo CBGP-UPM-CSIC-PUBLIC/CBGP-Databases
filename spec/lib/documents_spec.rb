@@ -7,7 +7,8 @@ require_relative '../support/document_python'
 # Covers the generic printable documents (lib/documents.rb + lib/fill_pdf.py):
 # which documents a form offers, where a template is looked for, what goes
 # in each box, and that the printed values are fixed on the page. The only
-# ontology-specific part is the real member_alta_sheet declaration; the
+# ontology-specific part is the real member_alta_sheet / member_baja_sheet
+# declarations; the
 # fixture template (spec/fixtures/documents/ficha_prueba.pdf, invented, made
 # in LibreOffice) has boxes for member fields, two of them deliberately wrong.
 RSpec.describe CBGP::Documents do
@@ -37,12 +38,14 @@ RSpec.describe CBGP::Documents do
   before { described_class.clear_cache! }
 
   describe '.for_form' do
-    it 'reads the member form\'s Alta sheet from the ontology, labelled in the current language' do
+    it 'reads the member form\'s Alta and Baja sheets from the ontology, labelled in the current language, in label order' do
       english = described_class.for_form('member', language: 'en')
       spanish = described_class.for_form('member', language: 'es')
 
-      expect(english.map(&:id)).to eq(['member_alta_sheet'])
-      expect(english.first.template).to eq('hoja_alta.pdf')
+      expect(english.map(&:id)).to eq(%w[member_alta_sheet member_baja_sheet])
+      expect(english.map(&:template)).to eq(%w[hoja_alta.pdf hoja_baja.pdf])
+      expect(english.map(&:label)).to eq(['Alta sheet (for signature)', 'Baja sheet (for signature)'])
+      expect(spanish.map(&:label)).to eq(['Hoja de alta (para firmar)', 'Hoja de baja (para firmar)'])
       expect(english.first.label).to eq('Alta sheet (for signature)')
       expect(spanish.first.label).to eq('Hoja de alta (para firmar)')
     end
@@ -201,14 +204,20 @@ RSpec.describe CBGP::Documents do
       end
     end
 
-    it 'finds the real Alta sheet\'s boxes all recognised' do
-      needs_document_python!
-      alta = File.expand_path('../../../CBGP-Paper-Forms/hoja_alta.pdf', __dir__)
-      skip 'no CBGP-Paper-Forms checkout next to this one' unless File.exist?(alta)
+    # The real templates live in the private CBGP-Paper-Forms repository, so
+    # these run only where it is checked out next to this one (not on CI).
+    { 'hoja_alta.pdf' => ['member_alta_sheet', 15], 'hoja_baja.pdf' => ['member_baja_sheet', 10] }
+      .each do |file, (id, boxes)|
+        it "finds the real #{file} boxes all recognised" do
+          needs_document_python!
+          real = File.expand_path("../../../CBGP-Paper-Forms/#{file}", __dir__)
+          skip 'no CBGP-Paper-Forms checkout next to this one' unless File.exist?(real)
 
-      with_templates('hoja_alta.pdf' => alta) do
-        expect(described_class.check(form: 'member', document: sheet)).to include(status: :ok, count: 20)
+          document = CBGP::Documents::Document.new(id: id, label: 'x', template: file)
+          with_templates(file => real) do
+            expect(described_class.check(form: 'member', document: document)).to include(status: :ok, count: boxes)
+          end
+        end
       end
-    end
   end
 end

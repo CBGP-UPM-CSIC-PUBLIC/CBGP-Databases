@@ -3366,6 +3366,7 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
         <local:dbname xml:lang="en">member</local:dbname>
         <local:form-category xml:lang="en">Core</local:form-category>
         <local:has-documents rdf:resource="https://w3id.org/CBGP-App#member_alta_sheet"/>
+        <local:has-documents rdf:resource="https://w3id.org/CBGP-App#member_baja_sheet"/>
         <local:has-fields rdf:resource="https://w3id.org/CBGP-App#new-member-questions"/>
         <local:has-related-records rdf:resource="https://w3id.org/CBGP-App#member_commitments_panel"/>
         <local:has-triggers rdf:resource="https://w3id.org/CBGP-App#member_new_submission_trigger"/>
@@ -3419,6 +3420,20 @@ admin&apos;s review of every submitted record is what keeps it honest.</rdfs:com
         <rdfs:label xml:lang="en">Alta sheet (for signature)</rdfs:label>
         <rdfs:label xml:lang="es">Hoja de alta (para firmar)</rdfs:label>
         <local:document-template>hoja_alta.pdf</local:document-template>
+    </owl:Class>
+    
+
+
+
+    <!-- https://w3id.org/CBGP-App#member_baja_sheet -->
+
+    <owl:Class rdf:about="https://w3id.org/CBGP-App#member_baja_sheet">
+        <rdfs:subClassOf rdf:resource="https://w3id.org/CBGP-App#document-definition"/>
+        <rdfs:comment xml:lang="en">The Baja sheet: the departing member&apos;s identity, post and dates on one printed page, with a space for the reason, signed by the member and their PI and filed by Administration as the official copy. The template is hoja_baja.pdf in the private CBGP-Paper-Forms repository.</rdfs:comment>
+        <rdfs:comment xml:lang="es">La hoja de baja: la identidad, el puesto y las fechas del miembro que se va en una página impresa, con un espacio para el motivo, que firman la persona y su IP y que Administración archiva como copia oficial. La plantilla es hoja_baja.pdf, del repositorio privado CBGP-Paper-Forms.</rdfs:comment>
+        <rdfs:label xml:lang="en">Baja sheet (for signature)</rdfs:label>
+        <rdfs:label xml:lang="es">Hoja de baja (para firmar)</rdfs:label>
+        <local:document-template>hoja_baja.pdf</local:document-template>
     </owl:Class>
     
 

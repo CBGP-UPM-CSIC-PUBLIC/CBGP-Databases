@@ -79,12 +79,14 @@ RSpec.describe 'printable documents', type: :request do
       expect(last_response.status).to eq(404)
     end
 
-    it 'shows the Print link on the record page, whatever the record\'s state' do
+    it 'shows the Print links on the record page, whatever the record\'s state, Alta before Baja' do
       get '/cbgp/dataset/member/m-1'
 
       expect(last_response.status).to eq(200)
-      expect(last_response.body).to include('/cbgp/document/member/m-1/member_alta_sheet')
-      expect(last_response.body).to include('Alta sheet (for signature)')
+      body = last_response.body
+      expect(body).to include('/cbgp/document/member/m-1/member_alta_sheet', 'Alta sheet (for signature)',
+                              '/cbgp/document/member/m-1/member_baja_sheet', 'Baja sheet (for signature)')
+      expect(body.index('member_alta_sheet')).to be < body.index('member_baja_sheet')
     end
 
     it 'shows no Print panel on a form that offers no documents' do
@@ -103,6 +105,7 @@ RSpec.describe 'printable documents', type: :request do
 
       expect(last_response.status).to eq(200)
       expect(last_response.body).to include('Alta sheet (for signature)', 'hoja_alta.pdf',
+                                            'Baja sheet (for signature)', 'hoja_baja.pdf',
                                             'The template is not on this server')
     end
 

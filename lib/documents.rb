@@ -59,15 +59,16 @@ module CBGP
       @cache.clear
     end
 
-    # @return [Array<Document>] the documents +form+ offers; [] if none, or if
-    #   the declaration cannot be read (failing open: a mistake in the
-    #   ontology must never stop a record from opening)
+    # @return [Array<Document>] the documents +form+ offers, sorted by label
+    #   (a stable order for the Print links); [] if none, or if the
+    #   declaration cannot be read (failing open: a mistake in the ontology
+    #   must never stop a record from opening)
     def self.for_form(form, language: current_language)
       @cache[[form.to_s, language.to_s]] ||= get_form_documents_query(form_class: form, language: language).map do |row|
         id = row[:d].to_s.split('#').last
         label = (row[:label] || row[:label_en] || id).to_s
         Document.new(id: id, label: label, template: row[:template].to_s.strip)
-      end
+      end.sort_by { |d| [d.label.downcase, d.id] }
     rescue StandardError => e
       warn "[DOCUMENTS] documents of #{form.inspect} not read: #{e.class}: #{e.message}"
       []

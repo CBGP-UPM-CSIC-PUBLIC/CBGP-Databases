@@ -12,6 +12,37 @@ here.
 
 ## [Unreleased]
 
+### Added
+- **The Baja sheet, to be signed on paper.** The member page's **Print:** line now offers two
+  sheets: *Alta sheet (for signature)* and *Baja sheet (for signature)* (ontology:
+  `member_baja_sheet`, template `hoja_baja.pdf` in CBGP-Paper-Forms). The Baja sheet carries the
+  member's name, surname(s), DNI/NIE/passport, post and dates, a space to write the reason for
+  leaving by hand (it is in the Baja request, not in the member record), and the same two
+  signatures. A sheet prints what is saved in the record, whatever its status: the end date appears
+  once it is in the member record (applying the Baja request copies it there, or it is entered by
+  hand and saved). No engine change was needed: a new sheet is an ontology entry plus a template.
+
+### Changed
+- The Alta sheet (template version 2) no longer has the *Motivo* tick boxes (new hire / category
+  change / group change) or the gender tick boxes: one sheet per process, and changes (*Cambios*)
+  get no sheet for now, because Administration handles them directly, often with complex funding.
+- A form's Print links are listed in label order, so they always appear in the same order.
+
+### Docs
+- Staff requests guide: printing the Alta and Baja sheets; data model example shows both sheets.
+  Spanish translations updated. Also recompiled two Spanish catalogues Sara had updated without
+  recompiling (`admin/search_and_queries`, `backup_and_migration`).
+
+Design by Mark Wilkinson: he spotted that the first Alta sheet mixed three processes (Alta, Baja,
+Cambio) in its *Motivo* boxes, and decided one sheet per process, Cambios left to Administration,
+Baja printed from the member record with a hand-written reason and the same two signatures, and no
+gender on the sheets. He also asked to keep the template generator permanently: it is now in
+CBGP-Paper-Forms (`generador/`).
+
+### Tests
+- 1658 examples (one new: the real Baja template's boxes are all recognised, run only where
+  CBGP-Paper-Forms is checked out); the Print-link and check-page specs now cover both sheets.
+
 ## [0.23.0] - 2026-12-29
 
 Printable documents: the Alta sheet, filled from the member's record and printed for signature.
