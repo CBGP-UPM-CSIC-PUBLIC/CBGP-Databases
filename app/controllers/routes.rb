@@ -269,12 +269,12 @@ def set_routes
     @database = params[:database]
     @form = params['form_class'].to_s.strip
     @form = @database if @form.empty? # defensive fallback for a stale/hand-crafted request missing the hidden field
-    # Only a user-facing form, and only ever a NEW record: a primary_id in the
+    # Only a user-facing form, and only ever a NEW record: a record_key in the
     # post would make the save an edit of that record (any record, of any
     # form). The user forms never send one; a hand-made post could.
     raise CBGP::UnknownForm, "#{@form} is not a user-facing form" unless user_facing_form?(@form)
 
-    params['primary_id'] = ''
+    params['record_key'] = ''
     @questionnaire = generate_questionnaire(questionnaire_type: @form) # create the fields that will carry the answers provided
     @mode = 'edit' # the HTML form has a query mode and an edit mode.  Select the edit mode
 
@@ -303,7 +303,7 @@ def set_routes
 
   # # POST route: lookup by identifier submitted in form body
   # post '/cbgp/dataset/user-database/:database' do
-  #   load_dataset_for_edit(database: params[:database], primary_id: params[:primary_id]) # look to helpers
+  #   load_dataset_for_edit(database: params[:database], record_key: params[:record_key]) # look to helpers
   # end
 
   # ADMINSTRATORS
@@ -333,24 +333,24 @@ def set_routes
 
   # POST route: lookup by identifier submitted in form body
   post '/cbgp/dataset/:database' do
-    load_dataset_for_edit(database: params[:database], primary_id: params[:primary_id]) # look to helpers
+    load_dataset_for_edit(database: params[:database], record_key: params[:record_key]) # look to helpers
   end
 
-  # GET route: direct access by primary_id (UUID) in URL – perfect for links from search results
-  get '/cbgp/dataset/:database/:primary_id' do
-    load_dataset_for_edit(database: params[:database], primary_id: params[:primary_id]) # look to helpers
+  # GET route: direct access by record_key (UUID) in URL – perfect for links from search results
+  get '/cbgp/dataset/:database/:record_key' do
+    load_dataset_for_edit(database: params[:database], record_key: params[:record_key]) # look to helpers
   end
 
   # A printable document of one record (lib/documents.rb), e.g. the Alta sheet
   # to be signed: filled from the record, shown in the browser for printing,
   # never stored. Admin only (not in the user paths of the before filter).
-  get '/cbgp/document/:form/:primary_id/:document' do
+  get '/cbgp/document/:form/:record_key/:document' do
     form = params[:form]
     document = CBGP::Documents.find(form: form, id: params[:document])
     halt document_missing_page(params[:document]) unless document
 
     entry = begin
-      CBGP::Dataset.load_from_primary_id(database: form, primary_id: params[:primary_id])
+      CBGP::Dataset.load_from_record_key(database: form, record_key: params[:record_key])
     rescue SystemExit
       status 404
       @error_title = ui_text('record_not_found.title')
@@ -379,18 +379,21 @@ def set_routes
     erb :documents, layout: :database_layout
   end
 
-  # Requests (lib/requests.rb): apply a pending request to the existing record
-  # it shares an identifier with (params target), or create a new record from
-  # it (params create=1, only where the form allows it); or reject it.
-  # Admin only (see admin_required_prefixes).
-  post '/cbgp/requests/:form/:id/apply' do
+  # Requests (lib/requests.rb): accept a pending request, either as a change to
+  # the existing record that shares its is-primary-id value (params
+  # changed_record_key) or by creating a new record from it (params create=1,
+  # only where the form allows it); or reject it.
+  # Admin only: /cbgp/requests is not among the paths a user account may open (the before filter).
+  post '/cbgp/requests/:form/:id/accept' do
     form = params[:form]
-    target_id = CBGP::Requests.apply!(form: form, request_id: params[:id], target_id: params[:target],
-                                      create: params[:create] == '1')
-    flash[:notice] = ui_text('request.applied_notice')
-    redirect "/cbgp/dataset/#{ERB::Util.url_encode(storage_dbname_for(CBGP::Requests.config(form)[:target]))}/#{ERB::Util.url_encode(target_id)}"
+    changed_form = CBGP::Requests.config(form)&.fetch(:changed_form)
+    changed_record_key = CBGP::Requests.accept!(form: form, request_id: params[:id],
+                                                changed_record_key: params[:changed_record_key],
+                                                create: params[:create] == '1')
+    flash[:notice] = ui_text('request.accepted_notice', form: cached_label_for_id(id: changed_form).to_s)
+    redirect "/cbgp/dataset/#{ERB::Util.url_encode(storage_dbname_for(changed_form))}/#{ERB::Util.url_encode(changed_record_key)}"
   rescue CBGP::Requests::Error => e
-    flash[:notice] = ui_text('request.not_applied', reason: e.message)
+    flash[:notice] = ui_text('request.refused', reason: e.message)
     redirect "/cbgp/dataset/#{ERB::Util.url_encode(form)}/#{ERB::Util.url_encode(params[:id])}"
   end
 
@@ -400,13 +403,13 @@ def set_routes
     flash[:notice] = ui_text('request.rejected_notice')
     redirect "/cbgp/dataset/#{ERB::Util.url_encode(form)}/#{ERB::Util.url_encode(params[:id])}"
   rescue CBGP::Requests::Error => e
-    flash[:notice] = ui_text('request.not_applied', reason: e.message)
+    flash[:notice] = ui_text('request.refused', reason: e.message)
     redirect "/cbgp/dataset/#{ERB::Util.url_encode(form)}/#{ERB::Util.url_encode(params[:id])}"
   end
 
-  # GET route: direct access by primary_id (UUID) in URL – perfect for links from search results
-  get '/cbgp/dataset/delete/:database/:primary_id' do
-    delete_dataset(database: params[:database], primary_id: params[:primary_id]) # look to helpers
+  # GET route: direct access by record_key (UUID) in URL – perfect for links from search results
+  get '/cbgp/dataset/delete/:database/:record_key' do
+    delete_dataset(database: params[:database], record_key: params[:record_key]) # look to helpers
   end
 
   post '/cbgp/query-dataset/:database/delete-multiple' do
@@ -416,10 +419,10 @@ def set_routes
     halt 400, 'No records selected' if selected_ids.empty?
 
     # Perform deletes
-    selected_ids.each do |primary_id|
-      next if primary_id.to_s.strip.empty?
+    selected_ids.each do |record_key|
+      next if record_key.to_s.strip.empty?
 
-      graphres = retrieve_dataset_graph_query(primary_id: primary_id)
+      graphres = retrieve_dataset_graph_query(record_key: record_key)
       next if graphres.empty?
 
       graphuri = graphres.first[:g].to_s
@@ -495,7 +498,7 @@ def set_routes
       # funding totals 91, expected 100") ride along as a flash, since the
       # results page has no panel of its own to show them in.
       search_form = [@form, @database].find { |f| session[:last_search] && session[:last_search][:database] == f }
-      if search_form && !params['primary_id'].to_s.strip.empty?
+      if search_form && !params['record_key'].to_s.strip.empty?
         flash[:notice] = 'Record saved.'
         warnings = (@related_panels || []).select(&:warning).flat_map do |panel|
           CBGP::RelatedRecords.warning_messages(panel).map { |m| "#{panel.subject || panel.title}: #{m}" }
@@ -509,7 +512,7 @@ def set_routes
       # refresh, would not give the record back). The panel warnings are drawn by
       # the record page itself, so only the confirmation rides along.
       flash[:notice] = 'Record saved.'
-      redirect "/cbgp/dataset/#{ERB::Util.url_encode(@form)}/#{ERB::Util.url_encode(@entry.primary_id.to_s)}"
+      redirect "/cbgp/dataset/#{ERB::Util.url_encode(@form)}/#{ERB::Util.url_encode(@entry.record_key.to_s)}"
     rescue CBGP::Dataset::ValidationError => e
       @validation_errors = e.errors
       # type: @form (NOT params['database']) - same dbname-vs-form distinction
@@ -594,8 +597,8 @@ def set_routes
       note_search_kind(search_params)
       graphuris = execute_search(search_params: search_params, dataset_type: @database)
 
-      # BATCH 1: All primary_ids
-      primary_ids_by_graph = batch_retrieve_dataset_ids(graph_uris: graphuris)
+      # BATCH 1: All record_keys
+      record_keys_by_graph = batch_retrieve_dataset_ids(graph_uris: graphuris)
 
       # BATCH 2: All details (already batched)
       all_details = fetch_datasets_raw_data(graph_uris: graphuris, database: @database)
@@ -610,7 +613,7 @@ def set_routes
           graph: graphuri,
           database: @database,
           pre_fetched_details: details_by_graph[graphuri],
-          pre_fetched_primary_id: primary_ids_by_graph[graphuri]
+          pre_fetched_record_key: record_keys_by_graph[graphuri]
         )
       end
 
@@ -811,7 +814,7 @@ def set_routes
   # LOADERS
   # LOADERS
 
-  # GET route: direct access by primary_id (UUID) in URL – perfect for links from search results
+  # GET route: direct access by record_key (UUID) in URL – perfect for links from search results
   post '/cbgp/loaders' do
     type = params['loader']
     halt erb :doi_loader, layout: :database_layout if type.to_s == 'DOI'
@@ -887,8 +890,8 @@ def set_routes
     graphuris = execute_search(search_params: params, dataset_type: @database)
 
     $language = 'es' # switch to spanish for Gonzalo's pipeline # rubocop:disable Style/GlobalVars
-    # BATCH 1: All primary_ids
-    primary_ids_by_graph = batch_retrieve_dataset_ids(graph_uris: graphuris)
+    # BATCH 1: All record_keys
+    record_keys_by_graph = batch_retrieve_dataset_ids(graph_uris: graphuris)
     # BATCH 2: All details (already batched)
     all_details = fetch_datasets_raw_data(graph_uris: graphuris, database: @database)
 
@@ -902,7 +905,7 @@ def set_routes
         graph: graphuri,
         database: @database,
         pre_fetched_details: details_by_graph[graphuri],
-        pre_fetched_primary_id: primary_ids_by_graph[graphuri]
+        pre_fetched_record_key: record_keys_by_graph[graphuri]
       )
     end
     # Alphabetical by surname; unaccent first so e.g. "Álvarez" sorts with
@@ -932,8 +935,8 @@ def set_routes
     graphuris = execute_search(search_params: params, dataset_type: @database)
 
     $language = 'es' # switch to spanish for Gonzalo's pipeline # rubocop:disable Style/GlobalVars
-    # BATCH 1: All primary_ids
-    primary_ids_by_graph = batch_retrieve_dataset_ids(graph_uris: graphuris)
+    # BATCH 1: All record_keys
+    record_keys_by_graph = batch_retrieve_dataset_ids(graph_uris: graphuris)
     # BATCH 2: All details (already batched)
     all_details = fetch_datasets_raw_data(graph_uris: graphuris, database: @database)
 
@@ -947,7 +950,7 @@ def set_routes
         graph: graphuri,
         database: @database,
         pre_fetched_details: details_by_graph[graphuri],
-        pre_fetched_primary_id: primary_ids_by_graph[graphuri]
+        pre_fetched_record_key: record_keys_by_graph[graphuri]
       )
     end
     # Alphabetical by surname; unaccent first so e.g. "Álvarez" sorts with
@@ -974,11 +977,11 @@ def set_routes
   ################# HELPERS
   ################# HELPERS
   #
-  ## Merged handling for loading existing datasets (both by direct primary_id via GET and by identifier via POST)
+  ## Merged handling for loading existing datasets (both by direct record_key via GET and by identifier via POST)
   # The core logic is extracted into a helper method for full DRY compliance.
   # Both routes now delegate to the same code path.
   # - POST remains for form-based lookup (e.g., entering a DOI or other identifier)
-  # - GET remains for direct linkability from search results (using the internal primary_id UUID)
+  # - GET remains for direct linkability from search results (using the internal record_key UUID)
   # The helper automatically detects special identifier types (e.g., DOI for publications) and routes accordingly.
 
   before do
@@ -1013,8 +1016,8 @@ def set_routes
       end
     end
 
-    def load_dataset_for_edit(database:, primary_id:) # rubocop:disable Lint/NestedMethodDefinition
-      halt 400, 'primary Identifier required' if primary_id.to_s.strip.empty?
+    def load_dataset_for_edit(database:, record_key:) # rubocop:disable Lint/NestedMethodDefinition
+      halt 400, 'record key required' if record_key.to_s.strip.empty?
 
       @database = database # need instane variable for ERBs
       @mode = 'edit'
@@ -1022,7 +1025,7 @@ def set_routes
 
       # for known identifiers, cleanse it (e.g. remove "doi:" from DOIs)
       # If identifier_type returns nil/nothing special, fall back to the raw identifier
-      _idtype, clean_identifier = identifier_type(id: primary_id)
+      _idtype, clean_identifier = identifier_type(id: record_key)
       clean_identifier ||= identifier
 
       # A record is edited under the form that wrote it, whatever name the URL
@@ -1035,7 +1038,7 @@ def set_routes
       # administrator may open under a Core form sharing its dbname to curate it
       # (see curation_targets): the URL then names that Core form on purpose,
       # and saving re-stamps the record with it.
-      record_form = get_record_form(primary_id: clean_identifier)
+      record_form = get_record_form(record_key: clean_identifier)
       if record_form && record_form != database && !CBGP::Dataset.fields_for(record_form).empty?
         target = if session[:role] == 'admin'
                    curation_targets(record_form).find do |_label, form|
@@ -1050,12 +1053,12 @@ def set_routes
 
         @curating_from = record_form
         @curating_label = target.first
-        @not_carried = values_not_carried(from_form: record_form, to_form: database, primary_id: clean_identifier)
+        @not_carried = values_not_carried(from_form: record_form, to_form: database, record_key: clean_identifier)
       end
       @curation_targets = session[:role] == 'admin' && record_form == database ? curation_targets(record_form) : []
 
       @entry = begin
-        CBGP::Dataset.load_from_primary_id(database: database, primary_id: clean_identifier)
+        CBGP::Dataset.load_from_record_key(database: database, record_key: clean_identifier)
       rescue SystemExit
         # No record has this id: an old link or bookmark, or a record merged
         # into another. Not a failure of the system, so no alert is sent.
@@ -1067,7 +1070,7 @@ def set_routes
       end
       @related_panels = CBGP::RelatedRecords.panels_for(entry: @entry, type: @database) # ontology-declared; usually empty
       # A record of a request form (lib/requests.rb): its state and the
-      # Apply / Reject actions, for administrators only.
+      # Accept / Reject actions, for administrators only.
       @request_panel = session[:role] == 'admin' ? CBGP::Requests.panel_for(form: @database, entry: @entry) : nil
       # The documents this form offers to print (lib/documents.rb), whatever the record's state.
       @documents = session[:role] == 'admin' ? CBGP::Documents.for_form(@database) : []
@@ -1110,22 +1113,22 @@ def set_routes
       true
     end
 
-    # primary_id => form class for the rows of a results page (the "Record
+    # record_key => form class for the rows of a results page (the "Record
     # type" column); @datasets is in the same order as +graphuris+.
     def record_forms_for_results(graphuris:, datasets:) # rubocop:disable Lint/NestedMethodDefinition
       by_graph = batch_retrieve_record_forms(graph_uris: graphuris)
       graphuris.zip(datasets).each_with_object({}) do |(graph, dataset), forms|
         form = by_graph[graph.to_s]
-        forms[dataset.primary_id] = form if form && dataset
+        forms[dataset.record_key] = form if form && dataset
       end
     end
 
-    def delete_dataset(database:, primary_id:) # rubocop:disable Lint/NestedMethodDefinition
-      halt 400, 'primary Identifier required' if primary_id.to_s.strip.empty?
+    def delete_dataset(database:, record_key:) # rubocop:disable Lint/NestedMethodDefinition
+      halt 400, 'record key required' if record_key.to_s.strip.empty?
       @database = database # needs to be shared
 
       # Perform the delete
-      graphres = retrieve_dataset_graph_query(primary_id: primary_id)
+      graphres = retrieve_dataset_graph_query(record_key: record_key)
       if graphres.empty?
         # Optional: flash error "Record not found"
         redirect '/cbgp/dashboard' # or search form

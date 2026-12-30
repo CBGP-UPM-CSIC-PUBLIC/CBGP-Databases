@@ -56,7 +56,7 @@ RSpec.describe 'SCD Type 2 history capture' do
       )
     end
 
-    it 'copies the constructed triples into a new /history/<primary_id>/<uuid> graph, not /context/' do
+    it 'copies the constructed triples into a new /history/<record_key>/<uuid> graph, not /context/' do
       delete_dataset_query(oldid: old_graph_uri)
       expected_graph_pattern = %r{\A#{Regexp.escape(BASE_URI)}project/history/abc-123/[0-9a-f-]{36}\z}
       expect(HISTORY_DATABASE_UPDATE).to have_received(:insert_data).with(
@@ -134,7 +134,7 @@ RSpec.describe 'SCD Type 2 history capture' do
   describe 'write_dataset_to_db_query (edit path wiring)' do
     let(:dataset) do
       ds = CBGP::Dataset.new(type: 'personnel_project')
-      ds.primary_id = 'abc-123'
+      ds.record_key = 'abc-123'
       ds.title = 'New Title'
       ds
     end

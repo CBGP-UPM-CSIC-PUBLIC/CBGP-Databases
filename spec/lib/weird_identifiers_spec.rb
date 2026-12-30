@@ -66,7 +66,7 @@ RSpec.describe 'project identifiers with arbitrary characters' do
 
   def commitment(id:, member: '12345678Z', project:, percentage: '50')
     ds = CBGP::Dataset.new(type: 'funding_commitment')
-    ds.primary_id = id
+    ds.record_key = id
     ds.member_nie = member
     ds.project_code = project
     ds.percentage = percentage
@@ -84,10 +84,10 @@ RSpec.describe 'project identifiers with arbitrary characters' do
           q_all = build_search_query(search_params: { field => code }, dataset_type: 'project')
           expect { SPARQL.parse(q_all) }.not_to raise_error
 
-          params = { 'database' => 'project', 'primary_id' => '', 'project_title' => 'T', field => code }
+          params = { 'database' => 'project', 'record_key' => '', 'project_title' => 'T', field => code }
           dataset = nil
           allow(CBGP::Dataset).to receive(:write_dataset_to_db)
-          allow(CBGP::Dataset).to receive(:get_primary_id).and_return(nil)
+          allow(CBGP::Dataset).to receive(:get_record_key).and_return(nil)
           begin
             dataset = CBGP::Dataset.load_from_params_and_write(params: params, form: 'european_research_project')
           rescue CBGP::Dataset::ValidationError
@@ -95,7 +95,7 @@ RSpec.describe 'project identifiers with arbitrary characters' do
           end
 
           ds = CBGP::Dataset.new(type: 'european_research_project')
-          ds.primary_id = 'rec-1'
+          ds.record_key = 'rec-1'
           method = ds.fields.find { |f| f[:questionclass] == field }[:method]
           ds.public_send("#{method}=", code.strip)
           update = write_dataset_to_db_query(dataset: ds, form: 'european_research_project')[:query]
@@ -138,7 +138,7 @@ RSpec.describe 'project identifiers with arbitrary characters' do
 
       it 'writes a record carrying it as a parseable update' do
         ds = CBGP::Dataset.new(type: 'personnel_project')
-        ds.primary_id = 'rec-1'
+        ds.record_key = 'rec-1'
         ds.title = 'T'
         ds.int_project_code = stripped
         update = write_dataset_to_db_query(dataset: ds, form: 'personnel_project')[:query]
@@ -148,7 +148,7 @@ RSpec.describe 'project identifiers with arbitrary characters' do
       it 'saves a commitment that points at it, unchanged apart from trimming' do
         allow(CBGP::Dataset).to receive(:write_dataset_to_db)
         ds = CBGP::Dataset.load_from_params_and_write(
-          params: { 'database' => 'commitment', 'primary_id' => '', 'commitment_member' => '12345678Z',
+          params: { 'database' => 'commitment', 'record_key' => '', 'commitment_member' => '12345678Z',
                     'commitment_project' => code, 'commitment_percentage' => '50', 'commitment_start_date' => '2026-01-01' },
           form: 'funding_commitment'
         )
@@ -157,7 +157,7 @@ RSpec.describe 'project identifiers with arbitrary characters' do
 
       it 'matches the commitment from the project\'s page (project panel) and the member page' do
         pr = CBGP::Dataset.new(type: 'personnel_project')
-        pr.primary_id = 'p-1'
+        pr.record_key = 'p-1'
         pr.int_project_code = stripped
         mine = commitment(id: 'c-1', project: stripped)
         other = commitment(id: 'c-2', project: "#{stripped}X")
@@ -172,7 +172,7 @@ RSpec.describe 'project identifiers with arbitrary characters' do
         panel = CBGP::RelatedRecords.panels_for(entry: pr, type: 'project', as_of: Date.new(2026, 6, 1)).first
 
         # the search is loose (regex), so a near-miss ("<code>X") must be filtered out by the exact re-check
-        expect(panel.rows.map(&:primary_id)).to eq(['c-1'])
+        expect(panel.rows.map(&:record_key)).to eq(['c-1'])
         expect(panel.prefill).to eq('commitment_project' => stripped)
       end
 

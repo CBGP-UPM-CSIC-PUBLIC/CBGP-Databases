@@ -1,49 +1,54 @@
-<%# A request's state and actions (lib/requests.rb), for administrators.
-    @request_panel comes from CBGP::Requests.panel_for. Every value printed here
-    is escaped: request fields were typed by whoever submitted the request. %>
+<%# A request's status and the Accept / Reject actions (lib/requests.rb), for
+    administrators. @request_panel comes from CBGP::Requests.panel_for. Every
+    value printed here is escaped: request fields were typed by whoever
+    submitted the request. %>
 <% rp = @request_panel %>
-<% id_label = rp[:identifier_labels].join(' / ') %>
-<% base = "/cbgp/requests/#{ERB::Util.url_encode(rp[:form])}/#{ERB::Util.url_encode(@entry.primary_id.to_s)}" %>
+<% labels = { form: rp[:changed_form_label], field: rp[:identifier_labels].join(' / ') } %>
+<% base = "/cbgp/requests/#{ERB::Util.url_encode(rp[:form])}/#{ERB::Util.url_encode(@entry.record_key.to_s)}" %>
 <div class="flash-notice curation-panel request-panel" role="status">
   <strong><%= CGI.escapeHTML(ui_text('request.panel_title')) %></strong> ·
   <%= CGI.escapeHTML(ui_text('request.state', state: rp[:state_label])) %>
 
-  <% if rp[:state] == 'applied' && rp[:applied_to] %>
+  <% if rp[:state] == 'accepted' && rp[:changed_record] %>
     <div style="margin-top: 6px;">
-      <%= CGI.escapeHTML(ui_text('request.applied_to')) %>
-      <a class="show-all-link" href="<%= CGI.escapeHTML(rp[:applied_to][:link]) %>"><%= CGI.escapeHTML(ui_text('request.open_record')) %></a>
+      <%= CGI.escapeHTML(ui_text('request.changed_record', **labels)) %>
+      <a class="show-all-link" href="<%= CGI.escapeHTML(rp[:changed_record][:link]) %>"><%= CGI.escapeHTML(ui_text('request.open_record')) %></a>
     </div>
   <% elsif rp[:state] == 'pending' %>
+    <%# Beside the Accept button(s): what accepting does, and to save the form first.
+        The Accept buttons post only the request as stored, never the form below. %>
     <div style="margin-top: 6px;">
       <% if !rp[:has_identifier] %>
-        <%= CGI.escapeHTML(ui_text('request.no_identifier', field: id_label)) %>
+        <%= CGI.escapeHTML(ui_text('request.no_identifier', **labels)) %>
       <% elsif rp[:matches].empty? %>
         <% if rp[:may_create] %>
-          <form method="POST" action="<%= h(base) %>/apply" style="display: inline;">
+          <form method="POST" action="<%= h(base) %>/accept">
             <input type="hidden" name="create" value="1"/>
-            <input type="submit" value="<%= CGI.escapeHTML(ui_text('request.create_new', form: rp[:target_label])) %>"/>
+            <input type="submit" value="<%= CGI.escapeHTML(ui_text('request.accept_create', **labels)) %>"/>
           </form>
+          <%= erb :_request_accept_note, locals: { copies: ui_text('request.copies_into_new', **labels) } %>
         <% else %>
-          <%= CGI.escapeHTML(ui_text('request.no_match', field: id_label)) %>
+          <%= CGI.escapeHTML(ui_text('request.no_match', **labels)) %>
         <% end %>
       <% else %>
-        <%= CGI.escapeHTML(ui_text(rp[:matches].size > 1 ? 'request.several_matches' : 'request.matches_existing', field: id_label)) %>
+        <%= CGI.escapeHTML(ui_text(rp[:matches].size > 1 ? 'request.several_matches' : 'request.matches_existing', **labels)) %>
         <ul style="margin: 4px 0;">
           <% rp[:matches].each do |m| %>
             <li>
               <a class="show-all-link" href="<%= CGI.escapeHTML(m[:link]) %>"><%= CGI.escapeHTML(m[:label].to_s) %></a>
-              <form method="POST" action="<%= h(base) %>/apply" style="display: inline; margin-left: 10px;">
-                <input type="hidden" name="target" value="<%= CGI.escapeHTML(m[:id]) %>"/>
-                <input type="submit" value="<%= CGI.escapeHTML(ui_text('request.apply_existing')) %>"/>
+              <form method="POST" action="<%= h(base) %>/accept" style="margin-left: 10px;">
+                <input type="hidden" name="changed_record_key" value="<%= CGI.escapeHTML(m[:record_key]) %>"/>
+                <input type="submit" value="<%= CGI.escapeHTML(ui_text('request.accept_change', **labels)) %>"/>
               </form>
+              <% if rp[:matches].size == 1 %><%= erb :_request_accept_note, locals: { copies: ui_text('request.copies_into_existing', **labels) } %><% end %>
             </li>
           <% end %>
         </ul>
+        <% if rp[:matches].size > 1 %><%= erb :_request_accept_note, locals: { copies: ui_text('request.copies_into_existing', **labels) } %><% end %>
       <% end %>
     </div>
-    <div style="margin-top: 6px; font-size: 0.9em;">
-      <%= CGI.escapeHTML(ui_text('request.save_first')) %>
-      <form method="POST" action="<%= h(base) %>/reject" style="display: inline; margin-left: 10px;">
+    <div style="margin-top: 10px;">
+      <form method="POST" action="<%= h(base) %>/reject">
         <input type="submit" value="<%= CGI.escapeHTML(ui_text('request.reject')) %>"/>
       </form>
     </div>

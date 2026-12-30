@@ -14,7 +14,9 @@ instead. This is a level below that.
 
 Every record lives in its own **named graph** — a self-contained bucket
 of triples, one per record, identified by its own URI (e.g.
-`.../project/context/<uuid>`). Inside it, the record is described by **two
+`.../project/context/<record key>`, where the **record key** is the UUID the
+system generates when the record is first saved; see the
+[Glossary](glossary.md)). Inside it, the record is described by **two
 different sets** of triples, about two different subjects:
 
 - **Graph metadata** — a handful of triples *about* the record as a
@@ -30,7 +32,7 @@ different sets** of triples, about two different subjects:
   Travel](time_travel.md).
 
 ```text
-Graph URI:  .../project/context/<uuid>
+Graph URI:  .../project/context/<record key>
 
 ┌─ GRAPH METADATA ───────────────────────────────────┐
 │  (inside the named graph, subject = the graph URI)  │
@@ -44,7 +46,7 @@ Graph URI:  .../project/context/<uuid>
 ┌─ GRAPH CONTENT ─────────────────────────────────────┐
 │  (also inside the named graph, subject = dataset:)  │
 │                                                      │
-│  dataset:<uuid>                                     │
+│  dataset:<record key>                               │
 │    rdf:type sio:SIO_000089 , cbgp:project ;         │
 │    sio:SIO_000008 <attribute-node> .                │
 │                                                      │
@@ -311,7 +313,7 @@ asking for the key.
 
 The per-form mechanisms mentioned above (`local:has-defaults`,
 `local:has-formulas`, `local:requires-field`, and two covered at the end:
-the conditional variant of the last one, and `local:numbers-field`) are all declared on the
+the conditional variant of the last one, and `local:auto-increment-field`) are all declared on the
 **Form**, not on the Question — because the same shared Question can
 behave differently depending on which Form is using it. Each one below
 uses a different real field, mostly from the Personnel and European Commission
@@ -450,13 +452,13 @@ field has some other answer, or none, the field is optional. A rule that
 points at a class that doesn't exist, or is missing a part, is reported by
 `check_ontology.rb`; without that check it would just never apply.
 
-### `local:numbers-field` — direct, a field the form numbers
+### `local:auto-increment-field` — direct, a field the form numbers
 
 Like `local:requires-field`, this one links the Form straight to the
 Question. The Alta request form numbers the CBGP ID:
 
 ```turtle
-cbgp:memberrequest_alta local:numbers-field cbgp:member_cbgp_id .
+cbgp:memberrequest_alta local:auto-increment-field cbgp:member_cbgp_id .
 ```
 
 When a record of that form is saved for the first time, the server gives the
@@ -469,14 +471,14 @@ Numbering belongs to the Form, not the Question: here both the Alta form and
 the admin Member form number `member_cbgp_id`, and a form that does not
 declare it leaves the same Question an ordinary field. A numbered field should not also be
 calculated by the same form; `check_ontology.rb` reports that, and a
-`local:numbers-field` that is not one of the form's own fields.
+`local:auto-increment-field` that is not one of the form's own fields.
 
 ```sparql
 PREFIX cbgp: <https://w3id.org/CBGP-App#>
 PREFIX local: <urn:local:>
 
 # Which fields does the Alta form number?
-SELECT ?field WHERE { cbgp:memberrequest_alta local:numbers-field ?field }
+SELECT ?field WHERE { cbgp:memberrequest_alta local:auto-increment-field ?field }
 ```
 
 ### Printable documents (has-documents)

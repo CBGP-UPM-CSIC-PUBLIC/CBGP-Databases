@@ -840,3 +840,14 @@ table th:first-child, table td:first-child {
 .centerlist table.pending-requests tr:nth-child(even) td {
   background-color: #E8F5E9;
 }
+
+/* A small form inside a notice panel (the request panel's Accept / Reject
+   buttons) is just a button: not the white page box every form gets above. */
+.flash-notice form {
+  display: inline;
+  background: none;
+  box-shadow: none;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}

@@ -1,0 +1,6 @@
+<%# Beside a request's Accept button(s) (_request_panel.erb): what accepting does
+    (+copies+, already filled in), and to save the form below first, because the
+    Accept buttons use the request as stored, never the unsaved form. %>
+<span class="request-accept-note" style="margin-left: 10px;"><%= CGI.escapeHTML(copies) %>
+  <strong><%= CGI.escapeHTML(ui_text('request.save_first')) %></strong>
+  <%= CGI.escapeHTML(ui_text('request.last_saved')) %></span>

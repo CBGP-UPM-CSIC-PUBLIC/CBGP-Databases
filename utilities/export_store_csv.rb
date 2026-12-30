@@ -77,7 +77,7 @@ end
 def parse_record(graph, triples, database:, record_id:, history:)
   dataset = "#{BASE_URI}#{database}/dataset/#{record_id}"
   context = "#{BASE_URI}#{database}/context/#{record_id}"
-  frag = "#{dataset}#primary_id"
+  frag = "#{dataset}#primary_id" # the stored node holding the record key (its old name; never renamed)
   attr_prefix = "#{dataset}/"
 
   out = { fields: Hash.new { |h, k| h[k] = [] } }

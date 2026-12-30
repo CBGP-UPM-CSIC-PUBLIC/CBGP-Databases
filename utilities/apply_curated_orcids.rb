@@ -84,9 +84,9 @@ CSV.foreach(path, headers: true, encoding: 'bom|utf-8') do |row|
   graph = member[:dataset].to_s
   puts "#{dry_run ? 'WOULD SET' : 'SET'} #{id} -> #{orcid}"
   unless dry_run
-    ds = CBGP::Dataset.load_from_graph(database: 'member', graph: graph, pre_fetched_primary_id: graph.split('/').last)
+    ds = CBGP::Dataset.load_from_graph(database: 'member', graph: graph, pre_fetched_record_key: graph.split('/').last)
     ds.orcid = orcid
-    CBGP::Dataset.write_to_db(dataset: ds, oldid: ds.primary_id)
+    CBGP::Dataset.write_to_db(dataset: ds, oldid: ds.record_key)
   end
   written += 1
   counts[:set] += 1

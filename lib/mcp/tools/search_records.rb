@@ -13,9 +13,9 @@ module Mcp
         properties: {
           field: { type: 'string', description: 'Field name from describe_form' },
           op: { type: 'string', enum: Records::OPS.keys,
-                description: 'contains (default, ignores case/accents) | equals (exact: ids, DNI, codes) | ' \
+                description: 'contains (default, ignores case/accents) | equals (exact: record keys, DNI, codes) | ' \
                              'not_contains | not_equals | between | on_or_after | on_or_before (the last three: date fields only)' },
-          value: { type: 'string', description: 'Text to match; for a date op, the date. Fixed-list fields: the id or the label' },
+          value: { type: 'string', description: 'Text to match; for a date op, the date. Fixed-list fields: the answer id or the label' },
           start: { type: 'string', description: 'between only: first date, YYYY-MM-DD or "today"' },
           end: { type: 'string', description: 'between only: last date, YYYY-MM-DD or "today"' },
           or_empty: { type: 'boolean', description: 'true = also accept records with no value in this field' }
@@ -53,9 +53,9 @@ module Mcp
       context :forms
       description <<~TEXT
         where = list of conditions, ALL must hold: {"field": name, "op": op, "value": text}.
-        ops: contains (default; ignores case and accents), equals (exact: ids, DNI, codes), not_contains, not_equals;
+        ops: contains (default; ignores case and accents), equals (exact: record keys, DNI, codes), not_contains, not_equals;
         dates only: between {"start","end"}, on_or_after, on_or_before. A date is YYYY-MM-DD or the word "today".
-        "or_empty": true also accepts records with no value in that field. Fixed-list fields take the id or the label.
+        "or_empty": true also accepts records with no value in that field. Fixed-list fields take the answer id or the label.
         One condition per field. No where = every record of the form. Only CURRENT values of today's fields: for
         an earlier value ("who was in group X") or a field no longer on the form, use search_history.
 
@@ -64,7 +64,7 @@ module Mcp
           running now: {"form":"project","where":[{"field":"project_start_date","op":"on_or_before","value":"today"},{"field":"project_end_date","op":"on_or_after","value":"today","or_empty":true}]}
           by key: {"form":"funding_commitment","where":[{"field":"commitment_member","op":"equals","value":"12345678Z"}]}
 
-        Each record: form, id, label, dates (date fields), fields (the rest), value_labels (readable text for fixed-list
+        Each record: form, record_key, label, dates (date fields), fields (the rest), value_labels (readable text for fixed-list
         values). total = matches; if has_more, raise offset for the next page. total 0 means nothing matched: say so.
         HOW MANY? Set limit 0: you get only the total (e.g. {"form":"member","where":[{"field":"member_status","op":"equals","value":"active"}],"limit":0}).
         No match for a name? Retry with the surname alone. SEVERAL people match a name? Stop and ask the user which one

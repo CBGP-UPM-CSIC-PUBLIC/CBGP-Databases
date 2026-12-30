@@ -19,14 +19,14 @@ RSpec.describe 'the edit page opens under the record\'s own form', type: :reques
 
   let(:entry) do
     ds = CBGP::Dataset.new(type: 'personnel_project')
-    ds.primary_id = 'p-1'
+    ds.record_key = 'p-1'
     ds
   end
 
   before do
     header 'Host', 'localhost'
     post '/cbgp/login', username: 'test-admin', password: 'test'
-    allow(CBGP::Dataset).to receive(:load_from_primary_id).and_return(entry)
+    allow(CBGP::Dataset).to receive(:load_from_record_key).and_return(entry)
     allow(CBGP::RelatedRecords).to receive(:panels_for).and_return([])
   end
 
@@ -87,20 +87,20 @@ RSpec.describe 'get_record_form' do
       [{ form: RDF::URI('https://w3id.org/CBGP-App#personnel_project') }]
     end
 
-    expect(get_record_form(primary_id: 'p-1')).to eq('personnel_project')
+    expect(get_record_form(record_key: 'p-1')).to eq('personnel_project')
   end
 
   it 'is nil for a record with no stamp, or one that cannot be found' do
     allow(self).to receive(:retrieve_dataset_graph_query).and_return([{ g: RDF::URI('https://example.org/g/1') }])
     allow(DATABASE).to receive(:query).and_return([])
-    expect(get_record_form(primary_id: 'p-1')).to be_nil
+    expect(get_record_form(record_key: 'p-1')).to be_nil
 
     allow(self).to receive(:retrieve_dataset_graph_query).and_return([])
-    expect(get_record_form(primary_id: 'nope')).to be_nil
+    expect(get_record_form(record_key: 'nope')).to be_nil
   end
 
   it 'is nil rather than an exception when the store does not answer' do
     allow(self).to receive(:retrieve_dataset_graph_query).and_raise('down')
-    expect(get_record_form(primary_id: 'p-1')).to be_nil
+    expect(get_record_form(record_key: 'p-1')).to be_nil
   end
 end

@@ -91,7 +91,7 @@ Three forms tell the administrators about a change to the staff list:
 - **Staff: change of category or group** — what changes and the date it
   takes effect (both required), with the new category or group. Only fill
   in what changes; a field left blank stays as it is. *This form is switched
-  off for now*: a change can apply to only part of a person's time, which
+  off for now*: a change can concern only part of a person's time, which
   the form cannot yet say. Until it returns, tell the personnel office
   directly.
 - **Staff: leaving (Baja)** — the person's end date, and the reason or any
@@ -102,9 +102,9 @@ matched to the right person, so type it carefully. Names are shown to the
 administrators but never used to find the person.
 
 These forms are **requests**. Sending one does not change the staff list:
-an administrator reads it, can correct it, and then applies or rejects it
+an administrator reads it, can correct it, and then accepts or rejects it
 (see [Data Entry](admin/data_entry.md#member-requests-joining-changing-leaving)). A new person is
-added, or a change made, only when the request is applied.
+added, or a change made, only when the request is accepted.
 
 ## What happens after submitting
 
@@ -115,7 +115,7 @@ Once a submission passes validation, two things happen right away:
    it before it exists; it's written to the database as a real record as
    soon as it's submitted. (For the staff forms above, that record is the
    *request*; the staff list itself changes only when an administrator
-   applies it.)
+   accepts it.)
 2. **An administrator is emailed automatically**, so someone reviews the
    new submission. The email links directly to the new record in the Admin
    interface; for a project announcement it also lists what was submitted

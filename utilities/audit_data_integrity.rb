@@ -16,7 +16,7 @@ require_all '../app'
 # Checks:
 #   1. Any current record with suspiciously few populated fields relative
 #      to its own form's real field count (the "704 wiped records" shape).
-#   2. Any primary_id with history snapshots but no surviving current
+#   2. Any record_key with history snapshots but no surviving current
 #      record at all (orphaned - a different, more total version of the
 #      same underlying failure).
 #
@@ -83,7 +83,7 @@ DATABASES.each do |database|
   if orphaned.empty?
     puts '  no orphaned history (history exists, no surviving current record)'
   else
-    puts "  #{orphaned.size} ORPHANED primary_id(s) - history exists, no current record at all:"
+    puts "  #{orphaned.size} ORPHANED record_key(s) - history exists, no current record at all:"
     orphaned.first(20).each { |p| puts "    #{p}" }
   end
 end

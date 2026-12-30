@@ -157,7 +157,7 @@ RSpec.describe 'CBGP::Loaders.load_or_fetch_doi' do
     context 'when an author name-matches an existing member with no ORCID at all' do
       let(:raw_authors) { [{ name: 'María García', given: 'María', family: 'García', orcid: '' }] }
       let(:member_index) { [{ name: 'María', surname: 'García', orcid: '', graph: 'graph://member/maria' }] }
-      let(:member_ds) { double('member dataset', primary_id: 'maria') }
+      let(:member_ds) { double('member dataset', record_key: 'maria') }
 
       before do
         allow(CBGP::Parsers).to receive(:resolve_doi_registration_agency).with(hash_including(doi: doi)).and_return('DataCite')

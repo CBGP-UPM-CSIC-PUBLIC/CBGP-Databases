@@ -24,12 +24,12 @@
         </thead>
         <tbody>
           <% panel.rows.each do |row| %>
-            <% current = @entry && @entry.primary_id.to_s == row.primary_id.to_s %>
+            <% current = @entry && @entry.record_key.to_s == row.record_key.to_s %>
             <tr class="<%= row.active ? 'related-active' : 'related-inactive' %><%= current ? ' related-current' : '' %>">
               <% row.cells.each_with_index do |cell, i| %>
                 <td>
                   <% if i.zero? %>
-                    <a href="/cbgp/dataset/<%= Rack::Utils.escape_path(panel.related_form) %>/<%= Rack::Utils.escape_path(row.primary_id.to_s) %>"><%= Rack::Utils.escape_html(cell.to_s.empty? ? '(open)' : cell) %></a>
+                    <a href="/cbgp/dataset/<%= Rack::Utils.escape_path(panel.related_form) %>/<%= Rack::Utils.escape_path(row.record_key.to_s) %>"><%= Rack::Utils.escape_html(cell.to_s.empty? ? '(open)' : cell) %></a>
                     <% if current %><em>(this record)</em><% end %>
                   <% elsif row.values && panel.fields && row.values[i] && panel.fields[i] && !row.values[i].empty? %>
                     <%# every other value is an exact-match search link, like on the results page %>

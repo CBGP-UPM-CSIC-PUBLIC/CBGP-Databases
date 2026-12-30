@@ -21,9 +21,9 @@
 #     2026-10-15 restructuring stopped requiring it.
 RSpec.describe 'per-form required fields' do
   # project_pi_nie is a cross-reference field (references member via
-  # member_dni_nie_pas); get_primary_id (primary-id lookup) calls execute_search -> a live
+  # member_dni_nie_pas); get_record_key (primary-id lookup) calls execute_search -> a live
   # SPARQL endpoint if not stubbed, which this suite must never depend on.
-  before { allow(CBGP::Dataset).to receive(:get_primary_id).and_return(nil) }
+  before { allow(CBGP::Dataset).to receive(:get_record_key).and_return(nil) }
 
   before do
     {
@@ -76,7 +76,7 @@ RSpec.describe 'per-form required fields' do
     let(:research_params) do
       {
         'database' => 'national_regional_research_project',
-        'primary_id' => '',
+        'record_key' => '',
         'project_title' => 'A Research Project',
         'project_pi_nie' => '12345678Z',
         'project_funding_institution' => 'placeholder',
@@ -94,7 +94,7 @@ RSpec.describe 'per-form required fields' do
     let(:personnel_params) do
       {
         'database' => 'personnel_project',
-        'primary_id' => '',
+        'record_key' => '',
         'project_title' => 'A Personnel Project',
         'beneficiary_nie' => '12345678Z',
         'project_pi_nie' => '12345678Z',

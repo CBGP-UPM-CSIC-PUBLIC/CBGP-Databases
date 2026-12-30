@@ -3,35 +3,37 @@
 require 'sparql'
 
 # Requests: records submitted through a user-facing form that an administrator
-# later APPLIES to another record (or turns into a new one) instead of editing
-# that record directly. The institute's first use is the member request forms
-# (Alta, Cambio, Baja): a person asks to be added, changed or removed, and the
-# personnel office applies the request to the member record.
+# later ACCEPTS (or rejects). Accepting a request creates a record of another
+# form from it, or changes an existing one: the "changed record". The
+# institute's first use is the member request forms (Alta, Cambio, Baja): a
+# person asks to be added, changed or removed, and the personnel office
+# accepts the request, which creates or changes the member record.
 #
 # Nothing here knows about members. A form is a request form when the ontology
 # says so, on the form class:
 #
-#   local:applies-to            the form whose records requests are applied to
-#   local:apply-may-create      true if applying may create a new record there
-#   local:request-status-field  the (hidden) field holding the request's state;
-#                               its answers carry local:request-state
-#                               "pending" / "applied" / "rejected"
-#   local:request-target-field  the (hidden) field that records which record
-#                               the request was applied to
-#   local:has-apply-settings    fixed values written into the target on apply
-#                               (local:apply-sets-field / local:apply-sets-value)
+#   local:changes-records-of        the form whose records requests create or change
+#   local:accept-may-create-record  true if accepting may create a new record there
+#   local:request-status-field      the (hidden) field holding the request's status;
+#                                   its answers carry local:request-state
+#                                   "pending" / "accepted" / "rejected"
+#   local:request-changed-record-field
+#                                   the (hidden) field in which accepting writes the
+#                                   record key of the changed record
+#   local:has-values-set-on-accept  fixed values written into the changed record on
+#                                   accept (local:set-on-accept-field / -value)
 #
-# Applying copies every request field that the target form also has (the same
-# question class means the same thing), adds the fixed values, and saves the
-# target as a new version, so its history keeps the earlier one. Request fields
-# the target has no place for (e.g. the date a change takes effect) go into
-# that history entry's note.
+# Accepting copies every request field that the changed record's form also has
+# (the same question class means the same thing), adds the fixed values, and
+# saves the changed record as a new version, so its history keeps the earlier
+# one. Request fields that form has no place for (e.g. the date a change takes
+# effect) go into that history entry's note.
 #
-# Which target record: only the target form's identifier fields
-# (local:is-primary-id) are compared, exactly. Never names - identically named
-# people exist (Mark's rule, 2026-12-14). A request that matches no record can
-# only create one, and only if the form allows it; a request that matches a
-# record can only be applied to it.
+# Which record is changed: only the is-primary-id fields of the changed
+# record's form are compared, exactly. Never names - identically named people
+# exist (Mark's rule, 2026-12-14). A request that matches no record can only
+# create one, and only if the form allows it; a request that matches a record
+# can only change it.
 module CBGP
   module Requests
     class Error < StandardError; end
@@ -55,7 +57,7 @@ module CBGP
 
     # The request forms the ontology declares, e.g. ["memberrequest_alta", ...].
     def self.request_forms
-      @@forms_cache ||= query('SELECT DISTINCT ?f WHERE { ?f local:applies-to ?t }').map { |r| fragment(r[:f]) }.sort
+      @@forms_cache ||= query('SELECT DISTINCT ?f WHERE { ?f local:changes-records-of ?t }').map { |r| fragment(r[:f]) }.sort
     end
 
     # The form's request configuration, or nil when it is not a request form.
@@ -70,11 +72,11 @@ module CBGP
       return nil unless form.match?(/\A[A-Za-z0-9_][\w-]*\z/)
 
       row = query(<<~Q).first
-        SELECT ?target ?create ?status ?link WHERE {
-          cbgp:#{form} local:applies-to ?target ;
+        SELECT ?changed_form ?create ?status ?link WHERE {
+          cbgp:#{form} local:changes-records-of ?changed_form ;
                        local:request-status-field ?status ;
-                       local:request-target-field ?link .
-          OPTIONAL { cbgp:#{form} local:apply-may-create ?create }
+                       local:request-changed-record-field ?link .
+          OPTIONAL { cbgp:#{form} local:accept-may-create-record ?create }
         }
       Q
       return nil unless row
@@ -86,14 +88,15 @@ module CBGP
           ?answer rdfs:subClassOf ?block ; local:request-state ?state .
         }
       Q
-      settings = query(<<~Q).map { |r| [fragment(r[:field]), fragment(r[:value])] }
+      values_on_accept = query(<<~Q).map { |r| [fragment(r[:field]), fragment(r[:value])] }
         SELECT ?field ?value WHERE {
-          cbgp:#{form} local:has-apply-settings ?s .
-          ?s local:apply-sets-field ?field ; local:apply-sets-value ?value .
+          cbgp:#{form} local:has-values-set-on-accept ?s .
+          ?s local:set-on-accept-field ?field ; local:set-on-accept-value ?value .
         }
       Q
-      { form: form, target: fragment(row[:target]), may_create: row[:create].to_s == 'true',
-        status_field: status_field, target_field: fragment(row[:link]), states: states, settings: settings }
+      { form: form, changed_form: fragment(row[:changed_form]), may_create: row[:create].to_s == 'true',
+        status_field: status_field, changed_record_field: fragment(row[:link]), states: states,
+        values_set_on_accept: values_on_accept }
     end
     private_class_method :build_config
 
@@ -120,17 +123,17 @@ module CBGP
       dataset.public_send("#{f[:method]}=", multiple ? Array(value) : value)
     end
 
-    # "pending", "applied" or "rejected". A request with no state yet (made
+    # "pending", "accepted" or "rejected". A request with no state yet (made
     # before the default existed, say) is pending.
     def self.state(request, cfg = config(request.form_type))
       stored = fragment(get(request, cfg[:status_field]))
       cfg[:states].key(stored) || 'pending'
     end
 
-    # The target form's identifier fields that this request also carries a
-    # value for: [[questionclass, value], ...].
+    # The is-primary-id fields of the changed record's form that this request
+    # also carries a value for: [[questionclass, value], ...].
     def self.identifiers(request, cfg = config(request.form_type))
-      CBGP::Dataset.fields_for(cfg[:target]).select { |f| f[:is_external_primary].to_s == 'true' }.filter_map do |f|
+      CBGP::Dataset.fields_for(cfg[:changed_form]).select { |f| f[:is_external_primary].to_s == 'true' }.filter_map do |f|
         value = get(request, f[:questionclass])
         next if blank_field_value?(value) || value.is_a?(Array)
 
@@ -138,94 +141,97 @@ module CBGP
       end
     end
 
-    # Primary ids of the target records sharing one of the request's
-    # identifiers, exactly (the same exact search a "search link" runs).
+    # Record keys of the records (of the changed record's form) that share one
+    # of the request's is-primary-id values, exactly (the same exact search a
+    # "search link" runs).
     def self.matches(request, cfg = config(request.form_type))
-      target_db = storage_dbname_for(cfg[:target])
+      changed_db = storage_dbname_for(cfg[:changed_form])
       identifiers(request, cfg).flat_map do |qc, value|
-        graphs = execute_search(dataset_type: target_db, search_params: { qc => value, "#{qc}__exact" => '1' }) || []
+        graphs = execute_search(dataset_type: changed_db, search_params: { qc => value, "#{qc}__exact" => '1' }) || []
         graphs.map { |g| g.to_s.split('/').last }
       end.uniq
     end
 
     # --- the actions -------------------------------------------------------------
 
-    # Applies a pending request: to the existing record +target_id+, or, with
-    # +create: true+, as a new record. Returns the target record's primary id.
-    def self.apply!(form:, request_id:, target_id: nil, create: false, language: current_language)
+    # Accepts a pending request: as a change to the existing record whose record
+    # key is +changed_record_key+, or, with +create: true+, by creating a new
+    # record. Returns the changed record's record key.
+    def self.accept!(form:, request_id:, changed_record_key: nil, create: false, language: current_language)
       cfg = config(form) or raise Error, "#{form} is not a request form"
-      request = CBGP::Dataset.load_from_primary_id(database: form, primary_id: request_id)
+      request = CBGP::Dataset.load_from_record_key(database: form, record_key: request_id)
       raise Error, ui_text('request.error_not_pending') unless state(request, cfg) == 'pending'
 
       found = matches(request, cfg)
+      labels = { form: cached_label_for_id(id: cfg[:changed_form], language: language).to_s, field: identifier_labels(cfg).join(' / ') }
       if create
-        raise Error, ui_text('request.error_cannot_create') unless cfg[:may_create]
-        raise Error, ui_text('request.error_exists') unless found.empty?
+        raise Error, ui_text('request.error_cannot_create', **labels) unless cfg[:may_create]
+        raise Error, ui_text('request.error_exists', **labels) unless found.empty?
 
-        target = CBGP::Dataset.new_with_defaults(type: cfg[:target], form: cfg[:target])
+        changed = CBGP::Dataset.new_with_defaults(type: cfg[:changed_form], form: cfg[:changed_form])
         oldid = nil
       else
-        raise Error, ui_text('request.error_no_match') unless found.include?(target_id.to_s)
+        raise Error, ui_text('request.error_no_match', **labels) unless found.include?(changed_record_key.to_s)
 
-        target = CBGP::Dataset.load_from_primary_id(database: cfg[:target], primary_id: target_id)
-        oldid = target_id.to_s
+        changed = CBGP::Dataset.load_from_record_key(database: cfg[:changed_form], record_key: changed_record_key)
+        oldid = changed_record_key.to_s
       end
 
-      copy_fields(request, target, cfg)
-      cfg[:settings].each { |qc, value| set(target, qc, value) }
-      note = request_note(request, target, cfg, language: language)
+      copy_fields(request, changed, cfg)
+      cfg[:values_set_on_accept].each { |qc, value| set(changed, qc, value) }
+      note = request_note(request, changed, cfg, language: language)
 
-      target.primary_id = SecureRandom.uuid if target.primary_id.to_s.strip.empty?
-      result = write_dataset_to_db(dataset: target, oldid: oldid, form: cfg[:target], note: note)
-      target.old_values = result&.dig(:old_values)
+      changed.record_key = SecureRandom.uuid if changed.record_key.to_s.strip.empty?
+      result = write_dataset_to_db(dataset: changed, oldid: oldid, form: cfg[:changed_form], note: note)
+      changed.old_values = result&.dig(:old_values)
       # Answer triggers only (e.g. a status that sends an email), as for any
       # administrator save; form-level triggers are for user submissions.
-      CBGP::Triggers.check_and_fire(dataset: target, check_form_level: false)
+      CBGP::Triggers.check_and_fire(dataset: changed, check_form_level: false)
 
-      set(request, cfg[:status_field], cfg[:states].fetch('applied'))
-      set(request, cfg[:target_field], target.primary_id)
+      set(request, cfg[:status_field], cfg[:states].fetch('accepted'))
+      set(request, cfg[:changed_record_field], changed.record_key)
       write_dataset_to_db(dataset: request, oldid: request_id, form: form)
-      target.primary_id
+      changed.record_key
     end
 
     def self.reject!(form:, request_id:)
       cfg = config(form) or raise Error, "#{form} is not a request form"
-      request = CBGP::Dataset.load_from_primary_id(database: form, primary_id: request_id)
+      request = CBGP::Dataset.load_from_record_key(database: form, record_key: request_id)
       raise Error, ui_text('request.error_not_pending') unless state(request, cfg) == 'pending'
 
       set(request, cfg[:status_field], cfg[:states].fetch('rejected'))
       write_dataset_to_db(dataset: request, oldid: request_id, form: form)
     end
 
-    # Copies every non-blank request value whose question class the target
-    # form also has. Blank request fields leave the target's value alone.
-    # A number the request form gave itself (local:numbers-field, e.g. the
-    # CBGP ID of an Alta) only fills a target that has none: someone returning
-    # keeps the number they already had.
-    def self.copy_fields(request, target, cfg)
-      target_fields = target.fields.map { |f| f[:questionclass] }
+    # Copies every non-blank request value whose question class the changed
+    # record's form also has. Blank request fields leave the changed record's
+    # value alone. A number the request form gave itself (local:auto-increment-field,
+    # e.g. the CBGP ID of an Alta) only fills a changed record that has none:
+    # someone returning keeps the number they already had.
+    def self.copy_fields(request, changed, cfg)
+      changed_fields = changed.fields.map { |f| f[:questionclass] }
       numbered = CBGP::Dataset.form_numbered_fields(form: request.form_type)
       request.fields.each do |f|
         qc = f[:questionclass]
-        next if [cfg[:status_field], cfg[:target_field]].include?(qc) || !target_fields.include?(qc) || f[:method].nil?
+        next if [cfg[:status_field], cfg[:changed_record_field]].include?(qc) || !changed_fields.include?(qc) || f[:method].nil?
 
         value = request.public_send(f[:method])
         next if blank_field_value?(value)
-        next if numbered.include?(qc) && !blank_field_value?(get(target, qc))
+        next if numbered.include?(qc) && !blank_field_value?(get(changed, qc))
 
-        set(target, qc, value)
+        set(changed, qc, value)
       end
     end
     private_class_method :copy_fields
 
     # "Request: Personal: cambio de categoría o de grupo. Qué cambia: Categoría;
     # Fecha en que el cambio es efectivo: 2027-01-15" - the request fields the
-    # target has no field for, for the target's history.
-    def self.request_note(request, target, cfg, language:)
-      target_fields = target.fields.map { |f| f[:questionclass] }
+    # changed record's form has no field for, for the changed record's history.
+    def self.request_note(request, changed, cfg, language:)
+      changed_fields = changed.fields.map { |f| f[:questionclass] }
       extras = request.fields.filter_map do |f|
         qc = f[:questionclass]
-        next if [cfg[:status_field], cfg[:target_field]].include?(qc) || target_fields.include?(qc) || f[:method].nil?
+        next if [cfg[:status_field], cfg[:changed_record_field]].include?(qc) || changed_fields.include?(qc) || f[:method].nil?
 
         value = request.public_send(f[:method])
         next if blank_field_value?(value)
@@ -245,31 +251,36 @@ module CBGP
     def self.panel_for(form:, entry:)
       cfg = config(form) or return nil
       st = state(entry, cfg)
-      target_db = storage_dbname_for(cfg[:target])
+      changed_db = storage_dbname_for(cfg[:changed_form])
       found = st == 'pending' ? matches(entry, cfg) : []
       {
         form: form,
-        target_form: cfg[:target],
-        target_label: cached_label_for_id(id: cfg[:target]).to_s,
+        changed_form: cfg[:changed_form],
+        changed_form_label: cached_label_for_id(id: cfg[:changed_form]).to_s,
         state: st,
         state_label: cached_label_for_id(id: cfg[:states][st].to_s).to_s,
-        identifier_labels: CBGP::Dataset.fields_for(cfg[:target]).select { |f| f[:is_external_primary].to_s == 'true' }
-                                        .map { |f| f[:label] },
+        identifier_labels: identifier_labels(cfg),
         has_identifier: !identifiers(entry, cfg).empty?,
         may_create: cfg[:may_create],
-        matches: found.map { |id| { id: id, label: record_label(cfg[:target], id), link: "/cbgp/dataset/#{target_db}/#{id}" } },
-        applied_to: (id = get(entry, cfg[:target_field]).to_s).empty? ? nil : { id: id, link: "/cbgp/dataset/#{target_db}/#{id}" }
+        matches: found.map { |key| { record_key: key, label: record_label(cfg[:changed_form], key), link: "/cbgp/dataset/#{changed_db}/#{key}" } },
+        changed_record: (key = get(entry, cfg[:changed_record_field]).to_s).empty? ? nil : { record_key: key, link: "/cbgp/dataset/#{changed_db}/#{key}" }
       }
+    end
+
+    # The labels of the is-primary-id fields of the changed record's form, e.g.
+    # ["DNI/NIE/Passport"].
+    def self.identifier_labels(cfg)
+      CBGP::Dataset.fields_for(cfg[:changed_form]).select { |f| f[:is_external_primary].to_s == 'true' }.map { |f| f[:label] }
     end
 
     # The first two shown fields of a record, e.g. a member's name and
     # surnames - enough to recognise it in a list.
-    def self.record_label(form, primary_id)
-      dataset = CBGP::Dataset.load_from_primary_id(database: form, primary_id: primary_id)
+    def self.record_label(form, record_key)
+      dataset = CBGP::Dataset.load_from_record_key(database: form, record_key: record_key)
       shown = dataset.fields.reject { |f| f[:widget].to_s.end_with?('hiddenfield') || f[:method].nil? }.first(2)
       shown.map { |f| Array(dataset.public_send(f[:method])).join(' ') }.reject(&:empty?).join(' ')
     rescue StandardError
-      primary_id
+      record_key
     end
 
     # The pending requests of every request form, newest first:

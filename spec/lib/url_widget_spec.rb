@@ -138,9 +138,9 @@ RSpec.describe 'URL widget' do
     end
 
     it 'cannot be left blank on the user-facing project form (the path the User portal saves through)' do
-      allow(CBGP::Dataset).to receive(:get_primary_id).and_return(nil)
+      allow(CBGP::Dataset).to receive(:get_record_key).and_return(nil)
       allow(CBGP::Dataset).to receive(:write_dataset_to_db)
-      params = { 'database' => 'project', 'primary_id' => '', 'project_title' => 'T' }
+      params = { 'database' => 'project', 'record_key' => '', 'project_title' => 'T' }
 
       expect { CBGP::Dataset.load_from_params_and_write(params: params, form: 'userproject') }
         .to raise_error(CBGP::Dataset::ValidationError) { |e| expect(e.errors.map { |x| x[:message] }).to include('Application URL is required') }
@@ -150,9 +150,9 @@ RSpec.describe 'URL widget' do
     end
 
     it 'cannot be left blank on any admin project form either' do
-      allow(CBGP::Dataset).to receive(:get_primary_id).and_return(nil)
+      allow(CBGP::Dataset).to receive(:get_record_key).and_return(nil)
       %w[european_research_project national_regional_research_project private_research_project personnel_project].each do |form|
-        expect { CBGP::Dataset.load_from_params_and_write(params: { 'database' => 'project', 'primary_id' => '', 'project_title' => 'T' }, form: form) }
+        expect { CBGP::Dataset.load_from_params_and_write(params: { 'database' => 'project', 'record_key' => '', 'project_title' => 'T' }, form: form) }
           .to raise_error(CBGP::Dataset::ValidationError) { |e| expect(e.errors.map { |x| x[:message] }).to include('Application URL is required') }
       end
     end
@@ -168,9 +168,9 @@ RSpec.describe 'URL widget' do
     end
 
     it 'rejects a form save that gives only the call identifier' do
-      allow(CBGP::Dataset).to receive(:get_primary_id).and_return(nil)
+      allow(CBGP::Dataset).to receive(:get_record_key).and_return(nil)
       allow(CBGP::Dataset).to receive(:write_dataset_to_db)
-      params = { 'database' => 'project', 'primary_id' => '', 'project_title' => 'T', 'project_application_url' => 'HORIZON-CL5-2027-07-D3-26' }
+      params = { 'database' => 'project', 'record_key' => '', 'project_title' => 'T', 'project_application_url' => 'HORIZON-CL5-2027-07-D3-26' }
       expect { CBGP::Dataset.load_from_params_and_write(params: params, form: 'personnel_project') }
         .to raise_error(CBGP::Dataset::ValidationError) do |e|
           expect(e.errors.map { |x| x[:label] }).to include('Application URL')
@@ -198,9 +198,9 @@ RSpec.describe 'URL widget' do
 
     it 'shows the stored address in the edit form escaped, with an open-link beside it' do
       entry = CBGP::Dataset.new(type: 'european_research_project')
-      entry.primary_id = 'p-1'
+      entry.record_key = 'p-1'
       entry.application_url = 'https://example.org/a?b=1&c=2'
-      allow(CBGP::Dataset).to receive(:load_from_primary_id).and_return(entry)
+      allow(CBGP::Dataset).to receive(:load_from_record_key).and_return(entry)
       allow(CBGP::RelatedRecords).to receive(:panels_for).and_return([])
 
       get '/cbgp/dataset/european_research_project/p-1'
@@ -211,10 +211,10 @@ RSpec.describe 'URL widget' do
 
     it 'does not turn a hostile stored value into a link or markup in the edit form' do
       entry = CBGP::Dataset.new(type: 'european_research_project')
-      entry.primary_id = 'p-1'
+      entry.record_key = 'p-1'
       entry.set_raw(CBGP::Dataset.fields_for('european_research_project').find { |f| f[:questionclass] == 'project_application_url' }[:q],
                     '"><script>alert(1)</script>')
-      allow(CBGP::Dataset).to receive(:load_from_primary_id).and_return(entry)
+      allow(CBGP::Dataset).to receive(:load_from_record_key).and_return(entry)
       allow(CBGP::RelatedRecords).to receive(:panels_for).and_return([])
 
       get '/cbgp/dataset/european_research_project/p-1'
@@ -224,7 +224,7 @@ RSpec.describe 'URL widget' do
 
     it 'shows URLs as links (and other stored text escaped) in search results' do
       entry = CBGP::Dataset.new(type: 'european_research_project')
-      entry.primary_id = 'p-1'
+      entry.record_key = 'p-1'
       entry.application_url = EC_URL
       entry.title = '<b>bold</b>'
       allow_any_instance_of(CBGP::DatabasesApp).to receive(:execute_search).and_return(['graph://p-1'])

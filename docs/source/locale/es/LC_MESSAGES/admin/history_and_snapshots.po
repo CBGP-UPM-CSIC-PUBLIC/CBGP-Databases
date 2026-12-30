@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-15 15:48+0100\n"
+"POT-Creation-Date: 2026-12-30 12:27+0100\n"
 "PO-Revision-Date: 2026-07-09 16:54+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -20,17 +20,17 @@ msgstr ""
 "Generated-By: Babel 2.17.0\n"
 
 #: ../../source/admin/history_and_snapshots.md:1
-#: 74d503c1788846cebc57d59262353d9e
+#: b7ea8bdec0e7445496cfb8448ceceb9a
 msgid "History & Snapshots"
 msgstr "Historial e instantáneas"
 
 #: ../../source/admin/history_and_snapshots.md:3
-#: c33b3ff4cfba4d84a89cab63e7cb0a8d
+#: 81eb09cc3cfd4681b8208c97f161a5ba
 msgid "Edits and deletions look destructive, but aren't"
 msgstr "Las ediciones y eliminaciones parecen destructivas, pero no lo son"
 
 #: ../../source/admin/history_and_snapshots.md:5
-#: 077005efb0a743269a15f049ef1bdac2
+#: 87e9530dc62246e0902c55bb5952519a
 msgid ""
 "When an administrator edits a record and saves, or deletes one outright, "
 "the record's *current* version really does disappear from the normal "
@@ -48,7 +48,7 @@ msgstr ""
 "actualmente."
 
 #: ../../source/admin/history_and_snapshots.md:12
-#: 6f7ff42af4c6423ab6264296dca37080
+#: c9572188365f47ffb1af4af30315ed2e
 msgid ""
 "What isn't obvious from the screen is that, immediately before either of "
 "those things happens, the application copies the record's *entire* "
@@ -69,7 +69,7 @@ msgstr ""
 "*actual* desaparezca de verdad, nada del registro se pierde realmente."
 
 #: ../../source/admin/history_and_snapshots.md:22
-#: ec5dee4578b943d48929aa78e7d3e5d6
+#: ebd90fb5f7a1498189da55bdff79a849
 msgid ""
 "This project follows a well-established database design pattern for "
 "exactly this situation, sometimes called \"Slowly Changing Dimension\" "
@@ -85,12 +85,12 @@ msgstr ""
 "llenar los datos activos de versiones antiguas."
 
 #: ../../source/admin/history_and_snapshots.md:29
-#: c7a1553397914a17b55fce2c78559424
+#: d7e8df8549dc4effb1a5c172e709da39
 msgid "Why keep the two separate"
 msgstr "Porqué mantenerlas separadas"
 
 #: ../../source/admin/history_and_snapshots.md:31
-#: e7bf403a66b4461283da8242168b6950
+#: 6e9a818bd32b47898945df1848ac0e3c
 msgid ""
 "The two databases have different jobs, and keeping them physically "
 "separate (rather than, say, marking old rows as \"inactive\" inside one "
@@ -102,7 +102,7 @@ msgstr ""
 "decisión deliberada:"
 
 #: ../../source/admin/history_and_snapshots.md:35
-#: a43b77f0ff1442dda0101f66cb25e69a
+#: b1aba62fad894053a4f329fa0e4239b6
 msgid ""
 "The **current** database (see [Installation](../installation.md)) only "
 "ever holds today's truth. Every search, form, and export described "
@@ -118,7 +118,7 @@ msgstr ""
 "están en esta base de datos."
 
 #: ../../source/admin/history_and_snapshots.md:40
-#: 3f34a49adb6848978cd86621880f403c
+#: ad963f57938e420c89ef3e43620c3afa
 msgid ""
 "The **history** database accumulates a permanent, append-only record of "
 "every version a record has ever had, along with a short, automatically "
@@ -135,12 +135,12 @@ msgstr ""
 "moneda y etiquetas de vocabulario controlado."
 
 #: ../../source/admin/history_and_snapshots.md:47
-#: 23c325cc37dd42a38206a5d51c729c26
+#: ee809cbb058e4c40b54f5b70dcb2d558
 msgid "What this means day to day"
 msgstr "Qué significa esto en el día a día"
 
 #: ../../source/admin/history_and_snapshots.md:49
-#: 3725c4a92a8b4d96ac31464999db1c3f
+#: 8c7c318de57b4f568c1a73b47f808787
 msgid ""
 "**It's safe to correct mistakes.** Editing a record to fix a typo, or "
 "deleting a record that was created in error, doesn't erase anything — the"
@@ -153,7 +153,7 @@ msgstr ""
 "adicional que recordar."
 
 #: ../../source/admin/history_and_snapshots.md:53
-#: 3ea07821280a47248c12984a0b0e3ec4
+#: 9375b92cea23472e8dbe1f424b5e63db
 msgid ""
 "**There's no in-app screen (yet) for browsing a record's past versions.**"
 " The history is fully captured and safe from the moment it's created, but"
@@ -163,34 +163,34 @@ msgid ""
 " for casual browsing — or asking the [AI agent](ai_agent.md), whose tools"
 " can list a record's versions and search the history for a value."
 msgstr ""
-"**Todavía no existe una pantalla dentro de la aplicación para consultar las "
-"versiones pasadas de un registro.** El historial queda completamente "
-"capturado y a salvo desde el momento en que se crea, pero consultarlo hoy "
-"implica usar el pequeño conjunto de llamadas de la API de solo lectura "
+"**Todavía no existe una pantalla dentro de la aplicación para consultar "
+"las versiones pasadas de un registro.** El historial queda completamente "
+"capturado y a salvo desde el momento en que se crea, pero consultarlo hoy"
+" implica usar el pequeño conjunto de llamadas de la API de solo lectura "
 "descritas en [Viaje en el tiempo](../time_travel.md) — útiles para "
 "responder a una pregunta concreta (*\"¿quién trabajó en este proyecto en "
-"2019?\"*) más que para consultarlo de forma casual — o preguntar al [agente "
-"de IA](ai_agent.md), cuyas herramientas pueden listar las versiones de un "
-"registro y buscar un valor en el historial."
+"2019?\"*) más que para consultarlo de forma casual — o preguntar al "
+"[agente de IA](ai_agent.md), cuyas herramientas pueden listar las "
+"versiones de un registro y buscar un valor en el historial."
 
 #: ../../source/admin/history_and_snapshots.md:61
-#: c161dc29529b45eca139ec578c9d4b60
+#: 7be52683e1a94104bbe3814f2e5e7e58
 msgid ""
-"**Applying a member request is recorded too.** When a request to join, "
-"change or leave is applied ([Data Entry](data_entry.md#member-requests-"
+"**Accepting a member request is recorded too.** When a request to join, "
+"change or leave is accepted ([Data Entry](data_entry.md#member-requests-"
 "joining-changing-leaving)), the member's previous version is kept as for "
 "any edit, and the history note names the request and adds its extra "
 "details, such as the date the change takes effect."
 msgstr ""
-"**Aplicar una solicitud de un miembro también queda registrado.** Cuando se "
-"aplica una solicitud de alta, cambio o baja ([Entrada de "
-"datos](data_entry.md#member-requests-joining-changing-leaving)), la versión "
-"anterior del miembro se conserva como en cualquier edición, y la nota del "
-"historial nombra la solicitud y añade sus datos adicionales, como la fecha "
-"en que el cambio es efectivo."
+"**Aceptar una solicitud de un miembro también queda registrado.** Cuando "
+"se acepta una solicitud de alta, cambio o baja ([Entrada de "
+"datos](data_entry.md#member-requests-joining-changing-leaving)), la "
+"versión anterior del miembro se conserva como en cualquier edición, y la "
+"nota del historial nombra la solicitud y añade sus datos adicionales, "
+"como la fecha en que el cambio es efectivo."
 
 #: ../../source/admin/history_and_snapshots.md:66
-#: 66f7f32988f947558e2755a5f48d4240
+#: 40459ad6467f40c4a5ab2e2a3bca5a5f
 msgid ""
 "**Curating a member's submission is an edit like any other.** When an "
 "administrator classifies a submitted project and saves it under a full "
@@ -208,7 +208,7 @@ msgstr ""
 "recuperarse."
 
 #: ../../source/admin/history_and_snapshots.md:71
-#: e8e130ca3f3b4e71b2bd9e30c6f97431
+#: 84c440fd828746eaae86a798185cf189
 msgid ""
 "**Nothing here is a substitute for normal judgment when deleting a "
 "record.** The data isn't destroyed, but a deleted record also won't "

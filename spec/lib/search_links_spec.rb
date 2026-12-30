@@ -187,7 +187,7 @@ RSpec.describe 'the search results page', type: :request do
 
   let(:record) do
     ds = CBGP::Dataset.new(type: 'member')
-    ds.primary_id = 'm-1'
+    ds.record_key = 'm-1'
     name_field = CBGP::Dataset.fields_for('member').find { |f| f[:questionclass] == 'member_name' }
     ds.public_send("#{name_field[:method]}=", 'Ana <b>&</b> María')
     ds

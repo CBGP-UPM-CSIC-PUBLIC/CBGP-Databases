@@ -109,11 +109,15 @@ RSpec.describe 'activity-based triggers' do
   end
 
   describe 'real production ontology data' do
-    it "resolves member's real local:has-triggers (the new-hire form-level example wired up alongside this feature)" do
-      triggers = CBGP::Triggers.triggers_for_form('member')
+    it "resolves the Alta request form's real local:has-triggers (the new-request email to the personnel office)" do
+      triggers = CBGP::Triggers.triggers_for_form('memberrequest_alta')
       expect(triggers).to eq([{ type: 'email', params: { recipient_key: 'new_member_reviewer', includes: [],
                                                                   subjects: { 'en' => 'New request: %{form}',
                                                                               'es' => 'Nueva solicitud: %{form}' } } }])
+    end
+
+    it 'gives the Member form no form-level trigger: only administrators save Member records, so one could never fire' do
+      expect(CBGP::Triggers.triggers_for_form('member')).to eq([])
     end
 
     it "resolves the real photo-ID trigger on Active, with the fields its email lists" do
@@ -126,9 +130,9 @@ RSpec.describe 'activity-based triggers' do
       )
     end
 
-    it "check_and_fire(check_form_level: false) does not fire member's real trigger even on a genuine creation - the admin route's actual call shape" do
+    it "check_and_fire(check_form_level: false) does not fire a form's real trigger even on a genuine creation - the admin route's actual call shape" do
       allow(CBGP::Triggers).to receive(:dispatch)
-      dataset = double(CBGP::Dataset, form_type: 'member', primary_id: 'admin-created-1', old_values: nil, fields: [])
+      dataset = double(CBGP::Dataset, form_type: 'memberrequest_alta', record_key: 'admin-created-1', old_values: nil, fields: [])
 
       CBGP::Triggers.check_and_fire(dataset: dataset, check_form_level: false)
 
@@ -142,7 +146,7 @@ RSpec.describe 'activity-based triggers' do
       double(
         CBGP::Dataset,
         form_type: 'member',
-        primary_id: 'rec-1',
+        record_key: 'rec-1',
         old_values: old_values,
         fields: [
           { method: 'member_approved', questionclass: 'member_approved',
@@ -260,7 +264,7 @@ RSpec.describe 'activity-based triggers' do
 
       it 'never checks form-level triggers on an edit (old_values present)' do
         edit_double = double(
-          CBGP::Dataset, form_type: 'member', primary_id: 'rec-1',
+          CBGP::Dataset, form_type: 'member', record_key: 'rec-1',
                          old_values: { member_approved: 'member_approved_yes' }, fields: []
         )
         allow(CBGP::Triggers).to receive(:triggers_for_form)
@@ -296,7 +300,7 @@ RSpec.describe 'activity-based triggers' do
         multi_field = { method: 'member_publications', questionclass: 'member_publications',
                         answers: 'https://w3id.org/CBGP-App#publications' }
         multi_dataset = double(
-          CBGP::Dataset, form_type: 'member', primary_id: 'rec-1',
+          CBGP::Dataset, form_type: 'member', record_key: 'rec-1',
                          old_values: old_values, fields: [multi_field]
         )
         allow(multi_dataset).to receive(:member_publications).and_return(%w[pub_a pub_b pub_c])
@@ -315,12 +319,12 @@ RSpec.describe 'activity-based triggers' do
 
   describe '.dispatch' do
     it 'warns and does not raise for an unregistered trigger type' do
-      dataset = double(form_type: 'member', primary_id: 'rec-1')
+      dataset = double(form_type: 'member', record_key: 'rec-1')
       expect { CBGP::Triggers.dispatch(type: 'not_a_real_type', params: {}, dataset: dataset) }.not_to raise_error
     end
 
     it "catches and logs a handler's failure rather than propagating it" do
-      dataset = double(form_type: 'member', primary_id: 'rec-1')
+      dataset = double(form_type: 'member', record_key: 'rec-1')
       failing_handler = Class.new { def self.fire(params:, dataset:) = raise('boom') } # rubocop:disable Lint/UnusedMethodArgument
       CBGP::Triggers.register('__test_failing__', failing_handler)
 
@@ -331,7 +335,7 @@ RSpec.describe 'activity-based triggers' do
   end
 
   describe CBGP::EmailTrigger do
-    let(:dataset) { double(form_type: 'member', primary_id: 'rec-1') }
+    let(:dataset) { double(form_type: 'member', record_key: 'rec-1') }
 
     around do |example|
       original = TRIGGER_RECIPIENTS.dup
@@ -366,7 +370,7 @@ RSpec.describe 'activity-based triggers' do
     describe 'the subject line' do
       let(:member) do
         m = CBGP::Dataset.new(type: 'member')
-        m.primary_id = 'rec-3'
+        m.record_key = 'rec-3'
         m.name = 'Ada'
         m.surname = "Love\r\nBcc: x@example.org"
         m
@@ -401,7 +405,7 @@ RSpec.describe 'activity-based triggers' do
     it 'lists the fields the trigger names, label and value, in the form order' do
       allow(MyHelpers).to receive(:_send_notification)
       member = CBGP::Dataset.new(type: 'member')
-      member.primary_id = 'rec-2'
+      member.record_key = 'rec-2'
       member.name = 'Ada'
       member.surname = 'Lovelace'
       member.cbgp_id = '3331'
@@ -426,7 +430,7 @@ RSpec.describe 'activity-based triggers' do
     it 'writes an empty listed field in the email language' do
       allow(MyHelpers).to receive(:_send_notification)
       member = CBGP::Dataset.new(type: 'member')
-      member.primary_id = 'rec-3'
+      member.record_key = 'rec-3'
 
       described_class.fire(params: { recipient_key: 'aaron_key', includes: %w[member_cbgp_id] },
                            dataset: member, language: 'es')
@@ -478,7 +482,7 @@ RSpec.describe 'activity-based triggers' do
       allow(CBGP::Triggers).to receive(:dispatch)
 
       dataset = CBGP::Dataset.new(type: 'member')
-      dataset.primary_id = 'e2e-rec-1'
+      dataset.record_key = 'e2e-rec-1'
       dataset.consejo = 'consejo_yes' # local:method for member_cbgp_center_board
       # old_values is keyed by QUESTIONCLASS (member_cbgp_center_board), not
       # by local:method (consejo) - confirmed against the real write path's

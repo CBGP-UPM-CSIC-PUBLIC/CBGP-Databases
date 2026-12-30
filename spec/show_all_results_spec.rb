@@ -19,7 +19,7 @@ RSpec.describe 'search results: show all and empty searches', type: :request do
   let(:records) do
     graphs.each_with_index.to_h do |g, i|
       ds = CBGP::Dataset.new(type: 'project')
-      ds.primary_id = "p-#{i}"
+      ds.record_key = "p-#{i}"
       [g, ds]
     end
   end
@@ -37,7 +37,7 @@ RSpec.describe 'search results: show all and empty searches', type: :request do
       search_params['__all'] == '1' ? found : []
     end
     allow_any_instance_of(CBGP::DatabasesApp).to receive(:batch_retrieve_dataset_ids)
-      .and_return(records.transform_values(&:primary_id))
+      .and_return(records.transform_values(&:record_key))
     allow_any_instance_of(CBGP::DatabasesApp).to receive(:fetch_datasets_raw_data).and_return([])
     allow_any_instance_of(CBGP::DatabasesApp).to receive(:batch_retrieve_record_forms).and_return({})
     allow(CBGP::Dataset).to receive(:load_from_graph) { |*args, **kw| records.fetch((kw.empty? ? args.last : kw)[:graph]) }

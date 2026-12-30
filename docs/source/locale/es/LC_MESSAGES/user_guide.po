@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-18 16:23+0100\n"
+"POT-Creation-Date: 2026-12-30 12:27+0100\n"
 "PO-Revision-Date: 2026-07-09 17:15+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: ../../source/user_guide.md:1 07c2f9d2eb6a40b8b431a05bd85317fb
+#: ../../source/user_guide.md:1 ea7b1b4757ec45fcab53e324fd6ce4e6
 msgid "User Guide"
 msgstr "Guía del usuario"
 
-#: ../../source/user_guide.md:3 9ec657ad16d84e7b9e5ee1344978d4ce
+#: ../../source/user_guide.md:3 fcc0ca56cd614f37b854e1b6561c906f
 msgid ""
 "This page is for the **User** side of the application — day-to-day "
 "contributors submitting information, as opposed to the **Admin** side "
@@ -40,11 +40,11 @@ msgstr ""
 "[Configuración](configuration.md) para saber cómo un administrador "
 "configura las cuentas y asigna a cada una el rol `admin` o `user`."
 
-#: ../../source/user_guide.md:10 da5d7b08246143f5a0ba7e37c51a7d45
+#: ../../source/user_guide.md:10 12757c6ac53548e6888fad046d43841f
 msgid "Logging in"
 msgstr "Iniciar sesión"
 
-#: ../../source/user_guide.md:12 1a65d8628fe34258af0009758496d64a
+#: ../../source/user_guide.md:12 de6038ade8044959bd4cf9e1410d565a
 msgid ""
 "The login screen is the same one everyone uses — there's no separate "
 "\"User\" login page. After entering a username and password, a User "
@@ -60,7 +60,7 @@ msgstr ""
 "solo muestra los tipos de registro para los que esta instancia acepta "
 "envíos públicos."
 
-#: ../../source/user_guide.md:19 e37a4ba5d6714d978c7eda313a274944
+#: ../../source/user_guide.md:19 ddd56c9c20b644c6af100e575f0548d8
 msgid ""
 "Screenshot needed: `docs/source/_static/screenshots/user-dashboard.png` —"
 " the User dashboard after logging in, showing the record types available "
@@ -70,7 +70,7 @@ msgstr ""
 "dashboard.png` — el panel de control del Usuario tras iniciar sesión, "
 "mostrando los tipos de registro disponibles para enviar."
 
-#: ../../source/user_guide.md:24 a39f3b0a69114599bd4319d068744f03
+#: ../../source/user_guide.md:24 ddcdda5d306f486ea0a1b94a91952886
 msgid ""
 "![User dashboard](_static/screenshots/user-dashboard.png) *The User "
 "dashboard.*"
@@ -78,15 +78,15 @@ msgstr ""
 "![Panel de control del Usuario](_static/screenshots/user-dashboard.png) "
 "*El panel de control del Usuario.*"
 
-#: ../../source/user_guide.md:24 2925b91fa2a245af977a37509cc25877
+#: ../../source/user_guide.md:24 5df1f6e1e65d45f78d0681f4af8e119a
 msgid "User dashboard"
 msgstr "Panel de control del Usuario"
 
-#: ../../source/user_guide.md:27 55b2f3b022934c97b7980a549eca12b7
+#: ../../source/user_guide.md:27 003eacd1dc7543b49a3feb4042edea7d
 msgid "Submitting a form"
 msgstr "Enviar un formulario"
 
-#: ../../source/user_guide.md:29 9cb100652bcd41a0aa6bebd8f7970c5d
+#: ../../source/user_guide.md:29 1002e318f72441c4a626d36d4f593922
 msgid ""
 "Choosing a record type opens a form — built the same ontology-driven way "
 "described in [Philosophy & Design](philosophy.md), but offering only a "
@@ -108,7 +108,7 @@ msgstr ""
 " aviso claro que indica qué hay que corregir, y nada de lo ya escrito se "
 "pierde."
 
-#: ../../source/user_guide.md:39 6edfda55b5bb40adb016315d76a0e83c
+#: ../../source/user_guide.md:39 d5f2d6feab324266b02d5b65406d010c
 msgid ""
 "Screenshot needed: `docs/source/_static/screenshots/user-submission-"
 "form.png` — a User submission form, showing its (smaller) set of fields."
@@ -117,7 +117,7 @@ msgstr ""
 "submission-form.png` — un formulario de envío de Usuario, mostrando su "
 "conjunto (más reducido) de campos."
 
-#: ../../source/user_guide.md:44 54ef8b22cd8048e8b02ea46a86a8553e
+#: ../../source/user_guide.md:44 e71a9871f0f9462396d685067b2a1c37
 msgid ""
 "![User submission form](_static/screenshots/user-submission-form.png) *A "
 "User-facing submission form.*"
@@ -125,15 +125,15 @@ msgstr ""
 "![Formulario de envío de Usuario](_static/screenshots/user-submission-"
 "form.png) *Un formulario de envío orientado al Usuario.*"
 
-#: ../../source/user_guide.md:44 8588174c4b3345b397bf58ae6dfd4889
+#: ../../source/user_guide.md:44 3b806145b6524729b2325f97be16fa61
 msgid "User submission form"
 msgstr "Formulario de envío de Usuario"
 
-#: ../../source/user_guide.md:48 d815cd533fdc45148378f15266436c37
+#: ../../source/user_guide.md:48 5acfd1f432d74eed9dc40b3cd6ff56cb
 msgid "Announcing a project application"
 msgstr "Avisar de una solicitud de proyecto"
 
-#: ../../source/user_guide.md:50 2b696b29ae904b4383b9c04305abb570
+#: ../../source/user_guide.md:50 ef3e4913a42343b9baf61821631e0e4e
 msgid ""
 "The main thing the User side is used for is telling the administrators "
 "that you have **applied for a project**. The project form asks for the "
@@ -143,11 +143,11 @@ msgstr ""
 "administradores de que se ha **solicitado un proyecto**. El formulario de "
 "proyecto pide lo básico:"
 
-#: ../../source/user_guide.md:53 b3afc52e896b41d2a49c11de95ed9ade
+#: ../../source/user_guide.md:53 b2fef50bb02b4f42a88e2dc8d2b4f1df
 msgid "**Title** of the project."
 msgstr "**Título** del proyecto."
 
-#: ../../source/user_guide.md:54 71abbbea82da49028e5264bbf4ee4c01
+#: ../../source/user_guide.md:54 0523dd34a88b441b9bb5a36a457b3c33
 msgid ""
 "**PI** — the principal investigator. This is a lookup, not free text: "
 "start typing a surname and choose the person from the list that appears "
@@ -164,7 +164,7 @@ msgstr ""
 "comunicando. Se puede introducir más de una persona como IP, y de la misma manera, "
 "se puede añadir un **co-IP**."
 
-#: ../../source/user_guide.md:60 3b23c85ef6fc49cb87885338bdd50638
+#: ../../source/user_guide.md:60 8ffb5f5158904ace84c6facb822b27a3
 msgid ""
 "**Call for proposal title**, and the **Application URL** — the full web "
 "address of the call or application page, starting `http://` or `https://`"
@@ -175,7 +175,7 @@ msgstr ""
 "por `http://` o `https://` (obligatoria; no se acepta un identificador "
 "solo)."
 
-#: ../../source/user_guide.md:63 4ef7638f04324d42ba73f8a0e754d556
+#: ../../source/user_guide.md:63 ad2102a99b7f4dc28c796ac44c5df46d
 msgid ""
 "**Funding status** (usually *Proposed* at this stage) and the funding "
 "amounts, if you know them."
@@ -183,7 +183,7 @@ msgstr ""
 "**Estado de financiación** (normalmente *Propuesto* en esta fase) y los "
 "importes de la financiación, si se conocen."
 
-#: ../../source/user_guide.md:65 56aa287a7e5b4b3f9ac0ccebd455494e
+#: ../../source/user_guide.md:65 cccfea8b6c0e4ef09b3685cc74ecde53
 msgid ""
 "**Comments** — a free-text box for anything the administrators should "
 "know that the other fields don't cover, for example that the project is "
@@ -195,7 +195,7 @@ msgstr ""
 " que el proyecto financia su propio contrato, o una fecha límite. Se "
 "incluye en el correo que reciben."
 
-#: ../../source/user_guide.md:70 e6d01bc51f65427e868b86367d3a1cdd
+#: ../../source/user_guide.md:70 138a38ebb16546e4b175473d1842e830
 msgid ""
 "You are *not* asked what **kind** of project it is, and there are no "
 "dates to fill in: both are decided later by the administrators, who go "
@@ -210,7 +210,7 @@ msgstr ""
 "Las fechas solo pasan a ser obligatorias cuando el proyecto ha sido "
 "concedido."
 
-#: ../../source/user_guide.md:76 5509d262809e459c8c2b79d4a0d588b7
+#: ../../source/user_guide.md:76 96a87c3939864b4ca9d0de33cd8ca85f
 msgid ""
 "A note on the login: the User account is a shared one set up by the "
 "administrator, not a personal login (see "
@@ -226,19 +226,19 @@ msgstr ""
 "envío indica quién es el responsable; si usted es la persona a quien "
 "afecta pero no es el IP, indíquelo en los Comentarios."
 
-#: ../../source/user_guide.md:83 b4d9c61d87894cd3a1aa3b61ebcfc9fe
+#: ../../source/user_guide.md:83 9256ce33d5df466d917ba2eab5ead9e7
 msgid "Telling the administrators about staff joining, changing or leaving"
 msgstr ""
 "Avisar a los administradores de incorporaciones, cambios y bajas de "
 "personal"
 
-#: ../../source/user_guide.md:85 018a7e18fd5f49d8beee6669bbfeef08
+#: ../../source/user_guide.md:85 5502d28bedde46d5976b5763d6761b36
 msgid "Three forms tell the administrators about a change to the staff list:"
 msgstr ""
 "Tres formularios avisan a los administradores de un cambio en la lista de"
 " personal:"
 
-#: ../../source/user_guide.md:87 17a9d2e041db4f8ebb51b830134b711c
+#: ../../source/user_guide.md:87 ac4763165a0643308bd793f14359ec73
 msgid ""
 "**Staff: new hire (Alta)** — someone joining: their name, surname(s), "
 "DNI/NIE/PAS, category, research group and start date (required), and "
@@ -250,24 +250,24 @@ msgstr ""
 "fecha de inicio (obligatorios) y, si se quiere, la fecha prevista de fin,"
 " los datos de contacto y notas sobre su financiación."
 
-#: ../../source/user_guide.md:91 3e030affc4484d8fb08314f462202b83
+#: ../../source/user_guide.md:91 b52c8fa6a12f49d98f46401c45beec9f
 msgid ""
 "**Staff: change of category or group** — what changes and the date it "
 "takes effect (both required), with the new category or group. Only fill "
 "in what changes; a field left blank stays as it is. *This form is "
-"switched off for now*: a change can apply to only part of a person's "
-"time, which the form cannot yet say. Until it returns, tell the personnel"
-" office directly."
+"switched off for now*: a change can concern only part of a person's time,"
+" which the form cannot yet say. Until it returns, tell the personnel "
+"office directly."
 msgstr ""
 "**Personal: cambio de categoría o de grupo** — qué cambia y la fecha en "
 "que el cambio es efectivo (ambos obligatorios), con la nueva categoría o "
 "el nuevo grupo. Rellene solo lo que cambia; un campo que se deja en "
 "blanco se queda como está. *Este formulario está desactivado por ahora*: "
-"un cambio puede aplicarse solo a una parte del tiempo de una persona, y "
-"el formulario todavía no permite indicarlo. Mientras tanto, comuníquelo "
+"un cambio puede afectar solo a una parte del tiempo de una persona, y el "
+"formulario todavía no permite indicarlo. Mientras tanto, comuníquelo "
 "directamente a la oficina de personal."
 
-#: ../../source/user_guide.md:97 7ad905ef307e4a5da6a0ce54f2520b6d
+#: ../../source/user_guide.md:97 5b6799e7dcd046d4b5aa148cb07607f3
 msgid ""
 "**Staff: leaving (Baja)** — the person's end date, and the reason or any "
 "other remarks."
@@ -275,7 +275,7 @@ msgstr ""
 "**Personal: baja** — la fecha de fin de la persona, y el motivo u otras "
 "observaciones."
 
-#: ../../source/user_guide.md:100 d822bb0a56034deea08e9b9ddcc85636
+#: ../../source/user_guide.md:100 efe3cf7c37b943eab4bd4ba4868bf1e9
 msgid ""
 "Each form asks for the person's **DNI/NIE/PAS**: it is how the request is"
 " matched to the right person, so type it carefully. Names are shown to "
@@ -286,44 +286,44 @@ msgstr ""
 "cuidado. Los administradores ven los nombres, pero nunca se usan para "
 "encontrar a la persona."
 
-#: ../../source/user_guide.md:104 4b90d0fb38c742b9a9b77ec2e43cfc94
+#: ../../source/user_guide.md:104 01b21afa1b8f4ef6a8f96e9005d057ed
 msgid ""
 "These forms are **requests**. Sending one does not change the staff list:"
-" an administrator reads it, can correct it, and then applies or rejects "
+" an administrator reads it, can correct it, and then accepts or rejects "
 "it (see [Data Entry](admin/data_entry.md#member-requests-joining-"
 "changing-leaving)). A new person is added, or a change made, only when "
-"the request is applied."
+"the request is accepted."
 msgstr ""
 "Estos formularios son **solicitudes**. Enviar una no cambia la lista de "
-"personal: un administrador la lee, puede corregirla y después la aplica o"
+"personal: un administrador la lee, puede corregirla y después la acepta o"
 " la rechaza (véase [Entrada de datos](admin/data_entry.md#member-"
 "requests-joining-changing-leaving)). Solo se añade a una persona nueva, o"
-" se hace un cambio, cuando se aplica la solicitud."
+" se hace un cambio, cuando se acepta la solicitud."
 
-#: ../../source/user_guide.md:109 38303a33ce684fbe822be9a992f153bb
+#: ../../source/user_guide.md:109 8bfd085a719e40b2a1a4674d7e82c648
 msgid "What happens after submitting"
 msgstr "Qué ocurre después de enviar"
 
-#: ../../source/user_guide.md:111 6715b27b168f4886ba027e2e6d8a291b
+#: ../../source/user_guide.md:111 66f4aecb79c745e1a9812cebb88c08fe
 msgid "Once a submission passes validation, two things happen right away:"
 msgstr "En cuanto un envío pasa la validación, ocurren dos cosas de inmediato:"
 
-#: ../../source/user_guide.md:113 a2badd9444c34f0b853d157cea38ed06
+#: ../../source/user_guide.md:113 c35a30b3074d47ceacc1769d315e1ea7
 msgid ""
 "**A new record is created immediately** — a User's submission isn't held "
 "in some separate queue waiting for an administrator to approve it before "
 "it exists; it's written to the database as a real record as soon as it's "
 "submitted. (For the staff forms above, that record is the *request*; the "
-"staff list itself changes only when an administrator applies it.)"
+"staff list itself changes only when an administrator accepts it.)"
 msgstr ""
 "**Se crea un nuevo registro de inmediato** — el envío de un Usuario no "
 "queda retenido en una especie de cola aparte esperando a que un "
 "administrador lo apruebe antes de existir; se escribe en la base de datos"
 " como un registro real en cuanto se envía. (En los formularios de "
 "personal descritos arriba, ese registro es la *solicitud*; la lista de "
-"personal solo cambia cuando un administrador la aplica.)"
+"personal solo cambia cuando un administrador la acepta.)"
 
-#: ../../source/user_guide.md:119 ab26f8d1a1ca40709bc58fb62e09d521
+#: ../../source/user_guide.md:119 c955fc7bb34f4f88bedd9644437b14b3
 msgid ""
 "**An administrator is emailed automatically**, so someone reviews the new"
 " submission. The email links directly to the new record in the Admin "
@@ -338,7 +338,7 @@ msgstr ""
 "(\"triggers\") de actividad](configuration.md#activity-triggers) en "
 "Configuración para saber cómo se configuran las direcciones)."
 
-#: ../../source/user_guide.md:125 703230f31cbd467d8be07c19bf30bfbb
+#: ../../source/user_guide.md:125 7c45b744b06840cd9ffdb573f535bfd4
 msgid ""
 "The screen that appears after a successful submission confirms this and "
 "says it's safe to close the window — there's nothing further to do."
@@ -346,7 +346,7 @@ msgstr ""
 "La pantalla que aparece tras un envío correcto lo confirma e indica que "
 "ya se puede cerrar la ventana con seguridad — no hay nada más que hacer."
 
-#: ../../source/user_guide.md:129 d81c52cc941e4ff982889a35075cdb97
+#: ../../source/user_guide.md:129 cc6c0b74074246ce875d631f9d1e73b6
 msgid ""
 "Screenshot needed: `docs/source/_static/screenshots/user-thank-you.png` —"
 " the confirmation screen shown after a successful submission."
@@ -355,7 +355,7 @@ msgstr ""
 "thank-you.png` — la pantalla de confirmación mostrada tras un envío "
 "correcto."
 
-#: ../../source/user_guide.md:133 f110ace763db4e4da7159c73a23a73ff
+#: ../../source/user_guide.md:133 6d1fa7da217b4a45933afc5699a45d8e
 msgid ""
 "![Thank-you screen](_static/screenshots/user-thank-you.png) *The "
 "confirmation screen after a successful submission.*"
@@ -363,11 +363,11 @@ msgstr ""
 "![Pantalla de agradecimiento](_static/screenshots/user-thank-you.png) *La"
 " pantalla de confirmación tras un envío correcto.*"
 
-#: ../../source/user_guide.md:133 47d1051915b64514ae2fc063da304514
+#: ../../source/user_guide.md:133 2cf5ee4f96e5455382b43d4d8f72c7b9
 msgid "Thank-you screen"
 msgstr "Pantalla de agradecimiento"
 
-#: ../../source/user_guide.md:136 eec2e8c53a8340679fe3cce30c8b2ee7
+#: ../../source/user_guide.md:136 f3f048ba5bf847d78fe4a5a882e04cf9
 msgid ""
 "In short: submitting a form through the User side bootstraps a new record"
 " and lets an administrator know there's something new to look at — it's "

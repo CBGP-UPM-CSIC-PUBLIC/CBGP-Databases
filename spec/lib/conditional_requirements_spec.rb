@@ -7,7 +7,7 @@
 # generic (any form, any field, any answer); the project forms are just where
 # the ontology declares it today.
 RSpec.describe 'conditional requirements' do
-  before { allow(CBGP::Dataset).to receive(:get_primary_id).and_return(nil) }
+  before { allow(CBGP::Dataset).to receive(:get_record_key).and_return(nil) }
 
   describe '.form_conditional_requirements (real ontology)' do
     it 'lists the date rules of a project form, grouped by field' do
@@ -85,7 +85,7 @@ RSpec.describe 'conditional requirements' do
 
   describe 'saving a project (real ontology)' do
     let(:params) do
-      { 'database' => 'european_research_project', 'primary_id' => '',
+      { 'database' => 'european_research_project', 'record_key' => '',
         'project_title' => 'An Application', 'project_pi_nie' => '12345678Z',
         'project_funding_institution' => 'placeholder', 'project_funding_type' => 'public_european_commision',
         'project_affiliation' => 'affiliation_upm',

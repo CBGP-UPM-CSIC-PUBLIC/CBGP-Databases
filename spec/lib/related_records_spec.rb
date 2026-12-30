@@ -8,7 +8,7 @@
 RSpec.describe CBGP::RelatedRecords do
   def commitment(id:, member: '12345678Z', project: 'INT-001', percentage: '50', from: '2026-01-01', to: '')
     ds = CBGP::Dataset.new(type: 'funding_commitment')
-    ds.primary_id = id
+    ds.record_key = id
     ds.member_nie = member
     ds.project_code = project
     ds.percentage = percentage
@@ -19,27 +19,27 @@ RSpec.describe CBGP::RelatedRecords do
 
   def member_entry(dni: '12345678Z', id: 'm-1')
     ds = CBGP::Dataset.new(type: 'member')
-    ds.primary_id = id
+    ds.record_key = id
     ds.dni_nie_pas = dni
     ds
   end
 
   def project_entry(code: 'INT-001', id: 'p-1')
     ds = CBGP::Dataset.new(type: 'personnel_project')
-    ds.primary_id = id
+    ds.record_key = id
     ds.int_project_code = code
     ds
   end
 
   # Serves `records` as if the search had found them all, whatever was asked.
   def stub_related(records)
-    allow(CBGP::RelatedRecords).to receive(:execute_search).and_return(records.map { |r| "graph://#{r.primary_id}" })
+    allow(CBGP::RelatedRecords).to receive(:execute_search).and_return(records.map { |r| "graph://#{r.record_key}" })
     # Block args are read via a helper because rspec-mocks may hand keyword
     # arguments to a stub block as a trailing positional Hash in this
     # Gemfile.lock's combo (see feedback_rspec_mocks_kwargs).
     allow(CBGP::Dataset).to receive(:load_from_graph) do |*args, **kw|
       opts = kw.empty? ? (args.last || {}) : kw
-      records.find { |r| "graph://#{r.primary_id}" == opts[:graph] }
+      records.find { |r| "graph://#{r.record_key}" == opts[:graph] }
     end
     allow(CBGP::Dataset).to receive(:fetch_reference_label) do |*args, **kw|
       opts = kw.empty? ? (args.last || {}) : kw
@@ -99,7 +99,7 @@ RSpec.describe CBGP::RelatedRecords do
   describe '.panels_for' do
     it 'returns nothing for a record that has not been saved yet' do
       entry = member_entry
-      entry.primary_id = nil
+      entry.record_key = nil
       expect(described_class.panels_for(entry: entry, type: 'member')).to eq([])
     end
 
@@ -114,7 +114,7 @@ RSpec.describe CBGP::RelatedRecords do
         stub_related([mine, sister])
         panel = described_class.panels_for(entry: mine, type: 'funding_commitment', as_of: Date.new(2026, 6, 1)).first
 
-        expect(panel.rows.map(&:primary_id)).to contain_exactly('c-1', 'c-2')
+        expect(panel.rows.map(&:record_key)).to contain_exactly('c-1', 'c-2')
         expect(panel.total).to eq(BigDecimal(91))
         expect(panel.warning).to be true
       end
@@ -215,7 +215,7 @@ RSpec.describe CBGP::RelatedRecords do
                     commitment(id: 'someone-else', member: '12345678ZZ', percentage: '100'),
                     commitment(id: 'also-not', member: '9912345678Z', percentage: '100')])
       panel = described_class.panels_for(entry: member_entry, type: 'member', as_of: Date.new(2026, 6, 1)).first
-      expect(panel.rows.map(&:primary_id)).to eq(['mine'])
+      expect(panel.rows.map(&:record_key)).to eq(['mine'])
     end
 
     it 'matches keys case-insensitively' do

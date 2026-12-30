@@ -46,7 +46,7 @@ RSpec.describe 'typed date literals at write time' do
   describe '#write_dataset_to_db_query' do
     let(:dataset) do
       ds = CBGP::Dataset.new(type: 'personnel_project')
-      ds.primary_id = 'abc-123'
+      ds.record_key = 'abc-123'
       ds.title = 'A Project'
       ds
     end

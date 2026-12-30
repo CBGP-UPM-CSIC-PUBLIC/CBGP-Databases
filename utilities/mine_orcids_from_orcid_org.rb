@@ -114,9 +114,9 @@ candidates.each_value do |info|
   next unless info[:mined_orcid]
 
   graph = info[:graph]
-  ds = CBGP::Dataset.load_from_graph(graph: graph, database: 'member', pre_fetched_primary_id: graph.split('/').last)
+  ds = CBGP::Dataset.load_from_graph(graph: graph, database: 'member', pre_fetched_record_key: graph.split('/').last)
   ds.orcid = info[:mined_orcid]
-  CBGP::Dataset.write_to_db(dataset: ds, oldid: ds.primary_id)
+  CBGP::Dataset.write_to_db(dataset: ds, oldid: ds.record_key)
 end
 
 CSV.open(CURATION_PATH, 'w') do |csv|

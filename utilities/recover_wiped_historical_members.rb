@@ -13,10 +13,10 @@ require_all '../app'
 # Each of these 704 people's *last correct* state is still intact as their
 # most recent history snapshot (the wipe pushed it there before replacing
 # current) - this restores exactly that snapshot as the new current record,
-# reusing the same primary_id so the history chain stays correctly linked,
+# reusing the same record_key so the history chain stays correctly linked,
 # with member_status explicitly re-set to 'historical' (independently known
 # correct for all 704, since none of them are in usuarios_activos).
-abort 'provide the wiped-primary-ids list file as ARGV[0]' unless ARGV[0]
+abort 'provide the wiped-record-keys list file as ARGV[0]' unless ARGV[0]
 wiped_pids = File.readlines(ARGV[0], chomp: true).map(&:strip).reject(&:empty?)
 
 member_fields = CBGP::Dataset.fields_for('member')
@@ -64,7 +64,7 @@ wiped_pids.each do |pid|
   end
 
   ds = CBGP::Dataset.new(type: 'member')
-  ds.primary_id = pid
+  ds.record_key = pid
 
   field_rows.each do |row|
     questionclass = row[:questionclass].to_s

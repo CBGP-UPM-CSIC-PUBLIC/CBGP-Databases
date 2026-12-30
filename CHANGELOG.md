@@ -19,7 +19,7 @@ here.
   member's name, surname(s), DNI/NIE/passport, post and dates, a space to write the reason for
   leaving by hand (it is in the Baja request, not in the member record), and the same two
   signatures. A sheet prints what is saved in the record, whatever its status: the end date appears
-  once it is in the member record (applying the Baja request copies it there, or it is entered by
+  once it is in the member record (accepting the Baja request copies it there, or it is entered by
   hand and saved). No engine change was needed: a new sheet is an ontology entry plus a template.
 
 ### Changed
@@ -27,13 +27,82 @@ here.
   change / group change) or the gender tick boxes: one sheet per process, and changes (*Cambios*)
   get no sheet for now, because Administration handles them directly, often with complex funding.
 - A form's Print links are listed in label order, so they always appear in the same order.
+- **Breaking (ontology): `local:numbers-field` is renamed `local:auto-increment-field`.** Mark
+  Wilkinson asked what the old name meant and chose the new one ("numbers" is a verb there, easily
+  read as a plural noun). Same meaning: on a form, the named field is filled in with the next whole
+  number when a record is saved. This version reads only the new name, and the ontology carries
+  only the new name, so an older image run against the current ontology stops numbering the CBGP
+  ID: production must move to this version together with the ontology. `check_ontology.rb` checks
+  the new name. The ontology also has plainer labels for the two Alta/Baja values set on accept, written
+  by Mark, and the three member-request field groups are named alike at his request: the Alta
+  group's identifier `user-member-fields` is now `memberrequest-alta-fields` (only the ontology
+  refers to it), and the labels read *Member request fields (Alta / Baja / Cambio)*.
+- **Breaking (ontology, MCP, export): one vocabulary for identifiers and requests.** Mark Wilkinson
+  found the old names hard to follow ("apply" sounded like a button; "internal identifier", "target",
+  "applied to" hid their meaning) and decided the terms one by one; they are in the new **Glossary**
+  page of the documentation (English and Spanish) and are now used in the ontology, the code, the
+  screens, the docs and the MCP tools:
+  - *record key*: the system-generated UUID in a record's IRI (code: `record_key`, was `primary_id`;
+    the stored node keeps its old name `#primary_id`, so no stored data changes for this);
+  - *institute internal code*, *CBGP ID*, *external identifier*; `is-primary-id` keeps its name;
+  - requests are **Accepted** or **Rejected** (was "applied"); the member record a request created or
+    changed is the *changed record*; the values a request's acceptance writes are *values set on accept*.
+  Ontology renames: `applies-to` → `changes-records-of`, `apply-may-create` →
+  `accept-may-create-record`, `apply-sets-field`/`apply-sets-value` →
+  `set-on-accept-field`/`set-on-accept-value`, `has-apply-settings` → `has-values-set-on-accept`,
+  `request-target-field` → `request-changed-record-field`, class `apply-setting` →
+  `value-set-on-accept`, `memberrequest_applied_to` → `memberrequest_changed_record`,
+  `request_status_applied` → `request_status_accepted`, and the request panel's UI texts (buttons now
+  read *Accept: change this Member record* / *Accept: create a new Member record*). The accept route
+  is `POST /cbgp/requests/:form/:id/accept`. MCP: a record is `{form, record_key, label}` and
+  `get_record`, `record_history` and `linked_records` take `record_key` (was `id`); reload the MCP
+  server in Hermes. CSV export's first column is *Record key*. `check_ontology.rb` checks the new
+  names. **Upgrade:** deploy this image together with the ontology, then run
+  `utilities/rename_request_vocabulary.rb` (try `--dry-run` first) once, to rename the stored request
+  status and changed-record values in both stores; it is safe to run again. Laura's answer on project
+  codes (relayed by Mark) settled the identifier terms: for private projects the institute internal
+  code equals the external code, and both are always entered by hand.
+- Record pages, reported by Mark Wilkinson while testing: the request panel's *Accept* and *Reject*
+  buttons sat in white boxes that overlapped the panel's text (they took the page's style for whole
+  forms); the heading of a form showed its identifier (*Add/Edit Memberrequest_alta Entry*) and is
+  now the form's label (*Staff: new hire (Alta)*); the buttons read *Save* / *Guardar* on the
+  administration forms and *Submit* / *Enviar* on the members' forms (ontology `ui_form_save`,
+  `ui_form_submit`), instead of English-only *Submit Memberrequest_alta Record*; and a category tree
+  box is only as tall as what it shows, instead of a fixed 200 px.
+- The request panel says what accepting does and where (wording approved by Mark Wilkinson, after
+  he read the existing member named on the panel as a second copy of the request shown below it,
+  under a different name): *This request's DNI/NIE/PAS is already on a Member record in the
+  database:*, and beside the Accept button: *Accepting copies the values in the form below (this
+  request) into that Member record* (or *into a new Member record*). **If you change anything in
+  the form below, click Save before clicking Accept:** Accept uses the form as it was last saved,
+  and unsaved changes are lost. *Reject* is on its own line. New ontology texts
+  `ui_request_copies_into_existing`, `ui_request_copies_into_new`, `ui_request_last_saved`; staff
+  requests guide updated (English and Spanish).
+- The Member form no longer lists the new-request email trigger (`member_new_submission_trigger`):
+  a form's own trigger fires only when a member submits that form, and Member records are only
+  ever saved by administrators, so it could never send anything. The three request forms keep it.
+  Spotted while drawing the workflow; removed at Mark Wilkinson's request.
 - Dashboard and printable-documents page legibility (requested by Mark Wilkinson): the links below
   the dashboard cards (printable documents, Gonzalo's XML lists) are light on the dark green instead
   of dark blue; the three cards (now *Loaders*, *Add Data*, *Query Data*) share one row, one height
   and one width; the printable-documents table, and the dashboard's pending-requests table, sit in a
   white box like the other pages instead of black text on the green.
 
+### Security
+- The app no longer prints every login and password at startup. A leftover debugging line
+  (`warn USERS`, present since the first version) wrote them to standard error, which in Docker goes
+  to the container log. Deleted at Mark Wilkinson's request; the configuration guide said the log held them and now says it does not (English and Spanish). Anyone who could read the container log
+  of an earlier version could have seen them: consider changing the passwords in `CBGP_USERS`.
+
 ### Docs
+- **New Workflows page** (English and Spanish), requested by Mark Wilkinson: what happens after a
+  member sends an Alta, a Baja or a Project Application. An overview for administrative staff (a
+  map of the three routes and five plain-language points) and the same routes step by step for
+  technical staff, each step with the ontology construct that causes it. Mark reviewed the drawing
+  and chose its wording (for example "automatically assigned", "Email notification", "Accept or
+  reject request", "Member status Pending (still)", "Print Alta PDF for signatures", "Projects
+  Office", and the split into an administrative overview and technical details). The map is two
+  SVGs (`_static/workflows/overview.svg`, `overview.es.svg`) drawn by `docs/make_workflow_svgs.py`.
 - Staff requests guide: printing the Alta and Baja sheets; data model example shows both sheets.
   Spanish translations updated. Also recompiled two Spanish catalogues Sara had updated without
   recompiling (`admin/search_and_queries`, `backup_and_migration`).
@@ -54,6 +123,11 @@ gender on the sheets. He also asked to keep the template generator permanently: 
 CBGP-Paper-Forms (`generador/`).
 
 ### Tests
+- 1659 examples, 0 failures, on several random seeds (MCP tools included). New: the Member form has
+  no form-level trigger; the real-ontology trigger specs now use the Alta request form. The specs
+  that cover the renamed request vocabulary (`accept!`, `changed_record_key`, `record_key` in the
+  MCP tools) were updated with it. `spec_helper.rb` now loads `lib/failure_alerts.rb`, which
+  `lib/triggers.rb` uses: `spec/lib/triggers_spec.rb` failed when run on its own.
 - 1658 examples (one new: the real Baja template's boxes are all recognised, run only where
   CBGP-Paper-Forms is checked out); the Print-link and check-page specs now cover both sheets.
 

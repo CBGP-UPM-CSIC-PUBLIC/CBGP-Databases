@@ -56,7 +56,8 @@ The export contains exactly the columns currently shown in the results
 table — the same fields, in the same order, with the same
 controlled-vocabulary labels and cross-reference values already resolved
 to their readable form (see [Cross-References](cross_references.md)) —
-plus two extra columns at the start: the record's identifier, and its
+plus two extra columns at the start: the record's **record key** (see the
+[Glossary](../glossary.md)), and its
 **Record type** (which form wrote it; see [Search &
 Queries](search_and_queries.md#reading-the-results)). Dates are written
 as `YYYY-MM-DD`. An export of an all-types search contains the fields all

@@ -67,26 +67,26 @@ RSpec.describe 'SPARQL identifier/date/IRI validation' do
 
   describe '#validate_iri_component!' do
     it 'accepts an ORCID (dash-separated digit groups)' do
-      expect(validate_iri_component!('0000-0001-2345-6789', field: 'primary_id')).to eq('0000-0001-2345-6789')
+      expect(validate_iri_component!('0000-0001-2345-6789', field: 'record_key')).to eq('0000-0001-2345-6789')
     end
 
     it 'accepts a DOI, which contains slashes and dots' do
-      expect(validate_iri_component!('10.1038/sdata.2016.18', field: 'primary_id')).to eq('10.1038/sdata.2016.18')
+      expect(validate_iri_component!('10.1038/sdata.2016.18', field: 'record_key')).to eq('10.1038/sdata.2016.18')
     end
 
     it 'rejects a value containing ">" that would close the <...> IRIREF early' do
       expect do
-        validate_iri_component!('abc><urn:evil> a <urn:injected', field: 'primary_id')
-      end.to raise_error(ArgumentError, /Invalid primary_id/)
+        validate_iri_component!('abc><urn:evil> a <urn:injected', field: 'record_key')
+      end.to raise_error(ArgumentError, /Invalid record_key/)
     end
 
     it 'rejects a value containing a raw double quote or backslash' do
-      expect { validate_iri_component!('abc"def', field: 'primary_id') }.to raise_error(ArgumentError)
-      expect { validate_iri_component!('abc\\def', field: 'primary_id') }.to raise_error(ArgumentError)
+      expect { validate_iri_component!('abc"def', field: 'record_key') }.to raise_error(ArgumentError)
+      expect { validate_iri_component!('abc\\def', field: 'record_key') }.to raise_error(ArgumentError)
     end
 
     it 'rejects whitespace/control characters' do
-      expect { validate_iri_component!("abc\ndef", field: 'primary_id') }.to raise_error(ArgumentError)
+      expect { validate_iri_component!("abc\ndef", field: 'record_key') }.to raise_error(ArgumentError)
     end
   end
 

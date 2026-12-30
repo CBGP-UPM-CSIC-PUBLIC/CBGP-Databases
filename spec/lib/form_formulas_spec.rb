@@ -97,7 +97,7 @@ RSpec.describe 'per-form calculated fields' do
     let(:base_params) do
       {
         'database' => 'european_research_project',
-        'primary_id' => '',
+        'record_key' => '',
         'project_title' => 'Chain Test Project',
         'project_funding_institution' => 'funding_institutions_european_commision',
         'project_funding_type' => 'public_european_commision',
@@ -114,7 +114,7 @@ RSpec.describe 'per-form calculated fields' do
 
     before do
       allow(CBGP::Dataset).to receive(:write_dataset_to_db)
-      allow(CBGP::Dataset).to receive(:get_primary_id).and_return(nil)
+      allow(CBGP::Dataset).to receive(:get_record_key).and_return(nil)
     end
 
     it 'resolves the full chain from a single submission of the base field' do

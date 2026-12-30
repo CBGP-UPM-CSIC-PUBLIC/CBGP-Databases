@@ -38,10 +38,10 @@ module CBGP
     # behind +cells+, and the panel's +fields+ the matching field descriptors:
     # what lets the view turn each value into a search link (search_link_html)
     # rather than only printing the joined text.
-    Row = Struct.new(:primary_id, :cells, :active, :sort_date, :values, keyword_init: true)
+    Row = Struct.new(:record_key, :cells, :active, :sort_date, :values, keyword_init: true)
 
     # @param entry [CBGP::Dataset] the open record; unsaved ones (no
-    #   primary_id) have nothing pointing at them yet
+    #   record_key) have nothing pointing at them yet
     # @param type [String] the open record's form class, or its dbname if
     #   that is all the caller has (resolved to every form sharing it)
     # @param as_of [Date] the day "active" is judged against
@@ -49,7 +49,7 @@ module CBGP
     #   (or if the ontology's declaration is unusable - failing open, so a
     #   mistake in a panel definition can never stop a record opening)
     def self.panels_for(entry:, type:, as_of: Date.today)
-      return [] if entry.nil? || entry.primary_id.to_s.strip.empty?
+      return [] if entry.nil? || entry.record_key.to_s.strip.empty?
 
       get_related_records_panels_query(type: type).filter_map do |declaration|
         build_panel(entry: entry, declaration: declaration, as_of: as_of)
@@ -90,7 +90,7 @@ module CBGP
 
       rows = datasets.map do |ds|
         Row.new(
-          primary_id: ds.primary_id,
+          record_key: ds.record_key,
           cells: columns.map { |f| display_value(ds, f) },
           values: columns.map { |f| values_of(ds, f).map { |v| [v, display_one(v, f)] } },
           active: active?(from: date_of(ds, from_field), to: date_of(ds, to_field), as_of: as_of),
@@ -142,7 +142,7 @@ module CBGP
     private_class_method :related_datasets
 
     # load_from_graph +abort+s (SystemExit) rather than raising when a graph
-    # has no primary id; a display panel must not take the whole page down
+    # has no record key; a display panel must not take the whole page down
     # for one malformed neighbour.
     def self.load_related(graph:, form:)
       CBGP::Dataset.load_from_graph(graph: graph, database: form)

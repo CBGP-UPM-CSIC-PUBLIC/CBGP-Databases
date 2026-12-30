@@ -109,5 +109,3 @@ if ENV['FAILURE_ALERT_TO'].to_s.strip.empty?
   warn 'FAILURE_ALERT_TO is not set: failures (page errors, unsent notifications) will only be logged, ' \
        'not emailed. See docs/source/configuration.md.'
 end
-
-warn USERS

@@ -64,16 +64,16 @@ RSpec.describe 'a user account', type: :request do
       expect(last_response.status).to eq(404)
     end
 
-    it 'always creates a new record: a primary_id in the post is ignored' do
+    it 'always creates a new record: a record_key in the post is ignored' do
       received = nil
       allow(CBGP::Dataset).to receive(:load_from_params_and_write) do |*args, **kwargs|
         opts = kwargs.empty? ? args.first : kwargs
-        received = [opts[:params]['primary_id'], opts[:form]]
+        received = [opts[:params]['record_key'], opts[:form]]
         CBGP::Dataset.new(type: opts[:form])
       end
       allow(CBGP::Triggers).to receive(:check_and_fire)
 
-      post '/cbgp/validate-user-dataset/project', form_class: 'userproject', primary_id: 'someone-elses-record',
+      post '/cbgp/validate-user-dataset/project', form_class: 'userproject', record_key: 'someone-elses-record',
                                                   project_title: 'x'
 
       expect(received).to eq(['', 'userproject'])

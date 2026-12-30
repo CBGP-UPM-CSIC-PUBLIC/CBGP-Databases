@@ -22,9 +22,9 @@ module Mcp
         field that is no longer on the form (search_records only knows today's fields and today's values).
         One field, one value. field = a name from describe_form, or the exact OLD name of a removed field (an unknown
         name returns the list of removed fields that still have stored values). value omitted = any value.
-        op: contains (default; ignores case and accents) or equals. Fixed-list fields take the id or the label.
+        op: contains (default; ignores case and accents) or equals. Fixed-list fields take the answer id or the label.
 
-        Each record: form, id, label (deleted: true if the record no longer exists), holds_now (its current
+        Each record: form, record_key, label (deleted: true if the record no longer exists), holds_now (its current
         version still has the value), matches [{value, valid_from, valid_until}]: the periods it held the value
         (valid_until null = it still does). limit 0 = count only.
         field_on_form false = the field was removed from the form: say so in your answer.
@@ -49,7 +49,7 @@ module Mcp
         op = OPS.include?(args['op'].to_s) ? args['op'].to_s : 'contains'
         wanted = args['value'].to_s.strip
         matching = rows.select { |r| wanted.empty? || match?(ctx, field, r[:value], wanted, op) }
-        by_record = matching.group_by { |r| r[:primary_id] }
+        by_record = matching.group_by { |r| r[:record_key] }
                             .sort_by { |_id, list| list.map { |r| r[:valid_from].to_s }.max.to_s }.reverse
 
         limit = (args['limit'] || DEFAULT_LIMIT).to_i.clamp(0, MAX_LIMIT)
@@ -95,7 +95,7 @@ module Mcp
       # same value (one span) from a value that came back after a gap (two).
       def self.version_order(form, ids)
         history = history_snapshots(form_type: form.storage).group_by do |snap|
-          primary_id_from_history_graph(graph_uri: snap[:graph_uri], form_type: form.storage)
+          record_key_from_history_graph(graph_uri: snap[:graph_uri], form_type: form.storage)
         end
         ids.to_h do |id|
           past = history[id].to_a.sort_by { |snap| snap[:generated_at].to_s }
@@ -108,9 +108,9 @@ module Mcp
         # matched: one that has since moved on to another value still exists.
         # Only a record with no current version at all has been deleted.
         identities = ctx.build_records(form, page.map { |id, _| ctx.graph_uri(form, id) })
-                        .to_h { |rec| [rec[:id], rec.slice(:form, :id, :label)] }
+                        .to_h { |rec| [rec[:record_key], rec.slice(:form, :record_key, :label)] }
         page.map do |id, list|
-          identity = identities[id] || { form: form.name, id: id, deleted: true }
+          identity = identities[id] || { form: form.name, record_key: id, deleted: true }
           identity.merge(holds_now: list.any? { |r| r[:current] },
                          matches: spans(list, order[id]).map { |span| shown(ctx, field, span) })
         end

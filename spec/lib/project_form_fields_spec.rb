@@ -60,10 +60,10 @@ RSpec.describe 'project form fields' do
     source = CBGP::Dataset.new(type: 'userproject')
     field = source.fields.find { |f| f[:questionclass] == 'project_comments' }
     source.public_send("#{field[:method]}=", "Please note the deadline.\nThank you.")
-    allow(CBGP::Dataset).to receive(:load_from_primary_id).and_return(source)
+    allow(CBGP::Dataset).to receive(:load_from_record_key).and_return(source)
 
     (forms - ['userproject']).each do |form|
-      expect(values_not_carried(from_form: 'userproject', to_form: form, primary_id: 'x').map(&:first)).not_to include('Comments')
+      expect(values_not_carried(from_form: 'userproject', to_form: form, record_key: 'x').map(&:first)).not_to include('Comments')
     end
   end
 end

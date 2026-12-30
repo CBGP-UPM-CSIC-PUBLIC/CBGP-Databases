@@ -315,7 +315,8 @@ exception is curating a member's submission, described next.)
 back to those results with a "Record saved." notice, so the next record is
 one click away. Otherwise — a new record, or one you reached some other way —
 the saved record opens at its **own web address**
-(`/cbgp/dataset/<form>/<identifier>`), with the same notice. That address can
+(`/cbgp/dataset/<form>/<record key>`, where the record key is the
+permanent code the system gives every record: see the [Glossary](../glossary.md)), with the same notice. That address can
 be bookmarked or shared and opens the same record every time, and pressing
 refresh just reloads it instead of submitting the form again. (If a save is
 refused because something is missing or invalid, the form is shown again
@@ -356,7 +357,7 @@ values will not be kept when you save (the earlier version stays in the
 history). Fill in what the new form still needs and save.
 
 Saving makes the record an ordinary record of that kind: it has the same
-identifier as before, a new **Record type**, and from now on is found by
+record key as before, a new **Record type**, and from now on is found by
 searches for that kind and opens under that form. Because it is saved as
 Proposed, it needs no dates yet ([above](#required-when)). The version the
 member submitted is not lost — it is kept as a snapshot like any other
@@ -379,22 +380,22 @@ A few limits worth knowing:
 Members ask to join the institute, change their details, or leave through
 three small request forms (**Alta**, **Cambio**, **Baja**). A request is
 saved as a record of its own; it does **not** change the member list until
-an administrator applies it. When requests are waiting, the dashboard shows
+an administrator accepts it. When requests are waiting, the dashboard shows
 a **Pending requests** section with a count. Each request opens as an
 ordinary edit page with a **Request** panel above it, which says whether a
-member already has the request's identifier (with a link to open that
-record) and offers the buttons to apply or to reject it. Applying uses the
+member already has the request's DNI/NIE/PAS (with a link to open that
+record) and offers the buttons to accept or to reject it. Accepting uses the
 request as last saved, so a mistake in it can be corrected and saved first.
 
-- **Applying** an Alta creates the member, with the status *Pending*;
-  applying a Cambio or a Baja changes the existing member that has the
-  request's identifier (never matched by name).
+- **Accepting** an Alta creates the member, with the status *Pending*;
+  accepting a Cambio or a Baja changes the existing member that has the
+  request's DNI/NIE/PAS (never matched by name).
   Fields left blank in the request do not change anything. The change is
   recorded in the member's [history](history_and_snapshots.md), with the
   request's extra details (such as the date the change takes effect) in
   the history note.
 - **Rejecting** keeps the request, marked as rejected, and changes nothing
-  else. A request that has been applied or rejected cannot be applied
+  else. A request that has been accepted or rejected cannot be accepted
   again.
 
 ### The CBGP ID is assigned when an Alta request is sent
@@ -403,14 +404,14 @@ Every Alta request is given the next **CBGP ID** the moment it is sent: the
 highest CBGP ID ever stored, plus one. The person filling in the form sees
 the field greyed out, with a note that the number is assigned on sending;
 an administrator who opens the request sees the number, also read-only.
-Correcting and saving the request keeps the number. Applying the request
+Correcting and saving the request keeps the number. Accepting the request
 gives the new member that number, so a new member has their CBGP ID from
 the start (it is in the photo email; see below).
 
 Two cases are worth knowing:
 
-- **Someone coming back.** If the Alta request is applied to a member who
-  already exists, the member **keeps the CBGP ID they already had**. The
+- **Someone coming back.** If the Alta request is accepted as a change to a
+  member who already exists, the member **keeps the CBGP ID they already had**. The
   request's own number is not used.
 - **Gaps in the numbering.** A number is never given out twice. A request
   that is rejected keeps its number, and so does one that is deleted (the

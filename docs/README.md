@@ -31,6 +31,16 @@ considering a page done.
 3. Rebuild — the broken-image warning goes away and the real image renders.
 4. Cross it off the table in `docs/SCREENSHOTS.md`.
 
+## The Workflows map
+
+The overview map on the Workflows page (`workflows.md`) is two SVG files,
+`_static/workflows/overview.svg` and `overview.es.svg`: Sphinx shows the
+`.es` one in the Spanish build. Both are drawn by `docs/make_workflow_svgs.py`.
+To change a label or a stop, edit that script (the English and Spanish labels
+are side by side) and run `python3 docs/make_workflow_svgs.py`. Don't edit the
+SVG files by hand. The page's text, captions included, is translated through
+the `.po` catalogue like any other page.
+
 ## Updating the Spanish translation
 
 Translatable strings live in `docs/source/locale/es/LC_MESSAGES/*.po`, one

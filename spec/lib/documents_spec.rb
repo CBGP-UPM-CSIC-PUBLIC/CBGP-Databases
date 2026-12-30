@@ -20,7 +20,7 @@ RSpec.describe CBGP::Documents do
 
   def member(**values)
     ds = CBGP::Dataset.new(type: 'member')
-    ds.primary_id = 'm-1'
+    ds.record_key = 'm-1'
     values.each { |method, value| ds.public_send("#{method}=", value) }
     ds
   end

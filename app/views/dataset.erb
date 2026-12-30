@@ -11,11 +11,11 @@
       <%= erb :_request_panel %>
     <% end %>
 
-    <% if session[:role] == 'admin' && @documents && !@documents.empty? && !@entry.primary_id.to_s.strip.empty? %>
+    <% if session[:role] == 'admin' && @documents && !@documents.empty? && !@entry.record_key.to_s.strip.empty? %>
       <div class="flash-notice documents-panel" role="status">
         <strong><%= CGI.escapeHTML(ui_text('documents.panel_title')) %></strong>
         <% @documents.each do |document| %>
-          <a class="show-all-link" style="margin-left: 12px;" target="_blank" rel="noopener" href="/cbgp/document/<%= h(ERB::Util.url_encode(@database)) %>/<%= h(ERB::Util.url_encode(@entry.primary_id.to_s)) %>/<%= h(ERB::Util.url_encode(document.id)) %>"><%= CGI.escapeHTML(document.label) %></a>
+          <a class="show-all-link" style="margin-left: 12px;" target="_blank" rel="noopener" href="/cbgp/document/<%= h(ERB::Util.url_encode(@database)) %>/<%= h(ERB::Util.url_encode(@entry.record_key.to_s)) %>/<%= h(ERB::Util.url_encode(document.id)) %>"><%= CGI.escapeHTML(document.label) %></a>
         <% end %>
       </div>
     <% end %>
@@ -25,14 +25,14 @@
         <strong><%= CGI.escapeHTML(ui_text('curate.panel_title')) %></strong>
         <%= CGI.escapeHTML(ui_text('curate.panel_body')) %>
         <% @curation_targets.each do |label, form| %>
-          <a class="show-all-link" style="margin-left: 12px;" href="/cbgp/dataset/<%= h(ERB::Util.url_encode(form)) %>/<%= h(ERB::Util.url_encode(@entry.primary_id.to_s)) %>"><%= CGI.escapeHTML(label) %></a>
+          <a class="show-all-link" style="margin-left: 12px;" href="/cbgp/dataset/<%= h(ERB::Util.url_encode(form)) %>/<%= h(ERB::Util.url_encode(@entry.record_key.to_s)) %>"><%= CGI.escapeHTML(label) %></a>
         <% end %>
       </div>
     <% end %>
     <% if @curating_from %>
       <div class="flash-notice curation-panel" role="status">
         <%= CGI.escapeHTML(ui_text('curate.notice', form: @curating_label.to_s)) %>
-        <a class="show-all-link" style="margin-left: 12px;" href="/cbgp/dataset/<%= h(ERB::Util.url_encode(@curating_from)) %>/<%= h(ERB::Util.url_encode(@entry.primary_id.to_s)) %>"><%= CGI.escapeHTML(ui_text('curate.back')) %></a>
+        <a class="show-all-link" style="margin-left: 12px;" href="/cbgp/dataset/<%= h(ERB::Util.url_encode(@curating_from)) %>/<%= h(ERB::Util.url_encode(@entry.record_key.to_s)) %>"><%= CGI.escapeHTML(ui_text('curate.back')) %></a>
       </div>
       <% if @not_carried && !@not_carried.empty? %>
         <div class="flash-warning" role="alert">
@@ -58,10 +58,11 @@
 
       <form action="/cbgp/validate-dataset/<%= h(@database) %>" method="post">
         <table id="dataset_validate" width="80%">
-          <tr> <th>Add/Edit <%= h(@database.capitalize) %> Entry</th> </tr>
+          <%# The form's label from the ontology (e.g. "Staff: new hire (Alta)"), not its identifier. %>
+          <tr> <th><%= CGI.escapeHTML(cached_label_for_id(id: (@form.to_s.empty? ? @database : @form)).to_s) %></th> </tr>
           <tr><td>
-            <input type="submit" value="Submit <%= h(@database.capitalize) %> Record"/>
-            <input type="hidden" name="primary_id" value="<%= h(@entry.primary_id) %>">
+            <input type="submit" value="<%= CGI.escapeHTML(ui_text('form.save')) %>"/>
+            <input type="hidden" name="record_key" value="<%= h(@entry.record_key) %>">
             <!-- @database (used in the URL/action above) is the dbname (e.g. "project") the
                  record is stored/looked up under; @form is the *specific* form class (e.g.
                  "personnel_project" vs "project") that was actually used to open this form.
@@ -76,7 +77,7 @@
           <%= erb :_questionnaire %> 
           </td></tr>
           <tr><td>
-            <input type="submit" value="Submit <%= h(@database.capitalize) %>"/>
+            <input type="submit" value="<%= CGI.escapeHTML(ui_text('form.save')) %>"/>
           </td></tr>
         </table>
       </form>

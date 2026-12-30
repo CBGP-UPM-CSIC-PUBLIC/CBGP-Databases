@@ -2,7 +2,7 @@
 
 This page is for the personnel office: the people who receive staff
 requests (someone joining, a change of category or group, someone leaving)
-and apply them to the member list. It describes what each person sees on
+and accept them into the member list, or reject them. It describes what each person sees on
 screen, step by step, first from the side of whoever sends the request and
 then from yours. No technical knowledge is needed.
 
@@ -14,12 +14,13 @@ then from yours. No technical knowledge is needed.
 2. You receive an email with a link to the request, and the request appears
    under **Pending requests** on your dashboard.
 3. You open the request, check it, and correct it if needed (then save).
-4. You **apply** it to the member list, or **reject** it.
+4. You **accept** it (which creates or changes a member's record), or
+   **reject** it.
 5. For a new person: when they actually start, you set their status to
    **Active**. That sends the email for their ID-card photo.
 
 A request on its own never changes the member list. Nothing happens to a
-member until you apply the request.
+member until you accept the request.
 
 ## Opening a request
 
@@ -28,15 +29,16 @@ the dashboard (the section appears, with a count, whenever requests are
 waiting). It opens as an ordinary edit page with a **Request** panel at the
 top. The panel shows:
 
-- the request's status: **Pending**, **Applied** or **Rejected**;
+- the request's status: **Pending**, **Accepted** or **Rejected** (the
+  request's own status, not the member's);
 - whether a member already has the request's **DNI/NIE/PAS**, with a link
   to open that member;
-- the buttons to apply or reject the request.
+- the buttons to accept or reject the request.
 
-Below the panel are the request's fields, which you can correct. Applying
+Below the panel are the request's fields, which you can correct. Accepting
 uses the request **as last saved**, so if you correct anything (a mistyped
-DNI, a wrong date), save the request first (the **Submit** button at the bottom of the
-page), and then apply.
+DNI, a wrong date), save the request first (the **Save** button at the top or the bottom
+of the form), and then accept it. The panel says so beside the Accept button.
 
 The DNI/NIE/PAS is how a request is matched to a member. Names are shown
 to help you, but they are never used to find anyone, because two people can
@@ -55,8 +57,8 @@ the form is sent": the number is given when the form is sent.
 1. Open the request. Its CBGP ID is already shown (greyed out: it cannot be
    changed on the request).
 2. Check the details. Correct and save if needed.
-3. If no member has this DNI/NIE/PAS, the panel offers **Create a new
-   record: Member**. Press it. The new member is created with the status
+3. If no member has this DNI/NIE/PAS, the panel offers **Accept: create a
+   new Member record**. Press it. The new member is created with the status
    **Pending** and the request's CBGP ID, and the member's page opens.
 4. If a member already has this DNI/NIE/PAS, see
    [When the DNI/NIE/PAS matches a member, or does not](#staff-requests-matching)
@@ -68,8 +70,8 @@ the form is sent": the number is given when the form is sent.
 ## A change of category or group (Cambio)
 
 *The Cambio form is switched off for now* (its form category in the ontology
-is `Disabled`): a change can apply to only part of a person's time, for
-example 30%, and the form cannot say so, so an applied Cambio would change
+is `Disabled`): a change can concern only part of a person's time, for
+example 30%, and the form cannot say so, so accepting a Cambio would change
 the whole record. The rest of this section describes how it works when it is
 switched back on.
 
@@ -79,7 +81,7 @@ takes effect**, plus the new category or the new group. Fields that do not
 change are left blank.
 
 **You:** open the request. The panel shows the member who has this
-DNI/NIE/PAS, with **Apply to this record**. Press it. The member's category
+DNI/NIE/PAS, with **Accept: change this Member record**. Press it. The member's category
 or group changes, and a new version of the member is saved. The previous
 version stays in the member's [history](history_and_snapshots.md), and the
 history entry's note records what changed and the date it takes effect. A
@@ -90,8 +92,8 @@ field left blank in the request leaves the member's value as it was.
 **The sender** fills in the person's name, surname(s) and DNI/NIE/PAS, the
 end date, and optionally the reason and other remarks.
 
-**You:** open the request and press **Apply to this record**. The member's
-status becomes **Historical** and the end date is filled in; the reason goes
+**You:** open the request and press **Accept: change this Member record**.
+The member's status becomes **Historical** and the end date is filled in; the reason goes
 into the history note. The member is not deleted: their record and its
 history stay.
 
@@ -101,8 +103,9 @@ Press **Reject** in the panel. The request is kept, marked **Rejected**,
 and nothing else changes. A rejected Alta request keeps its CBGP ID, and
 that number is not given to anyone else (see [The CBGP ID](#staff-requests-cbgp-id)).
 
-A request can be applied or rejected only once. After that the panel shows
-its status, and for an applied request a link to the member it changed.
+A request can be accepted or rejected only once. After that the panel shows
+its status, and for an accepted request a link to the member record it
+created or changed.
 
 (staff-requests-matching)=
 ## When the DNI/NIE/PAS matches a member, or does not
@@ -110,26 +113,28 @@ its status, and for an applied request a link to the member it changed.
 This is the case to read carefully. The panel compares the request's
 DNI/NIE/PAS with every member's, exactly, and says one of the following.
 
-**Before you press Create a new record, search the member list by surname.
+**Before you press Accept: create a new Member record, search the member
+list by surname.
 Someone coming back may have a different document number from last time:
 often a passport then, and an NIE now.** If you find them, open their
 member record, change its DNI/NIE/PAS to the new number, save, and open the
-request again: it now offers **Apply to this record**. Pressing **Create a
-new record** instead gives the same person a second record and a second
-CBGP ID. On paper that hardly mattered; here, one person must have one
+request again: it now offers **Accept: change this Member record**.
+Pressing **Accept: create a new Member record** instead gives the same
+person a second record and a second CBGP ID. On paper that hardly mattered; here, one person must have one
 record, or their history is split in two.
 
 | The panel says | What it means | What to do |
 |---|---|---|
-| **Create a new record: Member** (Alta only) | No member has this DNI/NIE/PAS: a new person. | Check that the DNI/NIE/PAS is typed correctly, and **search the member list by surname** (see above). A typo or a new document number would create a second record for someone who is already in the list. Then press the button. |
-| **No record has this DNI/NIE/PAS** (Cambio or Baja) | The number is mistyped, or the person is not in the member list. | Search the member list by surname. If you find the person, correct the DNI/NIE/PAS on the request, save, and apply. If they are really not in the list, add them first (on the Member form), then apply. Otherwise, reject the request. |
-| **A record already has this DNI/NIE/PAS**, with one member and **Apply to this record** | For a Cambio or a Baja: the normal case. For an Alta: this person is already in the member list. | Open the member to check it is the same person. For an Alta, this is usually someone **coming back**: press **Apply to this record**. The member keeps the CBGP ID they already had, their details are updated from the request, and their status becomes **Pending**. If the request was simply sent twice, reject the copy. |
-| **Several records have this DNI/NIE/PAS, which should not happen** | The member list has duplicates of one person. | Open each one and apply the request to the right one. Then ask the database administrator to merge the duplicates. |
-| **This request has no DNI/NIE/PAS** | The DNI/NIE/PAS was removed from the request. | Type it in, save, and apply. |
+| **Accept: create a new Member record** (Alta only) | No member has this DNI/NIE/PAS: a new person. | Check that the DNI/NIE/PAS is typed correctly, and **search the member list by surname** (see above). A typo or a new document number would create a second record for someone who is already in the list. Then press the button. |
+| **No Member record has this DNI/NIE/PAS** (Cambio or Baja) | The number is mistyped, or the person is not in the member list. | Search the member list by surname. If you find the person, correct the DNI/NIE/PAS on the request, save, and accept it. If they are really not in the list, add them first (on the Member form), then accept the request. Otherwise, reject it. |
+| **This request's DNI/NIE/PAS is already on a Member record in the database**, with one member and **Accept: change this Member record** | For a Cambio or a Baja: the normal case. For an Alta: this person is already in the member list. | Open the member to check it is the same person. For an Alta, this is usually someone **coming back**: press **Accept: change this Member record**. The member keeps the CBGP ID they already had, their details are updated from the request, and their status becomes **Pending**. If the request was simply sent twice, reject the copy. |
+| **Several Member records have this DNI/NIE/PAS, which should not happen** | The member list has duplicates of one person. | Open each one, and accept the request as a change to the right one. Then ask the database administrator to merge the duplicates. |
+| **This request has no DNI/NIE/PAS** | The DNI/NIE/PAS was removed from the request. | Type it in, save, and accept it. |
 
-For an Alta request whose person already exists, **Create a new record** is
-not offered, and the application refuses it ("a record with this identifier
-already exists: apply the request to it"). So the member list never gets a
+For an Alta request whose person already exists, **Accept: create a new
+Member record** is not offered, and the application refuses it ("a Member
+record already has this DNI/NIE/PAS: accept the request as a change to that
+record"). So the member list never gets a
 second record for one DNI/NIE/PAS from a request.
 
 The same rule protects the **Member** form itself. If you add a member by
@@ -176,7 +181,7 @@ A sheet prints what is saved in the member's record, not what is on your
 screen: if you have just changed something, save it first, then print.
 
 The Baja sheet shows the end date only once it is in the member's record:
-applying the Baja request puts it there, or you can enter it yourself and
+accepting the Baja request puts it there, or you can enter it yourself and
 save. The member's status makes no difference. The reason for leaving is
 in the Baja request, not in the member's record, so the sheet leaves a
 space to write it by hand.
@@ -191,7 +196,7 @@ been copied to the server yet: ask whoever looks after the server (see
 ## The CBGP ID
 
 - **An Alta request gets its CBGP ID when it is sent.** It is the highest
-  CBGP ID ever used, plus one. Applying the request gives the new member
+  CBGP ID ever used, plus one. Accepting the request gives the new member
   that number.
 - **Someone coming back keeps the CBGP ID they already had.** The request's
   own number is then not used.

@@ -27,7 +27,7 @@ RSpec.describe 'dcterms:type provenance stamp' do
     # test is driven entirely by the `form:` string passed to
     # write_dataset_to_db_query, not by this dataset's own type.
     ds = CBGP::Dataset.new(type: 'personnel_project')
-    ds.primary_id = 'abc-123'
+    ds.record_key = 'abc-123'
     ds.title = 'A Project'
     ds
   end
@@ -70,13 +70,13 @@ RSpec.describe 'dcterms:type provenance stamp' do
     it 'passes the true form (not the shared dbname) through to the write, for a Personnel submission' do
       allow(CBGP::Dataset).to receive(:write_dataset_to_db)
       # personnel_project's real DNI/NIE/PAS cross-references (beneficiary_nie,
-      # project_pi_nie) call get_primary_id via a
+      # project_pi_nie) call get_record_key via a
       # live SPARQL endpoint if not stubbed - this suite must never depend
       # on that.
-      allow(CBGP::Dataset).to receive(:get_primary_id).and_return(nil)
+      allow(CBGP::Dataset).to receive(:get_record_key).and_return(nil)
       params = {
         'database' => 'project',
-        'primary_id' => '',
+        'record_key' => '',
         'project_title' => 'A Personnel Project',
         'beneficiary_nie' => '12345678Z',
         'project_pi_nie' => '12345678Z',

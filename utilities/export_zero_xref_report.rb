@@ -33,7 +33,7 @@ CSV.open(OUT, 'w') do |csv|
     next unless graph
 
     pub = CBGP::Dataset.load_from_graph(graph: graph, database: 'publication',
-                                         pre_fetched_primary_id: graph.split('/').last)
+                                         pre_fetched_record_key: graph.split('/').last)
 
     authors = fetch_authors(doi)
     # Positionally parallel to the authors column (blank where that author

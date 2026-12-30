@@ -17,7 +17,7 @@ RSpec.describe 'saving returns to the search results', type: :request do
 
   let(:entry) do
     ds = CBGP::Dataset.new(type: 'funding_commitment')
-    ds.primary_id = 'c-1'
+    ds.record_key = 'c-1'
     ds
   end
 
@@ -31,7 +31,7 @@ RSpec.describe 'saving returns to the search results', type: :request do
     )
   end
 
-  let(:save_params) { { 'form_class' => 'funding_commitment', 'primary_id' => 'c-1' } }
+  let(:save_params) { { 'form_class' => 'funding_commitment', 'record_key' => 'c-1' } }
 
   before do
     header 'Host', 'localhost'
@@ -90,9 +90,9 @@ RSpec.describe 'saving returns to the search results', type: :request do
 
   # Anything else goes to the saved record's own, bookmarkable address (never
   # left on the POST URL, which has no record to give back when reloaded).
-  it 'sends a brand-new record (no primary_id yet) to its own address' do
+  it 'sends a brand-new record (no record_key yet) to its own address' do
     search!
-    post '/cbgp/validate-dataset/commitment', save_params.merge('primary_id' => '')
+    post '/cbgp/validate-dataset/commitment', save_params.merge('record_key' => '')
 
     expect(last_response.status).to eq(302)
     expect(last_response.headers['Location']).to end_with('/cbgp/dataset/funding_commitment/c-1')
@@ -114,8 +114,8 @@ RSpec.describe 'saving returns to the search results', type: :request do
   end
 
   it 'escapes a path-hostile form or id in that address' do
-    entry.primary_id = 'a b/c'
-    post '/cbgp/validate-dataset/commitment', save_params.merge('primary_id' => '')
+    entry.record_key = 'a b/c'
+    post '/cbgp/validate-dataset/commitment', save_params.merge('record_key' => '')
 
     expect(last_response.headers['Location']).to end_with('/cbgp/dataset/funding_commitment/a%20b%2Fc')
   end

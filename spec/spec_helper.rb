@@ -80,6 +80,7 @@ require_relative '../lib/queries'
 require_relative '../lib/dataset_classes'
 require_relative '../lib/helpers'
 require_relative '../lib/triggers'
+require_relative '../lib/failure_alerts' # triggers.rb reports a failed trigger through it
 require_relative '../lib/questionnaire'
 require_relative '../lib/history_queries'
 require_relative '../lib/doi_registration_agency'

@@ -82,12 +82,12 @@ module CBGP
 
       handler.fire(params: params, dataset: dataset)
     rescue StandardError => e
-      warn "[TRIGGERS] #{type} trigger failed for #{dataset.form_type}/#{dataset.primary_id}: #{e.class}: #{e.message}"
+      warn "[TRIGGERS] #{type} trigger failed for #{dataset.form_type}/#{dataset.record_key}: #{e.class}: #{e.message}"
       # The save worked but nobody was told: report it (FAILURE_ALERT_TO). If
       # the mail server is the problem, this alert fails too and is logged.
       CBGP::FailureAlerts.report(
         what: "A #{type} notification could not be sent",
-        details: ["Record: #{dataset.form_type}/#{dataset.primary_id}",
+        details: ["Record: #{dataset.form_type}/#{dataset.record_key}",
                   "Recipient key: #{params.is_a?(Hash) ? params[:recipient_key] : '(none)'}",
                   "Error: #{e.class}: #{e.message.to_s[0, CBGP::FailureAlerts::MESSAGE_CHARACTERS]}"],
         signature: "trigger:#{type}:#{params.is_a?(Hash) ? params[:recipient_key] : ''}:#{e.class}"
@@ -139,7 +139,7 @@ module CBGP
       raise KeyError, "no address for #{params[:recipient_key].inspect}" if Array(recipients).empty?
 
       form = cached_label_for_id(id: dataset.form_type, language: language).to_s
-      link = "#{APP_BASE_URL}/cbgp/dataset/#{dataset.form_type}/#{dataset.primary_id}"
+      link = "#{APP_BASE_URL}/cbgp/dataset/#{dataset.form_type}/#{dataset.record_key}"
       body = "#{ui_text('email.body_intro', language: language, form: form)}\n" \
              "#{included_lines(params[:includes], dataset, language)}" \
              "#{ui_text('email.open_record', language: language)} #{link}"

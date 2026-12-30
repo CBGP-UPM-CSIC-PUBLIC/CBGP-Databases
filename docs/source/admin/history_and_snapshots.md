@@ -58,8 +58,8 @@ database) is deliberate:
   rather than for casual browsing — or asking the [AI
   agent](ai_agent.md), whose tools can list a record's versions and search
   the history for a value.
-- **Applying a member request is recorded too.** When a request to join,
-  change or leave is applied ([Data
+- **Accepting a member request is recorded too.** When a request to join,
+  change or leave is accepted ([Data
   Entry](data_entry.md#member-requests-joining-changing-leaving)), the member's previous version is
   kept as for any edit, and the history note names the request and adds
   its extra details, such as the date the change takes effect.

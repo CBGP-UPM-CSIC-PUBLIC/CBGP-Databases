@@ -35,9 +35,10 @@ screen — accounts are managed by editing this value and restarting);
 read or change records, so it can be shared by everyone at the institute). Add as many accounts as needed, one entry per
 person.
 
-When the application starts, it writes the accounts it has read, passwords
-included, to its log, as a last check of what is configured. Treat that log
-as being as confidential as `.env` itself.
+The application never writes the accounts or their passwords to its log.
+Versions before this one printed them every time the application started: if
+you keep logs from those versions, treat them as being as confidential as
+`.env` itself, and consider changing the passwords.
 
 ```
 CBGP_SECRET=change-me-to-a-long-random-string
@@ -87,7 +88,7 @@ GRAPH_BASE_URI=http://admin.cbgp.upm.es/graphs/datasets/
 `ONTOLOGY_NAMESPACE` is the namespace of the ontology's forms, fields and
 answers: the application reads every one of them as this namespace plus a
 class name. `GRAPH_BASE_URI` is the start of the name of every record's graph
-in the store (`GRAPH_BASE_URI` + dbname + `/context/` + the record's id). The
+in the store (`GRAPH_BASE_URI` + dbname + `/context/` + the record key). The
 values above are the defaults, this Centre's own; an institution with its own
 ontology sets its namespace here, and nothing in the code needs to change. The
 namespace must end in `#` and the graph base in `/`; the application refuses

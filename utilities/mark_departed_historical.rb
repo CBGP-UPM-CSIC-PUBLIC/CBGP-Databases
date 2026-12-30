@@ -23,12 +23,12 @@ rows.each do |row|
   graph = row['graph']
   # retrieve_dataset_id_from_graph_query's own identifier-node lookup
   # (sio:SIO_000671/SIO_000115) comes back empty for member records - this
-  # app derives primary_id from the graph URI's own last path segment
+  # app derives record_key from the graph URI's own last path segment
   # everywhere else (see fetch_datasets_raw_data), so supply it directly
   # rather than letting load_from_graph fall back to that unused query.
-  ds = CBGP::Dataset.load_from_graph(graph: graph, database: 'member', pre_fetched_primary_id: graph.split('/').last)
+  ds = CBGP::Dataset.load_from_graph(graph: graph, database: 'member', pre_fetched_record_key: graph.split('/').last)
   ds.status = 'historical'
-  CBGP::Dataset.write_to_db(dataset: ds, oldid: ds.primary_id)
+  CBGP::Dataset.write_to_db(dataset: ds, oldid: ds.record_key)
   count += 1
 end
 

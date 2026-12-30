@@ -21,7 +21,7 @@ RSpec.describe 'CBGP::Dataset.load_from_graph' do
 
     expect do
       CBGP::Dataset.load_from_graph(graph: 'http://admin.cbgp.upm.es/graphs/datasets/member/dataset/wrong-uri',
-                                     database: 'member', pre_fetched_primary_id: 'wrong-uri')
+                                     database: 'member', pre_fetched_record_key: 'wrong-uri')
     end.to raise_error(SystemExit)
   end
 
@@ -30,7 +30,7 @@ RSpec.describe 'CBGP::Dataset.load_from_graph' do
 
     expect do
       CBGP::Dataset.load_from_graph(graph: 'http://admin.cbgp.upm.es/graphs/datasets/member/context/missing',
-                                     database: 'member', pre_fetched_primary_id: 'missing')
+                                     database: 'member', pre_fetched_record_key: 'missing')
     end.to raise_error(SystemExit)
   end
 
@@ -39,10 +39,10 @@ RSpec.describe 'CBGP::Dataset.load_from_graph' do
 
     dataset = CBGP::Dataset.load_from_graph(
       graph: 'http://admin.cbgp.upm.es/graphs/datasets/member/context/real-id',
-      database: 'member', pre_fetched_primary_id: 'real-id'
+      database: 'member', pre_fetched_record_key: 'real-id'
     )
 
-    expect(dataset.primary_id).to eq('real-id')
+    expect(dataset.record_key).to eq('real-id')
     expect(dataset.name).to eq('Jane')
     expect(dataset.surname).to eq('Doe García')
   end

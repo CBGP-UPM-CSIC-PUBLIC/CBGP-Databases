@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 380" width="1240" height="380" role="img" aria-label="Resumen de los tres formularios para miembros. Alta y baja: envío, base de datos de solicitudes, correo de aviso a la oficina de personal, aceptar o rechazar; un alta aceptada deja al miembro Pendiente de alta hasta que se pasa a mano a Activo, lo que envía el correo de la foto; una baja aceptada deja al miembro Histórico. Solicitud de proyecto: envío, base de datos de proyectos, correo de aviso a la Oficina de Proyectos, clasificar como uno de cinco tipos de proyecto.">
+<rect width="1240" height="380" fill="#ffffff"/>
+<g font-family="Figtree, Helvetica, Arial, sans-serif" fill="#111111">
+<path d="M60 90 H1140" stroke="#e6261f" stroke-width="12" stroke-linecap="round" fill="none"/>
+<path d="M60 200 H1010" stroke="#0a5cff" stroke-width="12" stroke-linecap="round" fill="none"/>
+<path d="M60 310 H880" stroke="#ffb400" stroke-width="12" stroke-linecap="round" fill="none"/>
+<rect x="202" y="78" width="36" height="134" rx="18" fill="#ffffff" stroke="#111111" stroke-width="5"/>
+<rect x="362" y="78" width="36" height="134" rx="18" fill="#ffffff" stroke="#111111" stroke-width="5"/>
+<rect x="522" y="78" width="36" height="134" rx="18" fill="#ffffff" stroke="#111111" stroke-width="5"/>
+<rect x="682" y="78" width="36" height="134" rx="18" fill="#ffffff" stroke="#111111" stroke-width="5"/>
+<circle cx="60" cy="90" r="13" fill="#ffffff" stroke="#e6261f" stroke-width="6"/>
+<circle cx="60" cy="200" r="13" fill="#ffffff" stroke="#0a5cff" stroke-width="6"/>
+<circle cx="60" cy="310" r="13" fill="#ffffff" stroke="#ffb400" stroke-width="6"/>
+<circle cx="880" cy="90" r="13" fill="#ffffff" stroke="#e6261f" stroke-width="6"/>
+<circle cx="1010" cy="90" r="13" fill="#ffffff" stroke="#e6261f" stroke-width="6"/>
+<circle cx="1140" cy="90" r="13" fill="#ffffff" stroke="#e6261f" stroke-width="6"/>
+<circle cx="880" cy="200" r="13" fill="#ffffff" stroke="#0a5cff" stroke-width="6"/>
+<circle cx="1010" cy="200" r="13" fill="#ffffff" stroke="#0a5cff" stroke-width="6"/>
+<circle cx="220" cy="310" r="13" fill="#ffffff" stroke="#ffb400" stroke-width="6"/>
+<circle cx="380" cy="310" r="13" fill="#ffffff" stroke="#ffb400" stroke-width="6"/>
+<circle cx="540" cy="310" r="13" fill="#ffffff" stroke="#ffb400" stroke-width="6"/>
+<circle cx="700" cy="310" r="13" fill="#ffffff" stroke="#ffb400" stroke-width="6"/>
+<circle cx="880" cy="310" r="13" fill="#ffffff" stroke="#ffb400" stroke-width="6"/>
+<text x="60" y="16" font-size="15" text-anchor="start" font-weight="700">Personal: alta (nueva incorporación)</text>
+<text x="60" y="240" font-size="15" text-anchor="start" font-weight="700">Personal: baja</text>
+<text x="60" y="282" font-size="15" text-anchor="start" font-weight="700">Solicitud de proyecto</text>
+<text x="220" y="36" font-size="13" text-anchor="middle" font-weight="700">Envío</text>
+<text x="220" y="52" font-size="13" text-anchor="middle">ID CBGP asignado</text>
+<text x="220" y="68" font-size="13" text-anchor="middle">automáticamente (alta)</text>
+<text x="380" y="52" font-size="13" text-anchor="middle" font-weight="700">Base de datos de solicitudes</text>
+<text x="380" y="68" font-size="13" text-anchor="middle">estado Pendiente</text>
+<text x="540" y="52" font-size="13" text-anchor="middle" font-weight="700">Correo de aviso</text>
+<text x="540" y="68" font-size="13" text-anchor="middle">oficina de personal</text>
+<text x="700" y="52" font-size="13" text-anchor="middle" font-weight="700">Aceptar o rechazar solicitud</text>
+<text x="700" y="68" font-size="13" text-anchor="middle">oficina de personal</text>
+<text x="880" y="52" font-size="13" text-anchor="middle" font-weight="700">Miembro</text>
+<text x="880" y="68" font-size="13" text-anchor="middle">estado Pendiente de alta (aún)</text>
+<text x="880" y="122" font-size="13" text-anchor="middle" font-weight="700">Imprimir PDF</text>
+<text x="880" y="138" font-size="13" text-anchor="middle">de alta, para firmar</text>
+<text x="1010" y="122" font-size="13" text-anchor="middle" font-weight="700">Pasar a Activo</text>
+<text x="1010" y="138" font-size="13" text-anchor="middle">a mano</text>
+<text x="1140" y="52" font-size="13" text-anchor="middle" font-weight="700">Correo de aviso</text>
+<text x="1140" y="68" font-size="13" text-anchor="middle">fotos de la tarjeta</text>
+<text x="880" y="232" font-size="13" text-anchor="middle" font-weight="700">Miembro</text>
+<text x="880" y="248" font-size="13" text-anchor="middle">estado Histórico</text>
+<text x="1010" y="232" font-size="13" text-anchor="middle" font-weight="700">Imprimir PDF</text>
+<text x="1010" y="248" font-size="13" text-anchor="middle">de baja, para firmar</text>
+<text x="220" y="342" font-size="13" text-anchor="middle">Envío</text>
+<text x="380" y="342" font-size="13" text-anchor="middle">Base de datos de proyectos</text>
+<text x="540" y="342" font-size="13" text-anchor="middle" font-weight="700">Correo de aviso</text>
+<text x="540" y="358" font-size="13" text-anchor="middle">Oficina de Proyectos</text>
+<text x="700" y="342" font-size="13" text-anchor="middle" font-weight="700">Clasificar como…</text>
+<text x="700" y="358" font-size="13" text-anchor="middle">Oficina de Proyectos</text>
+<text x="880" y="342" font-size="13" text-anchor="middle" font-weight="700">Archivado como uno de</text>
+<text x="880" y="358" font-size="13" text-anchor="middle">5 tipos de proyecto</text>
+<text x="790" y="80" font-size="12" text-anchor="middle" font-style="italic">Aceptar</text>
+<text x="790" y="190" font-size="12" text-anchor="middle" font-style="italic">Aceptar</text>
+<text x="790" y="300" font-size="12" text-anchor="middle" font-style="italic">Guardar</text>
+</g>
+</svg>

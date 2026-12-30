@@ -128,15 +128,15 @@ RSpec.describe 'Time machine query layer' do
     end
   end
 
-  describe '#primary_id_from_history_graph' do
-    it 'extracts the primary_id segment between /history/ and the trailing uuid' do
+  describe '#record_key_from_history_graph' do
+    it 'extracts the record_key segment between /history/ and the trailing uuid' do
       graph = "#{BASE_URI}project/history/abc-123/def-456-uuid"
-      expect(primary_id_from_history_graph(graph_uri: graph, form_type: 'project')).to eq('abc-123')
+      expect(record_key_from_history_graph(graph_uri: graph, form_type: 'project')).to eq('abc-123')
     end
 
-    it 'does not truncate a primary_id that itself contains a slash, e.g. a DOI' do
+    it 'does not truncate a record_key that itself contains a slash, e.g. a DOI' do
       graph = "#{BASE_URI}publication/history/10.1038/s41586-020-1234-5/def-456-uuid"
-      expect(primary_id_from_history_graph(graph_uri: graph, form_type: 'publication'))
+      expect(record_key_from_history_graph(graph_uri: graph, form_type: 'publication'))
         .to eq('10.1038/s41586-020-1234-5')
     end
   end
@@ -191,11 +191,11 @@ RSpec.describe 'Time machine query layer' do
   end
 
   describe '#history_snapshots' do
-    it 'scopes to one primary_id via a STRSTARTS filter when given' do
+    it 'scopes to one record_key via a STRSTARTS filter when given' do
       prefix_filter = %r{FILTER\(STRSTARTS\(STR\(\?g\), "#{Regexp.escape(BASE_URI)}member/history/abc-123/"\)\)}
       allow(HISTORY_DATABASE).to receive(:query).with(a_string_matching(prefix_filter)).and_return([])
 
-      history_snapshots(form_type: 'member', primary_id: 'abc-123')
+      history_snapshots(form_type: 'member', record_key: 'abc-123')
       expect(HISTORY_DATABASE).to have_received(:query)
     end
 
@@ -209,7 +209,7 @@ RSpec.describe 'Time machine query layer' do
       )
       allow(HISTORY_DATABASE).to receive(:query).and_return([solution])
 
-      result = history_snapshots(form_type: 'member', primary_id: 'abc-123')
+      result = history_snapshots(form_type: 'member', record_key: 'abc-123')
       expect(result).to eq([{
                              graph_uri: "#{BASE_URI}member/history/abc-123/v1",
                              generated_at: '2024-01-01T00:00:00Z',
@@ -226,20 +226,20 @@ RSpec.describe 'Time machine query layer' do
       )
       allow(HISTORY_DATABASE).to receive(:query).and_return([solution])
 
-      result = history_snapshots(form_type: 'member', primary_id: 'abc-123').first
+      result = history_snapshots(form_type: 'member', record_key: 'abc-123').first
       expect(result[:invalidated_at]).to be_nil
       expect(result[:reason]).to be_nil
       expect(result[:detail]).to be_nil
     end
   end
 
-  describe '#find_primary_id' do
-    it 'returns the primary_id from the current repository when found there' do
+  describe '#find_record_key' do
+    it 'returns the record_key from the current repository when found there' do
       allow(DATABASE).to receive(:query)
         .with(a_string_matching(/rdf:type cbgp:member_orcid/))
         .and_return([RDF::Query::Solution.new(id: RDF::Literal('abc-123'))])
 
-      expect(find_primary_id(form_type: 'member', questionclass: 'member_orcid', value: '0000-0001')).to eq('abc-123')
+      expect(find_record_key(form_type: 'member', questionclass: 'member_orcid', value: '0000-0001')).to eq('abc-123')
     end
 
     it 'falls back to scanning history when not found in the current repository' do
@@ -248,21 +248,21 @@ RSpec.describe 'Time machine query layer' do
         .with(a_string_matching(/FILTER\(STRSTARTS/))
         .and_return([RDF::Query::Solution.new(id: RDF::Literal('old-456'))])
 
-      expect(find_primary_id(form_type: 'member', questionclass: 'member_orcid', value: '0000-0002')).to eq('old-456')
+      expect(find_record_key(form_type: 'member', questionclass: 'member_orcid', value: '0000-0002')).to eq('old-456')
     end
 
     it 'returns nil when not found anywhere' do
       allow(DATABASE).to receive(:query).and_return([])
       allow(HISTORY_DATABASE).to receive(:query).and_return([])
 
-      expect(find_primary_id(form_type: 'member', questionclass: 'member_orcid', value: 'nonexistent')).to be_nil
+      expect(find_record_key(form_type: 'member', questionclass: 'member_orcid', value: 'nonexistent')).to be_nil
     end
 
     it 'escapes a quote and a backslash in the search value via escape_for_literal (see escape_for_literal_spec.rb)' do
       allow(DATABASE).to receive(:query).and_return([])
       allow(HISTORY_DATABASE).to receive(:query).and_return([])
 
-      find_primary_id(form_type: 'member', questionclass: 'member_orcid', value: 'a"b\\c')
+      find_record_key(form_type: 'member', questionclass: 'member_orcid', value: 'a"b\\c')
       expect(DATABASE).to have_received(:query).with(a_string_matching(/sio:SIO_000300 "a\\"b\\\\c"/))
     end
   end
@@ -289,7 +289,7 @@ RSpec.describe 'Time machine query layer' do
     # every keyword-argument stub.
     before do
       allow(self).to receive(:history_snapshots)
-        .with(hash_including(form_type: 'member', primary_id: 'abc')).and_return([history_v1])
+        .with(hash_including(form_type: 'member', record_key: 'abc')).and_return([history_v1])
       allow(self).to receive(:read_graph_triples)
         .with(hash_including(graph_uri: history_v1[:graph_uri], repository: HISTORY_DATABASE))
         .and_return(history_v1_triples)
@@ -305,17 +305,17 @@ RSpec.describe 'Time machine query layer' do
       end
 
       it 'appends the current version last, with invalidated_at/reason/detail nil' do
-        timeline = full_timeline(form_type: 'member', primary_id: 'abc')
+        timeline = full_timeline(form_type: 'member', record_key: 'abc')
         expect(timeline.last).to include(graph_uri: current_graph, invalidated_at: nil, reason: nil, detail: nil)
       end
 
       it 'orders versions chronologically by generated_at' do
-        timeline = full_timeline(form_type: 'member', primary_id: 'abc')
+        timeline = full_timeline(form_type: 'member', record_key: 'abc')
         expect(timeline.map { |v| v[:graph_uri] }).to eq([history_v1[:graph_uri], current_graph])
       end
 
       it 'keeps each version\'s field value distinguishable' do
-        timeline = full_timeline(form_type: 'member', primary_id: 'abc')
+        timeline = full_timeline(form_type: 'member', record_key: 'abc')
         expect(snapshot_field_values(triples: timeline[0][:triples], questionclass: 'member_status')).to eq(['A'])
         expect(snapshot_field_values(triples: timeline[1][:triples], questionclass: 'member_status')).to eq(['B'])
       end
@@ -328,7 +328,7 @@ RSpec.describe 'Time machine query layer' do
       end
 
       it 'returns only the history snapshots, nothing synthesized for a nonexistent current version' do
-        timeline = full_timeline(form_type: 'member', primary_id: 'abc')
+        timeline = full_timeline(form_type: 'member', record_key: 'abc')
         expect(timeline.size).to eq(1)
         expect(timeline.first[:graph_uri]).to eq(history_v1[:graph_uri])
       end
@@ -346,10 +346,10 @@ RSpec.describe 'Time machine query layer' do
 
       result = latest_known_snapshots(form_type: 'project')
       expect(result.size).to eq(1)
-      expect(result.first).to include(primary_id: 'live-1', is_current: true)
+      expect(result.first).to include(record_key: 'live-1', is_current: true)
     end
 
-    it 'does not truncate a current primary_id that itself contains a slash, e.g. a DOI' do
+    it 'does not truncate a current record_key that itself contains a slash, e.g. a DOI' do
       doi = '10.1038/s41586-020-1234-5'
       live_graph = "#{BASE_URI}publication/context/#{doi}"
       allow(self).to receive(:current_graph_uris).with(hash_including(form_type: 'publication')).and_return([live_graph])
@@ -360,7 +360,7 @@ RSpec.describe 'Time machine query layer' do
 
       result = latest_known_snapshots(form_type: 'publication')
       expect(result.size).to eq(1)
-      expect(result.first).to include(primary_id: doi, is_current: true)
+      expect(result.first).to include(record_key: doi, is_current: true)
     end
 
     it 'falls back to the latest history snapshot for a deleted record (durability through deletion)' do
@@ -374,7 +374,7 @@ RSpec.describe 'Time machine query layer' do
 
       result = latest_known_snapshots(form_type: 'project')
       expect(result.size).to eq(1)
-      expect(result.first).to include(primary_id: 'deleted-1', graph_uri: newer[:graph_uri], is_current: false)
+      expect(result.first).to include(record_key: 'deleted-1', graph_uri: newer[:graph_uri], is_current: false)
     end
 
     it 'prefers the current graph over any leftover history snapshots for the same record' do
@@ -388,23 +388,23 @@ RSpec.describe 'Time machine query layer' do
 
       result = latest_known_snapshots(form_type: 'project')
       expect(result.size).to eq(1)
-      expect(result.first).to include(primary_id: 'p1', is_current: true)
+      expect(result.first).to include(record_key: 'p1', is_current: true)
     end
   end
 
   describe '#filter_snapshots_during' do
     let(:matching) do
-      { primary_id: 'p1', graph_uri: 'g1',
+      { record_key: 'p1', graph_uri: 'g1',
         triples: field_triples(questionclass: 'project_type', values: ['Articulo-60']) +
           field_triples(questionclass: 'project_start_date', values: ['2025-03-01']) }
     end
     let(:wrong_type) do
-      { primary_id: 'p2', graph_uri: 'g2',
+      { record_key: 'p2', graph_uri: 'g2',
         triples: field_triples(questionclass: 'project_type', values: ['Articulo-83']) +
           field_triples(questionclass: 'project_start_date', values: ['2025-03-01']) }
     end
     let(:wrong_date) do
-      { primary_id: 'p3', graph_uri: 'g3',
+      { record_key: 'p3', graph_uri: 'g3',
         triples: field_triples(questionclass: 'project_type', values: ['Articulo-60']) +
           field_triples(questionclass: 'project_start_date', values: ['2024-01-01']) }
     end
@@ -420,7 +420,7 @@ RSpec.describe 'Time machine query layer' do
         facets: { 'project_type' => 'Articulo-60' },
         date_ranges: { 'project_start_date' => { start: '2025-01-01', end: '2025-06-30' } }
       )
-      expect(result.map { |s| s[:primary_id] }).to eq(['p1'])
+      expect(result.map { |s| s[:record_key] }).to eq(['p1'])
     end
 
     it 'returns everything when no facets or date ranges are given' do
@@ -432,13 +432,13 @@ RSpec.describe 'Time machine query layer' do
         form_type: 'project',
         facets: { 'project_type' => 'Articulo-60', 'project_start_date' => '2024-01-01' }
       )
-      expect(result.map { |s| s[:primary_id] }).to eq(['p3'])
+      expect(result.map { |s| s[:record_key] }).to eq(['p3'])
     end
   end
 
   describe '#record_history_result' do
     it 'returns nil when the identifier resolves to nothing' do
-      allow(self).to receive(:find_primary_id).and_return(nil)
+      allow(self).to receive(:find_record_key).and_return(nil)
       expect(record_history_result(form_type: 'member', questionclass: 'member_orcid', value: 'nope')).to be_nil
     end
 
@@ -447,9 +447,9 @@ RSpec.describe 'Time machine query layer' do
       let(:v2_uri) { "#{BASE_URI}member/context/abc" }
 
       before do
-        allow(self).to receive(:find_primary_id).and_return('abc')
+        allow(self).to receive(:find_record_key).and_return('abc')
         allow(self).to receive(:full_timeline)
-          .with(hash_including(form_type: 'member', primary_id: 'abc')).and_return(
+          .with(hash_including(form_type: 'member', record_key: 'abc')).and_return(
             [
               { graph_uri: v1_uri, triples: field_triples(questionclass: 'member_status', values: ['Inactive']),
                 generated_at: '2024-01-01T00:00:00Z', invalidated_at: '2024-06-01T00:00:00Z',
@@ -494,11 +494,11 @@ RSpec.describe 'Time machine query layer' do
 
   describe '#temporal_search_result' do
     let(:snap1) do
-      { primary_id: 'p1', graph_uri: 'g1',
+      { record_key: 'p1', graph_uri: 'g1',
         triples: field_triples(questionclass: 'project_total_funding', values: ['10000.00']) }
     end
     let(:snap2) do
-      { primary_id: 'p2', graph_uri: 'g2',
+      { record_key: 'p2', graph_uri: 'g2',
         triples: field_triples(questionclass: 'project_total_funding', values: ['25000.00']) }
     end
 

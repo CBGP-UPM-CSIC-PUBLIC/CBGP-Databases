@@ -53,12 +53,12 @@ RSpec.describe CBGP::Dataset do
     # personnel_project's required fields include real DNI/NIE/PAS cross-references
     # to member (beneficiary_nie, project_pi_nie) -
     # unlike the old "project" form's required fields, which were plain
-    # strings. Required-field handling can look up the record's primary id via
-    # get_primary_id -> execute_search -> a live SPARQL
+    # strings. Required-field handling can look up the record's record key via
+    # get_record_key -> execute_search -> a live SPARQL
     # endpoint, which this suite must never depend on. Stub it out so a
     # missing/unreachable triplestore can't fail these currency-focused specs for
     # an unrelated reason.
-    before { allow(described_class).to receive(:get_primary_id).and_return(nil) }
+    before { allow(described_class).to receive(:get_record_key).and_return(nil) }
 
     # personnel_project requires several other fields besides the currency
     # one under test here (local:requires-field) - all must be submitted too,
@@ -68,7 +68,7 @@ RSpec.describe CBGP::Dataset do
     let(:base_params) do
       {
         'database' => 'personnel_project',
-        'primary_id' => '',
+        'record_key' => '',
         'project_title' => 'Test Project',
         'beneficiary_nie' => '12345678Z',
         'project_pi_nie' => '12345678Z',
@@ -124,7 +124,7 @@ RSpec.describe CBGP::Dataset do
 
   describe '.new_from_raw_params' do
     it 'echoes back exactly what was submitted, unvalidated, for redisplay after a ValidationError' do
-      params = { 'database' => 'personnel_project', 'primary_id' => '', currency_questionclass => 'fifteen thousand' }
+      params = { 'database' => 'personnel_project', 'record_key' => '', currency_questionclass => 'fifteen thousand' }
       dataset = described_class.new_from_raw_params(type: 'personnel_project', params: params)
       expect(dataset.public_send(currency_method)).to eq('fifteen thousand')
     end

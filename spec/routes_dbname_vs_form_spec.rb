@@ -44,13 +44,13 @@ RSpec.describe 'dbname vs. specific-form-class routing', type: :request do
   it 'redisplays an invalid admin submission (validation-error path) without a secondary dbname/type crash' do
     # national_regional_research_project's required fields include a real
     # DNI/NIE/PAS cross-reference (project_pi_nie), and project_internal_code is the
-    # primary id - get_primary_id's lookup hits a live SPARQL endpoint if not stubbed, which this suite
+    # is-primary-id field - get_record_key's lookup hits a live SPARQL endpoint if not stubbed, which this suite
     # must never depend on (same reasoning as spec/lib/form_required_fields_spec.rb).
-    allow(CBGP::Dataset).to receive(:get_primary_id).and_return(nil)
+    allow(CBGP::Dataset).to receive(:get_record_key).and_return(nil)
     login_as_admin
     # Deliberately missing every required field, to force the
     # ValidationError rescue branch (new_from_raw_params) to run.
-    post '/cbgp/validate-dataset/project', 'form_class' => 'national_regional_research_project', 'primary_id' => ''
+    post '/cbgp/validate-dataset/project', 'form_class' => 'national_regional_research_project', 'record_key' => ''
 
     expect(last_response.status).to eq(200)
     expect(last_response.body).not_to include('NoMethodError')

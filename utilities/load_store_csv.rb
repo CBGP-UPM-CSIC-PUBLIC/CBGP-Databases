@@ -147,7 +147,7 @@ written = 0
 plan.each do |database, record_id, versions|
   versions.each do |v|
     r = v[:row]
-    common = { database: database, form: v[:form], primary_id: record_id, field_values: v[:field_values],
+    common = { database: database, form: v[:form], record_key: record_id, field_values: v[:field_values],
                created: r['created'], modified: r['recorded_at'] }
     if v[:current]
       DATABASE_UPDATE.update(record_insert_query(**common))

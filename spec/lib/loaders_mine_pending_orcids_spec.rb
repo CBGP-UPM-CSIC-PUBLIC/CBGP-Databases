@@ -8,7 +8,7 @@
 # only when it started empty (that exact gate was a confirmed real bug in
 # utilities/rematch_xrefs_after_orcid_mining.rb until this same day).
 RSpec.describe 'CBGP::Loaders.mine_pending_orcids' do
-  let(:member_ds) { double('member dataset', primary_id: 'ana') }
+  let(:member_ds) { double('member dataset', record_key: 'ana') }
 
   before do
     allow(CBGP::Dataset).to receive(:load_from_graph)

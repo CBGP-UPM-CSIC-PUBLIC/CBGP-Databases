@@ -33,7 +33,7 @@ RSpec.describe 'broad search features' do
     end
 
     it 'does NOT make a lookup with an empty value return everything' do
-      # get_primary_id, the DOI check and related-records all search on one
+      # get_record_key, the DOI check and related-records all search on one
       # key; a blank key must still mean "no match", never "every record".
       expect(self).not_to receive(:search_for_all_graphs)
       expect(DATABASE).not_to receive(:query)

@@ -68,7 +68,7 @@ RSpec.describe 'active-members / active-emails feeds', type: :request do
   describe 'rendering a real populated member record' do
     let(:member) do
       ds = CBGP::Dataset.new(type: 'member')
-      ds.primary_id = 'abc-123'
+      ds.record_key = 'abc-123'
       ds.name = 'Ada'
       ds.surname = 'Lovelace'
       ds.institutional_mail = 'ada@example.org'

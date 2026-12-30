@@ -123,9 +123,9 @@ module CBGP
 
         if mined_orcid
           member_ds = CBGP::Dataset.load_from_graph(database: 'member', graph: c[:graph],
-                                                    pre_fetched_primary_id: c[:graph].split('/').last)
+                                                    pre_fetched_record_key: c[:graph].split('/').last)
           member_ds.orcid = mined_orcid
-          CBGP::Dataset.write_to_db(dataset: member_ds, oldid: member_ds.primary_id)
+          CBGP::Dataset.write_to_db(dataset: member_ds, oldid: member_ds.record_key)
           affected_dois << c[:doi]
         end
         CBGP::OrcidMiningJobs.record_result(job_id, found: !mined_orcid.nil?)
@@ -157,7 +157,7 @@ module CBGP
       return unless graph
 
       pub = CBGP::Dataset.load_from_graph(graph: graph, database: database,
-                                          pre_fetched_primary_id: graph.split('/').last)
+                                          pre_fetched_record_key: graph.split('/').last)
       existing = pub.cbgp_author_orcids.to_a
       merged = (existing + matched_orcids).uniq
       return if merged.sort == existing.sort
@@ -166,7 +166,7 @@ module CBGP
       # An edit of an existing publication: replace the old version (it goes
       # to history), never insert a second set of triples into its graph.
       # Until 2026-12-17 this was pub.write_to_db, with no oldid.
-      CBGP::Dataset.write_to_db(dataset: pub, oldid: pub.primary_id)
+      CBGP::Dataset.write_to_db(dataset: pub, oldid: pub.record_key)
     end
 
     # Whether two DOIs are the same DOI: DOIs ignore case, and either may be
@@ -261,9 +261,9 @@ module CBGP
       harvested = CBGP::Parsers.harvest_orcids_from_authors(authors: result[:authors], member_index: member_index)
       harvested.each do |h|
         member_ds = CBGP::Dataset.load_from_graph(database: 'member', graph: h[:graph],
-                                                  pre_fetched_primary_id: h[:graph].split('/').last)
+                                                  pre_fetched_record_key: h[:graph].split('/').last)
         member_ds.orcid = h[:orcid]
-        CBGP::Dataset.write_to_db(dataset: member_ds, oldid: member_ds.primary_id)
+        CBGP::Dataset.write_to_db(dataset: member_ds, oldid: member_ds.record_key)
       end
       matched_orcids = (matched_orcids + harvested.map { |h| h[:orcid] }).uniq
 
@@ -304,9 +304,9 @@ module CBGP
         next unless mined_orcid
 
         member_ds = CBGP::Dataset.load_from_graph(database: 'member', graph: member[:graph],
-                                                  pre_fetched_primary_id: member[:graph].split('/').last)
+                                                  pre_fetched_record_key: member[:graph].split('/').last)
         member_ds.orcid = mined_orcid
-        CBGP::Dataset.write_to_db(dataset: member_ds, oldid: member_ds.primary_id)
+        CBGP::Dataset.write_to_db(dataset: member_ds, oldid: member_ds.record_key)
         found << mined_orcid
       end
       [found, pending]

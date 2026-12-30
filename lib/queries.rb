@@ -359,9 +359,9 @@ def get_form_formulas_query(form_class:)
   qs.execute($ontology)
 end
 
-# The fields a form numbers automatically (local:numbers-field), e.g.
+# The fields a form numbers automatically (local:auto-increment-field), e.g.
 #
-#   cbgp:memberrequest_alta local:numbers-field cbgp:member_cbgp_id .
+#   cbgp:memberrequest_alta local:auto-increment-field cbgp:member_cbgp_id .
 #
 # One direct triple per field: unlike a default or a formula there is nothing
 # else to say - the number is always "the highest stored for that field, + 1"
@@ -373,7 +373,7 @@ def get_form_numbered_fields_query(form_class:)
   form_class = validate_local_name!(form_class, field: 'form_class')
   SPARQL.parse(<<~SPARQL).execute($ontology)
     #{PREFIXES}
-    SELECT ?field WHERE { cbgp:#{form_class} local:numbers-field ?field . }
+    SELECT ?field WHERE { cbgp:#{form_class} local:auto-increment-field ?field . }
   SPARQL
 end
 
@@ -402,13 +402,13 @@ end
 # repeatable field), read from its own graph in the current store.
 #
 # @param database [String] the record's storage dbname, e.g. "memberrequest"
-# @param primary_id [String] the record's identifier
+# @param record_key [String] the record's identifier
 # @param questionclass [String] the field's class fragment
 # @return [String, nil]
-def stored_field_value(database:, primary_id:, questionclass:)
+def stored_field_value(database:, record_key:, questionclass:)
   database = validate_local_name!(database, field: 'database')
   questionclass = validate_local_name!(questionclass, field: 'questionclass')
-  graph = "#{BASE_URI}#{database}/context/#{validate_iri_component!(primary_id, field: 'primary_id')}"
+  graph = "#{BASE_URI}#{database}/context/#{validate_iri_component!(record_key, field: 'record_key')}"
   row = DATABASE.query(<<~SPARQL).first
     #{PREFIXES}
     SELECT ?v WHERE { GRAPH <#{graph}> { ?a a cbgp:#{questionclass} ; sio:SIO_000300 ?v } } LIMIT 1
@@ -780,7 +780,7 @@ end
 # records stored as named graphs.
 #
 # Each record lives in its own named graph whose URI follows the pattern:
-#   #{BASE_URI}<form_type>/context/<primary_id>
+#   #{BASE_URI}<form_type>/context/<record_key>
 #
 # Inside the graph, fields are encoded using the SIO reified-attribute pattern:
 #   <dataset_node> sio:SIO_000008 <attribute_node> .
@@ -803,22 +803,22 @@ end
 # them along with everything else in the record's graph.
 ##############################################################################
 
-# Finds the named graph URI that contains a record with the given primary_id.
+# Finds the named graph URI that contains a record with the given record_key.
 # Searches across all graphs for a node whose sio:SIO_000115 (identifier) has
 # the given string value.  Returns a SPARQL result set; the caller reads +[:g]+.
 #
-# @note Prone to collisions if two records share the same primary_id string
+# @note Prone to collisions if two records share the same record_key string
 #   across different form types.  Scoping by graph prefix would eliminate this.
 #
-# @param primary_id [String] the record's primary identifier value
+# @param record_key [String] the record's record key
 # @return [SPARQL::Client::Solutions] result rows with +?g+ bound to the graph URI
 # The form class (e.g. "personnel_project") that wrote the record with this
-# primary id, read from the dcterms:type stamp every record carries - or nil
+# record key, read from the dcterms:type stamp every record carries - or nil
 # if it has none (an old record), cannot be found, or the store is not
 # answering. Never raises: callers use it to pick the right edit page and
 # must still be able to open a record when it cannot answer.
-def get_record_form(primary_id:)
-  graph = retrieve_dataset_graph_query(primary_id: primary_id).first
+def get_record_form(record_key:)
+  graph = retrieve_dataset_graph_query(record_key: record_key).first
   return nil unless graph
 
   uri = RDF::URI(graph[:g].to_s)
@@ -828,18 +828,18 @@ def get_record_form(primary_id:)
   SPARQL
   rows.first && rows.first[:form].to_s.split('#').last
 rescue StandardError => e
-  warn "[RECORD-FORM] could not read the form of #{primary_id.inspect}: #{e.class}: #{e.message}"
+  warn "[RECORD-FORM] could not read the form of #{record_key.inspect}: #{e.class}: #{e.message}"
   nil
 end
 
-def retrieve_dataset_graph_query(primary_id:)
+def retrieve_dataset_graph_query(record_key:)
   retds = <<SELECT_DS
         #{PREFIXES}
   select ?g where {
   graph ?g {
       ?dataset sio:SIO_000671 ?id .
 
-      ?id  sio:SIO_000300 "#{escape_for_literal(primary_id)}" ;
+      ?id  sio:SIO_000300 "#{escape_for_literal(record_key)}" ;
         rdf:type sio:SIO_000115 . # identifier
   }}
 
@@ -849,12 +849,12 @@ SELECT_DS
   DATABASE.query(retds)
 end
 
-# Returns the primary_id string stored inside a known named graph.
+# Returns the record_key string stored inside a known named graph.
 # Useful when you have a graph URI (e.g. from a search result) and need to
 # recover the human-facing identifier without loading the full record.
 #
 # @param graph [String] the full named graph URI
-# @return [String, nil] the primary_id value, or +nil+ if the graph has none
+# @return [String, nil] the record_key value, or +nil+ if the graph has none
 def retrieve_dataset_id_from_graph_query(graph:)
   retds = <<SELECT_DS
         #{PREFIXES}
@@ -1045,7 +1045,7 @@ end
 # Validates a value that's about to be interpolated as a bare IRI inside
 # angle brackets (<#{value}>) — a different context from a quoted literal
 # (escape_for_literal) or an ontology local name (validate_local_name!).
-# primary_ids routinely contain characters a local name can't (an ORCID
+# record_keys routinely contain characters a local name can't (an ORCID
 # starts with a digit, a DOI contains slashes), so rather than allowlist a
 # narrow shape, this only rejects the specific characters SPARQL's own
 # IRIREF grammar forbids (<>"{}|^`\ plus control/whitespace characters) —
@@ -1099,7 +1099,7 @@ end
 #   preserve; +history_graph+ is the new snapshot's graph URI
 def delete_dataset_query(oldid:, reason: 'deleted', detail: nil)
   detail ||= 'Record deleted' if reason == 'deleted'
-  form_type, primary_id = oldid.match(%r{\A#{Regexp.escape(BASE_URI)}(.+)/context/(.+)\z})&.captures
+  form_type, record_key = oldid.match(%r{\A#{Regexp.escape(BASE_URI)}(.+)/context/(.+)\z})&.captures
 
   prov_results = DATABASE.query(<<~PROV)
     #{PREFIXES}
@@ -1121,7 +1121,7 @@ def delete_dataset_query(oldid:, reason: 'deleted', detail: nil)
   # per person landed in the same second.
   generated_at = prov_results.first&.bound?(:modified) ? prov_results.first[:modified].to_s : Time.now.utc.iso8601(6)
 
-  history_graph = "#{BASE_URI}#{form_type}/history/#{primary_id}/#{SecureRandom.uuid}"
+  history_graph = "#{BASE_URI}#{form_type}/history/#{record_key}/#{SecureRandom.uuid}"
   now = Time.now.utc.iso8601(6)
 
   # An explicit Accept header is required here, not optional - confirmed
@@ -1187,8 +1187,8 @@ end
 # serves both INSERT (new record) and REPLACE (edit) semantics.
 #
 # @param dataset [CBGP::Dataset] the populated dataset object to write
-# @param oldid [String, nil] primary_id of the graph to delete before writing;
-#   pass the same value as +dataset.primary_id+ to replace an existing record
+# @param oldid [String, nil] record_key of the graph to delete before writing;
+#   pass the same value as +dataset.record_key+ to replace an existing record
 #   while preserving its URI
 # @return [Object] raw response from the SPARQL update endpoint
 def write_dataset_to_db(dataset:, oldid: nil, form: nil, note: nil)
@@ -1207,7 +1207,7 @@ end
 # history repository and dropped (see +delete_dataset_query+, reason:
 # 'superseded'), then an INSERT DATA block is constructed containing:
 #   - Core typing triples (rdf:type sio:SIO_000089, cbgp:<form_type>)
-#   - An sio:SIO_000115 identifier node carrying the primary_id string
+#   - An sio:SIO_000115 identifier node carrying the record_key string
 #   - One attribute node per field value, using the SIO reified-attribute pattern
 #   - Provenance triples in the DEFAULT graph:
 #       * dcterms:modified — always written (timestamp of this write)
@@ -1263,8 +1263,8 @@ end
 
 # @return [String] the complete SPARQL UPDATE query string
 # @param note [String, nil] added to the history entry of the version this
-#   write supersedes, after the automatic list of changed fields (e.g. which
-#   request an applied change came from - see lib/requests.rb)
+#   write supersedes, after the automatic list of changed fields (e.g.
+#   which accepted request made the change - see lib/requests.rb)
 def write_dataset_to_db_query(dataset:, oldid: nil, form: nil, note: nil)
   # dataset.form_type is the specific FORM class (that is what load_from_params_and_write
   # builds the Dataset with, to get the right fields); records are stored under the
@@ -1273,8 +1273,8 @@ def write_dataset_to_db_query(dataset:, oldid: nil, form: nil, note: nil)
   # made e.g. a personnel_project invisible to any search of dbname "project".
   database = storage_dbname_for(dataset.form_type)
   form = dataset.form_type if form.to_s.strip.empty?
-  primary_id = dataset.primary_id
-  debug_log "WRITE DATASET primary_id is #{primary_id}\n\n"
+  record_key = dataset.record_key
+  debug_log "WRITE DATASET record_key is #{record_key}\n\n"
 
   field_values = dataset.fields.filter_map do |field|
     next unless dataset.respond_to?(field[:method])
@@ -1292,7 +1292,7 @@ def write_dataset_to_db_query(dataset:, oldid: nil, form: nil, note: nil)
   # with no live version at all when a value was refused: the old one was
   # already in history, the new one never written. Found when a one-off
   # merge script passed "" for an empty date field.
-  record_insert_query(database: database, form: form, primary_id: primary_id, field_values: field_values,
+  record_insert_query(database: database, form: form, record_key: record_key, field_values: field_values,
                       created: Time.now.utc.iso8601(6), modified: Time.now.utc.iso8601(6))
 
   captured = nil
@@ -1327,7 +1327,7 @@ def write_dataset_to_db_query(dataset:, oldid: nil, form: nil, note: nil)
   # Provenance: dcterms:created is preserved from the prior version on an
   # edit (captured by delete_dataset_query above) rather than reset, so it
   # survives edits.
-  query = record_insert_query(database: database, form: form, primary_id: primary_id, field_values: field_values,
+  query = record_insert_query(database: database, form: form, record_key: record_key, field_values: field_values,
                               created: captured&.dig(:created) || timestamp, modified: timestamp)
 
   # old_values (nil for a new record, the pre-edit field values for an
@@ -1353,17 +1353,19 @@ end
 #   record's own graph in the current store
 # @param extra_triples [Array<String>] more Turtle triples for the same graph
 # @return [String] the complete SPARQL UPDATE
-def record_insert_query(database:, form:, primary_id:, field_values:, created:, modified:, graph: nil, extra_triples: [])
+def record_insert_query(database:, form:, record_key:, field_values:, created:, modified:, graph: nil, extra_triples: [])
   datasetPREFIX         = "<#{BASE_URI}#{database}/dataset/>"
   datasetgraphPREFIX    = "<#{BASE_URI}#{database}/context/>"
-  datasetFragmentPREFIX = "<#{BASE_URI}#{database}/dataset/#{primary_id}#>"
-  target_graph = graph ? "<#{graph}>" : "datasetgraph:#{primary_id}"
+  datasetFragmentPREFIX = "<#{BASE_URI}#{database}/dataset/#{record_key}#>"
+  target_graph = graph ? "<#{graph}>" : "datasetgraph:#{record_key}"
 
   triples = []
-  triples << "dataset:#{primary_id} rdf:type sio:SIO_000089 ;"
+  triples << "dataset:#{record_key} rdf:type sio:SIO_000089 ;"
   triples << "   rdf:type cbgp:#{database} ;"
+  # The record key is stored on a node named #primary_id: its old name, kept because
+  # every record already stored (current and history) uses it. Do not rename it.
   triples << '   sio:SIO_000671 datasetfrag:primary_id .'
-  triples << "   datasetfrag:primary_id sio:SIO_000300 \"#{primary_id}\" ;"
+  triples << "   datasetfrag:primary_id sio:SIO_000300 \"#{record_key}\" ;"
   triples << '           rdf:type sio:SIO_000115 . # sio: identifier'
 
   field_values.each do |field, value|
@@ -1373,14 +1375,14 @@ def record_insert_query(database:, form:, primary_id:, field_values:, created:, 
       value.each_with_index do |val, index|
         next if val.to_s.strip.empty?
 
-        this_attribute = "#{datasetPREFIX.gsub(/[<>]/, '')}#{primary_id}/#{questionclass}_#{index + 1}"
-        triples << "dataset:#{primary_id} sio:SIO_000008 <#{this_attribute}> ."
+        this_attribute = "#{datasetPREFIX.gsub(/[<>]/, '')}#{record_key}/#{questionclass}_#{index + 1}"
+        triples << "dataset:#{record_key} sio:SIO_000008 <#{this_attribute}> ."
         triples << "<#{this_attribute}> rdf:type cbgp:#{questionclass} ."
         triples << "<#{this_attribute}> sio:SIO_000300 #{sparql_literal(val, field[:class])} ."
       end
     else
-      this_attribute = "#{datasetPREFIX.gsub(/[<>]/, '')}#{primary_id}/#{questionclass}"
-      triples << "dataset:#{primary_id} sio:SIO_000008 <#{this_attribute}> ."
+      this_attribute = "#{datasetPREFIX.gsub(/[<>]/, '')}#{record_key}/#{questionclass}"
+      triples << "dataset:#{record_key} sio:SIO_000008 <#{this_attribute}> ."
       triples << "<#{this_attribute}> rdf:type cbgp:#{questionclass} ."
       triples << "<#{this_attribute}> sio:SIO_000300 #{sparql_literal(value, field[:class])} ."
     end
@@ -1390,9 +1392,9 @@ def record_insert_query(database:, form:, primary_id:, field_values:, created:, 
   # the record's context URI (see write_dataset_to_db_query's doc comment for
   # why, and why not the default graph). A history snapshot keeps the same
   # subject: it is a copy of the record's graph.
-  triples << "datasetgraph:#{primary_id} dcterms:modified \"#{modified}\"^^xsd:dateTime ."
-  triples << "datasetgraph:#{primary_id} dcterms:created \"#{created}\"^^xsd:dateTime ."
-  triples << "datasetgraph:#{primary_id} dcterms:type cbgp:#{form} ."
+  triples << "datasetgraph:#{record_key} dcterms:modified \"#{modified}\"^^xsd:dateTime ."
+  triples << "datasetgraph:#{record_key} dcterms:created \"#{created}\"^^xsd:dateTime ."
+  triples << "datasetgraph:#{record_key} dcterms:type cbgp:#{form} ."
   triples.concat(extra_triples)
 
   body = triples.join("\n")
@@ -1943,7 +1945,7 @@ def batch_retrieve_dataset_ids(graph_uris:)
 
   results = DATABASE.query(query)
 
-  # Build hash: graph_uri => primary_id (string)
+  # Build hash: graph_uri => record_key (string)
   results.each_with_object({}) do |row, hash|
     graph = row[:graph].to_s
     id = row[:id]&.to_s

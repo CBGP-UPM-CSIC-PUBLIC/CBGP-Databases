@@ -10,7 +10,7 @@
 # utilities/rematch_xrefs_after_orcid_mining.rb, the same job as a script,
 # already passed oldid.
 RSpec.describe 'CBGP::Loaders.rematch_publication_xrefs' do
-  let(:pub) { double('publication dataset', primary_id: 'pub-1', cbgp_author_orcids: ['0000-0001-1111-1111']) }
+  let(:pub) { double('publication dataset', record_key: 'pub-1', cbgp_author_orcids: ['0000-0001-1111-1111']) }
 
   before do
     allow(CBGP::Parsers).to receive(:resolve_doi_registration_agency).and_return('Crossref')

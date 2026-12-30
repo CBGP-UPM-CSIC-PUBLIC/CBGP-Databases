@@ -24,7 +24,7 @@ RSpec.describe 'label companions' do
   end
 
   describe 'display labels' do
-    let(:person) { double('member', dni_nie_pas: '11111111A', surname: 'Alarcón Moreno', name: 'Sara', primary_id: 'u1') }
+    let(:person) { double('member', dni_nie_pas: '11111111A', surname: 'Alarcón Moreno', name: 'Sara', record_key: 'u1') }
 
     before do
       allow(CBGP::Dataset).to receive(:resolve_key_method) do |*args|
@@ -48,7 +48,7 @@ RSpec.describe 'label companions' do
     end
 
     it 'skips a companion the record has no value for, leaving no stray comma' do
-      allow(CBGP::Dataset).to receive(:load_from_graph).and_return(double('m', dni_nie_pas: '2', surname: 'Alarcón Moreno', name: '', primary_id: 'u'))
+      allow(CBGP::Dataset).to receive(:load_from_graph).and_return(double('m', dni_nie_pas: '2', surname: 'Alarcón Moreno', name: '', record_key: 'u'))
       expect(suggest.first[:label]).to eq('Alarcón Moreno')
     end
 
@@ -65,8 +65,8 @@ RSpec.describe 'label companions' do
 
     it 'keeps two people who share a surname as two distinct choices' do
       allow(CBGP::Dataset).to receive(:execute_search).and_return(%w[graph://a graph://b])
-      people = { 'graph://a' => double('m', dni_nie_pas: '1', surname: 'Alarcón Moreno', name: 'Pablo', primary_id: 'a'),
-                 'graph://b' => double('m', dni_nie_pas: '2', surname: 'Alarcón Moreno', name: 'Sara', primary_id: 'b') }
+      people = { 'graph://a' => double('m', dni_nie_pas: '1', surname: 'Alarcón Moreno', name: 'Pablo', record_key: 'a'),
+                 'graph://b' => double('m', dni_nie_pas: '2', surname: 'Alarcón Moreno', name: 'Sara', record_key: 'b') }
       allow(CBGP::Dataset).to receive(:load_from_graph) { |*args, **kw| people.fetch((kw.empty? ? args.last : kw)[:graph]) }
 
       labels = suggest.map { |s| s[:label] }

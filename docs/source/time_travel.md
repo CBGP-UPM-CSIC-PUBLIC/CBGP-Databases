@@ -6,7 +6,8 @@
 editing or deleting a record never actually loses data — a complete copy
 of the previous version is kept, permanently, in a separate history
 database. This page covers the small set of read-only HTTP calls that
-can actually retrieve that history: given a record's identifier, or a
+can actually retrieve that history: given a value that identifies a record
+(an ORCID, say), or a
 question about a point (or period) in the past, these return the
 matching data directly as JSON. There is no screen for this: each call is
 a web address that returns an answer.

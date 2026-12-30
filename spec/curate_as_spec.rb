@@ -47,9 +47,9 @@ RSpec.describe 'curating a submitted record' do
       source.title = 'An Application'
       copi = source.fields.find { |f| f[:questionclass] == 'project_main_copi_nie' }
       source.public_send("#{copi[:method]}=", ['12345678Z'])
-      allow(CBGP::Dataset).to receive(:load_from_primary_id).and_return(source)
+      allow(CBGP::Dataset).to receive(:load_from_record_key).and_return(source)
 
-      lost = values_not_carried(from_form: 'userproject', to_form: 'personnel_project', primary_id: 'x')
+      lost = values_not_carried(from_form: 'userproject', to_form: 'personnel_project', record_key: 'x')
 
       expect(lost.map(&:first)).to eq(['Main co-PI DNI/NIE/PAS']) # not on the Personnel form; the title is
       expect(lost.first.last).to eq('12345678Z')
@@ -58,9 +58,9 @@ RSpec.describe 'curating a submitted record' do
     it 'is empty when every entered value has a field on the target form' do
       source = CBGP::Dataset.new(type: 'userproject')
       source.title = 'An Application'
-      allow(CBGP::Dataset).to receive(:load_from_primary_id).and_return(source)
+      allow(CBGP::Dataset).to receive(:load_from_record_key).and_return(source)
 
-      expect(values_not_carried(from_form: 'userproject', to_form: 'european_research_project', primary_id: 'x')).to eq([])
+      expect(values_not_carried(from_form: 'userproject', to_form: 'european_research_project', record_key: 'x')).to eq([])
     end
   end
 
@@ -94,7 +94,7 @@ RSpec.describe 'curating a submitted record' do
     # like the real loader: a record of the form it is asked to load under
     def entry_for(form)
       ds = CBGP::Dataset.new(type: form)
-      ds.primary_id = 'sub-1'
+      ds.record_key = 'sub-1'
       ds.title = 'An Application'
       ds
     end
@@ -105,7 +105,7 @@ RSpec.describe 'curating a submitted record' do
     end
 
     before do
-      allow(CBGP::Dataset).to receive(:load_from_primary_id) { |*args, **kw| entry_for((kw.empty? ? args.last : kw)[:database]) }
+      allow(CBGP::Dataset).to receive(:load_from_record_key) { |*args, **kw| entry_for((kw.empty? ? args.last : kw)[:database]) }
       allow(CBGP::RelatedRecords).to receive(:panels_for).and_return([])
       allow_any_instance_of(CBGP::DatabasesApp).to receive(:get_record_form).and_return('userproject')
     end

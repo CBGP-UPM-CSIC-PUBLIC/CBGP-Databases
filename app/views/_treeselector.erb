@@ -16,7 +16,7 @@
 
 <div id="treewidget-<%= h(unique_id) %>" style="grid-column: 1 / -1; width: 100%; padding-left: 0 !important; margin-left: 0 !important; border-left: none !important; text-align: left !important;">
   <input type="text" id="tree-search-<%= h(unique_id) %>" placeholder="<%= CGI.escapeHTML(ui_text('search.categories_search')) %>" style="margin-bottom: 10px; width: 100%; padding: 8px;">
-  <ul id="custom-tree-<%= h(unique_id) %>" style="min-height: 200px; border: 1px solid #ccc; padding: 10px 10px 10px 0 !important; margin: 0 !important; list-style: none !important; font-family: Arial, sans-serif; text-align: left !important;">
+  <ul id="custom-tree-<%= h(unique_id) %>" style="border: 1px solid #ccc; padding: 10px 10px 10px 0 !important; margin: 0 !important; list-style: none !important; font-family: Arial, sans-serif; text-align: left !important;">
     <!-- Tree nodes rendered here -->
   </ul>
   <input type="hidden" name="<%= h(@question.questionid) %>" id="selected-value-<%= h(unique_id) %>" value="<%= h(@thisval) %>">

@@ -119,22 +119,22 @@ end
 
 # Every history snapshot of a form type, each with its own graph-level
 # metadata, in a single query — optionally scoped to one record's
-# primary_id. The verbatim-copy design means the original
+# record_key. The verbatim-copy design means the original
 # `rdf:type cbgp:<form_type>` triple survives into every snapshot, so
 # enumerating history graphs is the same query shape as current_graph_uris,
 # just pointed at HISTORY_DATABASE; all versions of one record share the
-# .../form_type/history/<primary_id>/ URI prefix by construction (see
-# delete_dataset_query), which is what makes the primary_id scoping cheap.
+# .../form_type/history/<record_key>/ URI prefix by construction (see
+# delete_dataset_query), which is what makes the record_key scoping cheap.
 #
 # @param form_type [String]
-# @param primary_id [String, nil] scope to one record's history if given
+# @param record_key [String, nil] scope to one record's history if given
 # @return [Array<Hash>] { graph_uri:, generated_at:, invalidated_at:,
 #   reason:, detail: } — generated_at is always present (delete_dataset_query
 #   always sets prov:generatedAtTime); the rest may be nil
-def history_snapshots(form_type:, primary_id: nil)
+def history_snapshots(form_type:, record_key: nil)
   form_type = validate_local_name!(form_type, field: 'form_type')
-  prefix = "#{BASE_URI}#{form_type}/history/#{primary_id}"
-  prefix += '/' if primary_id
+  prefix = "#{BASE_URI}#{form_type}/history/#{record_key}"
+  prefix += '/' if record_key
 
   HISTORY_DATABASE.query(<<~SPARQL).map do |r|
     #{PREFIXES}
@@ -159,23 +159,23 @@ def history_snapshots(form_type:, primary_id: nil)
   end
 end
 
-# Extracts the primary_id out of a history graph URI
-# (".../form_type/history/<primary_id>/<uuid>") — the inverse of the URI
+# Extracts the record_key out of a history graph URI
+# (".../form_type/history/<record_key>/<uuid>") — the inverse of the URI
 # pattern delete_dataset_query mints.
 #
-# primary_id itself may contain slashes (a DOI, e.g.
+# record_key itself may contain slashes (a DOI, e.g.
 # "10.1038/s41586-020-1234-5", is a completely normal publication
-# primary_id) - ".first" on the split used to silently truncate at the
+# record_key) - ".first" on the split used to silently truncate at the
 # first internal slash, which is a real, live-data-affecting bug: it's
 # fine when generated_at/invalidated_at are irrelevant, but
 # latest_known_snapshots/filter_snapshots_during/temporal_search_result all
 # group by this return value, so a DOI-keyed publication's history
-# snapshots would have been split across multiple wrong "primary_ids"
+# snapshots would have been split across multiple wrong "record_keys"
 # instead of grouped as one record's timeline. Fixed by taking every
 # segment except the trailing uuid (which delete_dataset_query always mints
 # via SecureRandom.uuid, so it never itself contains a slash) rather than
-# assuming the primary_id has none.
-def primary_id_from_history_graph(graph_uri:, form_type:)
+# assuming the record_key has none.
+def record_key_from_history_graph(graph_uri:, form_type:)
   prefix = "#{BASE_URI}#{form_type}/history/"
   segments = graph_uri.delete_prefix(prefix).split('/')
   segments[0..-2].join('/')
@@ -185,7 +185,7 @@ end
 # Identifier resolution
 ##############################################################################
 
-# Resolves a stable identifier (e.g. an ORCiD) to a record's primary_id.
+# Resolves a stable identifier (e.g. an ORCiD) to a record's record_key.
 # Exact match, not the fuzzy/accent-insensitive search machinery — real
 # identifiers don't need that. Checks current state first (the common case),
 # then falls back to scanning history so a former employee/deleted record
@@ -194,8 +194,8 @@ end
 # @param form_type [String] e.g. "member"
 # @param questionclass [String] e.g. "member_orcid"
 # @param value [String] the identifier value to match, exactly
-# @return [String, nil] the record's primary_id, or nil if not found anywhere
-def find_primary_id(form_type:, questionclass:, value:)
+# @return [String, nil] the record's record_key, or nil if not found anywhere
+def find_record_key(form_type:, questionclass:, value:)
   form_type = validate_local_name!(form_type, field: 'form_type')
   questionclass = validate_local_name!(questionclass, field: 'questionclass')
   escaped = escape_for_literal(value)
@@ -234,19 +234,19 @@ end
 # me the complete history of record X from creation until today."
 #
 # @param form_type [String]
-# @param primary_id [String]
+# @param record_key [String]
 # @return [Array<Hash>] each entry: { graph_uri:, triples:, generated_at:,
 #   invalidated_at: (nil if still current), reason: (nil if still current),
 #   detail: (nil if still current) }, sorted by generated_at ascending
-def full_timeline(form_type:, primary_id:)
+def full_timeline(form_type:, record_key:)
   form_type = validate_local_name!(form_type, field: 'form_type')
-  primary_id = validate_iri_component!(primary_id, field: 'primary_id')
+  record_key = validate_iri_component!(record_key, field: 'record_key')
 
-  versions = history_snapshots(form_type: form_type, primary_id: primary_id).map do |snap|
+  versions = history_snapshots(form_type: form_type, record_key: record_key).map do |snap|
     snap.merge(triples: read_graph_triples(graph_uri: snap[:graph_uri], repository: HISTORY_DATABASE))
   end
 
-  current_graph = "#{BASE_URI}#{form_type}/context/#{primary_id}"
+  current_graph = "#{BASE_URI}#{form_type}/context/#{record_key}"
   current_triples = read_graph_triples(graph_uri: current_graph, repository: DATABASE)
   if current_triples.any?
     meta = read_current_meta(graph_uri: current_graph)
@@ -275,31 +275,31 @@ end
 # query, it just answers from its last known state.
 #
 # @param form_type [String]
-# @return [Array<Hash>] { primary_id:, graph_uri:, is_current:, triples: }
+# @return [Array<Hash>] { record_key:, graph_uri:, is_current:, triples: }
 def latest_known_snapshots(form_type:)
-  # Same reasoning as primary_id_from_history_graph's fix above: primary_id
+  # Same reasoning as record_key_from_history_graph's fix above: record_key
   # may itself contain slashes (a DOI), so ".split('/').last" would
   # silently truncate it to the wrong, shorter string. There's no trailing
-  # uuid segment on a CURRENT graph URI (".../form_type/context/<primary_id>",
-  # not ".../history/<primary_id>/<uuid>"), so the fix here is simpler:
-  # the primary_id is everything left after stripping the known prefix.
+  # uuid segment on a CURRENT graph URI (".../form_type/context/<record_key>",
+  # not ".../history/<record_key>/<uuid>"), so the fix here is simpler:
+  # the record_key is everything left after stripping the known prefix.
   current_prefix = "#{BASE_URI}#{form_type}/context/"
   current_by_id = current_graph_uris(form_type: form_type).each_with_object({}) do |g, hash|
     hash[g.delete_prefix(current_prefix)] = g
   end
 
   by_id = history_snapshots(form_type: form_type).group_by do |snap|
-    primary_id_from_history_graph(graph_uri: snap[:graph_uri], form_type: form_type)
+    record_key_from_history_graph(graph_uri: snap[:graph_uri], form_type: form_type)
   end
 
   deleted_entries = by_id.filter_map do |id, snaps|
     next if id.nil? || current_by_id.key?(id)
 
     latest = snaps.max_by { |s| s[:invalidated_at].to_s }
-    { primary_id: id, graph_uri: latest[:graph_uri], is_current: false }
+    { record_key: id, graph_uri: latest[:graph_uri], is_current: false }
   end
 
-  current_entries = current_by_id.map { |id, g| { primary_id: id, graph_uri: g, is_current: true } }
+  current_entries = current_by_id.map { |id, g| { record_key: id, graph_uri: g, is_current: true } }
 
   (current_entries + deleted_entries).map do |entry|
     repository = entry[:is_current] ? DATABASE : HISTORY_DATABASE
@@ -399,7 +399,7 @@ end
 #
 # @param form_type [String] storage dbname, e.g. "member"
 # @param questionclass [String] e.g. "member_status"
-# @return [Array<Hash>] { primary_id:, graph_uri:, current:, value:,
+# @return [Array<Hash>] { record_key:, graph_uri:, current:, value:,
 #   valid_from:, valid_until: } - valid_until is nil for a current version
 def field_value_versions(form_type:, questionclass:)
   form_type = validate_local_name!(form_type, field: 'form_type')
@@ -420,7 +420,7 @@ def field_value_versions(form_type:, questionclass:)
       }
     }
   SPARQL
-    { primary_id: r[:g].to_s.delete_prefix(current_prefix), graph_uri: r[:g].to_s, current: true, value: r[:value].to_s,
+    { record_key: r[:g].to_s.delete_prefix(current_prefix), graph_uri: r[:g].to_s, current: true, value: r[:value].to_s,
       valid_from: (r.bound?(:modified) ? r[:modified] : r[:created])&.to_s, valid_until: nil }
   end
 
@@ -435,7 +435,7 @@ def field_value_versions(form_type:, questionclass:)
       }
     }
   SPARQL
-    { primary_id: primary_id_from_history_graph(graph_uri: r[:g].to_s, form_type: form_type), graph_uri: r[:g].to_s,
+    { record_key: record_key_from_history_graph(graph_uri: r[:g].to_s, form_type: form_type), graph_uri: r[:g].to_s,
       current: false, value: r[:value].to_s, valid_from: r[:generated].to_s,
       valid_until: r.bound?(:invalidated) ? r[:invalidated].to_s : nil }
   end
@@ -466,7 +466,7 @@ end
 # Output wrapping: RDF::Repository results (named graphs, not RDF::Graph)
 #
 # A record's internal attribute-node URIs (e.g. .../member_status) are
-# STABLE across versions by construction (same primary_id + questionclass =>
+# STABLE across versions by construction (same record_key + questionclass =>
 # same node URI every time it's written — see write_dataset_to_db_query).
 # That's exactly right for the real store, where each version lives in its
 # own named graph. But it means naively merging several versions' triples
@@ -510,10 +510,10 @@ end
 # @return [RDF::Repository, nil] nil if no record with that identifier is
 #   found anywhere (current or history)
 def record_history_result(form_type:, questionclass:, value:)
-  primary_id = find_primary_id(form_type: form_type, questionclass: questionclass, value: value)
-  return nil unless primary_id
+  record_key = find_record_key(form_type: form_type, questionclass: questionclass, value: value)
+  return nil unless record_key
 
-  timeline = full_timeline(form_type: form_type, primary_id: primary_id)
+  timeline = full_timeline(form_type: form_type, record_key: record_key)
 
   repo = RDF::Repository.new
   result = new_query_result_uri

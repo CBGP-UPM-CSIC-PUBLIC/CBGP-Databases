@@ -8,8 +8,8 @@
 # (and, with the quote-escaping bug, crashed the search). Found 2026-10-05
 # in the browser.
 RSpec.describe 'cross-reference suggestions from repeatable key fields' do
-  let(:project) { double('project', int_project_code: ['UI-PROJ-1', 'ALT-2'], title: 'My project', primary_id: 'uuid-1') }
-  let(:single_key_member) { double('member', dni_nie_pas: '12345678Z', surname: 'García', primary_id: 'uuid-2') }
+  let(:project) { double('project', int_project_code: ['UI-PROJ-1', 'ALT-2'], title: 'My project', record_key: 'uuid-1') }
+  let(:single_key_member) { double('member', dni_nie_pas: '12345678Z', surname: 'García', record_key: 'uuid-2') }
 
   before do
     allow(CBGP::Dataset).to receive(:resolve_key_method) do |*args|
@@ -36,17 +36,17 @@ RSpec.describe 'cross-reference suggestions from repeatable key fields' do
   end
 
   it 'skips records with no key value at all' do
-    allow(CBGP::Dataset).to receive(:load_from_graph).and_return(double('p', int_project_code: [], title: 'T', primary_id: 'u'))
+    allow(CBGP::Dataset).to receive(:load_from_graph).and_return(double('p', int_project_code: [], title: 'T', record_key: 'u'))
     expect(suggest('project', 'project_internal_code', 'project_title')).to eq([])
   end
 
   it 'joins a repeatable label field' do
-    allow(CBGP::Dataset).to receive(:load_from_graph).and_return(double('p', int_project_code: ['A-1'], title: %w[One Two], primary_id: 'u'))
+    allow(CBGP::Dataset).to receive(:load_from_graph).and_return(double('p', int_project_code: ['A-1'], title: %w[One Two], record_key: 'u'))
     expect(suggest('project', 'project_internal_code', 'project_title')).to eq([{ value: 'A-1', label: 'One, Two' }])
   end
 
   it 'fetch_reference_label returns a readable label even when the label field is repeatable' do
-    allow(CBGP::Dataset).to receive(:load_from_graph).and_return(double('p', int_project_code: ['A-1'], title: %w[One Two], primary_id: 'u'))
+    allow(CBGP::Dataset).to receive(:load_from_graph).and_return(double('p', int_project_code: ['A-1'], title: %w[One Two], record_key: 'u'))
     label = CBGP::Dataset.fetch_reference_label(target_form: 'project', via_class: 'project_internal_code',
                                                 label_method: 'project_title', value: 'A-1')
     expect(label).to eq('One, Two')

@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-29 17:54+0100\n"
+"POT-Creation-Date: 2026-12-30 12:27+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: ../../source/configuration.md:1 57aa30c4abe04e29a8dea62f54907902
+#: ../../source/configuration.md:1 a7b8a5138aee422cadbab62602b273b2
 msgid "Configuration"
 msgstr "Configuración"
 
-#: ../../source/configuration.md:3 6218748007424fc1b98117f3028b74c3
+#: ../../source/configuration.md:3 800b9dbe99bd44f58c0763f047114065
 msgid ""
 "Once the two Virtuoso containers exist (see "
 "[Installation](installation.md)), the application needs a `.env` file "
@@ -35,7 +35,7 @@ msgstr ""
 " que le diga cómo llegar a ellos y algunas cosas más. Copie la plantilla "
 "y rellénela:"
 
-#: ../../source/configuration.md:11 c42c1795a0024420b20b9d279868754a
+#: ../../source/configuration.md:11 84b9a42563034892b6bfcc1b0f8c3cd8
 msgid ""
 "`.env` is deliberately excluded from version control (it holds real "
 "passwords) — `.env.example` is the checked-in template with safe "
@@ -51,7 +51,7 @@ msgstr ""
 "aparece en `.env.example`, vale la pena señalarlo — significa que esta "
 "página o la plantilla se han desincronizado del código."
 
-#: ../../source/configuration.md:18 69123d3d98864c64ac8789901fabc73d
+#: ../../source/configuration.md:18 3dee3dc84ea1495fb66ff97c273620ed
 msgid ""
 "The application refuses to start at all if a handful of these are missing"
 " — that's deliberate, so a misconfigured instance fails immediately and "
@@ -62,11 +62,11 @@ msgstr ""
 "de inmediato y de forma evidente al arrancar, en lugar de mostrar una "
 "pantalla de inicio de sesión rota."
 
-#: ../../source/configuration.md:22 ad0309ee57e6415baaa5829bb1d7a71c
+#: ../../source/configuration.md:22 734effeb8d9944f49e29f0f38d1accdc
 msgid "Login accounts"
 msgstr "Cuentas de acceso"
 
-#: ../../source/configuration.md:28 59173991d3d54c1d8f005d2b3d250335
+#: ../../source/configuration.md:28 73f5ad2d8c544601b139d325fbd536d4
 msgid ""
 "Every login this instance accepts, as a single-line JSON object. Each "
 "entry's key is the username; `password` is checked as plain text against "
@@ -90,18 +90,7 @@ msgstr ""
 "registros, así que la puede compartir todo el instituto). Añada tantas "
 "cuentas como haga falta, con una entrada por persona."
 
-#: ../../source/configuration.md:38 87a3ac8b37ed4f7f8278f44c1ac35e4c
-msgid ""
-"When the application starts, it writes the accounts it has read, "
-"passwords included, to its log, as a last check of what is configured. "
-"Treat that log as being as confidential as `.env` itself."
-msgstr ""
-"Al arrancar, la aplicación escribe en su registro (\"log\") las cuentas "
-"que ha leído, contraseñas incluidas, como última comprobación de lo que "
-"está configurado. Trate ese registro con la misma confidencialidad que el"
-" propio `.env`."
-
-#: ../../source/configuration.md:46 cd30229bda7f47e0af14a1c2f517a07d
+#: ../../source/configuration.md:46 a470e7689d994107aa3ed8e329342bc3
 msgid ""
 "A long, random, secret string used to cryptographically sign session "
 "cookies — anyone who knows this value could forge a logged-in session, so"
@@ -112,7 +101,7 @@ msgstr ""
 "valor podría falsificar una sesión iniciada, así que trátela igual que "
 "una contraseña. Genere una, por ejemplo, con:"
 
-#: ../../source/configuration.md:54 42829de7258f426b86c6c3026ba0e5ac
+#: ../../source/configuration.md:54 2767fdc202f44ad0bd2ee65c8c13b4f7
 msgid ""
 "There's no way to \"rotate\" this without invalidating every currently "
 "logged-in session (which is harmless — people just have to log in again),"
@@ -123,11 +112,11 @@ msgstr ""
 "tiene que volver a iniciar sesión), así que cambiarlo es seguro en "
 "cualquier momento."
 
-#: ../../source/configuration.md:58 a8024712cc9b41b08be6c831d458ced8
+#: ../../source/configuration.md:58 06cada430a374cf88b971ef569dafa20
 msgid "Ontology"
 msgstr "Ontología"
 
-#: ../../source/configuration.md:64 ea8b9c5e076f4586b41699488d4eabd7
+#: ../../source/configuration.md:64 322b5ecce9e5481795dbb342abfc016f
 msgid ""
 "Where the application reads its ontology from — this is what makes the "
 "whole system work the way described in [Philosophy & "
@@ -148,7 +137,7 @@ msgstr ""
 "cambiarlo, a menos que se utilice un \"fork\" privado e independiente de "
 "la ontología con fines de prueba."
 
-#: ../../source/configuration.md:72 cda8d08eef3740b08b56f395849d153a
+#: ../../source/configuration.md:72 347cfcc7576b4d2c9e297081806fa278
 msgid ""
 "That includes the application's own interface text — hints inside boxes, "
 "the captions of small buttons, the names of entries in the Query Data "
@@ -168,17 +157,17 @@ msgstr ""
 "Después de editar la ontología, la actualización manual mencionada antes "
 "es lo que hace que una aplicación en funcionamiento refleje el cambio."
 
-#: ../../source/configuration.md:80 d393f0c1325b4e34bbc3cdce74304876
+#: ../../source/configuration.md:80 88af792ed9514e2080d96495323efb6d
 msgid "Ontology namespace and graph names"
 msgstr "Espacio de nombres de la ontología y nombres de los grafos"
 
-#: ../../source/configuration.md:87 ef450f183df9418c890384c38f876fc1
+#: ../../source/configuration.md:87 9835529c2753490c92f5f32dc79faf12
 msgid ""
 "`ONTOLOGY_NAMESPACE` is the namespace of the ontology's forms, fields and"
 " answers: the application reads every one of them as this namespace plus "
 "a class name. `GRAPH_BASE_URI` is the start of the name of every record's"
-" graph in the store (`GRAPH_BASE_URI` + dbname + `/context/` + the "
-"record's id). The values above are the defaults, this Centre's own; an "
+" graph in the store (`GRAPH_BASE_URI` + dbname + `/context/` + the record"
+" key). The values above are the defaults, this Centre's own; an "
 "institution with its own ontology sets its namespace here, and nothing in"
 " the code needs to change. The namespace must end in `#` and the graph "
 "base in `/`; the application refuses to start otherwise."
@@ -187,13 +176,13 @@ msgstr ""
 "y respuestas de la ontología: la aplicación lee cada uno de ellos como "
 "este espacio de nombres más un nombre de clase. `GRAPH_BASE_URI` es el "
 "comienzo del nombre del grafo de cada registro en el almacén "
-"(`GRAPH_BASE_URI` + dbname + `/context/` + el id del registro). Los "
+"(`GRAPH_BASE_URI` + dbname + `/context/` + la clave de registro). Los "
 "valores de arriba son los valores por defecto, los de este Centro; una "
 "institución con su propia ontología indica aquí su espacio de nombres, y "
 "no hay que cambiar nada en el código. El espacio de nombres debe terminar"
 " en `#` y la base de los grafos en `/`; si no, la aplicación no arranca."
 
-#: ../../source/configuration.md:96 1f27cdf9d1b64128860b3f3115736d20
+#: ../../source/configuration.md:96 ef1a8eddaf9642e6907a05c24cc01b9c
 msgid ""
 "**Set both once, before any data is loaded.** Every stored record is "
 "named with them. Changing either on a store that already holds data "
@@ -210,11 +199,11 @@ msgstr ""
 "vuelva a cargarlos con los ajustes nuevos (véase [Backup & "
 "Migration](backup_and_migration.md))."
 
-#: ../../source/configuration.md:102 bd2e67d225ee4547ae9842cde946c01d
+#: ../../source/configuration.md:102 c0013853ae3748b6bc3cc754bd5ccb33
 msgid "Virtuoso connection"
 msgstr "Conexión a Virtuoso"
 
-#: ../../source/configuration.md:111 29f934a6b676465bb25f57ec42d222f7
+#: ../../source/configuration.md:111 292c6c4308a14755be1a4e7db12c819f
 msgid ""
 "`VIRTUOSO_HOST`/`VIRTUOSO_HISTORY_HOST` are where each of the two "
 "Virtuoso containers listens — `localhost:18890`/`localhost:18891` are "
@@ -234,7 +223,7 @@ msgstr ""
 " se pueden dejar con los valores por defecto incluso en un despliegue con"
 " Docker (véase la nota sobre esto en [Instalación](installation.md))."
 
-#: ../../source/configuration.md:119 731cf2c98fe146d1a66f6914f2132fa3
+#: ../../source/configuration.md:119 1c7d608dcb2b4f508c200065b119f1d8
 msgid ""
 "`VIRTUOSO_USER` is almost always `dba` — Virtuoso's built-in superuser; "
 "this application doesn't currently provision a separate least-privilege "
@@ -251,7 +240,7 @@ msgstr ""
 "`.env` no cambia retroactivamente la contraseña real de un contenedor que"
 " ya está en marcha."
 
-#: ../../source/configuration.md:126 b342084b01394bb5b353201c1efe7e99
+#: ../../source/configuration.md:126 f5912373e58f4e91b94d1ea6d87be45f
 msgid ""
 "Two optional variables, `HISTORY_USER`/`HISTORY_PASS`, exist only for the"
 " unusual case where the history store needs *different* credentials than "
@@ -264,11 +253,11 @@ msgstr ""
 "definen (el caso habitual), se reutilizarán de forma silenciosa "
 "`VIRTUOSO_USER`/`VIRTUOSO_PASS`."
 
-#: ../../source/configuration.md:131 18b6fd34898a4cd78b93faa4495791fe
+#: ../../source/configuration.md:131 3d6e59455bb1450583cc63e64256e1d7
 msgid "Outgoing email"
 msgstr "Correo saliente"
 
-#: ../../source/configuration.md:143 9083401b59454531847091787fbcd0f0
+#: ../../source/configuration.md:143 85e12382d2134db5aa0c14bb36b364c3
 msgid ""
 "These are the settings of the mail server the application sends its email"
 " through: ordinary outgoing-mail-server settings, whatever an institute's"
@@ -283,7 +272,7 @@ msgstr ""
 "sistema, igual que para cualquier otra aplicación que envíe correo a "
 "través de él."
 
-#: ../../source/configuration.md:149 acd9ef3c80bd4bf39058278dfd25dbc2
+#: ../../source/configuration.md:149 16ffe80e9fb34663b5ab562f2167958c
 msgid ""
 "Who receives an email is not set here. Every email the application sends "
 "is an ontology trigger, and each trigger's addresses are set in "
@@ -299,11 +288,11 @@ msgstr ""
 "esa configuración ya no se utiliza, y la aplicación lo indica al "
 "iniciarse si aún está configurada."
 
-#: ../../source/configuration.md:155 3d4786d2549b462d9bb876481bbcfa47
+#: ../../source/configuration.md:155 df02e54389d74f5db646caa6ef8f446a
 msgid "Activity triggers"
 msgstr "Disparadores (\"triggers\") de actividad"
 
-#: ../../source/configuration.md:163 6a48317bc04a4fd7ad30ee4f4fc55848
+#: ../../source/configuration.md:163 c1e910d7c9694e46ac9b265bf4265302
 msgid ""
 "The ontology can declare that selecting a specific answer, or creating a "
 "new record of a specific form, should send an email — see `local:has-"
@@ -316,7 +305,7 @@ msgstr ""
 " ontología. En el momento de escribir esto hay tres disparadores "
 "(\"triggers\") en uso:"
 
-#: ../../source/configuration.md:168 3b659b7ac01a4880af691762f77f491f
+#: ../../source/configuration.md:168 7ffc3efdcf874813bcf859499e70bcf8
 msgid ""
 "`new_member_reviewer` is emailed whenever a staff request (Alta, Cambio, "
 "Baja; see [User Guide](user_guide.md#telling-the-administrators-about-"
@@ -327,7 +316,7 @@ msgstr ""
 "Usuario](user_guide.md#telling-the-administrators-about-staff-joining-"
 "changing-or-leaving))."
 
-#: ../../source/configuration.md:172 13a9b09374ad45a1886a359188a56cd1
+#: ../../source/configuration.md:172 cd08bbe6a9a440cebddf0e5465c56ffb
 msgid ""
 "`new_project_reviewer` is emailed whenever a member announces a project "
 "application (see [User Guide](user_guide.md#announcing-a-project-"
@@ -338,7 +327,7 @@ msgstr ""
 "Usuario](user_guide.md#announcing-a-project-application)). El correo "
 "enumera lo que rellenó el miembro."
 
-#: ../../source/configuration.md:175 6ed954465f6549448f6e0b1de55f26fa
+#: ../../source/configuration.md:175 603ca7e5f3cf469385a623c2aebd4aad
 msgid ""
 "`photo_id_scheduler` is emailed whenever a member's status becomes "
 "**Active**, so that the person's ID-card photo can be arranged. The email"
@@ -355,7 +344,7 @@ msgstr ""
 " lista se cambia en la ontología, no aquí. Guardar un miembro que ya está"
 " Activo no envía nada; solo si hay un cambio de situación."
 
-#: ../../source/configuration.md:182 b0926d6fdc704de8900cc358a7eebc5f
+#: ../../source/configuration.md:182 3546fd82786b41a8834f7bfe0fa49fc9
 msgid ""
 "A trigger on *creating* a record fires only for submissions from the User"
 " side, never when an administrator adds a record. Ontology triggers only "
@@ -391,7 +380,7 @@ msgstr ""
 "más se ve afectado, el mismo patrón a prueba de fallos que una entrada "
 "`has-formulas`/`has-defaults` mal formada en otra parte de la ontología."
 
-#: ../../source/configuration.md:199 45bdf8c7808f469ebea41066caa223ce
+#: ../../source/configuration.md:199 23f6a562a936428ea35e9dab0b87150b
 #, python-brace-format
 msgid ""
 "**The email's wording.** A trigger can give its email a subject line in "
@@ -420,7 +409,7 @@ msgstr ""
 "nadie**: use los marcadores de lugar (\"placeholders\"), que solo se "
 "rellenan en el propio correo."
 
-#: ../../source/configuration.md:211 54f2a3bcf4114e5d855ecba01a8a6922
+#: ../../source/configuration.md:211 c4119658a540471fa5587d1ff97aba21
 msgid ""
 "All these settings are optional. Without `TRIGGER_RECIPIENTS`, any "
 "ontology trigger asking for a recipient key fails (logged and reported, "
@@ -439,11 +428,11 @@ msgstr ""
 "despliegue. Las imágenes del agente de IA también la necesitan (véase "
 "[Acceso para agentes de IA](#ai-agent-access-mcp))."
 
-#: ../../source/configuration.md:219 ba8afd95d8a74902aa94003f40352c30
+#: ../../source/configuration.md:219 18c094c08a3d4644a21b71b97ea9c09c
 msgid "Printable documents"
 msgstr "Documentos imprimibles"
 
-#: ../../source/configuration.md:225 bcbf7f976e9c4aa287e83c04cc514722
+#: ../../source/configuration.md:225 870ce5004c10438bb00ed6d3ca92110b
 msgid ""
 "A form can offer documents to print from its records, such as the Alta "
 "sheet that a new member and their PI sign (see `local:has-documents` in "
@@ -466,7 +455,7 @@ msgstr ""
 "la aplicación la busca. `docker-compose.yml` la fija en `/templates` y "
 "monta allí, en solo lectura, la carpeta `paper-forms` que está a su lado."
 
-#: ../../source/configuration.md:235 f8daf074d79d4fa9bcf0adf8b609cdd7
+#: ../../source/configuration.md:235 a070422edaf84585a88efdd21af5efc9
 msgid ""
 "**Templates go live by hand.** Nothing copies them from the repository "
 "automatically. When a new or changed template has been reviewed, someone "
@@ -483,7 +472,7 @@ msgstr ""
 "página que dice que la plantilla no está disponible e indica el nombre "
 "del archivo."
 
-#: ../../source/configuration.md:242 9dd0d40e2a054a74956d5bee1dd2673c
+#: ../../source/configuration.md:242 beccaf784c8f4f95940a65d99d7f5c8f
 msgid ""
 "**Checking a template.** The dashboard links to *Printable documents*, a "
 "page listing every document the forms offer, whether its template is on "
@@ -496,7 +485,7 @@ msgstr ""
 "un nombre que no coincide con ningún campo del formulario (esos cuadros "
 "salen vacíos). Consúltela después de copiar una plantilla."
 
-#: ../../source/configuration.md:247 9072ecd730e64d8b9e848b53133a0724
+#: ../../source/configuration.md:247 fb60cb86b1f74e91bfde29e619f26763
 msgid ""
 "The filling is done by `lib/fill_pdf.py`, which needs Python with the "
 "`pypdf` and `reportlab` packages. The Docker image has them. To run the "
@@ -508,7 +497,7 @@ msgstr ""
 "ejecutar la aplicación fuera de Docker, haga que `DOCUMENT_PYTHON` apunte"
 " a un Python que los tenga, por ejemplo un entorno virtual:"
 
-#: ../../source/configuration.md:256 962efb73b7e741f2a057fe767f0ba405
+#: ../../source/configuration.md:256 dec4d0ead1214bcf84499b4ff6f6e865
 msgid ""
 "The printed values are drawn onto the page and the form boxes are "
 "removed, so they cannot be edited afterwards. The application does not "
@@ -520,11 +509,11 @@ msgstr ""
 " no guarda los PDF que genera, y se indica al navegador que tampoco "
 "guarde una copia."
 
-#: ../../source/configuration.md:260 ccd4b4f07e4b4fa8b3378db567aa49be
+#: ../../source/configuration.md:260 8fc31e43ca124a57854e62dbe7773af0
 msgid "Failure alerts"
 msgstr "Avisos de fallos"
 
-#: ../../source/configuration.md:266 50a97b02818643aaa1a1c2234b266809
+#: ../../source/configuration.md:266 fb0335f05e1448aabc17ebd64510e82c
 msgid ""
 "Who is emailed when something goes wrong, as a comma-separated list. The "
 "application emails them when:"
@@ -533,7 +522,7 @@ msgstr ""
 "escrito como una lista separada por comas. La aplicación les escribe "
 "cuando:"
 
-#: ../../source/configuration.md:269 2f99c91dbdb44812a1c8459bc962cd71
+#: ../../source/configuration.md:269 47362078a7124f78903721c28de1bf14
 msgid ""
 "a page fails with an error. The person using it sees a short page saying "
 "that something went wrong; the email gives the page, the account and "
@@ -543,7 +532,7 @@ msgstr ""
 "que algo ha fallado; el correo indica la página, la cuenta y en qué punto"
 " del código falló;"
 
-#: ../../source/configuration.md:272 81b55d48e870406b902109e9f08e4a2c
+#: ../../source/configuration.md:272 8b3c1a68a6514405b28c38190d3c08db
 msgid ""
 "the database (either Virtuoso store) does not answer, or answers with a "
 "server error. Some pages carry on with an empty list when the database "
@@ -556,7 +545,7 @@ msgstr ""
 "solicitudes pendientes del panel), así que este aviso suele ser la única "
 "señal;"
 
-#: ../../source/configuration.md:276 54b86c4401264df2941da14f1df3c982
+#: ../../source/configuration.md:276 129c61e24083482d936c932d9af03c21
 msgid ""
 "a trigger's email could not be sent (for example, its recipient key is "
 "missing from `TRIGGER_RECIPIENTS`). The record itself was saved;"
@@ -565,13 +554,13 @@ msgstr ""
 " clave de destinatario no figura en `TRIGGER_RECIPIENTS`). El registro sí"
 " se guardó;"
 
-#: ../../source/configuration.md:278 c6f797d7677e40af8e4c9212ea0642b6
+#: ../../source/configuration.md:278 76b7032d97db4141bf714fdc1b37ffa6
 msgid "a tool of the [AI agent access](#ai-agent-access-mcp) fails unexpectedly."
 msgstr ""
 "una herramienta del [acceso para agentes de IA](#ai-agent-access-mcp) "
 "falla de forma inesperada."
 
-#: ../../source/configuration.md:280 b4234621f782442794f0041c91274a2e
+#: ../../source/configuration.md:280 f154d26e42a147fab6d39ebf829d0d64
 msgid ""
 "The nightly backup script and the check that the application is running "
 "(see [Backup & Migration](backup_and_migration.md#scheduling-automatic-"
@@ -584,7 +573,7 @@ msgstr ""
 " misma lista, así que es el único sitio donde se indica a quién se avisa "
 "de los fallos."
 
-#: ../../source/configuration.md:285 9cf69bee6d2a4535937a7d48998fd119
+#: ../../source/configuration.md:285 8479349d78484a48b0d46afa775a6b7f
 msgid ""
 "The same problem is emailed at most once an hour, and the next email says"
 " how many times it happened in between: a database that is down for an "
@@ -601,7 +590,7 @@ msgstr ""
 "error puede citar un valor guardado, así que envíe los avisos solo a "
 "personas que puedan ver los datos."
 
-#: ../../source/configuration.md:292 885e261bd3e040a2950ed0e55ce161bc
+#: ../../source/configuration.md:292 16016cfb1ce54b589b50a93623c9f319
 msgid ""
 "The alerts go through the same mail server as every other email, so a "
 "problem with the mail server itself can only be logged. Without "
@@ -613,11 +602,11 @@ msgstr ""
 " registro. Sin `FAILURE_ALERT_TO`, los fallos solo se quedarán "
 "reflejados, y la aplicación lo indicará al arrancar."
 
-#: ../../source/configuration.md:297 831a017c34954f45aedebd01d9daf2bf
+#: ../../source/configuration.md:297 3206c4f8c6ef426fbf07c43f2d6b8b6d
 msgid "AI agent access (MCP)"
 msgstr "Acceso para agentes de IA (MCP)"
 
-#: ../../source/configuration.md:303 c4da7186448641b1bd7d5c40eb3d7d99
+#: ../../source/configuration.md:303 3f2ee6870ea0440d9b77cc8a1fd277f8
 msgid ""
 "The application can answer questions for an AI agent (anything that "
 "speaks the Model Context Protocol, such as Hermes) at `POST /mcp`, read-"
@@ -650,11 +639,11 @@ msgstr ""
 "[Consultar los datos mediante un agente de IA](admin/ai_agent.md) para "
 "saber qué puede hacer un agente y cómo conectar uno."
 
-#: ../../source/configuration.md:317 5a9a199b802f4e5880485d6d1b466f31
+#: ../../source/configuration.md:317 832aa7b1136f4fea878d8779a5d45191
 msgid "Where the agent's pictures are kept"
 msgstr "Dónde se guardan las imágenes del agente"
 
-#: ../../source/configuration.md:323 ebb2d585c72f4caa8a300f4d824bf5ca
+#: ../../source/configuration.md:323 f380bc7325ca4e99886d7533d019cfbb
 msgid ""
 "The timelines and charts the agent draws are saved as PNG files on this "
 "server, and the agent gives the person a short link to each one: "
@@ -681,7 +670,7 @@ msgstr ""
 " entre ellos) la pierden al recargar la página; la aplicación lo notifica"
 " como un fallo."
 
-#: ../../source/configuration.md:334 b510b9cd18a0465d8e6c25497c3003ea
+#: ../../source/configuration.md:334 cf1d2c69b4c840a89231520b3ddb3920
 msgid ""
 "`MCP_IMAGE_DIR` is optional. The default is the `mcp-images` folder of "
 "the application, which `docker-compose.yml` mounts from the folder of the"
@@ -700,7 +689,7 @@ msgstr ""
 "con root como propietario, no se puede guardar nada y una alerta de fallo"
 " lo indica):"
 
-#: ../../source/configuration.md:345 efbdca6179b2416182bcb5ef01c569d0
+#: ../../source/configuration.md:345 6bd222d3ad6e4f10b471f83dadee5d23
 msgid ""
 "Leave the folder out of backups unless you want the pictures back: they "
 "are redrawn on request."
@@ -708,11 +697,11 @@ msgstr ""
 "No incluya la carpeta en las copias de seguridad, salvo que quiera "
 "recuperar las imágenes: se vuelven a dibujar cuando se piden."
 
-#: ../../source/configuration.md:348 35e033c360cf4e9f8daea94e8d12d911
+#: ../../source/configuration.md:348 73900958f8c042cd94b6e19df343adc4
 msgid "Verbose SPARQL/debug logging"
 msgstr "Registro detallado de SPARQL y depuración"
 
-#: ../../source/configuration.md:350 46a87bcf7af24b1d91210912d445c3a5
+#: ../../source/configuration.md:350 162541b7f96e454cbfa122a113200246
 msgid ""
 "Set `CBGP_DEBUG_SPARQL=true` (any truthy string) to re-enable a large "
 "volume of `warn`-based debug logging that is silent by default: full "
@@ -733,11 +722,11 @@ msgstr ""
 "problema con la forma de una consulta, no para el funcionamiento "
 "habitual."
 
-#: ../../source/configuration.md:358 15ac6c6990f9415181df3bcd7a3d81d0
+#: ../../source/configuration.md:358 4de9890dcc1144d8b25a75a1373b9f63
 msgid "Development output and personal data"
 msgstr "Salida de desarrollo y datos personales"
 
-#: ../../source/configuration.md:360 643f37e1969341e08e7f4172fecbcc57
+#: ../../source/configuration.md:360 0b3d5077a68649b6bc12d5cdc799d57b
 msgid ""
 "Outside production the application writes a lot of development output to "
 "its log: what each form posted, which widget each field got, which DOI is"
@@ -756,7 +745,7 @@ msgstr ""
 " es leído por más personas, que los datos que describe. Los errores, los "
 "avisos de fallo y los mensajes de arranque se escriben siempre."
 
-#: ../../source/configuration.md:368 dbd9c2ffe5f049d7b0e92bbcb3ac86cc
+#: ../../source/configuration.md:368 1813ffc0d1ab44e288c7ff0b1f17b74d
 msgid ""
 "Set `CBGP_DEBUG=true` to write the development output in production too, "
 "while chasing a problem, and remove it afterwards; `CBGP_DEBUG=false` "
@@ -766,11 +755,11 @@ msgstr ""
 "desarrollo mientras busca un problema, y quítelo después; "
 "`CBGP_DEBUG=false` la desactiva en desarrollo."
 
-#: ../../source/configuration.md:372 521a9ec032604b6f8d77b53af980660a
+#: ../../source/configuration.md:372 37688b66277c41e997bcb32552260d21
 msgid "A note on security"
 msgstr "Una nota sobre seguridad"
 
-#: ../../source/configuration.md:374 6eb226835ee74b2d9932a497f9c85c12
+#: ../../source/configuration.md:374 cb177d0c941c465ca90014a5dcd27846
 msgid ""
 "Every password and secret on this page — login passwords inside "
 "`CBGP_USERS`, `VIRTUOSO_PASS`, `NOTIFY_PW`, `CBGP_SECRET` — lives *only* "
@@ -790,7 +779,7 @@ msgstr ""
 " acceder y robar la información, porque nada de eso se guarda allí en "
 "primer lugar."
 
-#: ../../source/configuration.md:382 950a3b57b7e34bf8a5115504c70e5f73
+#: ../../source/configuration.md:382 6c10265a9f47460e91e8b7c59980e337
 msgid ""
 "`.env` is the *convenient* way to supply these values — a plain file that"
 " gets read once at startup — not the *only* way, and not a requirement. "
@@ -818,11 +807,11 @@ msgstr ""
 "use normalmente para secretos — la aplicación no sabe, ni le importa, qué"
 " mecanismo se los proporcionó."
 
-#: ../../source/configuration.md:394 9acb84e055934f818638501fcadcd4e6
+#: ../../source/configuration.md:394 235dfb32cf524837bdb24b35f829de65
 msgid "After changing `.env`"
 msgstr "Después de modificar `.env`"
 
-#: ../../source/configuration.md:396 ac9d1e9688314f6da457e15f79dd38d6
+#: ../../source/configuration.md:396 80956821ba574a29a525885b311ab39a
 msgid ""
 "The application only reads `.env` once, at startup — editing it while the"
 " application is already running has no effect until it's restarted:"
@@ -831,11 +820,11 @@ msgstr ""
 " aplicación ya está en marcha no tiene ningún efecto hasta que se "
 "reinicia:"
 
-#: ../../source/configuration.md:399 fe367bc95db34a03b261742e01a18363
+#: ../../source/configuration.md:399 6facb34236a84e72ba48887d418db73e
 msgid "Running natively: stop and re-run `ruby run.rb`."
 msgstr "Ejecución nativa: deténgala y vuelva a ejecutar `ruby run.rb`."
 
-#: ../../source/configuration.md:400 9d4204f63bc7429e978c908a3fb4f1c7
+#: ../../source/configuration.md:400 0c218229ede94681914ec3b35fecfe65
 msgid ""
 "Running via `docker compose`: `docker compose up -d` again picks up a "
 "changed `.env` automatically (Docker Compose re-creates a container whose"
@@ -845,7 +834,7 @@ msgstr ""
 "recoge automáticamente un `.env` modificado (Docker Compose recrea "
 "cualquier contenedor cuya configuración haya cambiado)."
 
-#: ../../source/configuration.md:404 09006a54e60c47deac12c8c7790d9e48
+#: ../../source/configuration.md:404 0439cc7bc70e43dbb1719a1194863ce3
 msgid ""
 "Note that this is different from *ontology* changes, which the running "
 "application picks up on the next `/cbgp/refresh` without needing a "
@@ -855,6 +844,19 @@ msgstr ""
 "que la aplicación en marcha recoge en la siguiente llamada a "
 "`/cbgp/refresh` sin necesitar ningún reinicio — véase [Filosofía y "
 "Diseño](philosophy.md)."
+
+#: ../../source/configuration.md:38 795bbd5b54644ad09a630fafc76ee0a4
+msgid ""
+"The application never writes the accounts or their passwords to its log. "
+"Versions before this one printed them every time the application started:"
+" if you keep logs from those versions, treat them as being as "
+"confidential as `.env` itself, and consider changing the passwords."
+msgstr ""
+"La aplicación nunca escribe las cuentas ni sus contraseñas en su registro"
+" (\"log\"). Las versiones anteriores a esta las escribían cada vez que "
+"arrancaba la aplicación: si conserva registros de esas versiones, "
+"trátelos con la misma confidencialidad que el propio `.env`, y considere "
+"cambiar las contraseñas."
 
 #~ msgid "This page is a placeholder — content coming soon."
 #~ msgstr ""

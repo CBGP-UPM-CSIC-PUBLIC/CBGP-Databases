@@ -30,7 +30,7 @@ RSpec.describe 'search arrows on the edit page', type: :request do
 
   let(:entry) do
     ds = CBGP::Dataset.new(type: 'funding_commitment')
-    ds.primary_id = 'c-1'
+    ds.record_key = 'c-1'
     set(ds, 'commitment_member', '00831666D')
     set(ds, 'commitment_project', 'P&Q <1>')
     set(ds, 'commitment_percentage', '60.00')
@@ -44,7 +44,7 @@ RSpec.describe 'search arrows on the edit page', type: :request do
   end
 
   before do
-    allow(CBGP::Dataset).to receive(:load_from_primary_id).and_return(entry)
+    allow(CBGP::Dataset).to receive(:load_from_record_key).and_return(entry)
     allow_any_instance_of(CBGP::DatabasesApp).to receive(:get_record_form).and_return(nil) # no live store in specs
     allow(CBGP::RelatedRecords).to receive(:panels_for).and_return([])
   end

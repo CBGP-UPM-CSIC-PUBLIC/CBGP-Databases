@@ -18,23 +18,23 @@ module Mcp
         skipped explains a link that could not be followed (e.g. the record has no ORCiD).
         Then use get_record or record_history on any record, or render_timeline on the dates.
 
-        Example: linked_records {"form":"member","id":"34c37c2f-e6ec-49ca-97d7-aab18e432f9a"}
+        Example: linked_records {"form":"member","record_key":"34c37c2f-e6ec-49ca-97d7-aab18e432f9a"}
       TEXT
       param :form, type: 'string', required: true, description: 'Form name of the record'
-      param :id, type: 'string', required: true, description: 'The record id (a UUID) returned by search_records or linked_records. Never a name or a DNI.'
+      param :record_key, type: 'string', required: true, description: 'The record key (a UUID) returned by search_records or linked_records: the system-generated key in the record\'s IRI. Never a name, a CBGP ID or a DNI.'
       param :direction, type: 'string', enum: %w[both inbound outbound], description: 'Default "both"'
       param :limit_per_relation, type: 'integer', description: "Max records per relationship (default #{DEFAULT_LIMIT})"
 
       def self.run(args)
         ctx = Records::Context.new
         form = ctx.form!(args['form'])
-        record = ctx.build_records(form, [ctx.graph_uri(form, args['id'])]).first
-        raise ToolError, "No #{form.name} record with id '#{args['id']}'. Get ids from search_records." unless record
+        record = ctx.build_records(form, [ctx.graph_uri(form, args['record_key'])]).first
+        raise ToolError, "No #{form.name} record with record key '#{args['record_key']}'. Get record keys from search_records." unless record
 
         direction = (args['direction'] || 'both').to_s
         limit = (args['limit_per_relation'] || DEFAULT_LIMIT).to_i.clamp(1, 200)
         skipped = []
-        out = { record: record.slice(:form, :id, :label) }
+        out = { record: record.slice(:form, :record_key, :label) }
         out[:outbound] = outbound(ctx, form, record) if %w[both outbound].include?(direction)
         out[:inbound] = inbound(ctx, form, record, limit, skipped) if %w[both inbound].include?(direction)
         out[:skipped] = skipped unless skipped.empty?

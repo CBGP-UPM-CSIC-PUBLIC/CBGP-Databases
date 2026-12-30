@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-06 18:22+0200\n"
+"POT-Creation-Date: 2026-12-30 12:27+0100\n"
 "PO-Revision-Date: 2026-07-09 17:05+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -19,18 +19,15 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: ../../source/admin/exports.md:1
-#: 75a1f4539f1f4d6ea16a08211293fbc1
+#: ../../source/admin/exports.md:1 bdd42e2fb20f4484967bf95a07c19eee
 msgid "Exports"
 msgstr "Exportaciones"
 
-#: ../../source/admin/exports.md:3
-#: 05b27885d83c47e3ae98c0b554851350
+#: ../../source/admin/exports.md:3 773d7f0340ed42c0a730f33f1accde5f
 msgid "Downloading search results"
 msgstr "Descargar los resultados de una búsqueda"
 
-#: ../../source/admin/exports.md:5
-#: 8ee68fc273d5422d97233168c601158e
+#: ../../source/admin/exports.md:5 628a76be17ea4a4aa108663de8b8badf
 msgid ""
 "Every search result list described in [Search & "
 "Queries](search_and_queries.md) has a **\"Download to Excel\"** link "
@@ -42,12 +39,11 @@ msgstr ""
 "Toda lista de resultados de búsqueda descrita en [Búsqueda y "
 "consultas](search_and_queries.md) tiene un enlace \"Descargar como "
 "Excel\" encima, que aparece en cuanto una búsqueda devuelve al menos un "
-"resultado. Esto permite descargar todos los resultados mostrados en ese momento, con "
-"todas las columnas que se ven en pantalla, como un único archivo llamado "
-"`cbgp-search-results-<base-de-datos>-<fecha>.tsv`."
+"resultado. Esto permite descargar todos los resultados mostrados en ese "
+"momento, con todas las columnas que se ven en pantalla, como un único "
+"archivo llamado `cbgp-search-results-<base-de-datos>-<fecha>.tsv`."
 
-#: ../../source/admin/exports.md:13
-#: 92d89eda6b584f3db1709db2ab4db154
+#: ../../source/admin/exports.md:13 76860e6ae22c4981906174460a0577f3
 msgid ""
 "Screenshot needed: `docs/source/_static/screenshots/admin-export-"
 "link.png` — a search results table with the \"Download to Excel\" link "
@@ -57,8 +53,7 @@ msgstr ""
 "export-link.png` — una tabla de resultados de búsqueda con el enlace "
 "\"Descargar como Excel\" visible encima."
 
-#: ../../source/admin/exports.md:18
-#: 4fa576bd12574a1b9d9ab5073b844c78
+#: ../../source/admin/exports.md:18 a8db88c219c54ce59c780d345e3dfff8
 msgid ""
 "![Download to Excel link](../_static/screenshots/admin-export-link.png) "
 "*The download link, shown above a set of search results.*"
@@ -67,13 +62,11 @@ msgstr ""
 "link.png) *El enlace de descarga, mostrado encima de un conjunto de "
 "resultados de búsqueda.*"
 
-#: ../../source/admin/exports.md:18
-#: 08774c5e61b44643baf79f550ce42ca6
+#: ../../source/admin/exports.md:18 06381d774f544fe482a59a3d6b2f221d
 msgid "Download to Excel link"
 msgstr "Enlace de descarga como Excel"
 
-#: ../../source/admin/exports.md:21
-#: 2cc0e0273d864375b6bb77cf80fb0629
+#: ../../source/admin/exports.md:21 fb30ce49d92f41f09215ecd5b100f6d6
 msgid ""
 "The downloaded file opens directly in Excel (or any other spreadsheet "
 "program) by double-clicking it — no import wizard or file-format prompt "
@@ -97,13 +90,11 @@ msgstr ""
 "ambigüedad, así que Excel lee correctamente todas las columnas sin "
 "importar la configuración regional con la que se esté ejecutando."
 
-#: ../../source/admin/exports.md:32
-#: 0910bfe6761948e4a2732a59d3ac3565
+#: ../../source/admin/exports.md:32 12acfa1bfa904341850fb300b936d16e
 msgid "Currency in spreadsheets"
 msgstr "Moneda en las hojas de cálculo"
 
-#: ../../source/admin/exports.md:34
-#: 597dd441d9364e7e9759810dd8c7a02a
+#: ../../source/admin/exports.md:34 e35e7fefdd244741b647071e01842ec6
 msgid ""
 "Every currency value in an export is written out already formatted the "
 "same way it appears on screen in the current interface language — for "
@@ -125,8 +116,7 @@ msgstr ""
 "números escritos de la otra manera — no cambia nada de los datos "
 "subyacentes, sólo cómo se muestran."
 
-#: ../../source/admin/exports.md:45
-#: fea3c3f902dd4d3b9eaddf022290169f
+#: ../../source/admin/exports.md:45 13fe776e31f749a5b336cd95cc6e8f49
 msgid ""
 "Because the exported number is already formatted as text (to guarantee it"
 " reads correctly regardless of regional settings), Excel may treat a "
@@ -143,33 +133,32 @@ msgstr ""
 "cualquier hoja de cálculo — soluciona esto si hace falta hacer más "
 "cálculos."
 
-#: ../../source/admin/exports.md:53
-#: bae98575471448899051b87210912074
+#: ../../source/admin/exports.md:53 4c2823fd8c3642bf89dc81ae036c3f9f
 msgid "What gets exported"
 msgstr "Qué se exporta"
 
-#: ../../source/admin/exports.md:55
-#: 9da21a56104a4bab8bb49eb1f61fa41a
+#: ../../source/admin/exports.md:55 5ec16e82f5bb433aa981b003ad788d7c
 msgid ""
 "The export contains exactly the columns currently shown in the results "
 "table — the same fields, in the same order, with the same controlled-"
 "vocabulary labels and cross-reference values already resolved to their "
 "readable form (see [Cross-References](cross_references.md)) — plus two "
-"extra columns at the start: the record's identifier, and its **Record "
-"type** (which form wrote it; see [Search & Queries](search_and_queries.md"
-"#reading-the-results)). Dates are written as `YYYY-MM-DD`. An export of "
-"an all-types search contains the fields all the kinds have in common, "
-"like the list on screen. A field that holds more than one value (see "
-"[Data Entry](data_entry.md)) exports all of them in a single cell, "
-"separated by commas."
+"extra columns at the start: the record's **record key** (see the "
+"[Glossary](../glossary.md)), and its **Record type** (which form wrote "
+"it; see [Search & Queries](search_and_queries.md#reading-the-results)). "
+"Dates are written as `YYYY-MM-DD`. An export of an all-types search "
+"contains the fields all the kinds have in common, like the list on "
+"screen. A field that holds more than one value (see [Data "
+"Entry](data_entry.md)) exports all of them in a single cell, separated by"
+" commas."
 msgstr ""
-"La exportación contiene exactamente las columnas mostradas en ese momento "
-"en la tabla de resultados — los mismos campos, en el mismo orden, con las "
-"mismas etiquetas de vocabulario controlado y los valores de referencia "
-"cruzada ya resueltos a su forma legible (véase [Referencias "
+"La exportación contiene exactamente las columnas mostradas en ese momento"
+" en la tabla de resultados — los mismos campos, en el mismo orden, con "
+"las mismas etiquetas de vocabulario controlado y los valores de "
+"referencia cruzada ya resueltos a su forma legible (véase [Referencias "
 "cruzadas](cross_references.md)) — más dos columnas adicionales al "
-"principio: el identificador del registro y su **Record type** (qué "
-"formulario lo escribió; véase [Búsqueda y "
+"principio: la **clave de registro** (véase el [Glosario](../glossary.md))"
+" y su **Record type** (qué formulario lo escribió; véase [Búsqueda y "
 "consultas](search_and_queries.md#reading-the-results)). Las fechas se "
 "escriben como `YYYY-MM-DD`. Una exportación de una búsqueda de todos los "
 "tipos contiene los campos que tienen en común todas las variantes, igual "

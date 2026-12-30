@@ -1,0 +1,319 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, CBGP-UPM-INIA
+# This file is distributed under the same license as the CBGP-Databases
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: CBGP-Databases 0.23.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 12:27+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: ../../source/glossary.md:1 4bb0a7b9bae44ac292d774bafe0d755f
+msgid "Glossary"
+msgstr "Glosario"
+
+#: ../../source/glossary.md:3 cd552309f90e424f814a66b0a2a5294d
+msgid ""
+"Each word below has **one** meaning, and the forms, the ontology, the "
+"code and this documentation use it only in that meaning. If a page seems "
+"to use one of these words differently, that is a mistake in the page: "
+"please report it."
+msgstr ""
+"Cada palabra de esta página tiene **un solo** significado, y los "
+"formularios, la ontología, el código y esta documentación la usan solo "
+"con ese significado. Si una página parece usar alguna de estas palabras "
+"de otra manera, es un error de esa página: por favor, comuníquelo."
+
+#: ../../source/glossary.md:8 715d657dc8b44c13aa4b42ba0ddf652c
+msgid "Identifiers"
+msgstr "Identificadores"
+
+#: ../../source/glossary.md 75d9300194064bbfb84a8d248f14d616
+#: c9fd95d96f444bec8f0cd307fdeffe51
+msgid "Word"
+msgstr "Palabra"
+
+#: ../../source/glossary.md d6bfacc5c86a44729e046ee1bef27e82
+#: fbb4ab41b0714390a2c87185b29fd0bd
+msgid "What it means"
+msgstr "Qué significa"
+
+#: ../../source/glossary.md 97b151452d994e088c815fc0e2682499
+#: b962ce1e857343c2aa3621009045b23e
+msgid "Where you meet it"
+msgstr "Dónde aparece"
+
+#: ../../source/glossary.md aaefaf3bda9647409609dcdfac35759e
+msgid "**record key**"
+msgstr "**clave de registro**"
+
+#: ../../source/glossary.md ace3bc9fe454463aafb0fb0cf219cf65
+msgid ""
+"The code the system generates for a record when it is first saved, such "
+"as `34c37c2f-e6ec-49ca-97d7-aab18e432f9a`. It is part of the record's web"
+" address and never changes, even when every value in the record does. "
+"Nobody types it, and it means nothing outside this database."
+msgstr ""
+"El código que el sistema genera para un registro cuando se guarda por "
+"primera vez, por ejemplo `34c37c2f-e6ec-49ca-97d7-aab18e432f9a`. Forma "
+"parte de la dirección web del registro y no cambia nunca, aunque cambien "
+"todos los valores del registro. Nadie lo escribe, y no significa nada "
+"fuera de esta base de datos."
+
+#: ../../source/glossary.md 290acdffd6bd4c279025f53318af6c03
+msgid ""
+"The address of a record's page (`/cbgp/dataset/member/<record key>`); the"
+" first column of an export; `record_key` in the code and in the AI "
+"agent's tools. In the stored data it sits on a node named `#primary_id` "
+"(an older name, kept because every stored record uses it)."
+msgstr ""
+"La dirección de la página de un registro (`/cbgp/dataset/member/<clave de"
+" registro>`); la primera columna de una exportación; `record_key` en el "
+"código y en las herramientas del agente de IA. En los datos guardados "
+"está en un nodo llamado `#primary_id` (un nombre antiguo, que se conserva"
+" porque todos los registros guardados lo usan)."
+
+#: ../../source/glossary.md 0a487aa60eca42d6a606f8dbf3758556
+msgid "**institute internal code**"
+msgstr "**código interno del instituto**"
+
+#: ../../source/glossary.md 90bd5025d31a4eccb4835137d2918153
+msgid "A code the institute itself gives to a person or a project."
+msgstr "Un código que el propio instituto da a una persona o a un proyecto."
+
+#: ../../source/glossary.md d399eb289146447380225cebd8a16f23
+msgid ""
+"The CBGP ID of a person; the internal code of a project "
+"(`project_internal_code`)."
+msgstr ""
+"El ID CBGP de una persona; el código interno de un proyecto "
+"(`project_internal_code`)."
+
+#: ../../source/glossary.md 4c26a0a0c3c74d058ce8f807680fd66f
+msgid "**CBGP ID**"
+msgstr "**ID CBGP**"
+
+#: ../../source/glossary.md 57e03964c75f45e7911dadd556a3a8e3
+msgid ""
+"The institute internal code of a person: a whole number, given "
+"automatically when an Alta request is sent or a member is added (`local"
+":auto-increment-field`)."
+msgstr ""
+"El código interno del instituto para una persona: un número entero que se"
+" asigna automáticamente cuando se envía una solicitud de alta o se añade "
+"un miembro (`local:auto-increment-field`)."
+
+#: ../../source/glossary.md 38c9562bc89e462b936f9189d9faab13
+msgid "`member_cbgp_id`"
+msgstr "`member_cbgp_id`"
+
+#: ../../source/glossary.md 12cadc34443049219b2d452683b7ab8a
+msgid "**external identifier**"
+msgstr "**identificador externo**"
+
+#: ../../source/glossary.md c7c968ac5e3f430ab9d8e42ec504e2fb
+msgid ""
+"An identifier given by someone outside the institute: a DNI, NIE or "
+"passport number, an ORCID, a DOI, a funder's code for a project."
+msgstr ""
+"Un identificador que asigna alguien de fuera del instituto: un número de "
+"DNI, NIE o pasaporte, un ORCID, un DOI, el código que da un financiador a"
+" un proyecto."
+
+#: ../../source/glossary.md bd1f8740180b432da7b995ef9166723f
+msgid ""
+"`member_dni_nie_pas`, `member_orcid`, `publication_doi`, "
+"`project_external_code`"
+msgstr ""
+"`member_dni_nie_pas`, `member_orcid`, `publication_doi`, "
+"`project_external_code`"
+
+#: ../../source/glossary.md e2cfac06e80a48acaf919d0a5edfa17d
+msgid "**is-primary-id field**"
+msgstr "**campo is-primary-id**"
+
+#: ../../source/glossary.md 3a295debb0fc4283a7cc0d60b84c9ddd
+msgid ""
+"A field marked `local:is-primary-id true` in the ontology. Its value says"
+" which record is which: when a record is saved (no two records may share "
+"it) and when a request is accepted (the request's value finds the record "
+"to change). It can hold an external identifier (the DNI/NIE/passport for "
+"members, the DOI for publications) or an institute internal code (the "
+"internal code for projects)."
+msgstr ""
+"Un campo marcado con `local:is-primary-id true` en la ontología. Su valor"
+" indica qué registro es cuál: al guardar un registro (dos registros no "
+"pueden compartirlo) y al aceptar una solicitud (el valor de la solicitud "
+"encuentra el registro que se va a modificar). Puede contener un "
+"identificador externo (el DNI/NIE/pasaporte para los miembros, el DOI "
+"para las publicaciones) o un código interno del instituto (el código "
+"interno para los proyectos)."
+
+#: ../../source/glossary.md 61ed67bc178a49e88dc3c24898f8535e
+msgid "`local:is-primary-id`"
+msgstr "`local:is-primary-id`"
+
+#: ../../source/glossary.md:18 613d5022aa984043b41c357f796a52ba
+msgid ""
+"The record key and the is-primary-id field are different things. The "
+"record key is the system's own name for a record; the is-primary-id field"
+" holds a value people know, such as a DNI. A record keeps its record key "
+"when its DNI is corrected."
+msgstr ""
+"La clave de registro y el campo is-primary-id son cosas distintas. La "
+"clave de registro es el nombre que el propio sistema da a un registro; el"
+" campo is-primary-id contiene un valor que conocen las personas, como un "
+"DNI. Un registro conserva su clave de registro cuando se corrige su DNI."
+
+#: ../../source/glossary.md:23 02a8fbfb866147afa4f246e46ce352d9
+msgid "Requests"
+msgstr "Solicitudes"
+
+#: ../../source/glossary.md 3d65dad2c78040b48b2193a0bed7b135
+msgid "**request**"
+msgstr "**solicitud**"
+
+#: ../../source/glossary.md 5da92e084bbb49ecb7ccb21cd514943e
+msgid ""
+"A record submitted on a user-facing form (Alta, Cambio, Baja) that asks "
+"for a change to another record. It is kept in its own storage, and "
+"changes nothing until an administrator accepts it."
+msgstr ""
+"Un registro enviado desde un formulario para usuarios (alta, cambio, "
+"baja) que pide un cambio en otro registro. Se guarda en su propio "
+"almacenamiento y no cambia nada hasta que un administrador la acepta."
+
+#: ../../source/glossary.md f965b2b0a193420e9ae27c3cd677fc0c
+msgid "`local:changes-records-of` names the form whose records it changes."
+msgstr "`local:changes-records-of` indica el formulario cuyos registros modifica."
+
+#: ../../source/glossary.md acfaf9d9ce9144f082f55a5b83f7400e
+msgid "**Accept**"
+msgstr "**Aceptar**"
+
+#: ../../source/glossary.md 96d50060eff2410a811a14ab07507a30
+msgid ""
+"An administrator's decision to carry out a request. Its values are copied"
+" into the changed record, which is saved as a new version; its previous "
+"version stays in the history."
+msgstr ""
+"La decisión de un administrador de llevar a cabo una solicitud. Sus "
+"valores se copian en el registro modificado, que se guarda como una "
+"versión nueva; su versión anterior se queda en el historial."
+
+#: ../../source/glossary.md ab789866a1504cd5b486256bb5e85d40
+msgid ""
+"The buttons **Accept: change this Member record** and **Accept: create a "
+"new Member record**; `local:accept-may-create-record` says whether "
+"accepting may create a record."
+msgstr ""
+"Los botones **Aceptar: modificar este registro de Miembro** y **Aceptar: "
+"crear un registro nuevo de Miembro**; `local:accept-may-create-record` "
+"indica si al aceptar se puede crear un registro."
+
+#: ../../source/glossary.md 701a0db37a4d4cd79c93bb860c794781
+msgid "**Reject**"
+msgstr "**Rechazar**"
+
+#: ../../source/glossary.md d12fada997b3465981bcaf72304af768
+msgid ""
+"An administrator's decision not to carry out a request. The request is "
+"kept, marked Rejected, and nothing else changes."
+msgstr ""
+"La decisión de un administrador de no llevar a cabo una solicitud. La "
+"solicitud se conserva, marcada como Rechazada, y no cambia nada más."
+
+#: ../../source/glossary.md 8ff478895cb44673bc6720dc5f28a365
+msgid "The **Reject** button."
+msgstr "El botón **Rechazar**."
+
+#: ../../source/glossary.md a78a400e1e1c4767884a4686e743936e
+msgid "**changed record**"
+msgstr "**registro modificado**"
+
+#: ../../source/glossary.md 38ea887a979c41feb154f04c8e522be6
+msgid ""
+"The record that accepting a request created or changed. For an Alta it is"
+" usually created; for a Cambio or a Baja it is changed. Its record key is"
+" written on the request."
+msgstr ""
+"El registro que se creó o modificó al aceptar una solicitud. En un alta, "
+"normalmente se crea; en un cambio o una baja, se modifica. Su clave de "
+"registro se escribe en la solicitud."
+
+#: ../../source/glossary.md fd503ca3182b490893da14de64aed59f
+msgid ""
+"`local:request-changed-record-field`; on the member requests, the hidden "
+"field *Record key of the member record this request created or changed*."
+msgstr ""
+"`local:request-changed-record-field`; en las solicitudes de personal, el "
+"campo oculto *Clave de registro del miembro que esta solicitud creó o "
+"modificó*."
+
+#: ../../source/glossary.md 60bb14e0fcfa4dfc8cce7f45bd2af617
+msgid "**request status**"
+msgstr "**estado de la solicitud**"
+
+#: ../../source/glossary.md 536ee12e35cc47e5b79c989a70edd6af
+msgid ""
+"Where a request stands: **Pending**, **Accepted** or **Rejected**. This "
+"is the request's own status. It is not the member's status, which also "
+"has a value called Pending."
+msgstr ""
+"En qué punto está una solicitud: **Pendiente**, **Aceptada** o "
+"**Rechazada**. Es el estado de la propia solicitud, no la situación del "
+"miembro (que puede ser, por ejemplo, «Pendiente de alta»)."
+
+#: ../../source/glossary.md b434e6b19bde4c9380025d55842d035c
+msgid ""
+"`local:request-status-field`; each answer carries `local:request-state` "
+"(\"pending\", \"accepted\" or \"rejected\")."
+msgstr ""
+"`local:request-status-field`; cada respuesta lleva `local:request-state` "
+"(«pending», «accepted» o «rejected»)."
+
+#: ../../source/glossary.md d327b6540b3c431c870db7bb538e8e07
+msgid "**value set on accept**"
+msgstr "**valor fijado al aceptar**"
+
+#: ../../source/glossary.md a366a0487f564471b5cb9a94d6231748
+msgid ""
+"A fixed value written into the changed record when a request is accepted,"
+" on top of the values copied from the request. Accepting an Alta sets the"
+" member's status to Pending; accepting a Baja sets it to Historical."
+msgstr ""
+"Un valor fijo que se escribe en el registro modificado al aceptar una "
+"solicitud, además de los valores que se copian de la solicitud. Aceptar "
+"un alta pone la situación del miembro en «Pendiente de alta»; aceptar una"
+" baja la pone en «Histórico»."
+
+#: ../../source/glossary.md f6ed1985cebb4da8aabf4d4bcce8c01b
+msgid ""
+"`local:has-values-set-on-accept`, `local:set-on-accept-field`, `local"
+":set-on-accept-value`"
+msgstr ""
+"`local:has-values-set-on-accept`, `local:set-on-accept-field`, `local"
+":set-on-accept-value`"
+
+#: ../../source/glossary.md:34 d8ebcafbce634c79b833c047858c4489
+msgid ""
+"See [Request Forms](request_forms.md) for how these fit together, and "
+"[Staff Requests](admin/staff_requests.md) for the personnel office's "
+"step-by-step guide."
+msgstr ""
+"Véase [Formularios de solicitud](request_forms.md) para saber cómo "
+"encajan entre sí, y [Solicitudes de personal](admin/staff_requests.md) "
+"para la guía paso a paso de la oficina de personal."
+

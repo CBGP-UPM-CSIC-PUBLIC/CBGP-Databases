@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 21:12+0100\n"
+"POT-Creation-Date: 2026-12-30 12:27+0100\n"
 "PO-Revision-Date: 2026-07-09 16:51+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: ../../source/admin/data_entry.md:1 a9b2393b1d58462eb15e478cc510097d
+#: ../../source/admin/data_entry.md:1 9ce7599ce335462fac7f7f80f64a1bb5
 msgid "Data Entry"
 msgstr "Entrada de datos"
 
-#: ../../source/admin/data_entry.md:3 ab0a6e4e60554fbd8f46dc5ae907d6ef
+#: ../../source/admin/data_entry.md:3 1fd5397660e84e80bdcc96bcc604563a
 msgid ""
 "This page covers adding and editing records as an administrator — "
 "Projects, Members, and Publications all work the same way, since (per "
@@ -38,11 +38,11 @@ msgstr ""
 "que la ontología diga en cada momento sobre cómo es un tipo de registro "
 "determinado."
 
-#: ../../source/admin/data_entry.md:9 51598ad0c8804ba9a9cb8bbdc99873fc
+#: ../../source/admin/data_entry.md:9 d4b83d712b2848a2acb4a923302e6c44
 msgid "Logging in and finding the dashboard"
 msgstr "Iniciar sesión y encontrar el panel de control"
 
-#: ../../source/admin/data_entry.md:11 19824241fe7b4a0580dfc09080e92971
+#: ../../source/admin/data_entry.md:11 d29d2e8190e34e5fa5fe2ae55ef28fea
 msgid ""
 "After logging in with an admin account (see "
 "[Configuration](../configuration.md) for how accounts are set up), the "
@@ -61,7 +61,7 @@ msgstr ""
 "resultado de búsqueda, no directamente desde el panel de control — editar"
 " o eliminar un registro concreto."
 
-#: ../../source/admin/data_entry.md:20 7a6baa93a5ee4a749fc539bb2ac3ffad
+#: ../../source/admin/data_entry.md:20 608571450b644e7fb590d322e203d594
 msgid ""
 "Screenshot needed: `docs/source/_static/screenshots/admin-dashboard.png` "
 "— the admin dashboard showing the list of record types."
@@ -70,7 +70,7 @@ msgstr ""
 "dashboard.png` — el panel de control del administrador mostrando la lista"
 " de tipos de registro."
 
-#: ../../source/admin/data_entry.md:24 4d75e5a3ed184544bfb6a78a9263ddf6
+#: ../../source/admin/data_entry.md:24 99c67b26500840c09c9669b22cfcf22d
 msgid ""
 "![Admin dashboard](../_static/screenshots/admin-dashboard.png) *The admin"
 " dashboard.*"
@@ -78,15 +78,15 @@ msgstr ""
 "![Panel de control del administrador](../_static/screenshots/admin-"
 "dashboard.png) *El panel de control del administrador.*"
 
-#: ../../source/admin/data_entry.md:24 ca03e5be3e6447d9a71dfc7025bf2e2a
+#: ../../source/admin/data_entry.md:24 3c2a31d03fff49028578d2d1731f5684
 msgid "Admin dashboard"
 msgstr "Panel de control del administrador"
 
-#: ../../source/admin/data_entry.md:27 f3b0fe4cfe254fee9fda25ea8f154573
+#: ../../source/admin/data_entry.md:27 e335739119d84427aab555f58adf837a
 msgid "The form itself"
 msgstr "El formulario en sí"
 
-#: ../../source/admin/data_entry.md:29 39c8a9a878354bf3a4f3a3ac5d295baa
+#: ../../source/admin/data_entry.md:29 50afbb3c6fa84a4ab65f645bcc2bd428
 msgid ""
 "Every field on an add/edit form, in the order it appears, its label, and "
 "what kind of input it accepts, comes straight from the ontology at the "
@@ -103,7 +103,7 @@ msgstr ""
 "gestionar, incluidos los que aún no existen en el momento de leer esto. "
 "Algunos tipos de campo aparecen repetidamente:"
 
-#: ../../source/admin/data_entry.md:36 bad2da58336d473cb92253b8e3f0a42e
+#: ../../source/admin/data_entry.md:36 1a99a68b4021435390442ca75a71778e
 msgid ""
 "**Plain text** — a single line or a larger text box, for anything without"
 " a more specific type below."
@@ -112,7 +112,7 @@ msgstr ""
 "cualquier cosa que no tenga un tipo más específico de respuesta que los "
 "siguientes."
 
-#: ../../source/admin/data_entry.md:38 96718d0b7ff14ad69b17f698f85248e7
+#: ../../source/admin/data_entry.md:38 0a58d9d78b164d2fb5bdcea57b9f4497
 msgid ""
 "**Date** — a date picker, with a **Today** button beside it that fills in"
 " today's date. What is saved is that date, never the word \"today\": a "
@@ -126,7 +126,7 @@ msgstr ""
 "no cambia mañana. (La búsqueda es distinta: véase [Búsqueda y "
 "consultas](search_and_queries.md#date-fields).)"
 
-#: ../../source/admin/data_entry.md:43 12dd133570814570833f1d82289b641c
+#: ../../source/admin/data_entry.md:43 e79e03ea459c4567a81cc91fb762a166
 msgid ""
 "**Currency** — a monetary amount, typed and displayed in whichever number"
 " format matches the current language (e.g. `1,234.56` in English, "
@@ -141,7 +141,7 @@ msgstr ""
 "también afecta a la búsqueda, y [Exportaciones](exports.md) para ver cómo"
 " aparece en una hoja de cálculo descargada."
 
-#: ../../source/admin/data_entry.md:49 73eece865c4242669521d4616cf81477
+#: ../../source/admin/data_entry.md:49 34e84b590707407f9653c298221d0f0f
 msgid ""
 "**Dropdown / radio buttons** — a fixed list of choices defined in the "
 "ontology, shown in whichever language is currently selected. A "
@@ -155,7 +155,7 @@ msgstr ""
 " en categorías se usa una variante jerárquica (un árbol desplegable en "
 "lugar de una lista plana)."
 
-#: ../../source/admin/data_entry.md:54 d05c7bb0c93a4293a6b7b001e02ad72f
+#: ../../source/admin/data_entry.md:54 e2ec6ee8a7e14b69b299b296d433cfed
 msgid ""
 "**Cross-reference lookup** — search another record type by a human-"
 "readable label (e.g. a person's surname) and store a different, more "
@@ -168,7 +168,7 @@ msgstr ""
 "ejemplo, su ORCID). Esto tiene su propia página: [Referencias "
 "cruzadas](cross_references.md)."
 
-#: ../../source/admin/data_entry.md:59 11b0a36c9e46423b90465c020ec651fe
+#: ../../source/admin/data_entry.md:59 7ca9d28bf8824f6aaf599836baee8c88
 msgid ""
 "Some fields accept more than one value (for example, a publication can "
 "have several authors) — those show up as a repeatable group of inputs "
@@ -178,7 +178,7 @@ msgstr ""
 "puede tener varios autores) — estos aparecen como un grupo repetible de "
 "entradas en lugar de una sola, con la opción de añadir otra entrada."
 
-#: ../../source/admin/data_entry.md:64 d60dacd044e04c3e9c509aa24d5a4554
+#: ../../source/admin/data_entry.md:64 64aa113fd13a4d1fb54d8d109d7c65ae
 msgid ""
 "Screenshot needed: `docs/source/_static/screenshots/admin-add-form.png` —"
 " an add/edit form showing a mix of field types (text, dropdown, currency,"
@@ -189,7 +189,7 @@ msgstr ""
 "tipos de campo (texto, lista desplegable, moneda, una búsqueda por "
 "referencia cruzada)."
 
-#: ../../source/admin/data_entry.md:69 dcace0398070433b9d399035aea582b4
+#: ../../source/admin/data_entry.md:69 d50f8df6195148d8b2a82ef056ddcfae
 msgid ""
 "![Add/edit form](../_static/screenshots/admin-add-form.png) *An add/edit "
 "form, showing several different field types.*"
@@ -198,15 +198,15 @@ msgstr ""
 " *Un formulario de añadir/editar, mostrando varios tipos de campo "
 "distintos.*"
 
-#: ../../source/admin/data_entry.md:69 e357441dd4f24953b7f6f8b2f8dfa657
+#: ../../source/admin/data_entry.md:69 90dc51c0bd4641f280d0fc49e5d4a3c1
 msgid "Add/edit form"
 msgstr "Formulario de añadir/editar"
 
-#: ../../source/admin/data_entry.md:72 a3d8137e5d59446aa6993a9220841d79
+#: ../../source/admin/data_entry.md:72 58d02ccfa8d14720a22c574970c8673d
 msgid "Required fields and validation"
 msgstr "Campos obligatorios y validación"
 
-#: ../../source/admin/data_entry.md:74 730543c90e2045ff903b2fc1861ab632
+#: ../../source/admin/data_entry.md:74 5c97a95631b5434d9d37c5edb18c0580
 msgid ""
 "Some fields must be filled in before a record can be saved (the ontology "
 "marks which ones); trying to save without them, or with a value that "
@@ -225,7 +225,7 @@ msgstr ""
 "corregirlo y volver a enviarlo. No se escribe nada en la base de datos "
 "hasta que todos los campos son válidos."
 
-#: ../../source/admin/data_entry.md:82 4d1352c1abd14ff29a8dfbef425ab4d3
+#: ../../source/admin/data_entry.md:82 e3fcc5e1b031428d91b322e02f16b274
 msgid ""
 "Since several record types can share the same underlying field (Research "
 "Project and Personnel Project both use a \"Title\" field, for example), a"
@@ -236,19 +236,19 @@ msgid ""
 "submit, not only after."
 msgstr ""
 "Dado que varios tipos de registro pueden compartir el mismo campo "
-"subyacente (Proyecto de Investigación y Proyecto de Personal usan ambos un "
-"campo «Título», por ejemplo), que un campo sea obligatorio es una "
+"subyacente (Proyecto de Investigación y Proyecto de Personal usan ambos "
+"un campo «Título», por ejemplo), que un campo sea obligatorio es una "
 "propiedad del **formulario**, no del campo en sí — Título puede ser "
 "obligatorio en un formulario y opcional, o no existir en absoluto, en "
 "otro que lo reutilice. Los campos obligatorios se muestran con un "
-"asterisco rojo junto a su etiqueta, de tal modo que es visible antes de"
-" enviar el formulario, no solo después."
+"asterisco rojo junto a su etiqueta, de tal modo que es visible antes de "
+"enviar el formulario, no solo después."
 
-#: ../../source/admin/data_entry.md:91 6f07f76f793f480cad871084a2c56b9a
+#: ../../source/admin/data_entry.md:91 14136f4c931648d8b0eb9cabe9fe7d6d
 msgid "Required only once something else is true"
 msgstr "Obligatorio solo cuando se cumple otra condición"
 
-#: ../../source/admin/data_entry.md:93 16fc815e96d54a6c8b42f706ad2396e4
+#: ../../source/admin/data_entry.md:93 3da622ed1ce94d37bdd9f2833ec00426
 msgid ""
 "A few fields are not always required, but become required when *another* "
 "field has a particular answer. The start and end dates of a project are "
@@ -267,7 +267,7 @@ msgstr ""
 " al campo indica cuándo lo son: «Obligatorio cuando Estado de "
 "financiación es Concedido»."
 
-#: ../../source/admin/data_entry.md:100 37e5fe27e7a14e44a7c53f778a043930
+#: ../../source/admin/data_entry.md:100 4242fb62745e477288dfc8ffba32c7a9
 msgid ""
 "Saving an Awarded project with a date missing is refused in the usual way"
 " (see above), naming the condition: \"End date is required when Funding "
@@ -282,7 +282,7 @@ msgstr ""
 " sin fechas. Como con cualquier campo obligatorio, esto se comprueba en "
 "el servidor al guardar, no solo en la página."
 
-#: ../../source/admin/data_entry.md:106 8645a2d7173f4e7d9301bd8929b783a7
+#: ../../source/admin/data_entry.md:106 b3893d3d667340769090295aa447a407
 msgid ""
 "**For the ontology editor:** like the other per-form rules, this is "
 "declared on the **form**, with a small rule node that names the field, "
@@ -292,20 +292,20 @@ msgid ""
 "part or that names a class that doesn't exist, which would otherwise "
 "quietly never apply."
 msgstr ""
-"**Para quien edite la ontología:** como las demás reglas propias de un formulario, "
-"esto se declara en el **formulario**, con un pequeño nodo de regla que "
-"nombra el campo, el campo cuya respuesta decide y la(s) respuesta(s) que "
-"lo hacen obligatorio; véase [Modelo de datos](../data_model.md"
-"#conditional-requirements). El verificador de la ontología "
-"(`check_ontology.rb`) avisa de una regla a la que le falta una parte o "
-"que nombra una clase que no existe, y que de otro modo simplemente no se "
-"aplicaría nunca."
+"**Para quien edite la ontología:** como las demás reglas propias de un "
+"formulario, esto se declara en el **formulario**, con un pequeño nodo de "
+"regla que nombra el campo, el campo cuya respuesta decide y la(s) "
+"respuesta(s) que lo hacen obligatorio; véase [Modelo de "
+"datos](../data_model.md#conditional-requirements). El verificador de la "
+"ontología (`check_ontology.rb`) avisa de una regla a la que le falta una "
+"parte o que nombra una clase que no existe, y que de otro modo "
+"simplemente no se aplicaría nunca."
 
-#: ../../source/admin/data_entry.md:115 2b7207e981c046e2a92bb03a2b2a65fb
+#: ../../source/admin/data_entry.md:115 50f1ea0081874861a0675cb04ba5b076
 msgid "An identifier that already belongs to another record"
 msgstr "Un identificador que ya pertenece a otro registro"
 
-#: ../../source/admin/data_entry.md:117 5f9cd726308441939abee658066f96b1
+#: ../../source/admin/data_entry.md:117 35e5508042e74beb9cbea3378be4b169
 msgid ""
 "Some fields identify a record: a member's DNI/NIE/PAS or ORCID, a "
 "publication's DOI (the ontology marks them). Saving a new record, or an "
@@ -323,7 +323,7 @@ msgstr ""
 " o cosa, abra ese registro y haga el cambio allí; si no lo es, compruebe "
 "el valor que ha escrito."
 
-#: ../../source/admin/data_entry.md:124 8fe6145087454b89a6c243ae1f0fba1e
+#: ../../source/admin/data_entry.md:124 549a7b3be1ec42fea58150de2444d641
 msgid ""
 "An edit is only refused for a value it would *newly* share. Records that "
 "already share a value (a placeholder such as `XXXXXXXX`, say) can still "
@@ -333,7 +333,7 @@ msgstr ""
 "primera vez*. Los registros que ya comparten un valor (un marcador "
 "provisional como `XXXXXXXX`, por ejemplo) se pueden seguir editando."
 
-#: ../../source/admin/data_entry.md:128 4c19f03282c1463ea16d466e2e0b411a
+#: ../../source/admin/data_entry.md:128 e46b6841d6294be6983130badce3d73b
 msgid ""
 "This applies to the administrators' forms only. A member's submission "
 "through a user-facing form is never refused for this reason, and is never"
@@ -352,11 +352,11 @@ msgstr ""
 "requests)). Por tanto, a un miembro nunca se le dice que un registro "
 "existe."
 
-#: ../../source/admin/data_entry.md:136 6267bd7191a742c9a0a77e59033f510e
+#: ../../source/admin/data_entry.md:136 350ce9c3ab4a4c0cba9108a65b9ade6f
 msgid "Calculated fields"
 msgstr "Campos calculados"
 
-#: ../../source/admin/data_entry.md:138 c4c23cf9c3d449259335b39bd9fcacdc
+#: ../../source/admin/data_entry.md:138 6e61acb24ac443259114ad93da1a2f96
 msgid ""
 "A few fields aren't typed in at all — they're computed automatically from"
 " other fields on the same form, at the moment you save. These are shown "
@@ -383,7 +383,7 @@ msgstr ""
 "también que no hay forma de escribir encima del valor de un campo "
 "calculado, ni siquiera por accidente."
 
-#: ../../source/admin/data_entry.md:150 192702554ba042c69cef27227ffca482
+#: ../../source/admin/data_entry.md:150 48b058ed4bf248f58c358813f11167c1
 msgid ""
 "Screenshot needed: `docs/source/_static/screenshots/admin-calculated-"
 "field.png` — a form showing a calculated field's greyed-out box, its "
@@ -394,7 +394,7 @@ msgstr ""
 "campo calculado, el texto de su fórmula, y los campos normales (no "
 "calculados) de los que depende."
 
-#: ../../source/admin/data_entry.md:155 7a37ce7c11a94d12a4d9ac3a04b2c283
+#: ../../source/admin/data_entry.md:155 90bbf8231c304262bd588f49ec74adcb
 msgid ""
 "![Calculated field](../_static/screenshots/admin-calculated-field.png) *A"
 " calculated field, showing its formula and a live preview.*"
@@ -403,11 +403,11 @@ msgstr ""
 " campo calculado, mostrando su fórmula y una vista previa en tiempo "
 "real.*"
 
-#: ../../source/admin/data_entry.md:155 0576c86b2e264e38bd622aee4de22d51
+#: ../../source/admin/data_entry.md:155 3e8703dac449412b91af0f9a150b8dd8
 msgid "Calculated field"
 msgstr "Campo calculado"
 
-#: ../../source/admin/data_entry.md:158 4e2dec18572044d08d05741e77a92444
+#: ../../source/admin/data_entry.md:158 8881eaea355f4da9a90a4410cb21ec8a
 msgid ""
 "Occasionally one calculated field is itself used in another calculated "
 "field's formula (for example, an institutional overhead percentage "
@@ -424,7 +424,7 @@ msgstr ""
 "automáticamente — no es necesario rellenar los campos en un orden "
 "concreto, y el cálculo se resuelve correctamente en cualquier caso."
 
-#: ../../source/admin/data_entry.md:165 21ffb743694546c49e79bc8f5041d32e
+#: ../../source/admin/data_entry.md:165 67cdfd39c5f342ee898e03539332f5c3
 msgid ""
 "**For the ontology editor:** like required fields, a calculated field's "
 "formula is declared per **form**, not on the shared field itself — the "
@@ -457,7 +457,7 @@ msgstr ""
 " declaración por formulario. Véase `local:has-formulas` en el archivo de "
 "la ontología para conocer el mecanismo exacto."
 
-#: ../../source/admin/data_entry.md:181 dff7816fe6534917bd4fff833df45116
+#: ../../source/admin/data_entry.md:181 2d7da1dce3f3498099b26703e92d4d5c
 msgid ""
 "Screenshot needed: `docs/source/_static/screenshots/admin-validation-"
 "error.png` — a form redisplayed after a validation error, showing the "
@@ -467,7 +467,7 @@ msgstr ""
 "validation-error.png` — un formulario mostrado de nuevo tras un error de "
 "validación, con el aviso de error."
 
-#: ../../source/admin/data_entry.md:185 7a37ce7c11a94d12a4d9ac3a04b2c283
+#: ../../source/admin/data_entry.md:185 2477ad6849d94d36908ab279a1cde2ec
 msgid ""
 "![Validation error banner](../_static/screenshots/admin-validation-"
 "error.png) *A friendly validation-error banner after an invalid "
@@ -477,15 +477,15 @@ msgstr ""
 "error.png) *Un aviso de error de validación, en un lenguaje sencillo y "
 "claro, tras un envío no válido.*"
 
-#: ../../source/admin/data_entry.md:185 5ef5168412e54099a8cc12d83ff12768
+#: ../../source/admin/data_entry.md:185 1e4947d0b9e048d0a5a544b3bd8b9162
 msgid "Validation error banner"
 msgstr "Aviso de error de validación"
 
-#: ../../source/admin/data_entry.md:188 c7cfa9c5690c42c29e15e0273babfbad
+#: ../../source/admin/data_entry.md:188 782c5eab59b7487684ec506068805bfd
 msgid "Web address (URL) fields"
 msgstr "Campos de dirección web (URL)"
 
-#: ../../source/admin/data_entry.md:190 e2c2f9b3c51f4474b81bbd34614f2f93
+#: ../../source/admin/data_entry.md:190 fb15ef860617479f8ff283edb1946777
 msgid ""
 "Some fields hold a web address rather than free text — the **Application "
 "URL** on a project is the link to the call or application page itself "
@@ -504,11 +504,10 @@ msgstr ""
 "solo su identificador, como `HORIZON-CL5-2027-07-D3-26`. Estos campos "
 "solo aceptan una dirección completa que empiece por `http://` o "
 "`https://`; un identificador solo, o una dirección sin el `https://`, se "
-"rechaza con un mensaje que lo explica, y no se adivina ni se autocompleta "
-"nada. Pegue el enlace entero, incluido todo lo que va después "
-"del `?`."
+"rechaza con un mensaje que lo explica, y no se adivina ni se autocompleta"
+" nada. Pegue el enlace entero, incluido todo lo que va después del `?`."
 
-#: ../../source/admin/data_entry.md:199 0d8d7ed0e5444c21b9275ea765676485
+#: ../../source/admin/data_entry.md:199 ec7f067f7f8f4fbca8a126e30b60cb35
 msgid ""
 "Once saved, the address shows as a clickable link in search results, and "
 "beside the field when you edit the record (**open ↗**), opening in a new "
@@ -523,11 +522,11 @@ msgstr ""
 "un enlace resulta ser erróneo, ábralo, edite después el registro e "
 "introduzca el correcto."
 
-#: ../../source/admin/data_entry.md:206 a1977468d35a41a7af3fb1a016e1ea35
+#: ../../source/admin/data_entry.md:206 9fbe7c11f46b4e458d5ec84edfaaf393
 msgid "The project forms"
 msgstr "Los formularios de proyecto"
 
-#: ../../source/admin/data_entry.md:208 269b6752fb9b44d9a8bf5fa355bbf996
+#: ../../source/admin/data_entry.md:208 92e3d0e98f6d4755a5e699ec73191f36
 msgid ""
 "Projects come in five kinds, each with its own form, and a sixth, smaller"
 " form that members fill in themselves (see [User "
@@ -542,7 +541,7 @@ msgstr ""
 "en una búsqueda ([Búsqueda y consultas](search_and_queries.md#reading-"
 "the-results))."
 
-#: ../../source/admin/data_entry.md:213 19096077699441a880b9664c13697198
+#: ../../source/admin/data_entry.md:213 d8e51528a14b421ebca75ffdd68992c8
 msgid ""
 "**European Commission Research Projects**, **National and Regional "
 "Research Projects**, **Programa Propio Research Projects** and **Private "
@@ -560,7 +559,7 @@ msgstr ""
 " campos económicos que dependen de quien financia (costes indirectos, "
 "costes directos, importes por año)."
 
-#: ../../source/admin/data_entry.md:219 c053199e4f7b4faca6258d59ad717e65
+#: ../../source/admin/data_entry.md:219 56bc5b94192641b2bbb2e3aabaccc21b
 msgid ""
 "**Personnel Project** is a different thing: a grant that pays for **one "
 "person's contract** (a fellowship, for instance) rather than a research "
@@ -569,18 +568,18 @@ msgid ""
 "contract dates. It also records the funding entity, whether it is a "
 "research fellowship, and its annual income and overheads."
 msgstr ""
-"El **Proyecto de Personal** es otra cosa: una ayuda que paga el **contrato "
-"de una persona** (una beca, por ejemplo) y no un proyecto de "
+"El **Proyecto de Personal** es otra cosa: una ayuda que paga el "
+"**contrato de una persona** (una beca, por ejemplo) y no un proyecto de "
 "investigación. Su **Beneficiario** es el miembro cuyo contrato financia y"
 " —como dice la ayuda del campo— sus fechas de inicio y de fin son las de "
 "ese contrato. También registra la entidad financiadora, si es una bolsa "
 "de investigación, y sus ingresos y costes indirectos anuales."
 
-#: ../../source/admin/data_entry.md:226 49b938dab7bb4c23b40b456f56654100
+#: ../../source/admin/data_entry.md:226 fccf67607bed468abe36a6b471b4501d
 msgid "What every project form has in common:"
 msgstr "Lo que tienen en común todos los formularios de proyecto:"
 
-#: ../../source/admin/data_entry.md:228 7985553b5cfa40b4b70e6e3353fb6a99
+#: ../../source/admin/data_entry.md:228 cada34adedde47b0a2b5e1dd2273d4f9
 msgid ""
 "**Title**, **Internal code**, **Application URL** and **Funding status** "
 "(*Proposed*, *Awarded*, *Rejected* or *Withdrawn*; a new record starts as"
@@ -590,7 +589,7 @@ msgstr ""
 "financiación** (*Propuesto*, *Concedido*, *Rechazado* o *Retirado*; un "
 "registro nuevo empieza como *Propuesto*)."
 
-#: ../../source/admin/data_entry.md:231 ce530b6869d942f7933278e24658370d
+#: ../../source/admin/data_entry.md:231 8f1c325b5a654f0bb7235a2796cbbec6
 msgid ""
 "**PI** — the principal investigator, chosen with the same lookup as any "
 "other [cross-reference](cross_references.md) (search by surname, the "
@@ -604,7 +603,7 @@ msgstr ""
 "varios. Es el mismo campo en todos los tipos de proyecto, incluidos los "
 "Proyectos Personales, donde es el IP responsable del beneficiario."
 
-#: ../../source/admin/data_entry.md:236 08c9dae6a4d54dbdb0286a4c0a0d31f9
+#: ../../source/admin/data_entry.md:236 e0c429f3a83a44b7acb044ef8dc05a86
 msgid ""
 "**Affiliation** (UPM or CSIC), **Center approval**, and a **Total "
 "funding** field (each kind has its own, because what it includes "
@@ -614,7 +613,7 @@ msgstr ""
 "**financiación total** (cada tipo tiene el suyo, porque lo que incluye es"
 " distinto)."
 
-#: ../../source/admin/data_entry.md:238 3e5b22c6596646739b151665fded4e2b
+#: ../../source/admin/data_entry.md:238 9148b4eb32434e42bd82d037e2ba3140
 msgid ""
 "**Start date** and **End date**, required only once the project is "
 "Awarded (see [above](#required-when))."
@@ -622,7 +621,7 @@ msgstr ""
 "**Fecha de inicio** y **Fecha de fin**, obligatorias solo cuando el "
 "proyecto está Concedido (véase [más arriba](#required-when))."
 
-#: ../../source/admin/data_entry.md:241 f001f41ad1e548eda5f6abb20380246f
+#: ../../source/admin/data_entry.md:241 b95b364d97124f65b4b27f6d9def0693
 msgid ""
 "Every kind except Programa Propio also has **Comments**, free text for "
 "anything that doesn't fit elsewhere. A member's note with their "
@@ -636,7 +635,7 @@ msgstr ""
 " (al clasificarlo como Programa Propio, la nota aparece entre los valores"
 " que no se conservarán)."
 
-#: ../../source/admin/data_entry.md:246 218db2bc853d4461ad7fd260d26f6596
+#: ../../source/admin/data_entry.md:246 adf7323300f44c15b2a26b2be03a3ff1
 msgid ""
 "The fields of each form are set in the ontology, so this list can change "
 "without any change to the application; the form itself is always the up-"
@@ -646,7 +645,7 @@ msgstr ""
 "lista puede variar sin ningún cambio en la aplicación; el propio "
 "formulario es siempre la versión al día."
 
-#: ../../source/admin/data_entry.md:250 d4d908d464934166a2b32fd596bc3299
+#: ../../source/admin/data_entry.md:250 3f2852a9992544ebba6d7a496089571b
 msgid ""
 "People are linked to a project only through these member lookups — the PI"
 " (and, on the research kinds, a co-PI), the beneficiary of a Personnel "
@@ -660,13 +659,13 @@ msgstr ""
 "financiación](#funding-commitments-splitting-a-persons-salary-across-"
 "projects). Un proyecto no tiene ningún otro campo de persona propio."
 
-#: ../../source/admin/data_entry.md:255 2b45a0b9029c4d4c82da90904598838b
+#: ../../source/admin/data_entry.md:255 f493b22806f740858fa452e7f17ef7c9
 msgid "Funding commitments: splitting a person's salary across projects"
 msgstr ""
 "Compromisos de financiación: repartir el salario de una persona entre "
 "proyectos"
 
-#: ../../source/admin/data_entry.md:257 19ee9aae1d694e1bb788990699abdf2f
+#: ../../source/admin/data_entry.md:257 a83d4b82ea0b49d7a4312683bf1e5f95
 #, python-format
 msgid ""
 "A researcher can be paid by several projects at once — say 50% from one, "
@@ -680,7 +679,7 @@ msgstr ""
 "tiene su propio registro, el **Compromiso de financiación**, con un "
 "registro por cada pareja miembro-proyecto:"
 
-#: ../../source/admin/data_entry.md:262 d9af9f8440fd48c0abff182dd3f59943
+#: ../../source/admin/data_entry.md:262 752e252e5b4748979619aa8bf64835c4
 msgid ""
 "**Member** and **Project** — both are [cross-reference "
 "fields](cross_references.md): search by surname or project title, and the"
@@ -692,7 +691,7 @@ msgstr ""
 "proyecto, y lo que se almacena es el DNI/NIE/PAS del miembro y el código "
 "interno del proyecto."
 
-#: ../../source/admin/data_entry.md:266 ff0cf80460f84e4c82fc998d86e5c5e5
+#: ../../source/admin/data_entry.md:266 4981023e736f4bb1bbb8b354493575cf
 msgid ""
 "**Percentage of salary cost** — the share of this person's salary cost "
 "charged to the project, from 0 to 100. Decimals are fine (`33.3`, or "
@@ -702,7 +701,7 @@ msgstr ""
 "persona que se imputa al proyecto, de 0 a 100. Se admiten decimales "
 "(`33.3`, o `33,3` con la interfaz en español)."
 
-#: ../../source/admin/data_entry.md:269 e36d52f9873b4b91ae8ac302fd137ed9
+#: ../../source/admin/data_entry.md:269 d1d3f8d6617b4ac4bedc019f7ba9dfe4
 msgid ""
 "**Start date**, and an **End date** that you leave blank while the "
 "allocation is current."
@@ -710,22 +709,22 @@ msgstr ""
 "**Fecha de inicio**, y una **Fecha de fin** que se deja en blanco "
 "mientras la asignación esté vigente."
 
-#: ../../source/admin/data_entry.md:271 4957eb08519a4a9383d8c42345397acf
+#: ../../source/admin/data_entry.md:271 8ad95fbbd427466ebd93c35e60700d45
 msgid "**Notes**, optional."
 msgstr "**Notas**, opcional."
 
-#: ../../source/admin/data_entry.md:273 a5d1f0bd795443ef80eccd1afb69fb2e
+#: ../../source/admin/data_entry.md:273 b95cdf5a28ab4e4d9801e3a357254c3e
 msgid ""
 "A Personnel Project (a grant that pays for one person) gets its own "
 "commitment record too, at 100% — the beneficiary field on the project "
 "says *who*, the commitment says *how much of their salary, and when*."
 msgstr ""
-"Un Proyecto de Personal (una ayuda que financia a una sola persona) también "
-"tiene su propio registro de compromiso, al 100 % — el campo de "
+"Un Proyecto de Personal (una ayuda que financia a una sola persona) "
+"también tiene su propio registro de compromiso, al 100 % — el campo de "
 "beneficiario del proyecto dice *quién*, y el compromiso dice *qué parte "
 "de su salario, y cuándo*."
 
-#: ../../source/admin/data_entry.md:277 525e5067f7cc441ca7c25d69867e785d
+#: ../../source/admin/data_entry.md:277 79dcee94bb6245d597285fc2571531c9
 #, python-format
 msgid ""
 "**To change a split, don't edit the old record.** Close it by giving it "
@@ -748,7 +747,7 @@ msgstr ""
 "[historial](history_and_snapshots.md) normal solo indicaría cuándo "
 "alguien *introdujo* un cambio, no cuándo entró en vigor."
 
-#: ../../source/admin/data_entry.md:286 296f7e8a37f34cac8cfe5bb9babd3840
+#: ../../source/admin/data_entry.md:286 868693fc18da452b8647ccc3d937a44e
 #, python-format
 msgid ""
 "Open any member's record and, under the form, a **Funding commitments** "
@@ -772,11 +771,11 @@ msgstr ""
 "No aparece en absoluto para un miembro sin compromisos vigentes, ya que "
 "alguien que no se financia con proyectos no es un error."
 
-#: ../../source/admin/data_entry.md:296 570c41b8258b4f70b73c3a8b98ff5e04
+#: ../../source/admin/data_entry.md:296 c5c987bb24314875bc9887064caa8412
 msgid "Editing and deleting an existing record"
 msgstr "Editar y eliminar un registro existente"
 
-#: ../../source/admin/data_entry.md:298 97f2630eb0594d4380e37062e285426e
+#: ../../source/admin/data_entry.md:298 6d57d1719d5348799396231255a69b79
 msgid ""
 "Editing an existing record starts from a search result (see [Search & "
 "Queries](search_and_queries.md)), not from the dashboard — opening one "
@@ -797,7 +796,7 @@ msgstr ""
 "instantáneas](history_and_snapshots.md) para saber qué ocurre en realidad"
 " y porqué es importante."
 
-#: ../../source/admin/data_entry.md:307 2c21e9a1c6d1470789e6a10bfb3f09b1
+#: ../../source/admin/data_entry.md:307 8117f1cda61a4622baf9475ca5ce8a71
 msgid ""
 "**A record always opens under the form that wrote it.** Opening a record "
 "from a list that mixes several kinds — an all-types search, say — takes "
@@ -812,40 +811,44 @@ msgstr ""
 " tipo, con los campos de ese tipo, sea cual sea el formulario que "
 "nombraba el enlace. De lo contrario se mostrarían juntos los campos de "
 "todos los tipos, y al guardar el registro podría quedar marcado con un "
-"tipo equivocado. (La única excepción es clasificar un proyecto enviado por un "
-"miembro, que se describe a continuación.)"
+"tipo equivocado. (La única excepción es clasificar un proyecto enviado "
+"por un miembro, que se describe a continuación.)"
 
-#: ../../source/admin/data_entry.md:314 5f26eff20f3948ff9cfb9b25c5365831
+#: ../../source/admin/data_entry.md:314 4eb56b65aab64c43b30757a12bf26346
 msgid ""
 "**After you save.** If you opened the record from a search, saving takes "
 "you back to those results with a \"Record saved.\" notice, so the next "
 "record is one click away. Otherwise — a new record, or one you reached "
 "some other way — the saved record opens at its **own web address** "
-"(`/cbgp/dataset/<form>/<identifier>`), with the same notice. That address"
-" can be bookmarked or shared and opens the same record every time, and "
-"pressing refresh just reloads it instead of submitting the form again. "
-"(If a save is refused because something is missing or invalid, the form "
-"is shown again with the problems marked; nothing has been saved yet, so "
-"it has no address of its own.)"
+"(`/cbgp/dataset/<form>/<record key>`, where the record key is the "
+"permanent code the system gives every record: see the "
+"[Glossary](../glossary.md)), with the same notice. That address can be "
+"bookmarked or shared and opens the same record every time, and pressing "
+"refresh just reloads it instead of submitting the form again. (If a save "
+"is refused because something is missing or invalid, the form is shown "
+"again with the problems marked; nothing has been saved yet, so it has no "
+"address of its own.)"
 msgstr ""
 "**Después de guardar.** Si abrió el registro desde una búsqueda, al "
 "guardar volverá a esos resultados con el aviso «*Record saved»*, de modo "
 "que el siguiente registro queda a un clic. En los demás casos —un "
-"registro nuevo, o uno al que se accedió de otra manera— el registro guardado "
-"se abre en su **propia dirección web** "
-"(`/cbgp/dataset/<formulario>/<identificador>`), con el mismo aviso. Esa "
-"dirección se puede guardar como favorito o compartir, abre siempre el "
-"mismo registro, y al pulsar «actualizar» simplemente se vuelve a cargar, "
-"en lugar de enviar de nuevo el formulario. (Si se rechaza un guardado "
-"porque falta algo o hay algo no válido, el formulario se muestra de nuevo"
-" con los problemas marcados; como todavía no se ha guardado nada, no "
-"tiene una dirección propia.)"
+"registro nuevo, o uno al que se accedió de otra manera— el registro "
+"guardado se abre en su **propia dirección web** "
+"(`/cbgp/dataset/<formulario>/<clave de registro>`, donde la clave de "
+"registro es el código permanente que el sistema da a cada registro: véase"
+" el [Glosario](../glossary.md)), con el mismo aviso. Esa dirección se "
+"puede guardar como favorito o compartir, abre siempre el mismo registro, "
+"y al pulsar «actualizar» simplemente se vuelve a cargar, en lugar de "
+"enviar de nuevo el formulario. (Si se rechaza un guardado porque falta "
+"algo o hay algo no válido, el formulario se muestra de nuevo con los "
+"problemas marcados; como todavía no se ha guardado nada, no tiene una "
+"dirección propia.)"
 
-#: ../../source/admin/data_entry.md:326 81b91771e921441f92278de79a224f27
+#: ../../source/admin/data_entry.md:327 0433bf29da97463f9a34ed9f3baaf198
 msgid "Curating a project submitted by a member"
 msgstr "Clasificar un proyecto enviado por un miembro"
 
-#: ../../source/admin/data_entry.md:328 24aa82c0ad06488bafb0ad4ae1295b4d
+#: ../../source/admin/data_entry.md:329 131f0f7c07d547f298f0541b4b5e4f73
 msgid ""
 "A member who has applied for a project tells the administrators through "
 "the smaller, user-facing project form ([User Guide](../user_guide.md)). "
@@ -865,7 +868,7 @@ msgstr ""
 "indica de qué **tipo** es el proyecto y, hasta que se concede, no hay "
 "fechas. Así es como se completan los dos."
 
-#: ../../source/admin/data_entry.md:336 1c9ad914483f4ab7abc3877568cf8527
+#: ../../source/admin/data_entry.md:337 e3e1d213bf9941b1a4435e3d21ea2ad6
 msgid ""
 "Above the submitted data, administrators see a panel: *\"This record was "
 "submitted through a simplified form and has not been classified yet. "
@@ -879,7 +882,7 @@ msgstr ""
 "como:»*, seguido de un enlace por cada tipo de proyecto. **Lea primero lo"
 " que se introdujo** —es lo que indica de qué tipo es— y después elija."
 
-#: ../../source/admin/data_entry.md:343 dff7816fe6534917bd4fff833df45116
+#: ../../source/admin/data_entry.md:344 d2da4e3aacd742f8a902944bf2e64a6d
 msgid ""
 "Screenshot needed: `docs/source/_static/screenshots/admin-curate-"
 "panel.png` — the panel above a submitted project, with the five kind "
@@ -889,7 +892,7 @@ msgstr ""
 "curate-panel.png` — el panel encima de un proyecto enviado, con los cinco"
 " enlaces de tipo."
 
-#: ../../source/admin/data_entry.md:347 7a37ce7c11a94d12a4d9ac3a04b2c283
+#: ../../source/admin/data_entry.md:348 90b9b29e8ddc4b81ab744fde803cdab3
 msgid ""
 "![The curate-as panel](../_static/screenshots/admin-curate-panel.png) "
 "*The panel shown above a record that is still on the smaller form.*"
@@ -898,11 +901,11 @@ msgstr ""
 "panel.png) *El panel que se muestra encima de un registro que aún está en"
 " el formulario reducido.*"
 
-#: ../../source/admin/data_entry.md:347 013a30e34f7c41dc87c4510746105f80
+#: ../../source/admin/data_entry.md:348 c7aecc512edf42a1ab406001e7bdfc58
 msgid "The curate-as panel"
 msgstr "El panel para clasificar"
 
-#: ../../source/admin/data_entry.md:350 23002dba6289415abba1a2de6a05686c
+#: ../../source/admin/data_entry.md:351 749c78bc36e94c838d1ebc1a2652a1f4
 msgid ""
 "Choosing a kind opens **the same record** under that kind's form. A "
 "banner says *\"Curating this submitted record as …. Nothing changes until"
@@ -922,28 +925,28 @@ msgstr ""
 "conservarán al guardar (la versión anterior permanece en el historial). "
 "Rellene lo que falte en el nuevo formulario y guarde."
 
-#: ../../source/admin/data_entry.md:358 60976d45d082458eb3dbc87c572d0584
+#: ../../source/admin/data_entry.md:359 9f147c2d0f8d46b595a6d7edaa71283c
 msgid ""
 "Saving makes the record an ordinary record of that kind: it has the same "
-"identifier as before, a new **Record type**, and from now on is found by "
+"record key as before, a new **Record type**, and from now on is found by "
 "searches for that kind and opens under that form. Because it is saved as "
 "Proposed, it needs no dates yet ([above](#required-when)). The version "
 "the member submitted is not lost — it is kept as a snapshot like any "
 "other earlier version ([History & Snapshots](history_and_snapshots.md))."
 msgstr ""
 "Al guardar, el registro pasa a ser un registro normal de ese tipo: "
-"conserva el mismo identificador, tiene un nuevo **Record type**, y a "
+"conserva la misma clave de registro, tiene un nuevo **Record type**, y a "
 "partir de entonces lo encuentran las búsquedas de ese tipo y se abre con "
 "ese formulario. Como se guarda como *Propuesto*, aún no necesita fechas "
-"([véase más arriba](#required-when)). La versión que envió el miembro no se "
-"pierde: se conserva como una instantánea, igual que cualquier otra "
+"([véase más arriba](#required-when)). La versión que envió el miembro no "
+"se pierde: se conserva como una instantánea, igual que cualquier otra "
 "versión anterior ([Historial e instantáneas](history_and_snapshots.md))."
 
-#: ../../source/admin/data_entry.md:365 c754dd5d5c9d458c8446aa451d01f9c0
+#: ../../source/admin/data_entry.md:366 f74168dfca3d4ea49dfe8a0b7cbbe098
 msgid "A few limits worth knowing:"
 msgstr "Algunos límites que conviene conocer:"
 
-#: ../../source/admin/data_entry.md:367 f5f410a095c44282a7f3ae9ec5c6bcbc
+#: ../../source/admin/data_entry.md:368 2a46714c32f14871aa21c00090dcca57
 msgid ""
 "Only **administrators** see the panel, and only on records still on a "
 "user-facing form. Once a record is on a full form its kind is fixed and "
@@ -953,7 +956,7 @@ msgstr ""
 "están en un formulario para usuarios. Cuando un registro está en un "
 "formulario completo, su tipo queda fijado y el panel deja de aparecer."
 
-#: ../../source/admin/data_entry.md:370 8aee855bbb094395bcecd1d986e8a08e
+#: ../../source/admin/data_entry.md:371 e5a513a37cae48baa59a805182d678f8
 msgid ""
 "There is no built-in way yet to move an already-classified record to a "
 "different kind. If one was classified wrongly, add it again under the "
@@ -964,7 +967,7 @@ msgstr ""
 "correcto y elimine el erróneo; la eliminación queda registrada en el "
 "historial."
 
-#: ../../source/admin/data_entry.md:373 e63a429e13b24515b2dcddd649f4f66b
+#: ../../source/admin/data_entry.md:374 08ff408a532f4003bf6974d0af3ae4f7
 msgid ""
 "Nothing about this is specific to projects: it works for any record type "
 "that has both a user-facing form and full forms stored together."
@@ -973,100 +976,100 @@ msgstr ""
 " registro que tenga a la vez un formulario para usuarios y formularios "
 "completos almacenados juntos."
 
-#: ../../source/admin/data_entry.md:377 d125055bfd5f4789a720ac86a0404331
+#: ../../source/admin/data_entry.md:378 881eb614c3034158ab6e1137e94af368
 msgid "Member requests: joining, changing, leaving"
 msgstr "Solicitudes de los miembros: altas, cambios y bajas"
 
-#: ../../source/admin/data_entry.md:379 e3bc67b27d544796954b3fdd72bb27bd
+#: ../../source/admin/data_entry.md:380 a54fead3e9a7442db32c169b030bbafc
 msgid ""
 "Members ask to join the institute, change their details, or leave through"
 " three small request forms (**Alta**, **Cambio**, **Baja**). A request is"
 " saved as a record of its own; it does **not** change the member list "
-"until an administrator applies it. When requests are waiting, the "
+"until an administrator accepts it. When requests are waiting, the "
 "dashboard shows a **Pending requests** section with a count. Each request"
 " opens as an ordinary edit page with a **Request** panel above it, which "
-"says whether a member already has the request's identifier (with a link "
-"to open that record) and offers the buttons to apply or to reject it. "
-"Applying uses the request as last saved, so a mistake in it can be "
+"says whether a member already has the request's DNI/NIE/PAS (with a link "
+"to open that record) and offers the buttons to accept or to reject it. "
+"Accepting uses the request as last saved, so a mistake in it can be "
 "corrected and saved first."
 msgstr ""
 "Los miembros piden incorporarse al instituto, cambiar sus datos o darse "
 "de baja mediante tres pequeños formularios de solicitud (**alta**, "
 "**cambio**, **baja**). Una solicitud se guarda como un registro propio; "
-"**no** cambia la lista de miembros hasta que un administrador la aplica. "
+"**no** cambia la lista de miembros hasta que un administrador la acepta. "
 "Cuando hay solicitudes en espera, el panel de control muestra una sección"
 " **Solicitudes pendientes** con su número. Cada solicitud se abre como "
 "una página de edición normal con un panel **Solicitud** encima, que "
-"indica si algún miembro tiene ya el identificador de la solicitud (con un"
-" enlace para abrir ese registro) y ofrece los botones para aplicarla o "
-"rechazarla. Al aplicar se usa la solicitud tal como se guardó por última "
+"indica si algún miembro tiene ya el DNI/NIE/PAS de la solicitud (con un "
+"enlace para abrir ese registro) y ofrece los botones para aceptarla o "
+"rechazarla. Al aceptar se usa la solicitud tal como se guardó por última "
 "vez, así que un error en ella puede corregirse y guardarse primero."
 
-#: ../../source/admin/data_entry.md:389 bfcf6ca8d8344afeb77aa94c229acc1f
+#: ../../source/admin/data_entry.md:390 82bd4ebadeac45ecae809e5bd2a48e3c
 msgid ""
-"**Applying** an Alta creates the member, with the status *Pending*; "
-"applying a Cambio or a Baja changes the existing member that has the "
-"request's identifier (never matched by name). Fields left blank in the "
+"**Accepting** an Alta creates the member, with the status *Pending*; "
+"accepting a Cambio or a Baja changes the existing member that has the "
+"request's DNI/NIE/PAS (never matched by name). Fields left blank in the "
 "request do not change anything. The change is recorded in the member's "
 "[history](history_and_snapshots.md), with the request's extra details "
 "(such as the date the change takes effect) in the history note."
 msgstr ""
-"**Aplicar** un alta crea el miembro, con el estado *Pendiente de alta*; "
-"aplicar un cambio o una baja modifica el miembro existente que tiene el "
-"identificador de la solicitud (nunca se busca por el nombre). Los campos "
+"**Aceptar** un alta crea el miembro, con el estado *Pendiente de alta*; "
+"aceptar un cambio o una baja modifica el miembro existente que tiene el "
+"DNI/NIE/PAS de la solicitud (nunca se busca por el nombre). Los campos "
 "que se dejan en blanco en la solicitud no cambian nada. El cambio queda "
 "registrado en el [historial](history_and_snapshots.md) del miembro, con "
 "los datos adicionales de la solicitud (como la fecha en que el cambio es "
 "efectivo) en la nota del historial."
 
-#: ../../source/admin/data_entry.md:396 ad9dee9c41f84776b41627b50a66f420
+#: ../../source/admin/data_entry.md:397 561d2e5099d14e9aa8cf1ce0b5f9eafb
 msgid ""
 "**Rejecting** keeps the request, marked as rejected, and changes nothing "
-"else. A request that has been applied or rejected cannot be applied "
+"else. A request that has been accepted or rejected cannot be accepted "
 "again."
 msgstr ""
 "**Rechazar** conserva la solicitud, marcada como rechazada, y no cambia "
-"nada más. Una solicitud que ya se ha aplicado o rechazado no se puede "
-"volver a aplicar."
+"nada más. Una solicitud que ya se ha aceptado o rechazado no se puede "
+"volver a aceptar."
 
-#: ../../source/admin/data_entry.md:400 17e99fd3a3a2492f8ba44d481dcbdd65
+#: ../../source/admin/data_entry.md:401 6aba91e63b1f40308fdb62022e5f7989
 msgid "The CBGP ID is assigned when an Alta request is sent"
 msgstr "El ID CBGP se asigna al enviar una solicitud de alta"
 
-#: ../../source/admin/data_entry.md:402 823a826538db4e37840c418d850ebfe7
+#: ../../source/admin/data_entry.md:403 bc78df09bfce4762a4a1509e6a5042c6
 msgid ""
 "Every Alta request is given the next **CBGP ID** the moment it is sent: "
 "the highest CBGP ID ever stored, plus one. The person filling in the form"
 " sees the field greyed out, with a note that the number is assigned on "
 "sending; an administrator who opens the request sees the number, also "
-"read-only. Correcting and saving the request keeps the number. Applying "
+"read-only. Correcting and saving the request keeps the number. Accepting "
 "the request gives the new member that number, so a new member has their "
 "CBGP ID from the start (it is in the photo email; see below)."
 msgstr ""
 "Cada solicitud de alta recibe el siguiente **ID CBGP** en el momento de "
-"enviarse: el ID CBGP más alto que se haya guardado hasta ese momento, más uno. Quien "
-"rellena el formulario ve el campo en gris, con una nota que indica que el"
-" número se asigna al enviar; el administrador que abre la solicitud ve el"
-" número, también como solo lectura. Corregir y guardar la solicitud "
-"conserva el número. Al aplicar la solicitud, el miembro nuevo recibe ese "
-"número, de modo que tiene su ID CBGP desde el principio (aparece en el "
-"correo de la foto; véase más abajo)."
+"enviarse: el ID CBGP más alto que se haya guardado hasta ese momento, más"
+" uno. Quien rellena el formulario ve el campo en gris, con una nota que "
+"indica que el número se asigna al enviar; el administrador que abre la "
+"solicitud ve el número, también como solo lectura. Corregir y guardar la "
+"solicitud conserva el número. Al aceptar la solicitud, el miembro nuevo "
+"recibe ese número, de modo que tiene su ID CBGP desde el principio "
+"(aparece en el correo de la foto; véase más abajo)."
 
-#: ../../source/admin/data_entry.md:410 98348900f9f44559902d0fa22b6b00e3
+#: ../../source/admin/data_entry.md:411 d3c3089dfc5e4d14b3382bb7fe7e5445
 msgid "Two cases are worth knowing:"
 msgstr "Hay dos casos que conviene conocer:"
 
-#: ../../source/admin/data_entry.md:412 fb16a4c015c142b3945f973d213e3e74
+#: ../../source/admin/data_entry.md:413 25532dac8c364d04b0f972ac805eb03e
 msgid ""
-"**Someone coming back.** If the Alta request is applied to a member who "
-"already exists, the member **keeps the CBGP ID they already had**. The "
-"request's own number is not used."
+"**Someone coming back.** If the Alta request is accepted as a change to a"
+" member who already exists, the member **keeps the CBGP ID they already "
+"had**. The request's own number is not used."
 msgstr ""
-"**Alguien que vuelve.** Si la solicitud de alta se aplica a un miembro "
-"que ya existe, el miembro **conserva el ID CBGP que ya tenía**. El número"
-" propio de la solicitud no se usa."
+"**Alguien que vuelve.** Si la solicitud de alta se acepta como cambio de "
+"un miembro que ya existe, el miembro **conserva el ID CBGP que ya "
+"tenía**. El número propio de la solicitud no se usa."
 
-#: ../../source/admin/data_entry.md:415 8b11932926a54626bb6a1bf2a2abb4c7
+#: ../../source/admin/data_entry.md:416 888ea79bf0ab44d2b591a83add5b4e7d
 msgid ""
 "**Gaps in the numbering.** A number is never given out twice. A request "
 "that is rejected keeps its number, and so does one that is deleted (the "
@@ -1087,7 +1090,7 @@ msgstr ""
 "número pertenece a una sola persona, pero no con que los números sean "
 "consecutivos."
 
-#: ../../source/admin/data_entry.md:424 0946d932478d495b97c0a3e43a5f34d4
+#: ../../source/admin/data_entry.md:425 b47fef6bf3204e88afdf700bc3a4342a
 msgid ""
 "The CBGP ID is never typed, on any form. On the admin **Member** form it "
 "is read-only too: a member added there directly gets the next number when"
@@ -1106,11 +1109,11 @@ msgstr ""
 "esto existiera se cargaron de los registros del instituto; no se "
 "escribieron a mano."
 
-#: ../../source/admin/data_entry.md:431 40e0f950bb554b17b222a05d225b76de
+#: ../../source/admin/data_entry.md:432 47a573d647ac4dd5af91089d84a937c0
 msgid "Making a member Active sends the photo email"
 msgstr "Al pasar un miembro a Activo se envía el correo de la foto"
 
-#: ../../source/admin/data_entry.md:433 3c842cba2651413788d1ddd84192cdf4
+#: ../../source/admin/data_entry.md:434 a17c01179bfa4c02bf16d337d8d60959
 msgid ""
 "A member created from an Alta request starts as **Pending**. When the "
 "person has actually started, open the member, set **Status** to "
@@ -1130,7 +1133,7 @@ msgstr ""
 "recibe forma parte de la configuración del servidor "
 "([Configuración](../configuration.md#activity-triggers))."
 
-#: ../../source/admin/data_entry.md:441 813f551356534772a9159dacccb9016b
+#: ../../source/admin/data_entry.md:442 fb85f4b606394eab95f6f1004ea8d7ed
 msgid ""
 "A step-by-step guide to all of this, written for the personnel office, is"
 " on its own page: [Staff requests: the personnel office's "
@@ -1140,7 +1143,7 @@ msgstr ""
 "personal, en su propia página: [Solicitudes de personal: guía para la "
 "oficina de personal](staff_requests.md)."
 
-#: ../../source/admin/data_entry.md:444 ce202b02093f4e06b0dffd244fc3da67
+#: ../../source/admin/data_entry.md:445 00471a68026d4a97b9a3f5f65d113425
 msgid ""
 "How the three forms are set up, and how another institute can build its "
 "own, is on a page of its own: [Request forms](../request_forms.md)."

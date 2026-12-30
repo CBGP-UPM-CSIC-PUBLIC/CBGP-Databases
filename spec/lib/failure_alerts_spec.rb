@@ -113,7 +113,7 @@ RSpec.describe CBGP::FailureAlerts do
       handler = double('handler')
       allow(handler).to receive(:fire).and_raise(KeyError, 'no address for "new_member_reviewer"')
       stub_const('CBGP::Triggers::REGISTRY', { 'email' => handler })
-      dataset = instance_double(CBGP::Dataset, form_type: 'member', primary_id: 'm-1')
+      dataset = instance_double(CBGP::Dataset, form_type: 'member', record_key: 'm-1')
 
       expect { CBGP::Triggers.dispatch(type: 'email', params: { recipient_key: 'new_member_reviewer' }, dataset: dataset) }
         .to output(/trigger failed/).to_stderr
@@ -140,7 +140,7 @@ RSpec.describe CBGP::FailureAlerts do
 
     it 'answers a link to a record that no longer exists with "not found", and no alert' do
       allow_any_instance_of(CBGP::DatabasesApp).to receive(:get_record_form).and_return(nil)
-      allow(CBGP::Dataset).to receive(:load_from_primary_id).and_raise(SystemExit, "can't load record with primary id x")
+      allow(CBGP::Dataset).to receive(:load_from_record_key).and_raise(SystemExit, "can't load record with record key x")
       get '/cbgp/dataset/member/no-such-record'
       expect(last_response.status).to eq(404)
       expect(last_response.body).to include(CGI.escapeHTML(ui_text('record_not_found.title')))

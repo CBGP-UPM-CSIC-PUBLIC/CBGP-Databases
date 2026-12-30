@@ -147,7 +147,7 @@ RSpec.describe Mcp::Records::Context do
       allow(ctx).to receive(:record_stamps).and_return("#{BASE_URI}item/context/abc" => 'item_special')
 
       record = ctx.build_records(form, ["#{BASE_URI}item/context/abc"]).first
-      expect(record).to eq(form: 'item_special', id: 'abc', label: 'Ana',
+      expect(record).to eq(form: 'item_special', record_key: 'abc', label: 'Ana',
                            dates: { 'item_start' => '2020-01-01' }, fields: { 'item_name' => 'Ana', 'item_kind' => 'kind_a' },
                            value_labels: { 'item_kind' => 'Alpha' })
     end

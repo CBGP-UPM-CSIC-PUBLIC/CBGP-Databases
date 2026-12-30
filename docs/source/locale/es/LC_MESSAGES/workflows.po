@@ -1,0 +1,599 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) 2026, CBGP-UPM-INIA
+# This file is distributed under the same license as the CBGP-Databases
+# package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: CBGP-Databases 0.23.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-30 14:46+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: es\n"
+"Language-Team: es <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.17.0\n"
+
+#: ../../source/workflows.md:1 cf0c67329eca4cb3baad7f34637554c6
+msgid "Workflows"
+msgstr "Flujos de trabajo"
+
+#: ../../source/workflows.md:3 500b4f96170547caa98ce3d4f7eec1f0
+msgid ""
+"What happens after a member sends one of the three forms members fill in:"
+" **Staff: new hire (Alta)**, **Staff: leaving (Baja)** and **Project "
+"Application**. The first part is an overview for administrative staff; "
+"the second gives the same routes step by step, for technical staff, with "
+"the ontology construct behind each step."
+msgstr ""
+"Qué ocurre después de que un miembro envía uno de los tres formularios "
+"para miembros: **Personal: alta (nueva incorporación)**, **Personal: "
+"baja** y **Solicitud de proyecto**. La primera parte es un resumen para "
+"el personal de administración; la segunda recorre los mismos caminos paso"
+" a paso, para el personal técnico, con la construcción de la ontología "
+"que causa cada paso."
+
+#: ../../source/workflows.md:9 69a1fe0b01634bbbb9b492be548a4d6c
+msgid "Overview for administrative staff"
+msgstr "Resumen para el personal de administración"
+
+#: ../../source/workflows.md:11 2cfa30e64102434e814ddd8a3337165b
+msgid ""
+"The three routes. Alta and Baja go through the same four stops (submit, "
+"requests database, email notification to the personnel office, accept or "
+"reject); an accepted Alta leaves the member Pending until the status is "
+"set to Active by hand, which sends the photo email; an accepted Baja "
+"makes the member Historical. A Project Application goes to the projects "
+"database, the Projects Office is emailed, and it is curated as one of "
+"five kinds of project."
+msgstr ""
+"Los tres caminos. El alta y la baja pasan por las mismas cuatro paradas "
+"(envío, base de datos de solicitudes, correo de aviso a la oficina de "
+"personal, aceptar o rechazar); un alta aceptada deja al miembro Pendiente"
+" de alta hasta que se pasa a mano a Activo, lo que envía el correo de la "
+"foto; una baja aceptada deja al miembro Histórico. Una solicitud de "
+"proyecto va a la base de datos de proyectos, se avisa por correo a la "
+"Oficina de Proyectos y se clasifica como uno de cinco tipos de proyecto."
+
+#: ../../source/workflows.md:20 97857aef1e0b435fb32013e1d0508b74
+msgid ""
+"**Every Alta is automatically assigned its CBGP ID as soon as it is "
+"submitted,** before anyone has looked at it."
+msgstr ""
+"**Cada alta recibe automáticamente su ID CBGP en cuanto se envía,** antes"
+" de que nadie la haya revisado."
+
+#: ../../source/workflows.md:22 cf45356b1f5f4737a932fe0ea73ffcb5
+msgid ""
+"**Accepting an Alta makes the new member Pending, *not* Active.** When "
+"the person is ready, the personnel office changes the status to Active, "
+"and only then is the ID-card photo email sent. Accepting does not send "
+"any email."
+msgstr ""
+"**Al aceptar un alta, el nuevo miembro queda Pendiente de alta, *no* "
+"Activo.** Cuando la persona esté lista, la oficina de personal cambia el "
+"estado a Activo, y solo entonces se envía el correo para la foto de la "
+"tarjeta identificativa. Aceptar no envía ningún correo."
+
+#: ../../source/workflows.md:25 e51f939cf0a84b59843c6629f0c46b51
+msgid "**Accepting a Baja makes the member Historical.**"
+msgstr "**Al aceptar una baja, el miembro pasa a Histórico.**"
+
+#: ../../source/workflows.md:26 d14f6ef7e1d6494398ba84e7d7f76511
+msgid ""
+"**A rejected request is kept, not deleted.** It stays in the requests "
+"database, marked Rejected, and never reaches the member list. Its CBGP ID"
+" is not given to anyone else."
+msgstr ""
+"**Una solicitud rechazada se conserva, no se borra.** Se queda en la base"
+" de datos de solicitudes, marcada como Rechazada, y nunca llega a la "
+"lista de miembros. Su ID CBGP no se da a nadie más."
+
+#: ../../source/workflows.md:29 3b18b545b80c40588ebccfb5a62cc583
+msgid ""
+"**A Project Application is not accepted or rejected.** The Projects "
+"Office opens it, chooses the kind of project under *Curate it as*, and "
+"saves it. Whether the project was awarded is recorded later, in its "
+"status."
+msgstr ""
+"**Una solicitud de proyecto no se acepta ni se rechaza.** La Oficina de "
+"Proyectos la abre, elige el tipo de proyecto en *clasifíquelo como* y la "
+"guarda. Si el proyecto se concede se anota más tarde, en su estado."
+
+#: ../../source/workflows.md:33 b074345d8f554426aea679ed08d4c396
+msgid ""
+"How to accept or reject a request is in [Staff "
+"Requests](admin/staff_requests.md)."
+msgstr ""
+"Cómo aceptar o rechazar una solicitud se explica en [Solicitudes de "
+"personal](admin/staff_requests.md)."
+
+#: ../../source/workflows.md:35 2e1cd7d6107746ec835179b8d5fd2dd8
+msgid "Details for technical staff"
+msgstr "Detalles para el personal técnico"
+
+#: ../../source/workflows.md:37 9d7d12850fa74a089158daf410289674
+msgid ""
+"Each route step by step. Beside each step is the ontology construct that "
+"causes it: the code has nothing specific to these forms, it only reads "
+"these constructs. How to declare a request form is in [Request "
+"Forms](request_forms.md); the words *record key*, *changed record* and "
+"*value set on accept* are in the [Glossary](glossary.md)."
+msgstr ""
+"Cada camino paso a paso. Junto a cada paso está la construcción de la "
+"ontología que lo causa: el código no tiene nada específico de estos "
+"formularios, solo lee estas construcciones. Cómo declarar un formulario "
+"de solicitud se explica en [Formularios de solicitud](request_forms.md); "
+"las palabras *clave de registro*, *registro modificado* y *valor fijado "
+"al aceptar* están en el [Glosario](glossary.md)."
+
+#: ../../source/workflows.md:43 30929d9cb8bf4a2c9ba04c51480e5d73
+msgid "Staff: new hire (Alta)"
+msgstr "Personal: alta (nueva incorporación)"
+
+#: ../../source/workflows.md:45 1f08e70fb56a4fa595bc6ac3a0306f89
+msgid ""
+"**Member: opens *Staff: new hire (Alta)* from the user dashboard.** A "
+"user login sees only the forms meant for members."
+msgstr ""
+"**Miembro: abre *Personal: alta (nueva incorporación)* desde el panel de "
+"usuario.** Un usuario solo ve los formularios pensados para miembros."
+
+#: ../../source/workflows.md:47 68700822ad1d4cafbccc735f81306efc
+msgid "Ontology: `cbgp:memberrequest_alta local:form-category \"UserFacing\"`"
+msgstr "Ontología: `cbgp:memberrequest_alta local:form-category \"UserFacing\"`"
+
+#: ../../source/workflows.md:48 7fcb39cb1b34452c99aaee74bf0e7bfe
+msgid ""
+"**Member: fills in the fields.** Name, surname(s), DNI/NIE/PAS, start "
+"date, category and research group are required. A missing one redisplays "
+"the form with a banner, and nothing is saved until all are filled in."
+msgstr ""
+"**Miembro: rellena los campos.** Son obligatorios el nombre, los "
+"apellidos, el DNI/NIE/PAS, la fecha de inicio, la categoría y el grupo de"
+" investigación. Si falta alguno, el formulario se muestra de nuevo con un"
+" aviso, y no se guarda nada hasta que estén todos."
+
+#: ../../source/workflows.md:51 9048255f8e1240c19e0ca7512c76012c
+msgid ""
+"Ontology: `local:has-fields memberrequest-alta-fields`; six `local"
+":requires-field`"
+msgstr ""
+"Ontología: `local:has-fields memberrequest-alta-fields`; seis `local"
+":requires-field`"
+
+#: ../../source/workflows.md:53 fe5bf1fce2cd4fe3a4bed565f9e6bd07
+msgid ""
+"**Submit. System: saves it as a request, not as a member.** The request "
+"goes to the requests database, separate from the member list, with status"
+" Pending. The CBGP ID is assigned now: the highest number ever stored for"
+" it, in the current and the history store, plus one, so a number is never"
+" reused."
+msgstr ""
+"**Envío. Sistema: lo guarda como solicitud, no como miembro.** La "
+"solicitud va a la base de datos de solicitudes, separada de la lista de "
+"miembros, con estado Pendiente. El ID CBGP se asigna ahora: el número más"
+" alto que se haya guardado nunca para él, en el almacén actual y en el "
+"histórico, más uno, así que un número nunca se reutiliza."
+
+#: ../../source/workflows.md:57 92b50eb76bf4445c91bb0803f4aff401
+msgid ""
+"Ontology: `local:dbname \"memberrequest\"`; `local:has-defaults "
+"memberrequest_status_default` (`request_status_pending`); `local:request-"
+"status-field memberrequest_status`; `local:auto-increment-field "
+"member_cbgp_id`"
+msgstr ""
+"Ontología: `local:dbname \"memberrequest\"`; `local:has-defaults "
+"memberrequest_status_default` (`request_status_pending`); `local:request-"
+"status-field memberrequest_status`; `local:auto-increment-field "
+"member_cbgp_id`"
+
+#: ../../source/workflows.md:61 1a2298c679b6424394eef50797b652d6
+msgid ""
+"**System: email notification to the personnel office.** The subject is "
+"*New request: Staff: new hire (Alta)*; the body has a link to the request"
+" and no personal data. The address is set on the server, never in the "
+"public ontology."
+msgstr ""
+"**Sistema: correo de aviso a la oficina de personal.** El asunto es "
+"*Nueva solicitud: Personal: alta (nueva incorporación)*; el cuerpo lleva "
+"un enlace a la solicitud y ningún dato personal. La dirección se "
+"configura en el servidor, nunca en la ontología, que es pública."
+
+#: ../../source/workflows.md:65 95f6452038a04e74a3ca374568c000fb
+msgid ""
+"Ontology: `local:has-triggers member_new_submission_trigger`, with `local"
+":trigger-recipient-key \"new_member_reviewer\"`. Server: "
+"`TRIGGER_RECIPIENTS` gives the address for the key."
+msgstr ""
+"Ontología: `local:has-triggers member_new_submission_trigger`, con `local"
+":trigger-recipient-key \"new_member_reviewer\"`. Servidor: "
+"`TRIGGER_RECIPIENTS` da la dirección para esa clave."
+
+#: ../../source/workflows.md:68 66e279b291d74a46acb6e9be6b2bf3e6
+msgid ""
+"**Personnel office: opens the request** from the email link or from "
+"*Pending requests* on the dashboard. The panel looks for a member record "
+"with the same DNI/NIE/PAS (never by name); the form below the panel shows"
+" the request, which can be corrected and saved. Then one of:"
+msgstr ""
+"**Oficina de personal: abre la solicitud** desde el enlace del correo o "
+"desde *Solicitudes pendientes* en el panel. El recuadro busca un registro"
+" de miembro con el mismo DNI/NIE/PAS (nunca por el nombre); el formulario"
+" de debajo muestra la solicitud, que se puede corregir y guardar. "
+"Después, una de estas opciones:"
+
+#: ../../source/workflows.md:72 b32c166836df4d32898392d99383eea1
+msgid ""
+"*No member has that DNI/NIE/PAS:* **Accept: create a new Member record** "
+"creates the member from the request, with the CBGP ID assigned at "
+"submission. Ontology: `local:accept-may-create-record true`."
+msgstr ""
+"*Ningún miembro tiene ese DNI/NIE/PAS:* **Aceptar: crear un registro "
+"nuevo de Miembro** crea el miembro a partir de la solicitud, con el ID "
+"CBGP asignado en el envío. Ontología: `local:accept-may-create-record "
+"true`."
+
+#: ../../source/workflows.md:75 0cc4894f9c2f4887b9e0923884b124cd
+msgid ""
+"*A member already has it (someone coming back):* **Accept: change this "
+"Member record** updates that member from the request. The member keeps "
+"their old CBGP ID, so the request's new number goes unused. Ontology: "
+"`local:changes-records-of cbgp:member`, matched on the member form's "
+"`local:is-primary-id` field, `member_dni_nie_pas`."
+msgstr ""
+"*Un miembro ya lo tiene (alguien que vuelve):* **Aceptar: modificar este "
+"registro de Miembro** actualiza ese miembro a partir de la solicitud. El "
+"miembro conserva su ID CBGP anterior, así que el número nuevo de la "
+"solicitud no se usa. Ontología: `local:changes-records-of cbgp:member`, "
+"comparando el campo `local:is-primary-id` del formulario de miembro, "
+"`member_dni_nie_pas`."
+
+#: ../../source/workflows.md:80 7712e09d88634d8ab86cdbc782f3be9c
+msgid ""
+"*Either case:* **Reject** sets the request's status to Rejected. The "
+"request is kept, no member record is touched, and its CBGP ID is used up."
+msgstr ""
+"*En cualquier caso:* **Rechazar** pone el estado de la solicitud en "
+"Rechazada. La solicitud se conserva, no se toca ningún registro de "
+"miembro y su ID CBGP queda gastado."
+
+#: ../../source/workflows.md:82 def1aeb386ec4f1f85511455fa2761c8
+msgid ""
+"**Accept. System: writes the member record; the member's status is "
+"Pending.** Every field filled in on the request is copied onto the member"
+" record; blank request fields leave the member's values alone. The "
+"request becomes Accepted and records the member's record key. The history"
+" note reads *Changed by accepting the request Staff: new hire (Alta)*. No"
+" email is sent: Pending has no trigger."
+msgstr ""
+"**Aceptar. Sistema: escribe el registro del miembro; el estado del "
+"miembro es Pendiente de alta.** Cada campo rellenado en la solicitud se "
+"copia en el registro del miembro; los campos vacíos de la solicitud no "
+"cambian los valores del miembro. La solicitud pasa a Aceptada y guarda la"
+" clave de registro del miembro. La nota del historial dice *Modificado al"
+" aceptar la solicitud Personal: alta (nueva incorporación)*. No se envía "
+"ningún correo: Pendiente de alta no tiene disparador."
+
+#: ../../source/workflows.md:88 ad3984bbd6c64ed1b08b0023fe0960a5
+msgid ""
+"Ontology: `local:has-values-set-on-accept "
+"memberrequest_alta_sets_pending` (`local:set-on-accept-field "
+"member_status`, `local:set-on-accept-value pending`); `local:request-"
+"changed-record-field memberrequest_changed_record`"
+msgstr ""
+"Ontología: `local:has-values-set-on-accept "
+"memberrequest_alta_sets_pending` (`local:set-on-accept-field "
+"member_status`, `local:set-on-accept-value pending`); `local:request-"
+"changed-record-field memberrequest_changed_record`"
+
+#: ../../source/workflows.md:92 13e9414d500f4e13a3dc7532218c23a0
+msgid ""
+"**Personnel office: prints the Alta PDF for signatures** from the member "
+"record's *Print:* line. It shows whatever is saved in the record."
+msgstr ""
+"**Oficina de personal: imprime el PDF de alta para firmar** desde la "
+"línea *Imprimir:* del registro del miembro. Muestra lo que esté guardado "
+"en el registro."
+
+#: ../../source/workflows.md:94 3dbba1ced1404c9d868fded9b07c469d
+msgid ""
+"Ontology: `cbgp:member local:has-documents member_alta_sheet` (`local"
+":document-template \"hoja_alta.pdf\"`)"
+msgstr ""
+"Ontología: `cbgp:member local:has-documents member_alta_sheet` (`local"
+":document-template \"hoja_alta.pdf\"`)"
+
+#: ../../source/workflows.md:96 52f5979fa2e54181aecea5a3954b8f5b
+msgid ""
+"**Personnel office, by hand: sets the member's status to Active.** The "
+"system never does this itself: an administrator edits the member record "
+"and saves."
+msgstr ""
+"**Oficina de personal, a mano: pone el estado del miembro en Activo.** El"
+" sistema nunca lo hace por sí mismo: una persona de administración edita "
+"el registro del miembro y lo guarda."
+
+#: ../../source/workflows.md:98 30e1b8b49a204acf8b90dfb71ff935de
+msgid "Ontology: none; an ordinary edit of `member_status`."
+msgstr "Ontología: ninguna; es una edición normal de `member_status`."
+
+#: ../../source/workflows.md:99 afc4f6ba5149486190eaad5145f3a7f2
+msgid ""
+"**System: email notification to whoever schedules ID-card photos,** with "
+"the CBGP ID, name, surname(s) and research group."
+msgstr ""
+"**Sistema: correo de aviso a quien programa las fotos de la tarjeta "
+"identificativa,** con el ID CBGP, el nombre, los apellidos y el grupo de "
+"investigación."
+
+#: ../../source/workflows.md:101 cef36c6c05a5467e98436534c262724d
+msgid ""
+"Ontology: on the answer `cbgp:active`, `local:has-triggers "
+"member_active_photo_trigger`, with `local:trigger-recipient-key "
+"\"photo_id_scheduler\"` and four `local:trigger-includes-field`"
+msgstr ""
+"Ontología: en la respuesta `cbgp:active`, `local:has-triggers "
+"member_active_photo_trigger`, con `local:trigger-recipient-key "
+"\"photo_id_scheduler\"` y cuatro `local:trigger-includes-field`"
+
+#: ../../source/workflows.md:106 8baf617133284470bd55465fafa4c607
+msgid "Staff: leaving (Baja)"
+msgstr "Personal: baja"
+
+#: ../../source/workflows.md:108 ff5777ab392a4069b344867d9d324b44
+msgid "It can only change an existing member record, never create one."
+msgstr "Solo puede modificar un registro de miembro existente, nunca crear uno."
+
+#: ../../source/workflows.md:110 262727b3114e4490922a8519d3975fa8
+msgid ""
+"**Member: opens *Staff: leaving (Baja)* and fills it in.** Name, "
+"surname(s), DNI/NIE/PAS and end date are required."
+msgstr ""
+"**Miembro: abre *Personal: baja* y lo rellena.** Son obligatorios el "
+"nombre, los apellidos, el DNI/NIE/PAS y la fecha de fin."
+
+#: ../../source/workflows.md:112 13175f34a00943b184d8ae4ac0016ff0
+msgid ""
+"Ontology: `local:form-category \"UserFacing\"`; `local:has-fields "
+"memberrequest-baja-fields`; four `local:requires-field`"
+msgstr ""
+"Ontología: `local:form-category \"UserFacing\"`; `local:has-fields "
+"memberrequest-baja-fields`; cuatro `local:requires-field`"
+
+#: ../../source/workflows.md:114 817830378491481faab0c6d74316fd13
+msgid ""
+"**Submit. System: saves it as a request, status Pending,** in the same "
+"requests database as the Alta. No number is assigned."
+msgstr ""
+"**Envío. Sistema: lo guarda como solicitud, con estado Pendiente,** en la"
+" misma base de datos de solicitudes que el alta. No se asigna ningún "
+"número."
+
+#: ../../source/workflows.md:116 6ee1e75d2c8e4835bb37bf52edd0cdd7
+msgid ""
+"Ontology: `local:dbname \"memberrequest\"`; `local:has-defaults "
+"memberrequest_status_default`; no `local:auto-increment-field`"
+msgstr ""
+"Ontología: `local:dbname \"memberrequest\"`; `local:has-defaults "
+"memberrequest_status_default`; ningún `local:auto-increment-field`"
+
+#: ../../source/workflows.md:119 804e0d1328d94baa8cbad2bd07b5c60c
+msgid ""
+"**System: email notification to the personnel office,** by the same "
+"trigger as the Alta."
+msgstr ""
+"**Sistema: correo de aviso a la oficina de personal,** con el mismo "
+"disparador que el alta."
+
+#: ../../source/workflows.md:121 0f7e6db7eb454f948dd642f21bbd8270
+msgid "Ontology: `local:has-triggers member_new_submission_trigger`"
+msgstr "Ontología: `local:has-triggers member_new_submission_trigger`"
+
+#: ../../source/workflows.md:122 9a53d7c47d70495b8814fc80da554784
+msgid ""
+"**Personnel office: opens the request.** The panel looks for the member "
+"with the same DNI/NIE/PAS. Then one of:"
+msgstr ""
+"**Oficina de personal: abre la solicitud.** El recuadro busca el miembro "
+"con el mismo DNI/NIE/PAS. Después, una de estas opciones:"
+
+#: ../../source/workflows.md:124 4a09090a3edc404faf7f7ac2ff2d24d3
+msgid ""
+"*A member has it:* **Accept: change this Member record** copies the "
+"request's values (the end date and the rest) onto the member record, and "
+"the member becomes Historical. Ontology: `local:has-values-set-on-accept "
+"memberrequest_baja_sets_historical`."
+msgstr ""
+"*Un miembro lo tiene:* **Aceptar: modificar este registro de Miembro** "
+"copia los valores de la solicitud (la fecha de fin y los demás) en el "
+"registro del miembro, y el miembro pasa a Histórico. Ontología: `local"
+":has-values-set-on-accept memberrequest_baja_sets_historical`."
+
+#: ../../source/workflows.md:128 bf3714bc1f774bb7b2db51a779f4eb87
+msgid ""
+"*No member has it:* there is no Accept button; correct the DNI/NIE/PAS on"
+" the request, save, then accept. Ontology: `local:accept-may-create-"
+"record false`."
+msgstr ""
+"*Ningún miembro lo tiene:* no hay botón de aceptar; corrija el "
+"DNI/NIE/PAS en la solicitud, guárdela y después acéptela. Ontología: "
+"`local:accept-may-create-record false`."
+
+#: ../../source/workflows.md:131 cf80232c098d488e9a67942c2fea1d44
+msgid ""
+"*Either case:* **Reject** sets the request's status to Rejected; it is "
+"kept, and the member is untouched."
+msgstr ""
+"*En cualquier caso:* **Rechazar** pone el estado de la solicitud en "
+"Rechazada; la solicitud se conserva y el miembro no se toca."
+
+#: ../../source/workflows.md:133 693db7fb4d7248fc8280eb2b2809192e
+msgid ""
+"**Accept. Personnel office: prints the Baja PDF for signatures.** The "
+"request becomes Accepted and records the member's record key. The Baja "
+"PDF shows the end date now that it is in the member record; the reason "
+"for leaving is written on it by hand. No email is sent: Historical has no"
+" trigger."
+msgstr ""
+"**Aceptar. Oficina de personal: imprime el PDF de baja para firmar.** La "
+"solicitud pasa a Aceptada y guarda la clave de registro del miembro. El "
+"PDF de baja muestra la fecha de fin, ahora que está en el registro del "
+"miembro; el motivo de la baja se escribe en él a mano. No se envía ningún"
+" correo: Histórico no tiene disparador."
+
+#: ../../source/workflows.md:137 d5d12bb7e7c14126b5e8a97bb559cd38
+msgid ""
+"Ontology: `local:request-changed-record-field "
+"memberrequest_changed_record`; `cbgp:member local:has-documents "
+"member_baja_sheet`"
+msgstr ""
+"Ontología: `local:request-changed-record-field "
+"memberrequest_changed_record`; `cbgp:member local:has-documents "
+"member_baja_sheet`"
+
+#: ../../source/workflows.md:140 9b8320e0f5dd4121aca70f4ea8378fe3
+msgid "Project Application"
+msgstr "Solicitud de proyecto"
+
+#: ../../source/workflows.md:142 bcf38f369e374b77b71540eb633ef290
+msgid ""
+"It is not a request: there is no requests database, no status Pending, "
+"and no Accept or Reject."
+msgstr ""
+"No es una solicitud de las de personal: no hay base de datos de "
+"solicitudes, ni estado Pendiente, ni Aceptar o Rechazar."
+
+#: ../../source/workflows.md:145 7c9d5f303da24dc38c13d8b5456b48d0
+msgid ""
+"**Member: opens *Project Application* and fills it in:** title, call, "
+"application URL, PI and co-PI, funding, status and comments. The "
+"application URL and the PI's NIE are required."
+msgstr ""
+"**Miembro: abre *Solicitud de proyecto* y la rellena:** título, "
+"convocatoria, URL de la solicitud, IP y co-IP, financiación, estado y "
+"comentarios. Son obligatorios la URL de la solicitud y el NIE del IP."
+
+#: ../../source/workflows.md:148 7c9798dc68d844f4a9d6af1aa1b97121
+msgid ""
+"Ontology: `cbgp:userproject local:form-category \"UserFacing\"`; `local"
+":has-fields user-project-fields`; two `local:requires-field`"
+msgstr ""
+"Ontología: `cbgp:userproject local:form-category \"UserFacing\"`; `local"
+":has-fields user-project-fields`; dos `local:requires-field`"
+
+#: ../../source/workflows.md:150 0ffb9ad92a0347558aaa402ef34b3b7a
+msgid ""
+"**Submit. System: saves it straight into the projects database,** beside "
+"the curated projects, stamped as a Project Application record. It is not "
+"a request, so it is not in the dashboard's *Pending requests* list."
+msgstr ""
+"**Envío. Sistema: la guarda directamente en la base de datos de "
+"proyectos,** junto a los proyectos ya clasificados, marcada como registro"
+" de Solicitud de proyecto. No es una solicitud de personal, así que no "
+"aparece en la lista *Solicitudes pendientes* del panel."
+
+#: ../../source/workflows.md:153 e7b4472bc9eb45b3a47c0e89bccb476e
+msgid ""
+"Ontology: `local:dbname \"project\"`; no `local:request-status-field`, no"
+" `local:changes-records-of`; the record's `dcterms:type` is "
+"`cbgp:userproject`"
+msgstr ""
+"Ontología: `local:dbname \"project\"`; ningún `local:request-status-"
+"field` ni `local:changes-records-of`; el `dcterms:type` del registro es "
+"`cbgp:userproject`"
+
+#: ../../source/workflows.md:156 50eaf8d2117f40f4be948660effaa7d6
+msgid ""
+"**System: email notification to the Projects Office.** The subject is "
+"*New project application:* and the title; the body carries the fields the"
+" Projects Office needs, and a link to the record."
+msgstr ""
+"**Sistema: correo de aviso a la Oficina de Proyectos.** El asunto es "
+"*Nueva solicitud de proyecto:* y el título; el cuerpo lleva los campos "
+"que necesita la Oficina de Proyectos y un enlace al registro."
+
+#: ../../source/workflows.md:159 71fa8fb1781945e697a568285308700f
+msgid ""
+"Ontology: `local:has-triggers userproject_new_submission_trigger`, with "
+"`local:trigger-recipient-key \"new_project_reviewer\"` and nine `local"
+":trigger-includes-field`"
+msgstr ""
+"Ontología: `local:has-triggers userproject_new_submission_trigger`, con "
+"`local:trigger-recipient-key \"new_project_reviewer\"` y nueve `local"
+":trigger-includes-field`"
+
+#: ../../source/workflows.md:162 983fcc3aed154df1a59a15d593dafedc
+msgid ""
+"**Projects Office: opens the record and chooses under *Curate it as*** "
+"one of the five project forms that share the projects database: European,"
+" National/regional, Personnel, Private, and Programa propio."
+msgstr ""
+"**Oficina de Proyectos: abre el registro y elige en *clasifíquelo como***"
+" uno de los cinco formularios de proyecto que comparten la base de datos "
+"de proyectos: europeos, nacionales y regionales, de personal, privados y "
+"Programa propio."
+
+#: ../../source/workflows.md:165 2b32fe2455dc4a2eba448cd0b3044287
+msgid ""
+"Ontology: the forms with `local:form-category \"Core\"` and the same "
+"`local:dbname \"project\"`"
+msgstr ""
+"Ontología: los formularios con `local:form-category \"Core\"` y el mismo "
+"`local:dbname \"project\"`"
+
+#: ../../source/workflows.md:167 ad49c00631994ffa9c1e9709fd388ecc
+msgid ""
+"**Save. Projects Office: completes it under the chosen form and saves.** "
+"The record keeps its record key and is now typed as the chosen form. A "
+"warning lists any values the chosen form has no field for; the earlier "
+"version stays in the history. The institute internal code must not "
+"already be on another project. The outcome (Proposed, Awarded, Rejected, "
+"Withdrawn) is recorded in the project's status."
+msgstr ""
+"**Guardar. Oficina de Proyectos: lo completa en el formulario elegido y "
+"lo guarda.** El registro conserva su clave de registro y pasa a ser del "
+"formulario elegido. Un aviso enumera los valores para los que el "
+"formulario elegido no tiene campo; la versión anterior queda en el "
+"historial. El código interno del instituto no puede estar ya en otro "
+"proyecto. El resultado (Propuesto, Concedido, Rechazado, Retirado) se "
+"anota en el estado del proyecto."
+
+#: ../../source/workflows.md:173 8b74563c0fcc44f1862412422eb514a6
+msgid ""
+"Ontology: `dcterms:type` becomes the chosen form; `project_internal_code`"
+" is the `local:is-primary-id` field; the chosen form's `local:has-"
+"defaults` and `local:has-conditional-requirements` apply"
+msgstr ""
+"Ontología: `dcterms:type` pasa a ser el formulario elegido; "
+"`project_internal_code` es el campo `local:is-primary-id`; se aplican los"
+" `local:has-defaults` y `local:has-conditional-requirements` del "
+"formulario elegido"
+
+#: ../../source/workflows.md:177 6bb01d539d0542898d9d4426b9d731d1
+msgid ""
+"The Cambio request form (`memberrequest_cambio`) exists but is switched "
+"off (`local:form-category \"Disabled\"`), so it is not shown here."
+msgstr ""
+"El formulario de solicitud de cambio (`memberrequest_cambio`) existe pero"
+" está desactivado (`local:form-category \"Disabled\"`), así que no "
+"aparece aquí."
+
+#: ../../source/workflows.md:15 b3d3ab0928fc4616a5047733b4d37b21
+msgid ""
+"Read each line from left to right. A black bar is a stop that the Alta "
+"and the Baja share. The Project Application has no Accept or Reject: the "
+"Projects Office files it as the right kind of project. Click the map to "
+"see it full size."
+msgstr ""
+"Lea cada línea de izquierda a derecha. Una barra negra es una parada que "
+"comparten el alta y la baja. La solicitud de proyecto no se acepta ni se "
+"rechaza: la Oficina de Proyectos la archiva como el tipo de proyecto que "
+"corresponda. Pulse el mapa para verlo a tamaño completo."
+

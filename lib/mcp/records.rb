@@ -9,10 +9,11 @@ module Mcp
   # names a particular form or field; it all comes from the ontology.
   #
   # The record identity every tool uses, so one tool's output is the next
-  # tool's input:   { form:, id:, label: }
+  # tool's input:   { form:, record_key:, label: }
   #   form   the form class that wrote the record (the dcterms:type stamp),
   #          e.g. "funding_commitment"
-  #   id     the record's permanent id (a UUID), unchanged by edits
+  #   record_key  the record's record key: the permanent, system-generated UUID
+  #               in its IRI, unchanged by edits (never a CBGP ID or a DNI)
   #   label  what a person would call it, e.g. "Álvarez, Olga"
   module Records
     # description: what the form's records ARE, in the current language (the
@@ -27,7 +28,7 @@ module Mcp
 
     OPS = {
       'contains' => 'text contains the value (ignores case and accents) - the default',
-      'equals' => 'the stored value is exactly the value (use for ids, DNI, codes, controlled-vocabulary ids)',
+      'equals' => 'the stored value is exactly the value (use for record keys, DNI, codes, fixed-list answer ids)',
       'not_contains' => 'text does NOT contain the value (records with no value at all also match)',
       'not_equals' => 'the stored value is NOT exactly the value (records with no value at all also match)',
       'between' => 'a date lies between start and end (inclusive; either may be omitted). Dates only',
@@ -330,11 +331,11 @@ module Mcp
 
       # --- identity and labels --------------------------------------------
 
-      def graph_uri(form, id)
-        "#{BASE_URI}#{form.storage}/context/#{validate_iri_component!(id.to_s.strip, field: 'id')}"
+      def graph_uri(form, record_key)
+        "#{BASE_URI}#{form.storage}/context/#{validate_iri_component!(record_key.to_s.strip, field: 'record_key')}"
       end
 
-      def id_from_graph(form, graph)
+      def record_key_from_graph(form, graph)
         graph.to_s.delete_prefix("#{BASE_URI}#{form.storage}/context/")
       end
 
@@ -380,8 +381,8 @@ module Mcp
 
       # --- cross-references -----------------------------------------------
 
-      # The record a reference field's stored value points to: { form:, id:,
-      # label: } or nil when no record holds that value (a dangling key).
+      # The record a reference field's stored value points to: { form:,
+      # record_key:, label: } or nil when no record holds that value (a dangling key).
       def resolve_reference(field, value)
         key = [field[:references_target], field[:references_via], value.to_s]
         return @references[key] if @references.key?(key)
@@ -397,7 +398,7 @@ module Mcp
         graph = execute_search(dataset_type: target.storage, search_params: { via => value, "#{via}__exact" => '1' }).first
         return nil unless graph
 
-        build_records(target, [graph]).first&.slice(:form, :id, :label)
+        build_records(target, [graph]).first&.slice(:form, :record_key, :label)
       end
       private :lookup_reference
 
@@ -405,7 +406,7 @@ module Mcp
 
       # Records for graph URIs, in the given order (graphs that hold no record
       # are left out), as plain hashes:
-      #   { form:, id:, label:, dates: {field => value}, fields: {field => value},
+      #   { form:, record_key:, label:, dates: {field => value}, fields: {field => value},
       #     value_labels: {field => label(s)} }
       # Date-typed fields appear only under dates (so a timeline can be built
       # without knowing field types); blank fields are omitted; value_labels
@@ -454,13 +455,13 @@ module Mcp
         # a row with nothing in it; a real record always holds a value.
         return nil if dates.empty? && values.empty?
 
-        record = { form: form_name, id: id_from_graph(form, graph), label: label_for(form.name, raw), dates: dates, fields: values }
+        record = { form: form_name, record_key: record_key_from_graph(form, graph), label: label_for(form.name, raw), dates: dates, fields: values }
         record[:value_labels] = value_labels unless value_labels.empty?
         record
       end
       private :serialize
 
-      # { field => [{ value:, label:, form:, id: } | { value:, found: false }] }
+      # { field => [{ value:, label:, form:, record_key: } | { value:, found: false }] }
       # for every cross-reference field a serialized record has a value for.
       def references_for(form, record)
         fields(form.name).each_with_object({}) do |f, out|

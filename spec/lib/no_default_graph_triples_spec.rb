@@ -49,7 +49,7 @@ RSpec.describe 'no bare default-graph triples in generated SPARQL Update text' d
   describe 'write_dataset_to_db_query' do
     it "wraps every provenance and field triple inside the record's own GRAPH block" do
       dataset = CBGP::Dataset.new(type: 'personnel_project')
-      dataset.primary_id = 'abc-123'
+      dataset.record_key = 'abc-123'
       dataset.title = 'A Project'
 
       query = write_dataset_to_db_query(dataset: dataset, oldid: nil, form: 'personnel_project')[:query]

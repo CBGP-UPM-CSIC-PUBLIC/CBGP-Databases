@@ -47,9 +47,9 @@ dois.each do |doi|
   harvested = CBGP::Parsers.harvest_orcids_from_authors(authors: result[:authors], member_index: member_index)
   harvested.each do |h|
     member_ds = CBGP::Dataset.load_from_graph(database: 'member', graph: h[:graph],
-                                               pre_fetched_primary_id: h[:graph].split('/').last)
+                                               pre_fetched_record_key: h[:graph].split('/').last)
     member_ds.orcid = h[:orcid]
-    CBGP::Dataset.write_to_db(dataset: member_ds, oldid: member_ds.primary_id)
+    CBGP::Dataset.write_to_db(dataset: member_ds, oldid: member_ds.record_key)
     puts "HARVESTED #{h[:orcid]} -> #{h[:graph]}"
     harvested_count += 1
 
@@ -65,13 +65,13 @@ dois.each do |doi|
   next unless graph
 
   pub = CBGP::Dataset.load_from_graph(graph: graph, database: 'publication',
-                                       pre_fetched_primary_id: graph.split('/').last)
+                                       pre_fetched_record_key: graph.split('/').last)
   existing = pub.cbgp_author_orcids.to_a
   merged = (existing + matched_orcids).uniq
   next if merged.sort == existing.sort
 
   pub.cbgp_author_orcids = merged
-  CBGP::Dataset.write_to_db(dataset: pub, oldid: pub.primary_id)
+  CBGP::Dataset.write_to_db(dataset: pub, oldid: pub.record_key)
   puts "UPDATED #{doi} -> #{merged} (added #{(merged - existing).inspect})"
   updated += 1
 end

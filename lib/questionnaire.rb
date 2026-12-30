@@ -50,7 +50,7 @@ class Questionnaire
     # isn't also a form class) - a calculated field's widget just never
     # appears there, same graceful degradation as required_fields.
     @formulas = CBGP::Dataset.form_formulas(form: @questionnaire_type)
-    # Fields this form numbers automatically (local:numbers-field): shown
+    # Fields this form numbers automatically (local:auto-increment-field): shown
     # read-only, like a calculated field. Same per-form caveat as @formulas.
     @numbered_fields = CBGP::Dataset.form_numbered_fields(form: @questionnaire_type).to_set
     @required_when = build_required_when_hints # {questionclass => "Required when X is Y"}, display-only
@@ -214,7 +214,7 @@ class QuestionnaireQuestion
     # the server-side computation in CBGP::Dataset.evaluate_calculated_fields
     # is what's actually authoritative.
     @formula = formula
-    # numbered: true if THIS form numbers the field (local:numbers-field);
+    # numbered: true if THIS form numbers the field (local:auto-increment-field);
     # _question.erb then shows it read-only (_numbered.erb). Display-only:
     # CBGP::Dataset.assign_numbers is what sets the value.
     @numbered = numbered

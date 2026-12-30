@@ -76,12 +76,12 @@ rescue ArgumentError
   []
 end
 
-# [[label, shown value], ...]: what +primary_id+'s record holds under
+# [[label, shown value], ...]: what +record_key+'s record holds under
 # +from_form+ that +to_form+ has no field for - it would be lost on saving the
 # record under +to_form+ (the earlier version stays in the history).
-def values_not_carried(from_form:, to_form:, primary_id:)
+def values_not_carried(from_form:, to_form:, record_key:)
   target = CBGP::Dataset.fields_for(to_form).map { |f| f[:questionclass] }
-  source = CBGP::Dataset.load_from_primary_id(database: from_form, primary_id: primary_id)
+  source = CBGP::Dataset.load_from_record_key(database: from_form, record_key: record_key)
   source.fields.reject { |f| target.include?(f[:questionclass]) || f[:method].nil? }.filter_map do |field|
     value = source.public_send(field[:method])
     next if blank_field_value?(value)

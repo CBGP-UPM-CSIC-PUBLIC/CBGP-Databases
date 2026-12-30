@@ -96,9 +96,9 @@ todo.each do |m|
   puts "#{dry_run ? 'WOULD SET' : 'SET'} #{id} -> #{graph.split('/').last} " \
        "(#{plain(m[:member_start_date])} to #{plain(m[:member_end_date])})"
   unless dry_run
-    ds = CBGP::Dataset.load_from_graph(database: 'member', graph: graph, pre_fetched_primary_id: graph.split('/').last)
+    ds = CBGP::Dataset.load_from_graph(database: 'member', graph: graph, pre_fetched_record_key: graph.split('/').last)
     ds.cbgp_id = id.to_s
-    write_dataset_to_db(dataset: ds, oldid: ds.primary_id, note: NOTE)
+    write_dataset_to_db(dataset: ds, oldid: ds.record_key, note: NOTE)
   end
   written += 1
 end

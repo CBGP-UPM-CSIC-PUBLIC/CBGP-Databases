@@ -21,7 +21,7 @@ RSpec.describe 'stored values on the edit page are escaped', type: :request do
 
   let(:entry) do
     ds = CBGP::Dataset.new(type: 'member')
-    ds.primary_id = 'm-1'
+    ds.record_key = 'm-1'
     ds.name = PAYLOAD          # text widget
     ds.surname = PAYLOAD       # text widget, also the cross-reference label of members
     ds.office = PAYLOAD        # free-text widget
@@ -34,7 +34,7 @@ RSpec.describe 'stored values on the edit page are escaped', type: :request do
   before do
     header 'Host', 'localhost'
     post '/cbgp/login', username: 'test-admin', password: 'test'
-    allow(CBGP::Dataset).to receive(:load_from_primary_id).and_return(entry)
+    allow(CBGP::Dataset).to receive(:load_from_record_key).and_return(entry)
     allow_any_instance_of(CBGP::DatabasesApp).to receive(:get_record_form).and_return(nil) # no live store in specs
     allow(CBGP::RelatedRecords).to receive(:panels_for).and_return([])
   end

@@ -15,28 +15,28 @@ RSpec.describe 'stored numbers are canonical in every UI language' do
 
   it 'loads a stored number from a graph in a Spanish session' do
     ds = CBGP::Dataset.load_from_graph(graph: graph, database: 'funding_commitment',
-                                       pre_fetched_details: { commitment_percentage: '60.00' }, pre_fetched_primary_id: 'c-1')
+                                       pre_fetched_details: { commitment_percentage: '60.00' }, pre_fetched_record_key: 'c-1')
     expect(ds.percentage).to eq('60.00')
   end
 
   it 'loads a stored currency amount with a decimal point in a Spanish session' do
     ds = CBGP::Dataset.load_from_graph(graph: graph, database: 'personnel_project',
-                                       pre_fetched_details: { personnel_project_total_funding: '1234.56' }, pre_fetched_primary_id: 'p-1')
+                                       pre_fetched_details: { personnel_project_total_funding: '1234.56' }, pre_fetched_record_key: 'p-1')
     expect(ds.total_funding).to eq('1234.56')
   end
 
-  it 'loads by primary id in a Spanish session too (the edit page)' do
+  it 'loads by record key in a Spanish session too (the edit page)' do
     allow(CBGP::Dataset).to receive(:retrieve_dataset_graph_query).and_return([{ g: graph }])
     allow(CBGP::Dataset).to receive(:fetch_datasets_raw_data)
       .and_return([{ dataset: graph, commitment_percentage: '60.00' }])
-    ds = CBGP::Dataset.load_from_primary_id(primary_id: 'c-1', database: 'funding_commitment')
+    ds = CBGP::Dataset.load_from_record_key(record_key: 'c-1', database: 'funding_commitment')
     expect(ds.percentage).to eq('60.00')
   end
 
   it 'leaves the viewer\'s language as it found it, even if loading fails' do
     expect do
       CBGP::Dataset.load_from_graph(graph: graph, database: 'funding_commitment',
-                                    pre_fetched_details: { commitment_percentage: 'not a number' }, pre_fetched_primary_id: 'c-1')
+                                    pre_fetched_details: { commitment_percentage: 'not a number' }, pre_fetched_record_key: 'c-1')
     end.to raise_error(ArgumentError)
     expect(Thread.current[:language]).to eq('es')
   end

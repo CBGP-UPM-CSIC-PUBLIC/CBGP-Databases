@@ -28,7 +28,7 @@ RSpec.describe 'printable documents', type: :request do
 
   let(:entry) do
     ds = CBGP::Dataset.new(type: 'member')
-    ds.primary_id = 'm-1'
+    ds.record_key = 'm-1'
     ds.name = 'Marija'
     ds.surname = 'Ćužić'
     ds.cbgp_id = '3173'
@@ -41,7 +41,7 @@ RSpec.describe 'printable documents', type: :request do
     stub_const('DOCUMENT_TEMPLATES_DIR', @templates)
     header 'Host', 'localhost'
     CBGP::Documents.clear_cache!
-    allow(CBGP::Dataset).to receive(:load_from_primary_id).and_return(entry)
+    allow(CBGP::Dataset).to receive(:load_from_record_key).and_return(entry)
     allow(CBGP::RelatedRecords).to receive(:panels_for).and_return([])
     allow_any_instance_of(CBGP::DatabasesApp).to receive(:get_record_form).and_return('member')
   end
@@ -92,8 +92,8 @@ RSpec.describe 'printable documents', type: :request do
     it 'shows no Print panel on a form that offers no documents' do
       allow_any_instance_of(CBGP::DatabasesApp).to receive(:get_record_form).and_return('publication')
       publication = CBGP::Dataset.new(type: 'publication')
-      publication.primary_id = 'p-1'
-      allow(CBGP::Dataset).to receive(:load_from_primary_id).and_return(publication)
+      publication.record_key = 'p-1'
+      allow(CBGP::Dataset).to receive(:load_from_record_key).and_return(publication)
       get '/cbgp/dataset/publication/p-1'
 
       expect(last_response.status).to eq(200)

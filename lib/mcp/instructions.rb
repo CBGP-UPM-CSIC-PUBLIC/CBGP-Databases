@@ -15,10 +15,11 @@ module Mcp
     1. Never invent data. Every name, number and date in your answer must come from a tool result. If the tools
        return nothing, say you found nothing.
     2. Start with describe_form (no arguments) to see the forms, then describe_form {form} for the exact field names.
-       Never guess a field name or an id.
+       Never guess a field name or a record key.
     3. A person asked about by name: search_records on the name field (try the surname alone first). If more than one
        record matches, STOP and ask the user which one - show each one's label and a distinguishing detail. Never pick one.
-    4. Every record has form + id + label. Pass form and id to get_record, linked_records and record_history.
+    4. Every record has form + record_key + label. The record_key is the system's permanent key for the record (a UUID),
+       not the CBGP ID or any other identifier. Pass form and record_key to get_record, linked_records and record_history.
     5. Dates are YYYY-MM-DD. The word "today" (Spanish "hoy") means the day the question is asked.
     6. If a tool returns an error, read it: it says what is valid. Fix the call and retry once.
     7. Questions come in English or Spanish. Answer in the language the user used, and pass that language ("en" or "es")
@@ -37,8 +38,8 @@ module Mcp
     HOW TO COMBINE TOOLS
     - "Tell me about X": search_records to find X, then get_record for the full picture.
     - "What is connected to X" (projects, commitments, publications of a person; people of a project):
-      linked_records {form, id}.
-    - "How did X change over time" / "what was X before": record_history {form, id}.
+      linked_records {form, record_key}.
+    - "How did X change over time" / "what was X before": record_history {form, record_key}.
     - "Who WAS in X" / "which ever had X" (an earlier value), or a field no longer on the form:
       search_history {form, field, value}. search_records only sees today's values.
     - "Chart / graph / plot / bar chart of X by Y": chart_breakdown {form, group_by}; "... per year / over time":

@@ -8,7 +8,7 @@ RSpec.describe Mcp::Tools::SearchHistory do
 
   def row(id, value, from:, until_at: nil, snapshot: nil)
     current = snapshot.nil?
-    { primary_id: id, current: current, value: value, valid_from: from, valid_until: until_at,
+    { record_key: id, current: current, value: value, valid_from: from, valid_until: until_at,
       graph_uri: current ? "#{base}/context/#{id}" : "#{base}/history/#{id}/#{snapshot}" }
   end
 
@@ -30,7 +30,7 @@ RSpec.describe Mcp::Tools::SearchHistory do
     # Like the real one: a record with no current version is not returned.
     allow_any_instance_of(Mcp::Records::Context).to receive(:build_records) do |_ctx, _form, graphs|
       graphs.map { |g| g.split('/').last }.reject { |id| @deleted.include?(id) }
-            .map { |id| { form: 'member', id: id, label: "Person #{id}" } }
+            .map { |id| { form: 'member', record_key: id, label: "Person #{id}" } }
     end
   end
 
@@ -41,7 +41,7 @@ RSpec.describe Mcp::Tools::SearchHistory do
     out = call('form' => 'member', 'field' => 'member_name', 'value' => 'lab a')
     expect(out['total']).to eq(1)
     rec = out['records'].first
-    expect(rec).to include('id' => 'm1', 'label' => 'Person m1', 'holds_now' => false)
+    expect(rec).to include('record_key' => 'm1', 'label' => 'Person m1', 'holds_now' => false)
     expect(rec).not_to have_key('deleted')
     expect(rec['matches']).to eq([{ 'value' => 'Lab A', 'valid_from' => '2026-01-01', 'valid_until' => '2026-03-01' }])
   end

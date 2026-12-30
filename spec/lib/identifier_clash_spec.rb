@@ -17,7 +17,7 @@ require_relative '../../app/controllers/application_controller'
 RSpec.describe 'saving a record whose identifier already exists' do
   let(:base_params) do
     { 'database' => 'member', 'member_name' => 'Ana', 'member_surnames' => 'Prueba Ejemplo',
-      'member_dni_nie_pas' => '12345678Z', 'primary_id' => '' }
+      'member_dni_nie_pas' => '12345678Z', 'record_key' => '' }
   end
 
   before do
@@ -37,7 +37,7 @@ RSpec.describe 'saving a record whose identifier already exists' do
   end
 
   def existing(*ids)
-    allow(CBGP::Dataset).to receive(:get_primary_id).and_return(ids)
+    allow(CBGP::Dataset).to receive(:get_record_key).and_return(ids)
   end
 
   def written
@@ -50,7 +50,7 @@ RSpec.describe 'saving a record whose identifier already exists' do
       existing
       save(base_params)
       expect(written[:oldid]).to be_nil
-      expect(written[:dataset].primary_id).to match(/\A\h{8}-/)
+      expect(written[:dataset].record_key).to match(/\A\h{8}-/)
     end
 
     it 'is refused, pointing at the existing record, and writes nothing' do
@@ -65,12 +65,12 @@ RSpec.describe 'saving a record whose identifier already exists' do
   end
 
   context 'an edit' do
-    let(:params) { base_params.merge('primary_id' => 'record-being-edited') }
+    let(:params) { base_params.merge('record_key' => 'record-being-edited') }
 
     it 'updates its own record when the identifier is its own' do
       existing('record-being-edited')
       save(params)
-      expect(written[:dataset].primary_id).to eq('record-being-edited')
+      expect(written[:dataset].record_key).to eq('record-being-edited')
       expect(written[:oldid]).to eq('record-being-edited')
     end
 
@@ -83,7 +83,7 @@ RSpec.describe 'saving a record whose identifier already exists' do
     it 'is not blocked by other records already sharing the value (e.g. a placeholder like XXXXXXXX)' do
       existing('another-record', 'record-being-edited')
       save(params)
-      expect(written[:dataset].primary_id).to eq('record-being-edited')
+      expect(written[:dataset].record_key).to eq('record-being-edited')
     end
   end
 
@@ -94,7 +94,7 @@ RSpec.describe 'saving a record whose identifier already exists' do
       existing('existing-record-id')
       save(base_params)
       expect(written[:oldid]).to be_nil
-      expect(written[:dataset].primary_id).not_to eq('existing-record-id')
+      expect(written[:dataset].record_key).not_to eq('existing-record-id')
     end
   end
 
@@ -121,10 +121,10 @@ RSpec.describe 'saving a record whose identifier already exists' do
     end
   end
 
-  describe '.get_primary_id' do
+  describe '.get_record_key' do
     it 'looks the identifier up exactly, not as a "contains" search' do
       allow(CBGP::Dataset).to receive(:execute_search).and_return([])
-      CBGP::Dataset.get_primary_id(questionclass: 'member_dni_nie_pas', questionvalue: '1234', dataset_type: 'member')
+      CBGP::Dataset.get_record_key(questionclass: 'member_dni_nie_pas', questionvalue: '1234', dataset_type: 'member')
       expect(CBGP::Dataset).to have_received(:execute_search)
         .with(hash_including(search_params: hash_including('member_dni_nie_pas__exact' => '1')))
     end

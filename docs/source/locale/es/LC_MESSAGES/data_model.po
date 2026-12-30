@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-30 05:26+0100\n"
+"POT-Creation-Date: 2026-12-30 12:27+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -19,11 +19,11 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: ../../source/data_model.md:1 4a789a4f0df84b9d9fa177c9c85f48f2
+#: ../../source/data_model.md:1 ebb107d223f94ac29b3ad61e5ac48bc3
 msgid "Data Model"
 msgstr "Modelo de datos"
 
-#: ../../source/data_model.md:3 f2611180727a4ea984fe2cee87e5a744
+#: ../../source/data_model.md:3 7e7b2e3c27fd4d21bffa2923476b6be4
 msgid ""
 "This page is for anyone who needs to write a raw SPARQL query against the"
 " triple store directly — a report, a one-off analysis, an export this "
@@ -38,7 +38,7 @@ msgstr ""
 "cosas que en realidad forman cada registro tal como se almacena, y cómo "
 "ambas se conectan con la ontología."
 
-#: ../../source/data_model.md:9 1c1f74a0ad58465688b263cd7086655d
+#: ../../source/data_model.md:9 ea9060b1faa149dbbc9ab51a560164e4
 msgid ""
 "If you only ever use the web app, you don't need this page — see [Data "
 "Entry](admin/data_entry.md) and [Search & "
@@ -50,24 +50,28 @@ msgstr ""
 "consultas](admin/search_and_queries.md). Esta página es un nivel por "
 "debajo de esas."
 
-#: ../../source/data_model.md:13 ae3b78265f8c4f9ca9c26c1c79480a3e
+#: ../../source/data_model.md:13 1fafc9531d9a4cb9b6b15f6da5594eed
 msgid "Two layers, one record"
 msgstr "Dos capas, un solo registro"
 
-#: ../../source/data_model.md:15 a0ec37256aca438580f611acf595c8f7
+#: ../../source/data_model.md:15 d02769ab41684f8bb773195ddfd7aa5f
 msgid ""
 "Every record lives in its own **named graph** — a self-contained bucket "
 "of triples, one per record, identified by its own URI (e.g. "
-"`.../project/context/<uuid>`). Inside it, the record is described by "
-"**two different sets** of triples, about two different subjects:"
+"`.../project/context/<record key>`, where the **record key** is the UUID "
+"the system generates when the record is first saved; see the "
+"[Glossary](glossary.md)). Inside it, the record is described by **two "
+"different sets** of triples, about two different subjects:"
 msgstr ""
 "Cada registro vive en su propio **grafo con nombre** — un conjunto "
 "autocontenido de tripletes, uno por registro, identificado por su propia "
-"URI (por ejemplo, `.../project/context/<uuid>`). Dentro de él, el "
-"registro se describe con **dos conjuntos distintos** de tripletes, sobre "
-"dos sujetos distintos:"
+"URI (por ejemplo, `.../project/context/<clave de registro>`, donde la "
+"**clave de registro** es el UUID que el sistema genera cuando el registro"
+" se guarda por primera vez; véase el [Glosario](glossary.md)). Dentro de "
+"él, el registro se describe con **dos conjuntos distintos** de tripletes,"
+" sobre dos sujetos distintos:"
 
-#: ../../source/data_model.md:20 a07b474b7e764acda6e56523230089c1
+#: ../../source/data_model.md:22 2a59e2e8e3564bdc9e0d3a647a4a0450
 msgid ""
 "**Graph metadata** — a handful of triples *about* the record as a whole "
 "(when it was created, when it last changed, which form produced it). "
@@ -84,7 +88,7 @@ msgstr ""
 "copia del grafo (una copia de seguridad, o una instantánea del historial)"
 " las lleva consigo."
 
-#: ../../source/data_model.md:26 4ad46fbe058f4535a7bf0b26609590f8
+#: ../../source/data_model.md:28 2afdef765bf44380a531976919699a4e
 msgid ""
 "**Graph content** — the record's actual field values, *inside* the named "
 "graph. Every field is stored as a small node of its own (a *reified "
@@ -98,7 +102,7 @@ msgstr ""
 "instantánea y reconstruirse más tarde — véase [Viaje en el "
 "tiempo](time_travel.md)."
 
-#: ../../source/data_model.md:57 a65ec3da307a48c9a7fd1cd3a33a0669
+#: ../../source/data_model.md:59 fb6d4a1dfa6745bfa1a1f3cb95add829
 msgid ""
 "`dcterms:created`/`dcterms:modified`/`dcterms:type` are real, standard "
 "[Dublin Core](https://www.dublincore.org/specifications/dublin-core/dcmi-"
@@ -123,7 +127,7 @@ msgstr ""
 " que selecciona todos los registros de una misma tabla, sea cual sea el "
 "formulario que los escribió."
 
-#: ../../source/data_model.md:67 594fc294a2dd40f990548477fe2872c9
+#: ../../source/data_model.md:69 c75ffa5249144bc686c595ee72a1491e
 #, python-brace-format
 msgid ""
 "The examples below put every pattern inside `GRAPH ?record { … }`. On "
@@ -137,11 +141,11 @@ msgstr ""
 "nombre a la vez; la forma `GRAPH` aclara lo que se quiere decir y "
 "funciona en cualquier almacén de tripletas."
 
-#: ../../source/data_model.md:72 7b792cc1676f4920984c425c465f6b3e
+#: ../../source/data_model.md:74 0e9c1fd3949c4460a5327b2c44c8d0ce
 msgid "How values are typed"
 msgstr "Cómo se tipan los valores"
 
-#: ../../source/data_model.md:74 ba8b275c28c1447bbfe5262ead470d00
+#: ../../source/data_model.md:76 b570d08e3839437cbe2be1afb45c2de5
 msgid ""
 "Every field value is an RDF *literal* on the attribute node (the "
 "`sio:SIO_000300` triple above). Most are plain text — including currency "
@@ -154,7 +158,7 @@ msgstr ""
 "canónica (`15000.50`)—, pero **las fechas son fechas reales**: una "
 "literal de tipo `xsd:date`."
 
-#: ../../source/data_model.md:85 3c29644a23104041aa13124e6f655f52
+#: ../../source/data_model.md:87 59213f9ca0134d29a64559326646bec1
 msgid ""
 "This is not cosmetic. A SPARQL comparison between a plain-text literal "
 "and a date does not raise an error on this triple store — it quietly "
@@ -171,11 +175,11 @@ msgstr ""
 "texto.) Las fechas tipadas se comparan correctamente, y también lo hace "
 "toda búsqueda por intervalo de fechas."
 
-#: ../../source/data_model.md:92 64cc494bd36a41338992b1fac5ed0bf2
+#: ../../source/data_model.md:94 1796acf18bef4698a782b96757752f1f
 msgid "How a field comes to be a date, and what gets checked:"
 msgstr "Cómo un campo llega a ser una fecha y qué se comprueba:"
 
-#: ../../source/data_model.md:94 63882273ddce41868cf57b4e92da5619
+#: ../../source/data_model.md:96 0b236f75675a4ccc9b9cb2433d3db8fc
 msgid ""
 "A field is treated as a date if its **widget** is a date picker, "
 "*whatever object-class the ontology declares for it*. (Several date-"
@@ -191,7 +195,7 @@ msgstr ""
 " Declarar `local:object-class Date` para ellos, como lo hace ahora la "
 "ontología, solamente expresa lo que ya se da por sentado.)"
 
-#: ../../source/data_model.md:99 1753d57cfe1e478facb4cd4d2df9d256
+#: ../../source/data_model.md:101 30360db2e4b34ff384f848cb0b8746d3
 msgid ""
 "The value is parsed and normalised to `YYYY-MM-DD` when a record is "
 "saved, and a value that is not a real calendar date is **refused**, not "
@@ -201,7 +205,7 @@ msgstr ""
 " y un valor que no es una fecha real del calendario se **rechaza**, no se"
 " guarda como texto."
 
-#: ../../source/data_model.md:102 3d412d6d5e5942518253c65674501463
+#: ../../source/data_model.md:104 2a13f93b076b4257b0eda2b6aa0b2685
 msgid ""
 "Reading a date back, and every display and export, uses the same `YYYY-"
 "MM-DD` text as before, so nothing downstream changes."
@@ -210,7 +214,7 @@ msgstr ""
 "usa el mismo texto `YYYY-MM-DD` de antes, de modo que nada de lo que "
 "viene después cambia."
 
-#: ../../source/data_model.md:105 81f143c004444109862eeba9c92dcd76
+#: ../../source/data_model.md:107 4d02f773b4624916a0876939dc592eb6
 msgid ""
 "**Writing queries.** In SPARQL, compare a stored date with the **function"
 " form** of the bound, not a typed literal:"
@@ -218,7 +222,7 @@ msgstr ""
 "**Redactar consultas.** En SPARQL, compare una fecha guardada con la "
 "**forma \"función\"** del límite, no con una literal tipada:"
 
-#: ../../source/data_model.md:122 195d0807aeb84d6dbee04ba8b9a17b56
+#: ../../source/data_model.md:124 c64a0982d3f0480baade1671e3338b3e
 msgid ""
 "The `xsd:date(\"…\")` form is the one Virtuoso's own [date-range "
 "documentation](http://docs.openlinksw.com/virtuoso/virtuosotipsandtricksmanagedaterangequery/)"
@@ -237,7 +241,7 @@ msgstr ""
 "estableció la causa, así que debe tratarse como un comportamiento "
 "observado de este almacén y no como una regla documentada."
 
-#: ../../source/data_model.md:129 d7807150d59847baac71543014fe6b36
+#: ../../source/data_model.md:131 392723b71c224f81ab22e1f9ab54a2b6
 msgid ""
 "Records written before this change hold their dates as text. They are "
 "converted with a one-off script — see [Backup & "
@@ -248,11 +252,11 @@ msgstr ""
 "seguridad y migración](backup_and_migration.md#retyping-dates-stored-as-"
 "text)."
 
-#: ../../source/data_model.md:133 e46a8d02dc7d4a72b40106edd7280bce
+#: ../../source/data_model.md:135 6891f8e920fa480e8587cea4285f03c4
 msgid "`dcterms:type`: which form wrote this record"
 msgstr "`dcterms:type`: qué formulario creó este registro"
 
-#: ../../source/data_model.md:135 6036ccc0ad29491fb7b02774f0f8a407
+#: ../../source/data_model.md:137 783238ecfdca433faa71c0b5806f3eda
 msgid ""
 "Several record types share one underlying table (Research Project and "
 "Personnel Project both live under the `project` dbname, for example), so "
@@ -269,7 +273,7 @@ msgstr ""
 "al escribir una consulta — **su valor es la propia URI de clase de la "
 "ontología del formulario**, no una simple cadena de texto:"
 
-#: ../../source/data_model.md:152 9a0f32584e9745bbaff370da1f9cac25
+#: ../../source/data_model.md:154 a450834b2fe14c0dab9a3fe7c23cbc37
 msgid ""
 "Because the object is a real class URI, its display label comes for free "
 "from the ontology itself — every Form already carries a bilingual "
@@ -279,7 +283,7 @@ msgstr ""
 "obtiene automáticamente de la propia ontología — cada Formulario ya lleva"
 " un `rdfs:label` bilingüe:"
 
-#: ../../source/data_model.md:167 e3b2693b2dc54e22b7abadd4e9f49b15
+#: ../../source/data_model.md:169 c04ddccb86a5488692d246eb768b18d4
 msgid ""
 "This stamp is written automatically, for every record on every form, at "
 "save time — there is nothing to configure in the ontology for a new form "
@@ -292,11 +296,11 @@ msgstr ""
 "calculados](admin/data_entry.md#calculated-fields) para el otro punto en "
 "el que este trabajo también afectó al modelo de datos."
 
-#: ../../source/data_model.md:172 ba2c1b6c725042daa1093af90d33f49f
+#: ../../source/data_model.md:174 637eeca99b46427eb57dfd1dde5827cf
 msgid "Core and user-facing forms, and sharing a dbname"
 msgstr "Formularios Core y para usuarios, y un dbname compartido"
 
-#: ../../source/data_model.md:174 91317217e40b4c569887c176b6239a44
+#: ../../source/data_model.md:176 adc4e2ddb5754c22b6fb6f797689697b
 msgid ""
 "A form declares which **category** it belongs to with `local:form-"
 "category`: `Core` for the forms administrators add and edit records with "
@@ -321,13 +325,13 @@ msgstr ""
 " y el formulario de proyecto para usuarios se almacenan todos bajo "
 "`project`—, el `dcterms:type` de un registro dice cuál lo escribió."
 
-#: ../../source/data_model.md:183 5fc33e8b99a840ad893d953d10f43e78
+#: ../../source/data_model.md:185 7492dc7c6f754e33ab66bd1f5d566028
 msgid "Two consequences, both generic (nothing here is about projects):"
 msgstr ""
 "Dos consecuencias, ambas genéricas (nada de esto trata de proyectos en "
 "particular):"
 
-#: ../../source/data_model.md:185 3f22f10bd44c41a1812abaeb52926fa7
+#: ../../source/data_model.md:187 361478e28bec4b9c8a1fc0f147715f29
 msgid ""
 "A **cross-reference** to a shared dbname resolves to the *union* of every"
 " form's fields, as described in the worked example below, so a reference "
@@ -351,7 +355,7 @@ msgstr ""
 "quedan fuera de esa intersección; de lo contrario, un formulario reducido"
 " la dejaría casi vacía."
 
-#: ../../source/data_model.md:194 e69c643b7c0246a2b1dd7e957c1346ab
+#: ../../source/data_model.md:196 c3ca8473bb4a40ed82820c417bed99ef
 msgid ""
 "A record still stamped with a `UserFacing` form can be **curated**: "
 "opened under a Core form of the same dbname and saved, which rewrites the"
@@ -364,11 +368,11 @@ msgstr ""
 "relacionado con su identidad. Véase [Entrada de "
 "datos](admin/data_entry.md#curating-a-project-submitted-by-a-member)."
 
-#: ../../source/data_model.md:199 7ddf003bea3244179d605c68a4249a38
+#: ../../source/data_model.md:201 3b62e0a1aa5647178ea6abc881d02636
 msgid "Crossing both layers in one query"
 msgstr "Cruzando ambas capas en una sola consulta"
 
-#: ../../source/data_model.md:201 3cf4caeceb934bc899a89eb4f80866d2
+#: ../../source/data_model.md:203 4dd4b295603d41d79e2b68d5fdeba4e1
 msgid ""
 "A form-scoped question, like \"what's the total Annual income across "
 "every Personnel Project record,\" needs both layers together: "
@@ -383,11 +387,11 @@ msgstr ""
 " del grafo de cada registro, así que un solo bloque `GRAPH` contiene toda"
 " la pregunta."
 
-#: ../../source/data_model.md:222 46098c4b311c435188ccce9be8a6c954
+#: ../../source/data_model.md:224 ea279cec0bc24c999e61fda6dd070593
 msgid "How this connects to the ontology"
 msgstr "Cómo se conecta esto con la ontología"
 
-#: ../../source/data_model.md:224 732ec0ad22d243089626426b49134390
+#: ../../source/data_model.md:226 86fc15e76811480fb749c2b6a2c9ab17
 msgid ""
 "Every predicate used above (`cbgp:personnel_project`, "
 "`cbgp:project_annual_income`) is a class declared in the ontology, not an"
@@ -399,7 +403,7 @@ msgstr ""
 "una cadena de texto arbitraria — lo que hace que los dos diagramas "
 "siguientes sean la misma imagen, vista desde dos ángulos distintos."
 
-#: ../../source/data_model.md:264 49180dcd7f8e4cc7acf3c48e41cbcea3
+#: ../../source/data_model.md:266 f96d8741e7f448b19b2146ca21914a20
 msgid ""
 "A Question's `local:answer-block`, when it has one, points at a set of "
 "Answer classes the same way — see [Philosophy & Design](philosophy.md"
@@ -413,11 +417,11 @@ msgstr ""
 " formulario renderizado que también está controlado por esta misma "
 "estructura de clases."
 
-#: ../../source/data_model.md:270 c85c983a8f8a43eca7c4c3b6067141d6
+#: ../../source/data_model.md:272 56ff021d10fe4db2b3e0f6ccb1306b33
 msgid "Interface text lives in the ontology"
 msgstr "El texto de la interfaz viene de la ontología"
 
-#: ../../source/data_model.md:272 937dfcd71d114d32bb1201c13766e831
+#: ../../source/data_model.md:274 afb85827cfa4459d802a1dcb7b0d087a
 msgid ""
 "Field labels and answers come from the ontology, and so does the *other* "
 "text a person reads on a page: the hints inside boxes, the captions of "
@@ -436,7 +440,7 @@ msgstr ""
 "mantienen la ontología pueden reformularlo o traducirlo sinnecesitar a un"
 " programador."
 
-#: ../../source/data_model.md:286 5ba5519892594233b43992bf6e0bf1b5
+#: ../../source/data_model.md:288 cb94f7da7a65485195d9847e876f2e2b
 msgid ""
 "**The name is the key.** The code asks for a text by a dotted key, such "
 "as `search.show_all`, and the class is that key with the dots turned into"
@@ -446,7 +450,7 @@ msgstr ""
 " puntos, como `search.show_all`, y la clase es esa clave con los puntos "
 "convertidos en guiones bajos y `ui_` delante: `ui_search_show_all`."
 
-#: ../../source/data_model.md:289 d90bb82515cb436bb536114ccaf843e4
+#: ../../source/data_model.md:291 2f211b073c3147f7bec9f86ea171ee33
 #, python-brace-format
 msgid ""
 "**Placeholders.** A `%{name}` in a text is filled in by the code, for "
@@ -457,7 +461,7 @@ msgstr ""
 "código, por ejemplo `\"Showing all records (%{count}).\"`. Todos los "
 "idiomas de un texto deben usar exactamente los mismos marcadores."
 
-#: ../../source/data_model.md:292 ead4c6c7f3414401b5727f92f15349ac
+#: ../../source/data_model.md:294 67de7f8470a54077867dc859a91a53d5
 msgid ""
 "**Fallbacks.** A text missing in the current language shows its English "
 "version; one missing entirely shows its key, which makes the gap visible "
@@ -467,7 +471,7 @@ msgstr ""
 "versión en inglés; uno que falta por completo muestra su clave, lo que "
 "hace visible el hueco en la página en lugar de provocar un error."
 
-#: ../../source/data_model.md:295 ef41bfb291494db4880d742d0a7fdace
+#: ../../source/data_model.md:297 c6fda17886124c238a734c37690cb9b4
 msgid ""
 "**Characters.** Because these texts are printed into HTML attributes and "
 "scripts, they may not contain a double quote, a back-tick, `<`, `>`, a "
@@ -477,7 +481,7 @@ msgstr ""
 "scripts, no pueden contener comillas dobles, una comilla invertida, `<`, "
 "`>`, una barra invertida, ni `${`."
 
-#: ../../source/data_model.md:298 39bf046d4cdf424690c4e6d660ade150
+#: ../../source/data_model.md:300 de6b2b6aba8b465e8c813571546c4511
 #, python-brace-format
 msgid ""
 "**Names of search entries.** A group of forms stored together (see above)"
@@ -490,7 +494,7 @@ msgstr ""
 "—`ui_dbname_project` es «Projects (all types)»— y, si no existe, con el "
 "genérico `ui_dbname_all_types`, «`%{name}` (all types)»."
 
-#: ../../source/data_model.md:303 547c3d1132db4015bcaddbfe6b001f3c
+#: ../../source/data_model.md:305 c549c52a782948b29149d69ba9e3e09d
 msgid ""
 "`check_ontology.rb` rejects a text whose languages disagree on "
 "placeholders or that contains a forbidden character, and the "
@@ -506,7 +510,7 @@ msgstr ""
 "(algunas partes más antiguas) aún no forma parte de estos; trasladarlo a "
 "la ontología es solo cuestión de añadir la clase y pedir la clave."
 
-#: ../../source/data_model.md:310 51fd6bd814a944dcb7e87faf623669b9
+#: ../../source/data_model.md:312 1514a35107424919a5bd189d262395b6
 msgid ""
 "Worked example: is a field required, defaulted, or calculated on this "
 "form?"
@@ -514,34 +518,34 @@ msgstr ""
 "Ejemplo resuelto: ¿es un campo obligatorio, tiene un valor por defecto, o"
 " se calcula en este formulario?"
 
-#: ../../source/data_model.md:312 1d1a00dc8b2c40babd5dff43888f4702
+#: ../../source/data_model.md:314 e6c30854c02547df80603ba3732ffcc4
 msgid ""
 "The per-form mechanisms mentioned above (`local:has-defaults`, `local"
 ":has-formulas`, `local:requires-field`, and two covered at the end: the "
-"conditional variant of the last one, and `local:numbers-field`) are all "
-"declared on the **Form**, not on the Question — because the same shared "
-"Question can behave differently depending on which Form is using it. Each"
-" one below uses a different real field, mostly from the Personnel and "
-"European Commission Project forms, on purpose - the field that actually "
-"demonstrates that mechanism, rather than pretending all of them apply to "
-"one field they don't."
+"conditional variant of the last one, and `local:auto-increment-field`) "
+"are all declared on the **Form**, not on the Question — because the same "
+"shared Question can behave differently depending on which Form is using "
+"it. Each one below uses a different real field, mostly from the Personnel"
+" and European Commission Project forms, on purpose - the field that "
+"actually demonstrates that mechanism, rather than pretending all of them "
+"apply to one field they don't."
 msgstr ""
 "Los mecanismos por formulario mencionados arriba (`local:has-defaults`, "
 "`local:has-formulas`, `local:requires-field` y dos que se explican al "
-"final: la variante condicional de este último y `local:numbers-field`) se"
-" declaran todos en el **Formulario**, no en la Pregunta, porque la misma "
-"Pregunta compartida puede comportarse de forma distinta según el "
-"Formulario que la use. Cada uno de los que siguen usa un campo real "
+"final: la variante condicional de este último y `local:auto-increment-"
+"field`) se declaran todos en el **Formulario**, no en la Pregunta, porque"
+" la misma Pregunta compartida puede comportarse de forma distinta según "
+"el Formulario que la use. Cada uno de los que siguen usa un campo real "
 "distinto, en su mayoría de los formularios de Proyecto de Personal y de "
 "Proyecto de la Comisión Europea, a propósito: el campo que realmente "
 "demuestra ese mecanismo, en lugar de fingir que todos se aplican a un "
 "campo al que no se aplican."
 
-#: ../../source/data_model.md:321 b9931e4f8f8341309593017745baa2fe
+#: ../../source/data_model.md:323 4f39b0f1d7fe482b97d4a27e5df2e369
 msgid "`local:requires-field` — direct"
 msgstr "`local:requires-field` — directo"
 
-#: ../../source/data_model.md:323 0c564e370e5449d0aa2f8e57d56fdd49
+#: ../../source/data_model.md:325 34150deb9f3747f995e33dba39fe666b
 msgid ""
 "This one links the Form straight to the Question, no node in between. "
 "Personnel Project requires its Total funding:"
@@ -549,7 +553,7 @@ msgstr ""
 "Este enlaza el Formulario directamente con la Pregunta, sin ningún nodo "
 "intermedio. Proyecto de Personal requiere su Financiación total:"
 
-#: ../../source/data_model.md:330 05a55c235870498b8bf6fd0578c2118d
+#: ../../source/data_model.md:332 cc9bddd72e6b4ca08c0de00483db6455
 msgid ""
 "`local:has-defaults` and `local:has-formulas` are *not* this simple — "
 "each needs **two** pieces of information (which field, and what "
@@ -567,11 +571,11 @@ msgstr ""
 ":requires-field cbgp:personnel_project_total_funding`, porque no hay una "
 "única tripleta equivalente para un valor por defecto o una fórmula."
 
-#: ../../source/data_model.md:338 b065305e8eea4ea9aca53aa19b733f8d
+#: ../../source/data_model.md:340 090fd6cedc1e471eb7d8bbe4121dd5a0
 msgid "`local:has-defaults` — via an intermediate node"
 msgstr "`local:has-defaults` — mediante un nodo intermedio"
 
-#: ../../source/data_model.md:340 2839f31272514006a2ac1fe0672a16ae
+#: ../../source/data_model.md:342 326f690073524c8fbc4be80d5555e43b
 msgid ""
 "Every Core project form gives the shared *Funding status* field the same "
 "starting value, `Proposed` — but each does it through its **own** node, "
@@ -583,7 +587,7 @@ msgstr ""
 "mediante su **propio** nodo, lo que permitiría que un formulario empezara"
 " con un valor distinto sin tocar los demás. El de Proyecto de Personal:"
 
-#: ../../source/data_model.md:355 0ed366b38ff24acb8866e4163e01b88a
+#: ../../source/data_model.md:357 41ec1ae71a6a4b2cbc08171026d7b04e
 msgid ""
 "The European Commission Research Project form points at *its own* node, "
 "`cbgp:european_research_project_status_default`, for the exact same "
@@ -593,11 +597,11 @@ msgstr ""
 "a *su propio* nodo, `cbgp:european_research_project_status_default`, para"
 " el mismo `local:default-for-field`."
 
-#: ../../source/data_model.md:359 3517f3cb85ce4a608a30c676e5e2a7df
+#: ../../source/data_model.md:361 e182f474a8fc4b5f8bcc156cbc528045
 msgid "`local:has-formulas` — the same shape, one field computed from another"
 msgstr "`local:has-formulas` — la misma forma, un campo calculado a partir de otro"
 
-#: ../../source/data_model.md:361 bdd05763c886410eaa5387d15c9506a6
+#: ../../source/data_model.md:363 16f50fb9d485414f80918cf370284e50
 msgid ""
 "On the European Commission Research Project form, *Total overheads* is "
 "calculated *from* *Total funding* (not the other way around — Total "
@@ -608,7 +612,7 @@ msgstr ""
 "total* (no al revés — la Financiación total es la entrada, el Total de "
 "costes indirectos es lo que se calcula):"
 
-#: ../../source/data_model.md:375 815a024baeee445c85202b1a88188a2f
+#: ../../source/data_model.md:377 b1dc802c445d4bdb931da79fe3b87adc
 msgid ""
 "In both cases the Form never points at the Question directly - it points "
 "at an in-between node (an ordinary class, named after the form and the "
@@ -627,11 +631,11 @@ msgstr ""
 " un salto a través del nodo, nunca una tripleta directa de Formulario a "
 "Pregunta:"
 
-#: ../../source/data_model.md:406 d57817488ac2496b9d473de14038d386
+#: ../../source/data_model.md:408 3eb849f7d0414c0e91c681a75354d75a
 msgid "Conditional requirements"
 msgstr "Requisitos condicionales"
 
-#: ../../source/data_model.md:408 12abaf3cbd2d4f32a8f727c3c240ca63
+#: ../../source/data_model.md:410 e40980f174b94d46a7db1e39ec253d51
 msgid ""
 "`local:requires-field` is unconditional. A field that is required only "
 "*sometimes* needs more pieces of information — which field, which other "
@@ -647,7 +651,7 @@ msgstr ""
 "Proyecto de Investigación de la Comisión Europea es obligatoria cuando el"
 " proyecto está Concedido:"
 
-#: ../../source/data_model.md:426 533a8e523ac74810a4e57c03bb4ec05c
+#: ../../source/data_model.md:428 b4f52928bc1f4b3ea909951a3470fc15
 msgid ""
 "`local:conditional-requirement-when-answer` can be repeated, meaning "
 "\"any of these answers\". The answers are the stored answer classes "
@@ -667,7 +671,7 @@ msgstr ""
 "incondicional en el mismo formulario, o simplemente será siempre "
 "obligatorio."
 
-#: ../../source/data_model.md:447 0514d1412b47473fb40a50ea07231d43
+#: ../../source/data_model.md:449 ed2f996d7b4f4e84a8a4bfc3cf9333e9
 msgid ""
 "The rule is enforced on the server when a record is saved (the error "
 "names the condition) and shown as a small note beside the field. If the "
@@ -683,11 +687,11 @@ msgstr ""
 "parte, la señala `check_ontology.rb`; sin esa comprobación, simplemente "
 "no se aplicaría nunca."
 
-#: ../../source/data_model.md:453 5c76742a5e864e039ad36217678dfbf4
-msgid "`local:numbers-field` — direct, a field the form numbers"
-msgstr "`local:numbers-field` — directo, un campo que el formulario numera"
+#: ../../source/data_model.md:455 a3188a45bdda44d3a06b2bdb4a522356
+msgid "`local:auto-increment-field` — direct, a field the form numbers"
+msgstr "`local:auto-increment-field` — directo, un campo que el formulario numera"
 
-#: ../../source/data_model.md:455 1f7f6a1013c64b16b51feb0dfc3c5ddf
+#: ../../source/data_model.md:457 af779cc55a4c4bfca765179b0cc5733a
 msgid ""
 "Like `local:requires-field`, this one links the Form straight to the "
 "Question. The Alta request form numbers the CBGP ID:"
@@ -696,7 +700,7 @@ msgstr ""
 "con la Pregunta. El formulario de solicitud de alta asigna el número al "
 "ID CBGP:"
 
-#: ../../source/data_model.md:462 855207d9b7e3477e85184dfc86da9c24
+#: ../../source/data_model.md:464 b5d68d457e4347c396b78856ce92eb1c
 msgid ""
 "When a record of that form is saved for the first time, the server gives "
 "the field the highest whole number ever stored for that Question, in the "
@@ -708,8 +712,8 @@ msgid ""
 "the Alta form and the admin Member form number `member_cbgp_id`, and a "
 "form that does not declare it leaves the same Question an ordinary field."
 " A numbered field should not also be calculated by the same form; "
-"`check_ontology.rb` reports that, and a `local:numbers-field` that is not"
-" one of the form's own fields."
+"`check_ontology.rb` reports that, and a `local:auto-increment-field` that"
+" is not one of the form's own fields."
 msgstr ""
 "Cuando un registro de ese formulario se guarda por primera vez, el "
 "servidor da al campo el número entero más alto que se haya guardado hasta"
@@ -723,14 +727,14 @@ msgstr ""
 "del administrador numeran `member_cbgp_id`, y un formulario que no lo "
 "declara deja esa misma Pregunta como un campo normal. Un campo numerado "
 "no debería ser calculado también por el mismo formulario; "
-"`check_ontology.rb` lo señala, igual que un `local:numbers-field` que no "
-"sea uno de los campos del propio formulario."
+"`check_ontology.rb` lo señala, igual que un `local:auto-increment-field` "
+"que no sea uno de los campos del propio formulario."
 
-#: ../../source/data_model.md:482 3023131c27914d27ac291f0bdadaf44b
+#: ../../source/data_model.md:484 65ef1ed10c7b45c1b1d862ddd7378f02
 msgid "Printable documents (has-documents)"
 msgstr "Documentos imprimibles (has-documents)"
 
-#: ../../source/data_model.md:484 438541a0f9d045aa92435b47877eb183
+#: ../../source/data_model.md:486 6c77af1fcc484549ada5f35691e7c1a3
 msgid ""
 "A form can offer documents to print from any of its records. The member "
 "form offers the Alta and Baja sheets; this is the Alta sheet:"
@@ -739,7 +743,7 @@ msgstr ""
 "sus registros. El formulario de miembro ofrece las hojas de alta y de "
 "baja; esta es la hoja de alta:"
 
-#: ../../source/data_model.md:495 528751b02a4c484d8a32b1554c684ff2
+#: ../../source/data_model.md:497 9d4b3a8657a84d84b5aa341eb7a1158a
 msgid ""
 "The label is the link's text. `local:document-template` is the template's"
 " **file name only**; the folder it lives in belongs to the deployment "
@@ -756,7 +760,7 @@ msgstr ""
 "documento se ofrece siempre, sea cual sea la situación del registro: "
 "imprimir es una decisión de la persona."
 
-#: ../../source/data_model.md:501 c125a66af3f74ef5af087288cf4823a1
+#: ../../source/data_model.md:503 90a2a1f2781a451fb203f2f58ac424d9
 msgid ""
 "Nothing else links the document to the form's fields: the template does. "
 "Each form box in the template is named after what goes in it:"
@@ -765,19 +769,19 @@ msgstr ""
 "plantilla. Cada cuadro de la plantilla lleva el nombre de lo que va en "
 "él:"
 
-#: ../../source/data_model.md e540e57452504a3dac62eb926addaba2
+#: ../../source/data_model.md a63965f27b3d4e4b9202b5496afab722
 msgid "Box name"
 msgstr "Nombre del cuadro"
 
-#: ../../source/data_model.md c01c39cb1ca4401f86fdc3bf378d24f7
+#: ../../source/data_model.md 38a31d0b090841b3b99d28a3def689ab
 msgid "What is printed"
 msgstr "Qué se imprime"
 
-#: ../../source/data_model.md ca5f79a7469e4b79a18fc57eb30e4887
+#: ../../source/data_model.md ff2e65a09882467397cb3817c36b0b20
 msgid "`member_name`"
 msgstr "`member_name`"
 
-#: ../../source/data_model.md 90b9fdf323164fa78f1c971b8b097622
+#: ../../source/data_model.md f5cc7d234194406091a0af2d41a4ac7c
 msgid ""
 "the field's value, as shown everywhere else: an answer by its label, "
 "dates as dd/mm/yyyy"
@@ -785,23 +789,23 @@ msgstr ""
 "el valor del campo, tal como se muestra en el resto de la aplicación: una"
 " respuesta por su etiqueta, las fechas como dd/mm/aaaa"
 
-#: ../../source/data_model.md 19762ffe37654f7a86026f09a3929074
+#: ../../source/data_model.md 18ed5adf56df4d3e8552c6aab1598882
 msgid "`member_gender=female`"
 msgstr "`member_gender=female`"
 
-#: ../../source/data_model.md d22ac4836a0d4acd9506db40d753f309
+#: ../../source/data_model.md 4672c490034844c9ad5f0b6b22a3a909
 msgid "a tick box, ticked when the record has that answer"
 msgstr "una casilla, marcada cuando el registro tiene esa respuesta"
 
-#: ../../source/data_model.md 9ac276133b744366a02033730f0d5fab
+#: ../../source/data_model.md 82c72cbb932a49688160f058f7d2d9b3
 msgid "`doc_date`"
 msgstr "`doc_date`"
 
-#: ../../source/data_model.md 2e63842e61e74a6795260363073aecaa
+#: ../../source/data_model.md fda30360506c4bdcaa4c06b38f338e8f
 msgid "the day the document is printed"
 msgstr "el día en que se imprime el documento"
 
-#: ../../source/data_model.md:510 e22d1c25df3849178d31396a1560ceb4
+#: ../../source/data_model.md:512 14bdfd527231422fa648dc331d3c91e0
 msgid ""
 "Answer labels are in the template's own language (the language the PDF "
 "declares), not the language of whoever prints it. A box whose name "
@@ -818,7 +822,7 @@ msgstr ""
 "rompe un documento: su cuadro sale vacío hasta que se actualiza la "
 "plantilla."
 
-#: ../../source/data_model.md:527 ee9b7359c89e49418a6d502217d79d0a
+#: ../../source/data_model.md:529 89e6017158a74105bfc14358e4bd62b4
 msgid ""
 "Querying the *content* of a record never needs to know any of this — a "
 "field's value is stored and read the same reified way regardless of "
@@ -836,11 +840,11 @@ msgstr ""
 "véase [Entrada de datos](admin/data_entry.md) para ver cómo se presenta "
 "cada uno desde el lado de quien rellena el formulario."
 
-#: ../../source/data_model.md:535 cc12d211648a4a15a42133cb7633eb57
+#: ../../source/data_model.md:537 870f902da6e7449faa177100b03dac9a
 msgid "Worked example: one record that points at two others"
 msgstr "Ejemplo práctico: un registro que apunta a otros dos"
 
-#: ../../source/data_model.md:537 3a1f122f5cd746bc8c3b63c6bbc48e73
+#: ../../source/data_model.md:539 4879150b7e2e417989ad9acc2bd420ed
 msgid ""
 "A person funded 50/30/20 by three projects is the case where a flat field"
 " can't do the job: \"project X, 50%\" is a *pair*, and a list of projects"
@@ -857,7 +861,7 @@ msgstr ""
 "cruzadas](admin/cross_references.md) más los números que pertenecen a esa"
 " pareja:"
 
-#: ../../source/data_model.md:563 0c69206eec5c437293fc29fd6d24a388
+#: ../../source/data_model.md:565 573156e5daf448b1a99840dd93fd9e4c
 msgid ""
 "`cbgp:project` there is not a form: since the project forms were split "
 "(European, National/Regional, Programa Propio, Private, Personnel) no "
@@ -876,11 +880,11 @@ msgstr ""
 "todos los formularios que lo usan**, y eso es lo que permite que un "
 "compromiso apunte a un proyecto sea cual sea el formulario que lo creó."
 
-#: ../../source/data_model.md:570 5b98660fc18a4ea6be3ce46106370776
+#: ../../source/data_model.md:572 804cdcd5c5f1496b955d762f0a87b501
 msgid "Cross-reference labels and companions"
 msgstr "Etiquetas de referencia cruzada y complementos"
 
-#: ../../source/data_model.md:572 f87c0e20dc8149f5af1992816e81e46d
+#: ../../source/data_model.md:574 1aa4c4a48c56466a9ef516c1c975f495
 msgid ""
 "What a person is called in a lookup list is the field named by `local"
 ":references-label`. A surname alone does not tell people apart — in the "
@@ -897,7 +901,7 @@ msgstr ""
 "companion`): otros campos del mismo registro que se muestran a "
 "continuación, separados por comas."
 
-#: ../../source/data_model.md:583 2e3da71c3a3e4e5bb81f0fe1ed8e6228
+#: ../../source/data_model.md:585 22415c793b474be688979727cb5dda7b
 msgid ""
 "The companion is a property of the label *field*, so it applies wherever "
 "that field serves as a label (every lookup of a member, whichever form it"
@@ -916,7 +920,7 @@ msgstr ""
 "apunta a una clase que no existe. Solo el campo de etiqueta se *busca*; "
 "los complementos se muestran, no se comparan."
 
-#: ../../source/data_model.md:591 73d9e73f0c134571a7fc90f8c5fef3d6
+#: ../../source/data_model.md:593 78ad0aca294e43f2a32631554250ffcd
 msgid ""
 "The list shown under a member's or project's edit form is declared the "
 "same way as the other per-form mechanisms — an intermediate node that "
@@ -927,7 +931,7 @@ msgstr ""
 "mediante un nodo intermedio que contiene los detalles, sin nada en el "
 "código que conozca las participaciones:"
 
-#: ../../source/data_model.md:613 449af684e549445bb421ba6a978507b6
+#: ../../source/data_model.md:615 025c1522b6704f17a228918ce4bc6cab
 msgid ""
 "The project-side panel is the same shape with `related-via "
 "cbgp:commitment_project` and no sum. The warning is computed every time "
@@ -937,7 +941,7 @@ msgstr ""
 "cbgp:commitment_project` y sin suma. El aviso se calcula cada vez que se "
 "muestra la página y nunca se almacena."
 
-#: ../../source/data_model.md:617 a020955ce5314685b27e6b7c39311f68
+#: ../../source/data_model.md:619 463b2abfe8234b4bbbe64231d659ad96
 msgid ""
 "To find the commitments themselves in the data, use the same two-layer "
 "shape as the query above — for instance, every commitment for one person "

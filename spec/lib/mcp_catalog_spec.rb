@@ -185,7 +185,7 @@ RSpec.describe Mcp::Tools::SearchRecords, 'count only' do
   end
 
   it 'still reads records for a normal limit' do
-    allow_any_instance_of(Mcp::Records::Context).to receive(:build_records).and_return([{ form: 'member', id: 'g1' }])
+    allow_any_instance_of(Mcp::Records::Context).to receive(:build_records).and_return([{ form: 'member', record_key: 'g1' }])
     body = JSON.parse(described_class.invoke('form' => 'member', 'limit' => 1).first[:text])
     expect(body).to include('total' => 3, 'returned' => 1, 'has_more' => true)
   end

@@ -15,10 +15,11 @@
 
       <form action="/cbgp/validate-user-dataset/<%= h(@database) %>" method="post">
         <table id="dataset_validate" width="80%">
-          <tr> <th>Add/Edit <%= h(@database.capitalize) %> Entry</th> </tr>
+          <%# The form's label from the ontology (e.g. "Staff: new hire (Alta)"), not its identifier. %>
+          <tr> <th><%= CGI.escapeHTML(cached_label_for_id(id: (@form.to_s.empty? ? @database : @form)).to_s) %></th> </tr>
           <tr><td>
-            <input type="submit" value="Submit <%= h(@database.capitalize) %> Record"/>
-            <input type="hidden" name="primary_id" value="<%= h(@entry.primary_id) %>">
+            <input type="submit" value="<%= CGI.escapeHTML(ui_text('form.submit')) %>"/>
+            <input type="hidden" name="record_key" value="<%= h(@entry.record_key) %>">
             <!-- @database (used in the URL/action above) is the dbname (e.g. "project") the
                  record is stored/looked up under; @form is the *restricted* UserFacing
                  questionnaire code (e.g. "userproject"). Carried separately so that if this
@@ -34,7 +35,7 @@
           <%= erb :_questionnaire %> 
           </td></tr>
           <tr><td>
-            <input type="submit" value="Submit <%= h(@database.capitalize) %>"/>
+            <input type="submit" value="<%= CGI.escapeHTML(ui_text('form.submit')) %>"/>
           </td></tr>
         </table>
       </form>

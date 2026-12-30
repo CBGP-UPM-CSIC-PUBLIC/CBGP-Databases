@@ -14,8 +14,8 @@ module Mcp
       description <<~TEXT
         No form: lists every form with a description of what its records are. With form: lists its fields. Each field gives:
         name (use this exact name elsewhere), label, type, multiple (true = several values allowed),
-        allowed_values (fixed-list fields: id to use, label, group), links_to (the field holds the key of a record in
-        another form) and help. At the end, referenced_by lists the forms whose records point at this form's records.
+        allowed_values (fixed-list fields: answer id to use, label, group), links_to (the field holds an identifier of a
+        record in another form, e.g. a DNI) and help. At the end, referenced_by lists the forms whose records point at this form's records.
 
         Example: describe_form {"form": "member"}
       TEXT

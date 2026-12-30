@@ -22,7 +22,7 @@ RSpec.describe 'related-records panel on the edit page', type: :request do
 
   let(:entry) do
     ds = CBGP::Dataset.new(type: 'member')
-    ds.primary_id = 'm-1'
+    ds.record_key = 'm-1'
     ds
   end
 
@@ -37,13 +37,13 @@ RSpec.describe 'related-records panel on the edit page', type: :request do
   end
 
   before do
-    allow(CBGP::Dataset).to receive(:load_from_primary_id).and_return(entry)
+    allow(CBGP::Dataset).to receive(:load_from_record_key).and_return(entry)
     allow_any_instance_of(CBGP::DatabasesApp).to receive(:get_record_form).and_return(nil) # no live store in specs
     login_as_admin
   end
 
   it 'lists related rows with a link to each, and the warning when the total is off' do
-    row = CBGP::RelatedRecords::Row.new(primary_id: 'c-1', cells: ['My project', '70,00'], active: true)
+    row = CBGP::RelatedRecords::Row.new(record_key: 'c-1', cells: ['My project', '70,00'], active: true)
     allow(CBGP::RelatedRecords).to receive(:panels_for).and_return([panel(rows: [row], warning: true)])
 
     get '/cbgp/dataset/member/m-1'
@@ -57,7 +57,7 @@ RSpec.describe 'related-records panel on the edit page', type: :request do
   end
 
   it 'omits the warning block when the panel does not carry one' do
-    row = CBGP::RelatedRecords::Row.new(primary_id: 'c-1', cells: ['P', '100,00'], active: true)
+    row = CBGP::RelatedRecords::Row.new(record_key: 'c-1', cells: ['P', '100,00'], active: true)
     allow(CBGP::RelatedRecords).to receive(:panels_for).and_return([panel(rows: [row])])
 
     get '/cbgp/dataset/member/m-1'
@@ -75,7 +75,7 @@ RSpec.describe 'related-records panel on the edit page', type: :request do
 
   it 'escapes stored values rather than injecting them into the page' do
     evil = '<script>alert(1)</script>'
-    row = CBGP::RelatedRecords::Row.new(primary_id: 'c-1', cells: [evil, 'x'], active: true)
+    row = CBGP::RelatedRecords::Row.new(record_key: 'c-1', cells: [evil, 'x'], active: true)
     allow(CBGP::RelatedRecords).to receive(:panels_for).and_return([panel(rows: [row])])
 
     get '/cbgp/dataset/member/m-1'
@@ -91,7 +91,7 @@ RSpec.describe 'related-records panel on the edit page', type: :request do
               { questionclass: 'commitment_percentage', widget: 'number', class: 'number' },
               { questionclass: 'commitment_start_date', widget: 'date', class: 'date' }]
     row = CBGP::RelatedRecords::Row.new(
-      primary_id: 'c-1', cells: ['My project', 'Funder X', '70,00', '2026-01-01'], active: true,
+      record_key: 'c-1', cells: ['My project', 'Funder X', '70,00', '2026-01-01'], active: true,
       values: [[['P-1', 'My project']], [['F-1', 'Funder X']], [['70', '70,00']], [['2026-01-01', '2026-01-01']]]
     )
     pnl = panel(rows: [row])
@@ -111,7 +111,7 @@ RSpec.describe 'related-records panel on the edit page', type: :request do
   end
 
   it 'prints a later cell as plain escaped text when the panel carries no field descriptors' do
-    row = CBGP::RelatedRecords::Row.new(primary_id: 'c-1', cells: ['P', '<i>x</i>'], active: true)
+    row = CBGP::RelatedRecords::Row.new(record_key: 'c-1', cells: ['P', '<i>x</i>'], active: true)
     allow(CBGP::RelatedRecords).to receive(:panels_for).and_return([panel(rows: [row])])
 
     get '/cbgp/dataset/member/m-1'
@@ -133,12 +133,12 @@ RSpec.describe 'related-records panel on the edit page', type: :request do
   end
 
   it 'sends a successful save to the record\'s own address, where the panel is shown' do
-    row = CBGP::RelatedRecords::Row.new(primary_id: 'c-1', cells: ['My project', '70,00'], active: true)
+    row = CBGP::RelatedRecords::Row.new(record_key: 'c-1', cells: ['My project', '70,00'], active: true)
     allow(CBGP::Dataset).to receive(:load_from_params_and_write).and_return(entry)
     allow(CBGP::Triggers).to receive(:check_and_fire)
     allow(CBGP::RelatedRecords).to receive(:panels_for).and_return([panel(rows: [row])])
 
-    post '/cbgp/validate-dataset/member', 'form_class' => 'member', 'primary_id' => ''
+    post '/cbgp/validate-dataset/member', 'form_class' => 'member', 'record_key' => ''
 
     expect(last_response.status).to eq(302)
     expect(last_response.headers['Location']).to end_with('/cbgp/dataset/member/m-1')

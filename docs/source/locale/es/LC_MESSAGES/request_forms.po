@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: CBGP-Databases 0.9.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 20:11+0100\n"
+"POT-Creation-Date: 2026-12-30 12:27+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: es\n"
@@ -19,29 +19,33 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.17.0\n"
 
-#: ../../source/request_forms.md:1 3c2e54e988d04394a9fec2b8403f91d7
+#: ../../source/request_forms.md:1 383633b2e650467294eeab1758429b21
 msgid "Request Forms"
 msgstr "Formularios de solicitud"
 
-#: ../../source/request_forms.md:3 9eb17a3022774f3587a8b8ebcab7eeaf
+#: ../../source/request_forms.md:3 287ce89381b2409aa346c4df1556b683
 msgid ""
 "Some changes should not be made by the person who asks for them. A new "
 "member's details, a change of research group, a departure: staff ask, and"
-" the personnel office checks and applies. A **request form** supports "
+" the personnel office checks and accepts. A **request form** supports "
 "exactly that. Someone fills in a user-facing form, the submission is kept"
-" as a *request*, and an administrator later **applies** it to the record "
-"it is about, creates that record from it, or rejects it."
+" as a *request*, and an administrator later **accepts** it or **rejects**"
+" it. Accepting a request changes the record it is about, or creates that "
+"record from it: either way, that record is the request's **changed "
+"record**. The words are defined in the [Glossary](glossary.md)."
 msgstr ""
 "Hay cambios que no puede hacer la propia persona que los solicita. Por "
 "ejemplo, los datos de un nuevo miembro, un cambio de grupo de "
-"investigación, una baja: los miembros usuarios  los piden, y la oficina "
-"de personal los revisa y los aplica. Un **formulario de solicitud** sirve"
-" exactamente para eso. Alguien rellena un formulario para usuarios, el "
+"investigación, una baja: los miembros usuarios los piden, y la oficina de"
+" personal los revisa y los acepta. Un **formulario de solicitud** sirve "
+"exactamente para eso. Alguien rellena un formulario para usuarios, el "
 "envío se guarda como una *solicitud*, y más tarde un administrador la "
-"**aplica** al registro al que se refiere, crea ese registro a partir de "
-"ella, o la rechaza."
+"**acepta** o la **rechaza**. Aceptar una solicitud modifica el registro "
+"al que se refiere, o crea ese registro a partir de ella: en ambos casos, "
+"ese registro es el **registro modificado** de la solicitud. Los términos "
+"se definen en el [Glosario](glossary.md)."
 
-#: ../../source/request_forms.md:10 6317d529bb194aab991e432493385eb8
+#: ../../source/request_forms.md:12 941d467518d44a7dab2c4e2fb56e545a
 msgid ""
 "Nothing in the application knows what a request is *about*. A form "
 "becomes a request form because the ontology says so, with a handful of "
@@ -56,208 +60,213 @@ msgstr ""
 "de personal: alta, cambio y baja) y después la misma guía en términos "
 "generales, para quien quiera algo parecido pero no idéntico."
 
-#: ../../source/request_forms.md:16 6d002a6df10c45028d117db57f136a9c
+#: ../../source/request_forms.md:18 0bab14fc885642efa526aca73e0bf99a
 msgid "What happens, step by step"
 msgstr "Qué ocurre, paso a paso"
 
-#: ../../source/request_forms.md:18 64d41084bb3f45cb89c7426708a4aea4
+#: ../../source/request_forms.md:20 44325394bdd94b59a6a98ceaa6327858
 msgid ""
 "**Someone submits the request form.** The submission is saved as a record"
 " of the request form, in the request form's own storage (`local:dbname`),"
-" never in the target's. Submitting a request never changes the record it "
-"is about. If the form declares triggers, they fire as for any user-facing"
-" submission (at the Centre: an email to the personnel office)."
+" never in the storage of the records it changes. Submitting a request "
+"never changes the record it is about. If the form declares triggers, they"
+" fire as for any user-facing submission (at the Centre: an email to the "
+"personnel office)."
 msgstr ""
 "**Alguien envía el formulario de solicitud.** El envío se guarda como un "
 "registro del formulario de solicitud, en el almacenamiento propio de ese "
-"formulario (`local:dbname`), nunca en el del destino. Enviar una "
-"solicitud nunca cambia el registro al que se refiere. Si el formulario "
-"declara disparadores (\"triggers\"), estos se activan igual que en "
-"cualquier envío hecho desde la interfaz de usuario (en el Centro: un "
-"correo a la oficina de personal)."
+"formulario (`local:dbname`), nunca en el de los registros que modifica. "
+"Enviar una solicitud nunca cambia el registro al que se refiere. Si el "
+"formulario declara disparadores (\"triggers\"), estos se activan igual "
+"que en cualquier envío hecho desde la interfaz de usuario (en el Centro: "
+"un correo a la oficina de personal)."
 
-#: ../../source/request_forms.md:23 bcaddc9a48f641348364896ea687240c
+#: ../../source/request_forms.md:25 87c0e71bd0c8450ea1d008a235837dcd
 msgid ""
 "**An administrator opens the request.** The request's page shows a panel "
-"with its state (Pending, Applied or Rejected) and the target records that"
-" share one of its **identifiers**, compared exactly. The identifiers are "
-"the target form's `local:is-primary-id` fields; names are never compared,"
-" because two people can share a name. The dashboard lists every request "
-"still pending."
+"with its status (Pending, Accepted or Rejected) and the records that have"
+" the same value as the request in an **`is-primary-id` field** (for "
+"members, the DNI/NIE/passport), compared exactly. Names are never "
+"compared, because two people can share a name. The dashboard lists every "
+"request still pending."
 msgstr ""
 "**Un administrador abre la solicitud.** La página de la solicitud muestra"
-" un panel con su estado (Pendiente, Aplicada o Rechazada) y los registros"
-" de destino que comparten uno de sus **identificadores**, comparados de "
-"forma exacta. Los identificadores son los campos `local:is-primary-id` "
-"del formulario de destino; los nombres no se comparan nunca, porque dos "
-"personas pueden llamarse igual. El panel de control lista todas las "
-"solicitudes aún pendientes."
+" un panel con su estado (Pendiente, Aceptada o Rechazada) y los registros"
+" que tienen el mismo valor que la solicitud en un **campo `is-primary-"
+"id`** (para los miembros, el DNI/NIE/pasaporte), comparado de forma "
+"exacta. Los nombres no se comparan nunca, porque dos personas pueden "
+"llamarse igual. El panel de control lista todas las solicitudes aún "
+"pendientes."
 
-#: ../../source/request_forms.md:29 b8e60419daf5427aaef9038d5907fca5
-msgid "**The administrator applies it, or rejects it.**"
-msgstr "**El administrador la aplica o la rechaza.**"
+#: ../../source/request_forms.md:31 92558c024e224796bc9a1ebf420c4fe1
+msgid "**The administrator accepts it, or rejects it.**"
+msgstr "**El administrador la acepta o la rechaza.**"
 
-#: ../../source/request_forms.md:30 ff146b3b0c5f4241b549004a76ba5681
+#: ../../source/request_forms.md:32 d782e0513c254c6e8b8d02ff06038bf8
 msgid ""
-"*Apply to an existing record*: offered only for a record that shares an "
-"identifier with the request."
+"*Accept: change this record*: offered only for a record that has the "
+"request's `is-primary-id` value."
 msgstr ""
-"*Aplicar a un registro existente*: solo se ofrece para un registro que "
-"comparte un identificador con la solicitud."
+"*Aceptar: modificar este registro*: solo se ofrece para un registro que "
+"tiene el valor `is-primary-id` de la solicitud."
 
-#: ../../source/request_forms.md:32 3350a5b676374b7bb180824164eda073
+#: ../../source/request_forms.md:34 cb7cee437aa74fd4a8452e1eb902f66e
 msgid ""
-"*Create a new record*: offered only when no record shares one, and only "
-"if the form allows it."
+"*Accept: create a new record*: offered only when no record has it, and "
+"only if the form allows it."
 msgstr ""
-"*Crear un registro nuevo*: solo se ofrece cuando ningún registro comparte"
-" uno, y solo si el formulario lo permite."
+"*Aceptar: crear un registro nuevo*: solo se ofrece cuando ningún registro"
+" lo tiene, y solo si el formulario lo permite."
 
-#: ../../source/request_forms.md:34 c6ba4fb5997e404c8f038b7320cac3fe
+#: ../../source/request_forms.md:36 1651c96dfa3d42f1b4cdf255fc66d045
 msgid ""
-"*Reject*: the request is kept, marked Rejected, and the target is not "
+"*Reject*: the request is kept, marked Rejected, and no other record is "
 "touched."
 msgstr ""
-"*Rechazar*: la solicitud se conserva, marcada como Rechazada, y el "
-"destino no se toca."
+"*Rechazar*: la solicitud se conserva, marcada como Rechazada, y no se "
+"toca ningún otro registro."
 
-#: ../../source/request_forms.md:36 1ee1826e707d403cb40d1fb152c36abb
+#: ../../source/request_forms.md:38 8fb11a11b9cb48fda4828920a62dd84e
 msgid ""
-"**Applying** copies every request field that the target form also has "
-"onto the target record, then writes the form's fixed values (for example,"
-" \"the member's status becomes Historical\"), and saves the target as a "
-"**new version**. Its previous version goes to the history database, as "
-"with any edit (see [History & "
-"Snapshots](admin/history_and_snapshots.md)). Request fields the target "
-"has no field for, such as the date a change takes effect, are written "
-"into that history entry's note. The request then records that it was "
-"applied, and to which record."
+"**Accepting** copies every request field that the changed record's form "
+"also has onto the changed record, then writes the form's **values set on "
+"accept** (for example, \"the member's status becomes Historical\"), and "
+"saves the changed record as a **new version**. Its previous version goes "
+"to the history database, as with any edit (see [History & "
+"Snapshots](admin/history_and_snapshots.md)). Request fields that the "
+"changed record's form has no field for, such as the date a change takes "
+"effect, are written into that history entry's note. The request is then "
+"marked Accepted, and the changed record's **record key** is written on "
+"it."
 msgstr ""
-"**Aplicar** copia al registro de destino cada campo de la solicitud que "
-"también tiene el formulario de destino, después escribe los valores fijos"
-" del formulario (por ejemplo, «el estado del miembro pasa a Histórico») y"
-" guarda el destino como una **nueva versión**. Su versión anterior pasa a"
-" la base de datos de historial, como en cualquier edición (véase "
-"[Historial e instantáneas](admin/history_and_snapshots.md)). Los campos "
-"de la solicitud para los que el destino no tiene campo, como la fecha en "
-"que un cambio es efectivo, se escriben en la nota de esa entrada del "
-"historial. Después, la solicitud registra que se aplicó, y a qué "
-"registro."
+"**Aceptar** copia al registro modificado cada campo de la solicitud que "
+"también tiene el formulario de ese registro, después escribe los "
+"**valores fijados al aceptar** del formulario (por ejemplo, «el estado "
+"del miembro pasa a Histórico») y guarda el registro modificado como una "
+"**nueva versión**. Su versión anterior pasa a la base de datos de "
+"historial, como en cualquier edición (véase [Historial e "
+"instantáneas](admin/history_and_snapshots.md)). Los campos de la "
+"solicitud para los que el formulario del registro modificado no tiene "
+"campo, como la fecha en que un cambio es efectivo, se escriben en la nota"
+" de esa entrada del historial. Después, la solicitud se marca como "
+"Aceptada, y en ella se escribe la **clave de registro** del registro "
+"modificado."
 
-#: ../../source/request_forms.md:45 4190fed719134c68bdb5745f597fa641
+#: ../../source/request_forms.md:49 ecc354b24d244c819b1c52213698cc08
 msgid ""
-"A request is applied **as it was last saved**. An administrator who needs"
-" to correct it (a mistyped DNI, say) edits and saves the request first, "
-"then applies it."
+"A request is accepted **as it was last saved**. An administrator who "
+"needs to correct it (a mistyped DNI, say) edits and saves the request "
+"first, then accepts it."
 msgstr ""
-"Una solicitud se aplica **tal como se guardó por última vez**. Un "
+"Una solicitud se acepta **tal como se guardó por última vez**. Un "
 "administrador que necesite corregirla (porque hay un DNI mal escrito, por"
-" ejemplo) edita y guarda primero la solicitud, y después la aplica."
+" ejemplo) edita y guarda primero la solicitud, y después la acepta."
 
-#: ../../source/request_forms.md:49 76da741e1ff5437fa84cb03f419fd34c
+#: ../../source/request_forms.md:53 c4b16fddc4dc4284a5632857a7ad6491
 msgid "Worked example: the member requests"
 msgstr "Ejemplo práctico: las solicitudes de personal"
 
-#: ../../source/request_forms.md:51 ee5b31c6a2cd4b0583ae42a320c43372
+#: ../../source/request_forms.md:55 89f506d748e54ee9aac080f6e5c5c099
 msgid ""
 "The Centre has three request forms. All three are stored together under "
-"one dbname, `memberrequest`, and all three apply to the member form:"
+"one dbname, `memberrequest`, and all three change records of the member "
+"form:"
 msgstr ""
 "El Centro tiene tres formularios de solicitud. Los tres se guardan juntos"
-" bajo un mismo dbname, `memberrequest`, y los tres se aplican al "
-"formulario de miembros:"
+" bajo un mismo dbname, `memberrequest`, y los tres modifican registros "
+"del formulario de miembros:"
 
-#: ../../source/request_forms.md 53f45f73b44843279ad1943c5afa3af8
+#: ../../source/request_forms.md 393e05750687442787cd137fc7bcb70e
 msgid "Form"
 msgstr "Formulario"
 
-#: ../../source/request_forms.md 4c03c942ac3d4b45a0a1072c69a6e07f
+#: ../../source/request_forms.md 33e82ccfa82845c2971dd9529f89c5f6
 msgid "What it asks"
 msgstr "Qué pide"
 
-#: ../../source/request_forms.md b52b42517d6a456994b069928e50c864
+#: ../../source/request_forms.md 5a93517824d04c9eb5b4ae68d24e5842
 msgid "May create a member?"
 msgstr "¿Puede crear un miembro?"
 
-#: ../../source/request_forms.md 2e75a6543458412b887a02046637920c
-msgid "Fixed value on apply"
-msgstr "Valor fijo al aplicar"
+#: ../../source/request_forms.md 7280dc346cf34a3b9538dfa2b7bf49f8
+msgid "Value set on accept"
+msgstr "Valor fijado al aceptar"
 
-#: ../../source/request_forms.md 9f5102fc023f499eb3a10ffca3f79d84
+#: ../../source/request_forms.md 1b91295eac9545dea4e22cd477941991
 msgid "Staff: new hire (Alta)"
 msgstr "Personal: alta (nueva incorporación)"
 
-#: ../../source/request_forms.md 315db06e020340489cb523d753028198
+#: ../../source/request_forms.md 03b2f988c7274e32aad512423f99b1f4
 msgid "Add a person"
 msgstr "Añadir a una persona"
 
-#: ../../source/request_forms.md 7f38605ed88b463b82ad5bcfe534b776
+#: ../../source/request_forms.md f22c9d84a45942458c55748804b12544
 msgid "Yes"
 msgstr "Sí"
 
-#: ../../source/request_forms.md c9497bef09be493fa09d1e1b43929054
+#: ../../source/request_forms.md 4f1d1e481de9417ab00c933cdfeb6fad
 msgid "Status becomes **Pending**"
 msgstr "El estado pasa a **Pendiente de alta**"
 
-#: ../../source/request_forms.md 04909e975c124a358c82f5b39d0557be
+#: ../../source/request_forms.md 6d36db98f6104b8fa69e6bde03d2f543
 msgid "Staff: change of category or group (Cambio)"
 msgstr "Personal: cambio de categoría o de grupo"
 
-#: ../../source/request_forms.md 7a5fea8d895c427ea8ce444cc6baab62
+#: ../../source/request_forms.md 4f42dc34053a40378a68328ea3103eef
 msgid "Change an existing member"
 msgstr "Cambiar un miembro existente"
 
-#: ../../source/request_forms.md 8285c32fa942496784d6fca21c4526bf
-#: c340b1b0312f4e4c8da068cfa4b03209
+#: ../../source/request_forms.md 18b4f8a018374cfa81f8f344acef0ef8
+#: c660880a2e104392a36bb40e5e542735
 msgid "No"
 msgstr "No"
 
-#: ../../source/request_forms.md 33a7f15199fc47968a5f18ba4d31d321
+#: ../../source/request_forms.md e8219ed48a6743c2903136e0c9cad309
 msgid "none"
 msgstr "ninguno"
 
-#: ../../source/request_forms.md 3a277165183a491bb4a4874db2dda4c3
+#: ../../source/request_forms.md cfe092435ac247a4a7de184175043518
 msgid "Staff: leaving (Baja)"
 msgstr "Personal: baja"
 
-#: ../../source/request_forms.md 763d22e268874c8690b67eb92cbdffc1
+#: ../../source/request_forms.md 6d1a57013718451fb8b65943831e66ba
 msgid "Remove a member"
 msgstr "Dar de baja a un miembro"
 
-#: ../../source/request_forms.md 63b17f6fddc24ceabb0bb67d7f5ddc41
+#: ../../source/request_forms.md 164e1b8b4c9d4025b961ba7875bc25b2
 msgid "Status becomes **Historical**"
 msgstr "El estado pasa a **Histórico**"
 
-#: ../../source/request_forms.md:60 dbd25f1e2c0846ffb0c08f8e85f4dec2
+#: ../../source/request_forms.md:64 010a192843444e188176bcad8a6a6bc8
 msgid "This is the Baja form, abridged to the parts that make it a request form:"
 msgstr ""
 "Este es el formulario de baja, reducido a las partes que lo convierten en"
 " formulario de solicitud:"
 
-#: ../../source/request_forms.md:78 251dce1ae3d5404bb6bfed47c74bd8fb
+#: ../../source/request_forms.md:82 aed85d3beffc45e7aee94c3fdb0f778b
 msgid ""
 "**Its fields** are the member form's own fields: `member_name`, "
-"`member_surnames`, `member_dni_nie_pas` (the member form's identifier) "
-"and `member_end_date`, made members of the Baja field group with "
-"`rdfs:subClassOf`. Because they are the *same* question classes as the "
-"member form's, applying the request knows where each value goes; there is"
-" no mapping to maintain. One field belongs to the request alone: "
+"`member_surnames`, `member_dni_nie_pas` (the member form's `is-primary-"
+"id` field) and `member_end_date`, made members of the Baja field group "
+"with `rdfs:subClassOf`. Because they are the *same* question classes as "
+"the member form's, accepting the request knows where each value goes; "
+"there is no mapping to maintain. One field belongs to the request alone: "
 "`memberrequest_baja_reason`. The member form has no place for it, so it "
 "ends up in the history note."
 msgstr ""
 "**Sus campos** son los propios campos del formulario de miembros: "
-"`member_name`, `member_surnames`, `member_dni_nie_pas` (el identificador "
-"del formulario de miembros) y `member_end_date`, incluidos en el grupo de"
-" campos de la baja con `rdfs:subClassOf`. Como son *las mismas* clases de"
-" pregunta que las del formulario de miembros, al aplicar la solicitud se "
-"sabe adónde va cada valor; no hay ninguna correspondencia que mantener. "
-"Un campo es solo de la solicitud: `memberrequest_baja_reason`. El "
-"formulario de miembros no tiene sitio para él, así que acaba en la nota "
-"del historial."
+"`member_name`, `member_surnames`, `member_dni_nie_pas` (el campo `is-"
+"primary-id` del formulario de miembros) y `member_end_date`, incluidos en"
+" el grupo de campos de la baja con `rdfs:subClassOf`. Como son *las "
+"mismas* clases de pregunta que las del formulario de miembros, al aceptar"
+" la solicitud se sabe adónde va cada valor; no hay ninguna "
+"correspondencia que mantener. Un campo es solo de la solicitud: "
+"`memberrequest_baja_reason`. El formulario de miembros no tiene sitio "
+"para él, así que acaba en la nota del historial."
 
-#: ../../source/request_forms.md:87 d07388c043444b07a8b952116d2f72f6
+#: ../../source/request_forms.md:91 5b74ae0866614d1984bfb337de6e6e76
 msgid ""
-"**The state** is an ordinary fixed-list field, hidden from the person "
+"**The status** is an ordinary fixed-list field, hidden from the person "
 "filling in the form (`local:widget-type cbgp:HiddenField`). Each of its "
 "answers says which state it stands for with `local:request-state`, one of"
 " three fixed words:"
@@ -267,7 +276,7 @@ msgstr ""
 "respuestas indica qué estado representa con `local:request-state`, una de"
 " tres palabras fijas:"
 
-#: ../../source/request_forms.md:98 1c9f2e1822e34fddb0795de35bae27cc
+#: ../../source/request_forms.md:102 ae333f9cd22d492e8ed7255de420ccd7
 msgid ""
 "The answers' labels (\"Pending\", \"Pendiente\"...) are free to change; "
 "the three words are what the application reads."
@@ -275,15 +284,15 @@ msgstr ""
 "Las etiquetas de las respuestas («Pending», «Pendiente»…) pueden "
 "cambiarse libremente; lo que lee la aplicación son las tres palabras."
 
-#: ../../source/request_forms.md:101 bf7c510da8f74471b51f7917fa39a1d6
+#: ../../source/request_forms.md:105 6446ac442a18492bb97f4ab3fe08f5a4
 msgid ""
-"**The fixed value** is one node per field, like a default (see [Data "
-"Model](data_model.md)):"
+"**The value set on accept** is one node per field, like a default (see "
+"[Data Model](data_model.md)):"
 msgstr ""
-"**El valor fijo** es un nodo por campo, como un valor por defecto (véase "
-"[Modelo de datos](data_model.md)):"
+"**El valor fijado al aceptar** es un nodo por campo, como un valor por "
+"defecto (véase [Modelo de datos](data_model.md)):"
 
-#: ../../source/request_forms.md:111 008b10a748ed44fcab9bab7d6032f688
+#: ../../source/request_forms.md:115 af29da309cc94b13ad1a58a7308401f4
 msgid ""
 "**The Cambio form** shows two more things. Its "
 "`memberrequest_change_kind` field (\"what changes: category or group\") "
@@ -291,11 +300,11 @@ msgid ""
 "or the new group, required depending on the answer. Its "
 "`memberrequest_effective_date` (\"the date the change takes effect\") is "
 "a request-only field: it stays on the request, and is written into the "
-"member's history note when the request is applied. For example: "
-"*\"Applied from the request Staff: change of category or group · What "
-"changes: Category · Date the change takes effect: 2027-03-01\"*. A Cambio"
-" request leaves blank the fields that are not changing, and **a blank "
-"request field leaves the member's value alone**."
+"member's history note when the request is accepted. For example: "
+"*\"Changed by accepting the request Staff: change of category or group · "
+"What changes: Category · Date the change takes effect: 2027-03-01\"*. A "
+"Cambio request leaves blank the fields that are not changing, and **a "
+"blank request field leaves the member's value alone**."
 msgstr ""
 "**El formulario de cambio** muestra dos cosas más. Su campo "
 "`memberrequest_change_kind` («qué cambia: categoría o grupo») usa "
@@ -303,13 +312,14 @@ msgstr ""
 "el nuevo grupo, sea obligatorio según la respuesta. Su campo "
 "`memberrequest_effective_date` («la fecha en que el cambio es efectivo») "
 "es solo de la solicitud: se queda en la solicitud y se escribe en la nota"
-" del historial del miembro cuando se aplica la solicitud. Por ejemplo: "
-"*«Aplicado desde la solicitud Personal: cambio de categoría o de grupo · "
-"Qué cambia: Categoría · Fecha en que el cambio es efectivo: 2027-03-01»*."
-" Una solicitud de cambio deja en blanco los campos que no cambian, y **un"
-" campo de la solicitud en blanco deja como está el valor del miembro**."
+" del historial del miembro cuando se acepta la solicitud. Por ejemplo: "
+"*«Modificado al aceptar la solicitud Personal: cambio de categoría o de "
+"grupo · Qué cambia: Categoría · Fecha en que el cambio es efectivo: "
+"2027-03-01»*. Una solicitud de cambio deja en blanco los campos que no "
+"cambian, y **un campo de la solicitud en blanco deja como está el valor "
+"del miembro**."
 
-#: ../../source/request_forms.md:123 1b50827842ae487bbb1d86d6738d9976
+#: ../../source/request_forms.md:127 6f2450b692e04413866a4ffa71395f0a
 msgid ""
 "**The Alta form** is the only one allowed to create a member, and it "
 "creates the member as **Pending**: the person exists in the database from"
@@ -321,48 +331,49 @@ msgstr ""
 "la base de datos, pero no cuenta como personal activo hasta que la "
 "oficina de personal la pasa a Activo."
 
-#: ../../source/request_forms.md:128 b7f90784f1314eae9dc69b6dfb824e35
+#: ../../source/request_forms.md:132 6094a9a280f04c29857e49bfa6dd75e5
 msgid "The Alta form also **numbers** the request: it declares"
 msgstr "El formulario de alta, además, **numera** la solicitud: lo declara"
 
-#: ../../source/request_forms.md:134 4f2d531170344ad7bf08796e1a46a106
+#: ../../source/request_forms.md:138 89e7bd706efa40faa796f249bcc18b1c
 msgid ""
 "so a new Alta request is given the next CBGP ID (the highest one ever "
 "stored, plus one) when it is sent, and keeps it from then on. The person "
 "filling in the form sees the field read-only, with a note that the number"
-" is assigned on sending. Applying the request gives the new member that "
-"number. When an Alta request is applied to a member who already exists "
-"(someone coming back), the member keeps the CBGP ID they already have, "
-"and the request's number goes unused. The admin Member form numbers the "
-"same field (`cbgp:member local:numbers-field cbgp:member_cbgp_id`), so a "
-"member added there directly gets the next number too, and nobody types a "
-"CBGP ID."
+" is assigned on sending. Accepting the request gives the new member that "
+"number. When an Alta request is accepted as a change to a member who "
+"already exists (someone coming back), the member keeps the CBGP ID they "
+"already have, and the request's number goes unused. The admin Member form"
+" numbers the same field (`cbgp:member local:auto-increment-field "
+"cbgp:member_cbgp_id`), so a member added there directly gets the next "
+"number too, and nobody types a CBGP ID."
 msgstr ""
-"de modo que una solicitud de alta nueva recibe el siguiente ID CBGP (el más "
-"alto que se haya guardado hasta ese momento, más uno) al enviarse, y lo "
-"conserva a partir de entonces. Quien rellena el formulario ve el campo como "
-"solo lectura, con una nota que indica que el número se asigna al enviar. Al "
-"aplicar la solicitud, el miembro nuevo recibe ese número. Cuando una "
-"solicitud de alta se aplica a un miembro que ya existe (alguien que "
-"vuelve), el miembro conserva el ID CBGP que ya tenía y el número de la "
-"solicitud queda sin usar. El formulario de Miembro del administrador numera "
-"el mismo campo (`cbgp:member local:numbers-field cbgp:member_cbgp_id`), así "
-"que un miembro que se añada ahí directamente también recibe el siguiente "
-"número, y nadie escribe un ID CBGP."
+"de modo que una solicitud de alta nueva recibe el siguiente ID CBGP (el "
+"más alto que se haya guardado hasta ese momento, más uno) al enviarse, y "
+"lo conserva a partir de entonces. Quien rellena el formulario ve el campo"
+" como solo lectura, con una nota que indica que el número se asigna al "
+"enviar. Al aceptar la solicitud, el miembro nuevo recibe ese número. "
+"Cuando una solicitud de alta se acepta como cambio de un miembro que ya "
+"existe (alguien que vuelve), el miembro conserva el ID CBGP que ya tenía "
+"y el número de la solicitud queda sin usar. El formulario de Miembro del "
+"administrador numera el mismo campo (`cbgp:member local:auto-increment-"
+"field cbgp:member_cbgp_id`), así que un miembro que se añada ahí "
+"directamente también recibe el siguiente número, y nadie escribe un ID "
+"CBGP."
 
-#: ../../source/request_forms.md:144 8950b7ff3f454df6aa8846a357745d42
+#: ../../source/request_forms.md:148 9857b35de280451cb5db02d3e516696d
 msgid "The general recipe"
 msgstr "La guía general"
 
-#: ../../source/request_forms.md:146 5b72b07571354cd8a5d656df65cc4a7a
+#: ../../source/request_forms.md:150 1ffd1226c0d34335bf69ac4c26a8f15e
 msgid ""
-"To let people *ask* for a change to the records of some form (the "
-"**target form**) instead of making it themselves:"
+"To let people *ask* for a change to the records of some form instead of "
+"making it themselves:"
 msgstr ""
-"Para que se pueda *pedir* un cambio en los registros de un formulario (el"
-" **formulario de destino**) en lugar de hacerlo directamente:"
+"Para que se pueda *pedir* un cambio en los registros de un formulario en "
+"lugar de hacerlo directamente:"
 
-#: ../../source/request_forms.md:149 80ac13c8b8ae46e389b9388642d4805a
+#: ../../source/request_forms.md:153 de4cabea98ae45c795fe9334f273ebee
 msgid ""
 "**Give requests their own storage.** Declare one or more request forms "
 "with a `local:dbname` that no other form uses. Several request forms may "
@@ -375,32 +386,30 @@ msgstr ""
 "hacen las tres solicitudes de personal. Hágalos `UserFacing` para que "
 "aparezcan en el panel de control de los usuarios."
 
-#: ../../source/request_forms.md:153 511201c5139843a4b6914e8e5dcf7287
+#: ../../source/request_forms.md:157 0f89494de9354b9a9798818d74fd1480
 msgid ""
-"**Point each one at the target** with `local:applies-to`, and decide with"
-" `local:apply-may-create` whether applying may create a new target record"
-" (default: no)."
+"**Name the form whose records it changes** with `local:changes-records-"
+"of`, and decide with `local:accept-may-create-record` whether accepting "
+"may create a new record of that form (default: no)."
 msgstr ""
-"**Apunte cada uno al destino** con `local:applies-to`, y decida con "
-"`local:apply-may-create` si al aplicarlo se puede crear un registro de "
-"destino nuevo (por defecto: no)."
+"**Indique el formulario cuyos registros modifica** con `local:changes-"
+"records-of`, y decida con `local:accept-may-create-record` si al aceptar "
+"se puede crear un registro nuevo de ese formulario (por defecto: no)."
 
-#: ../../source/request_forms.md:156 9351a261a24e4787b861bb26551b03f8
+#: ../../source/request_forms.md:161 b29929e81aef4357aa722476bcd07bd1
 msgid ""
-"**Reuse the target's fields.** Put the target form's own question classes"
-" into the request form's field group. Include **at least one of the "
-"target's identifier fields** (`local:is-primary-id`): it is how the "
-"request is matched to a record. A request without one can only create a "
-"record, never update one."
+"**Reuse that form's fields.** Put its own question classes into the "
+"request form's field group. Include **at least one of its `is-primary-id`"
+" fields**: it is how the request is matched to a record. A request "
+"without one can only create a record, never change one."
 msgstr ""
-"**Reutilice los campos del destino.** Incluya las propias clases de "
-"pregunta del formulario de destino en el grupo de campos del formulario "
-"de solicitud. Incluya **al menos uno de los campos identificadores del "
-"destino** (`local:is-primary-id`): es lo que permite relacionar la "
-"solicitud con un registro. Una solicitud sin ningún identificador solo "
-"puede crear un registro, nunca actualizarlo."
+"**Reutilice los campos de ese formulario.** Incluya sus propias clases de"
+" pregunta en el grupo de campos del formulario de solicitud. Incluya **al"
+" menos uno de sus campos `is-primary-id`**: es lo que permite relacionar "
+"la solicitud con un registro. Una solicitud sin ninguno solo puede crear "
+"un registro, nunca modificarlo."
 
-#: ../../source/request_forms.md:161 02b26d6679e747669ac03cef3f3d9da6
+#: ../../source/request_forms.md:165 61e1eacdda9a432ea07c3e9b9a8a7df0
 msgid ""
 "**Add the two hidden fields every request form needs** (request forms "
 "that share a storage can share them, as the member requests do):"
@@ -409,28 +418,29 @@ msgstr ""
 "solicitud** (los formularios de solicitud que comparten almacenamiento "
 "pueden compartirlos, como hacen las solicitudes de personal):"
 
-#: ../../source/request_forms.md:163 70e037f4e8954e3a84489bdf8d9ed182
+#: ../../source/request_forms.md:167 83c1fa8000744ec6a26edb229685db22
 msgid ""
 "a **status** field (fixed list, `HiddenField`), named by `local:request-"
 "status-field`, whose answers carry `local:request-state` `\"pending\"`, "
-"`\"applied\"` and `\"rejected\"` (all three are needed);"
+"`\"accepted\"` and `\"rejected\"` (all three are needed);"
 msgstr ""
 "un campo de **estado** (lista fija, `HiddenField`), indicado con `local"
 ":request-status-field`, cuyas respuestas llevan `local:request-state` "
-"`\"pending\"` (pendiente), `\"applied\"` (aplicada) y `\"rejected\"` "
+"`\"pending\"` (pendiente), `\"accepted\"` (aceptada) y `\"rejected\"` "
 "(rechazada) − hacen falta las tres;"
 
-#: ../../source/request_forms.md:166 1eedb4922acf4103bc968c3fe845ac97
+#: ../../source/request_forms.md:170 eb9ded1783e94c6394201f460a0b9371
 msgid ""
-"a **target** field (free text, `HiddenField`), named by `local:request-"
-"target-field`, where the application writes the id of the record the "
-"request was applied to."
+"a **changed-record** field (free text, `HiddenField`), named by `local"
+":request-changed-record-field`, where the application writes the record "
+"key of the record that accepting the request created or changed."
 msgstr ""
-"un campo de **destino** (texto libre, `HiddenField`), indicado con `local"
-":request-target-field`, donde la aplicación escribe el identificador del "
-"registro al que se aplicó la solicitud."
+"un campo de **registro modificado** (texto libre, `HiddenField`), "
+"indicado con `local:request-changed-record-field`, donde la aplicación "
+"escribe la clave de registro del registro que se creó o modificó al "
+"aceptar la solicitud."
 
-#: ../../source/request_forms.md:170 bca9dd8029e04ba3a7f48a67dc921590
+#: ../../source/request_forms.md:174 68ada35469ed4f828419b32fa340ac37
 msgid ""
 "Give the status field a default of the pending answer with `local:has-"
 "defaults` (a request with no status at all also counts as pending)."
@@ -439,27 +449,27 @@ msgstr ""
 "`local:has-defaults` (una solicitud sin ningún estado también cuenta como"
 " pendiente)."
 
-#: ../../source/request_forms.md:173 84de2699e48e44f69d74373367e86326
+#: ../../source/request_forms.md:177 99b5d12ed4bf40fb87f209ac2598e47d
 msgid "**Optionally:**"
 msgstr "**Opcionalmente:**"
 
-#: ../../source/request_forms.md:174 8a497b2ac75b430a904fb8ab3169da41
+#: ../../source/request_forms.md:178 780f5f98cd2d4f0a9c58d32419a52b79
 msgid ""
-"fixed values to write on apply, as `cbgp:apply-setting` nodes listed with"
-" `local:has-apply-settings`;"
+"values set on accept, as `cbgp:value-set-on-accept` nodes listed with "
+"`local:has-values-set-on-accept`;"
 msgstr ""
-"valores fijos que escribir al aplicar, como nodos `cbgp:apply-setting` "
-"listados con `local:has-apply-settings`;"
+"valores fijados al aceptar, como nodos `cbgp:value-set-on-accept` "
+"listados con `local:has-values-set-on-accept`;"
 
-#: ../../source/request_forms.md:176 4c1559ca27574afc9420e40b1ab87bd0
+#: ../../source/request_forms.md:180 17724b8e122749349c5037e15608c1cf
 msgid ""
-"request-only fields for anything the target has no place for (they go "
-"into the history note);"
+"request-only fields for anything the changed record's form has no place "
+"for (they go into the history note);"
 msgstr ""
-"campos solo de la solicitud para todo lo que el destino no puede guardar "
-"(van a la nota del historial);"
+"campos solo de la solicitud para todo lo que el formulario del registro "
+"modificado no puede guardar (van a la nota del historial);"
 
-#: ../../source/request_forms.md:178 6128f52aeb2144e1873495b4aaaee873
+#: ../../source/request_forms.md:182 3c8b3cae67da4533b022430ba3bbf577
 msgid ""
 "`local:requires-field`, conditional requirements and triggers, exactly as"
 " on any form;"
@@ -467,34 +477,36 @@ msgstr ""
 "`local:requires-field`, requisitos condicionales y disparadores "
 "(\"triggers\"), exactamente como en cualquier formulario;"
 
-#: ../../source/request_forms.md:180 6c51d17648e24aaf9ca9c3b6fc121557
+#: ../../source/request_forms.md:184 caf4430d84674ccabc960c0c90367649
 msgid ""
-"`local:numbers-field`, to give each new request the next number in a "
-"field, as the Alta form does with the CBGP ID (this works on any form, "
-"not only on request forms)."
+"`local:auto-increment-field`, to give each new request the next number in"
+" a field, as the Alta form does with the CBGP ID (this works on any form,"
+" not only on request forms)."
 msgstr ""
-"`local:numbers-field`, para dar a cada solicitud nueva el siguiente "
-"número en un campo, como hace el formulario de alta con el ID CBGP "
-"(funciona en cualquier formulario, no solo en los de solicitud)."
+"`local:auto-increment-field`, para dar a cada solicitud nueva el "
+"siguiente número en un campo, como hace el formulario de alta con el ID "
+"CBGP (funciona en cualquier formulario, no solo en los de solicitud)."
 
-#: ../../source/request_forms.md:184 096b0a77b8e741a0bbc5beb79895a0d9
+#: ../../source/request_forms.md:188 8b0c155b98a348738ef9eae1c5bedb43
 msgid ""
 "Before publishing, run `check_ontology.rb`: it reports a request form "
 "whose parts are missing or do not fit together (a status field without "
-"all three states, a fixed value for a field the target does not have, a "
-"request with no identifier in common with its target, and so on). Then "
-"refresh the ontology (`/cbgp/refresh`). The request panel, the actions "
-"and the dashboard list appear for the new forms without any code change."
+"all three states, a value set on accept for a field the changed record's "
+"form does not have, a request with no `is-primary-id` field in common "
+"with that form, and so on). Then refresh the ontology (`/cbgp/refresh`). "
+"The request panel, the actions and the dashboard list appear for the new "
+"forms without any code change."
 msgstr ""
 "Antes de publicar, ejecute `check_ontology.rb`: informa de un formulario "
 "de solicitud cuyas partes faltan o no encajan entre sí (un campo de "
-"estado sin los tres estados, un valor fijo para un campo que el destino "
-"no tiene, una solicitud sin ningún identificador en común con su destino,"
-" etc.). Después, recargue la ontología (`/cbgp/refresh`). El panel de la "
-"solicitud, las acciones y la lista del panel de control aparecen para los"
-" nuevos formularios sin cambiar el código."
+"estado sin los tres estados, un valor fijado al aceptar para un campo que"
+" el formulario del registro modificado no tiene, una solicitud sin ningún"
+" campo `is-primary-id` en común con ese formulario, etc.). Después, "
+"recargue la ontología (`/cbgp/refresh`). El panel de la solicitud, las "
+"acciones y la lista del panel de control aparecen para los nuevos "
+"formularios sin cambiar el código."
 
-#: ../../source/request_forms.md:191 54fc78e24bac4a88be4ec1a1e99aad67
+#: ../../source/request_forms.md:196 028049a9419b419b83ce571c5af9bb32
 msgid ""
 "Here is the same recipe for a different kind of record: a seed bank whose"
 " curators ask for an accession's storage location to be changed. The "
@@ -505,48 +517,50 @@ msgstr ""
 "accesión. Los nombres son **ilustrativos**, no proceden de una ontología "
 "real:"
 
-#: ../../source/request_forms.md:214 a981377d6e3d481891a65031be7ec297
+#: ../../source/request_forms.md:219 a914dc73cf07496aa5b9f0e5c57a67f7
 msgid ""
-"plus the status field with its three answers, the target field and the "
-"default node, written as in the member example."
+"plus the status field with its three answers, the changed-record field "
+"and the default node, written as in the member example."
 msgstr ""
-"además del campo de estado con sus tres respuestas, el campo de destino y"
-" el nodo del valor por defecto, escritos como en el ejemplo de personal."
+"además del campo de estado con sus tres respuestas, el campo de registro "
+"modificado y el nodo del valor por defecto, escritos como en el ejemplo "
+"de personal."
 
-#: ../../source/request_forms.md:217 64fb619a62b74ac68b8361966b7c68fc
+#: ../../source/request_forms.md:222 18b9245a4f3849d2b9964f9c178f2935
 msgid "Things to know"
 msgstr "Conviene saber"
 
-#: ../../source/request_forms.md:219 088018757c39487f9c1e1d1e66488dd0
+#: ../../source/request_forms.md:224 df80f2f5d6fe454f8442b694f2b59e4b
 msgid ""
-"**Matching uses identifiers only**, compared exactly. A request whose "
-"identifier matches nothing can only create a record (if allowed); one "
-"that matches can only be applied to the records it matches."
+"**Matching uses `is-primary-id` fields only**, compared exactly. A "
+"request whose value matches no record can only create one (if allowed); "
+"one that matches can only be accepted as a change to the records it "
+"matches."
 msgstr ""
-"**La correspondencia usa solo identificadores**, comparados de forma "
-"exacta. Una solicitud cuyo identificador no coincide con nada solo puede "
-"crear un registro (si está permitido); una que coincide solo puede "
-"aplicarse a los registros con los que coincide."
+"**La correspondencia usa solo campos `is-primary-id`**, comparados de "
+"forma exacta. Una solicitud cuyo valor no coincide con ningún registro "
+"solo puede crear uno (si está permitido); una que coincide solo puede "
+"aceptarse como cambio de los registros con los que coincide."
 
-#: ../../source/request_forms.md:222 3bffde01e70b4f699dd0ef45b371477f
+#: ../../source/request_forms.md:228 2d70e5b83a1c49668ef1bbb7a42071e1
 msgid ""
-"**A request is applied once.** An applied or rejected request cannot be "
-"applied again."
+"**A request is accepted once.** An accepted or rejected request cannot be"
+" accepted again."
 msgstr ""
-"**Una solicitud se aplica una sola vez.** Una solicitud aplicada o "
-"rechazada no puede volver a aplicarse."
+"**Una solicitud se acepta una sola vez.** Una solicitud aceptada o "
+"rechazada no puede volver a aceptarse."
 
-#: ../../source/request_forms.md:224 1be367b82823453bbde8be09e2665629
+#: ../../source/request_forms.md:230 2efd8a7663464186aed3933197ab1ad8
 msgid ""
 "**Blank request fields change nothing.** A request therefore cannot empty"
-" a field of the target record; an administrator does that by editing the "
-"record."
+" a field of the changed record; an administrator does that by editing the"
+" record."
 msgstr ""
 "**Los campos de la solicitud en blanco no cambian nada.** Por tanto, una "
-"solicitud no puede vaciar un campo del registro de destino; eso lo hace "
+"solicitud no puede vaciar un campo del registro modificado; eso lo hace "
 "un administrador editando el registro."
 
-#: ../../source/request_forms.md:227 5c934296bd1d45b598d55406ce4da9c1
+#: ../../source/request_forms.md:233 cb9d8bc7588a4cf3bf6497123afda3c0
 msgid ""
 "**A field that holds several values** (multiple cardinality) is replaced "
 "by the request's values, not added to."
@@ -554,7 +568,7 @@ msgstr ""
 "**Un campo que admite varios valores** (cardinalidad múltiple) se "
 "sustituye por los valores de la solicitud; no se le añaden."
 
-#: ../../source/request_forms.md:229 2ff7df8ff1054eb3852c86cef6c10db0
+#: ../../source/request_forms.md:235 061967f7ecf74da0ad2d1d6c47f75240
 msgid ""
 "**Fixed values are written last**, so they win over a value copied from "
 "the request for the same field."
@@ -562,7 +576,7 @@ msgstr ""
 "**Los valores fijos se escriben al final**, así que prevalecen sobre un "
 "valor copiado de la solicitud para el mismo campo."
 
-#: ../../source/request_forms.md:231 9620699dd38b48f4a60de08429a6e99d
+#: ../../source/request_forms.md:237 1c0f682834b340c5b73def1c9687ab57
 msgid ""
 "**Numbers are never reused.** A numbered field counts from the highest "
 "value in both the current and the history database. A request that is "
@@ -576,32 +590,33 @@ msgstr ""
 "recibe uno nuevo y la secuencia tiene un hueco. Los números siguen siendo"
 " únicos; no siempre son consecutivos."
 
-#: ../../source/request_forms.md:236 71f34a549e2a4aef84734dd9b6a0265e
+#: ../../source/request_forms.md:242 50037f02c135416c8988e0c47c6e7def
 msgid ""
 "**Triggers:** the request form's own triggers fire when the request is "
-"submitted. Applying it fires only the target's *answer* triggers (for "
-"example, an email sent when a status changes), as an administrator's edit"
-" would; it does not fire the target form's submission triggers."
+"submitted. Accepting it fires only the changed record's *answer* triggers"
+" (for example, an email sent when a status changes), as an "
+"administrator's edit would; it does not fire the submission triggers of "
+"the changed record's form."
 msgstr ""
 "**Disparadores (\"triggers\"):** los disparadores propios del formulario "
-"de solicitud se ejecutan al enviar la solicitud. Al aplicarla solo se "
-"ejecutan los disparadores *de respuesta* del destino (por ejemplo, un "
-"correo que se envía cuando cambia un estado), como ocurriría con una "
-"edición de un administrador; no se ejecutan los disparadores de envío del"
-" formulario de destino."
+"de solicitud se ejecutan al enviar la solicitud. Al aceptarla solo se "
+"ejecutan los disparadores *de respuesta* del registro modificado (por "
+"ejemplo, un correo que se envía cuando cambia un estado), como ocurriría "
+"con una edición de un administrador; no se ejecutan los disparadores de "
+"envío del formulario del registro modificado."
 
-#: ../../source/request_forms.md:240 148ce855296a4deb940c607f253d1d62
+#: ../../source/request_forms.md:247 0b918eacd6344c9cb2fade3f25311c86
 msgid ""
 "**The namespace:** the application reads every form, field and answer "
 "from the namespace set in `ONTOLOGY_NAMESPACE` (see "
 "[Configuration](configuration.md#ontology-namespace-and-graph-names)), so"
 " an institution with its own ontology uses its own namespace."
 msgstr ""
-"**El espacio de nombres:** la aplicación lee todos los formularios, campos "
-"y respuestas del espacio de nombres indicado en `ONTOLOGY_NAMESPACE` (véase "
-"[Configuración](configuration.md#ontology-namespace-and-graph-names)), así "
-"que una institución con su propia ontología usa su propio espacio de "
-"nombres."
+"**El espacio de nombres:** la aplicación lee todos los formularios, "
+"campos y respuestas del espacio de nombres indicado en "
+"`ONTOLOGY_NAMESPACE` (véase [Configuración](configuration.md#ontology-"
+"namespace-and-graph-names)), así que una institución con su propia "
+"ontología usa su propio espacio de nombres."
 
 #~ msgid ""
 #~ "Then refresh the ontology (`/cbgp/refresh`)."
@@ -629,4 +644,7 @@ msgstr ""
 #~ " nombres `https://w3id.org/CBGP-App#`, así "
 #~ "que las clases propias de una "
 #~ "institución también lo usan."
+
+#~ msgid "Fixed value on apply"
+#~ msgstr "Valor fijo al aplicar"
 

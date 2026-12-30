@@ -67,7 +67,7 @@ HEADER_ALIASES = {
 # genuine SCD Type 2 version history for that one person, not N disconnected
 # records. Grouped by member_cbgp_id (added to this export by a separate
 # CBGP-ID merge pass, see the CBGP Databases desktop folder) - NOT the
-# ontology's own primary_id, which is a fresh UUID this script mints once per
+# ontology's own record_key, which is a fresh UUID this script mints once per
 # real person and reuses across all of their row-versions.
 #
 # We can't know the TRUE date each row was originally entered into the old
@@ -86,9 +86,9 @@ HEADER_ALIASES = {
 #      (confirmed: sorting by start date alone reorders many people's rows
 #      relative to file order). A blank end (still-ongoing) sorts last
 #      among any tied start dates.
-#   3. Write the ordered rows for each person under ONE reused primary_id -
+#   3. Write the ordered rows for each person under ONE reused record_key -
 #      the first write is a plain create (oldid: nil), every subsequent
-#      write passes oldid: that same primary_id, so it supersedes the
+#      write passes oldid: that same record_key, so it supersedes the
 #      previous version via the normal SCD history mechanism
 #      (write_dataset_to_db_query) instead of creating an unrelated record.
 member_fields = CBGP::Dataset.fields_for('member')
@@ -190,7 +190,7 @@ end
 # controlled-vocabulary field, the original value unchanged for any other
 # field, or nil (and logs to MISSED_VALUES) when nothing resolves - the
 # caller should skip setting the field in that case.
-def resolve_controlled_vocabulary_value(person_key:, primary_id:, field:, value:, member_fields:)
+def resolve_controlled_vocabulary_value(person_key:, record_key:, field:, value:, member_fields:)
   questionclass = HEADER_ALIASES.fetch(field, field)
   field_def = member_fields.find { |f| f[:questionclass] == questionclass }
   return value unless controlled_vocabulary_field?(field_def)
@@ -206,7 +206,7 @@ def resolve_controlled_vocabulary_value(person_key:, primary_id:, field:, value:
   aliased = ANSWER_VALUE_ALIASES[stripped]
   return aliased if aliased && valid_ids.include?(aliased)
 
-  MISSED_VALUES << { person_key: person_key, primary_id: primary_id, questionclass: questionclass, value: stripped }
+  MISSED_VALUES << { person_key: person_key, record_key: record_key, questionclass: questionclass, value: stripped }
   warn "  MISSED: person=#{person_key} #{questionclass}=#{stripped.inspect} is not a real " \
        "#{field_def[:answers].to_s.split('#').last} answer id - logged, not written"
   nil
@@ -481,14 +481,14 @@ by_person.each do |dni_key, person_rows|
     puts "  merged #{person_origins[dni_key].size} person_keys into #{dni_key}"
   end
 
-  primary_id = SecureRandom.uuid
+  record_key = SecureRandom.uuid
   person_count += 1
   puts "person=#{dni_key} (cbgp_id=#{resolved_cbgp_id || 'none yet'}): " \
-       "#{ordered_rows.size} version(s) -> primary_id=#{primary_id}"
+       "#{ordered_rows.size} version(s) -> record_key=#{record_key}"
 
   ordered_rows.each_with_index do |row, index|
     ds = CBGP::Dataset.new(type: 'member')
-    ds.primary_id = primary_id
+    ds.record_key = record_key
 
     row.each do |field, value|
       next if field.to_s =~ /DISCARD/
@@ -504,7 +504,7 @@ by_person.each do |dni_key, person_rows|
       method_name = method_for_header(field, member_fields)
       abort "Dataset does not have a 'member' field matching CSV header '#{field}'" unless method_name
 
-      resolved_value = resolve_controlled_vocabulary_value(person_key: dni_key, primary_id: primary_id, field: field,
+      resolved_value = resolve_controlled_vocabulary_value(person_key: dni_key, record_key: record_key, field: field,
                                                             value: value, member_fields: member_fields)
       next if resolved_value.nil?
 
@@ -555,13 +555,13 @@ by_person.each do |dni_key, person_rows|
                  else
                    'no end_date recorded but absent from activos'
                  end
-        STATUS_ANOMALIES << { person_key: dni_key, primary_id: primary_id, reason: reason }
+        STATUS_ANOMALIES << { person_key: dni_key, record_key: record_key, reason: reason }
       else
         ds.status = 'historical'
       end
     end
 
-    oldid = index.zero? ? nil : primary_id
+    oldid = index.zero? ? nil : record_key
     CBGP::Dataset.write_to_db(dataset: ds, oldid: oldid)
     version_count += 1
   end
@@ -569,8 +569,8 @@ end
 
 missed_path = "#{ARGV[0].sub(/\.csv\z/i, '')}_missed.csv"
 CSV.open(missed_path, 'w') do |csv|
-  csv << %w[person_key primary_id questionclass value]
-  MISSED_VALUES.each { |m| csv << [m[:person_key], m[:primary_id], m[:questionclass], m[:value]] }
+  csv << %w[person_key record_key questionclass value]
+  MISSED_VALUES.each { |m| csv << [m[:person_key], m[:record_key], m[:questionclass], m[:value]] }
 end
 
 curation_path = "#{ARGV[0].sub(/\.csv\z/i, '')}_needs_cbgp_id_curation.csv"
@@ -581,8 +581,8 @@ end
 
 status_curation_path = "#{ARGV[0].sub(/\.csv\z/i, '')}_status_anomalies_curation.csv"
 CSV.open(status_curation_path, 'w') do |csv|
-  csv << %w[person_key primary_id reason]
-  STATUS_ANOMALIES.each { |a| csv << [a[:person_key], a[:primary_id], a[:reason]] }
+  csv << %w[person_key record_key reason]
+  STATUS_ANOMALIES.each { |a| csv << [a[:person_key], a[:record_key], a[:reason]] }
 end
 
 puts
@@ -622,14 +622,14 @@ puts "#{STATUS_ANOMALIES.size} non-activos people had a conflicting status signa
 #
 #   inject_historical_event(
 #     form_type: 'member',
-#     primary_id: 'the-existing-record-uuid',
+#     record_key: 'the-existing-record-uuid',
 #     field_values: { 'member_category' => 'ramon_y_cajal_researcher', 'member_start_date' => '2015-06-15' },
 #     at: '2015-06-15T00:00:00.000000Z',
 #     detail: 'Reconstructed from an old paper contract found in 2026 - see email thread with Sara, 2026-09-29.'
 #   )
 #
 # @param form_type [String] e.g. "member" - the dataset type
-# @param primary_id [String] the EXISTING record's primary_id to inject a
+# @param record_key [String] the EXISTING record's record_key to inject a
 #   past version for (the record must already exist, current or history)
 # @param field_values [Hash{String=>String,Array}] questionclass => value
 #   (or an Array of values for a Multiple-cardinality field). Typically a
@@ -641,11 +641,11 @@ puts "#{STATUS_ANOMALIES.size} non-activos people had a conflicting status signa
 # @param detail [String] free-text explanation for anyone reading
 #   local:history-detail later - always say why this was hand-inserted
 # @return [String] the new history snapshot's graph URI
-def inject_historical_event(form_type:, primary_id:, field_values:, at:, reason: 'manually-injected',
+def inject_historical_event(form_type:, record_key:, field_values:, at:, reason: 'manually-injected',
                             detail: 'Backdated event inserted directly, outside the normal write path.')
   fields = CBGP::Dataset.fields_for(form_type)
-  graph = "#{BASE_URI}#{form_type}/history/#{primary_id}/#{SecureRandom.uuid}"
-  subject = "<#{BASE_URI}#{form_type}/dataset/#{primary_id}>"
+  graph = "#{BASE_URI}#{form_type}/history/#{record_key}/#{SecureRandom.uuid}"
+  subject = "<#{BASE_URI}#{form_type}/dataset/#{record_key}>"
 
   triples = ["#{subject} rdf:type sio:SIO_000089 ;", "  rdf:type cbgp:#{form_type} ."]
 

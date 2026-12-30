@@ -10,12 +10,12 @@
 RSpec.describe 'Funding Commitment form' do
   # Same reasoning as spec/lib/form_required_fields_spec.rb: the member/project
   # cross-reference lookups would otherwise hit a live SPARQL endpoint.
-  before { allow(CBGP::Dataset).to receive(:get_primary_id).and_return(nil) }
+  before { allow(CBGP::Dataset).to receive(:get_record_key).and_return(nil) }
 
   let(:params) do
     {
       'database' => 'funding_commitment',
-      'primary_id' => '',
+      'record_key' => '',
       'commitment_member' => '12345678Z',
       'commitment_project' => 'INT-001',
       'commitment_percentage' => '50',

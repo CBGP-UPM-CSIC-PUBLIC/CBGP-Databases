@@ -13,7 +13,7 @@
 RSpec.describe 'storage dbname of written records' do
   def written(form, fill)
     ds = CBGP::Dataset.new(type: form)
-    ds.primary_id = 'rec-1'
+    ds.record_key = 'rec-1'
     fill.call(ds)
     write_dataset_to_db_query(dataset: ds, form: form)[:query]
   end
@@ -54,7 +54,7 @@ RSpec.describe 'storage dbname of written records' do
   describe 'upsert lookup by an external primary id (load_from_params_and_write)' do
     let(:params) do
       {
-        'database' => 'project', 'primary_id' => '', 'project_title' => 'T',
+        'database' => 'project', 'record_key' => '', 'project_title' => 'T',
         'beneficiary_nie' => '12345678Z', 'project_pi_nie' => '12345678Z',
         'personnel_project_total_funding' => '1000.00', 'project_funding_entity' => 'F',
         'project_affiliation' => 'affiliation_upm', 'project_application_url' => 'https://example.org/call/C',
@@ -66,7 +66,7 @@ RSpec.describe 'storage dbname of written records' do
     before { allow(CBGP::Dataset).to receive(:write_dataset_to_db) }
 
     def stub_lookup(&block)
-      allow(CBGP::Dataset).to receive(:get_primary_id) do |*args, **kw|
+      allow(CBGP::Dataset).to receive(:get_record_key) do |*args, **kw|
         block.call(kw.empty? ? args.last : kw)
       end
     end
@@ -97,7 +97,7 @@ RSpec.describe 'storage dbname of written records' do
     it 'creates a new record when nothing matches' do
       stub_lookup { |_o| nil }
       ds = CBGP::Dataset.load_from_params_and_write(params: params, form: 'personnel_project')
-      expect(ds.primary_id).to match(/\A\h{8}-/)
+      expect(ds.record_key).to match(/\A\h{8}-/)
     end
   end
 

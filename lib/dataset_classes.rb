@@ -12,7 +12,7 @@ module CBGP
   #
   # Each Dataset maps to one named graph in the triple store.  The graph URI
   # follows the pattern:
-  #   #{BASE_URI}<form_type>/context/<primary_id>
+  #   #{BASE_URI}<form_type>/context/<record_key>
   #
   # Field definitions are read from the OWL ontology at runtime via SPARQL and
   # cached per (form_type, language) pair.  For each field, a pair of singleton
@@ -30,7 +30,7 @@ module CBGP
   # @attr [Array<Hash>] fields field descriptors loaded from the ontology
   # @attr [String] form_type  ontology class fragment identifying this form
   #   (e.g. +"member"+, +"project"+)
-  # @attr [String, nil] primary_id  UUID identifying this record; nil until set
+  # @attr [String, nil] record_key  UUID identifying this record; nil until set
   # rubocop:disable Metrics/ClassLength
   class Dataset
     # Raised by .load_from_params_and_write when one or more submitted field
@@ -52,7 +52,7 @@ module CBGP
     # lib/queries.rb) - transient, never persisted, set once by
     # load_from_params_and_write so CBGP::Triggers.check_and_fire can detect
     # an answer-value transition without a second query.
-    attr_accessor :fields, :form_type, :primary_id, :old_values
+    attr_accessor :fields, :form_type, :record_key, :old_values
 
     @@fields_cache       = {}  # keyed by "form_type_lang"; avoids re-querying the ontology
     @@methods_defined    = {}  # guards against redefining singleton methods per type
@@ -183,9 +183,9 @@ module CBGP
       @@fields_cache[key]
     end
 
-    def initialize(type:, primary_id: nil)
+    def initialize(type:, record_key: nil)
       @form_type = type
-      @primary_id = primary_id
+      @record_key = record_key
       @data = {}
 
       # Use cached exact fields (heavy lifting done once per type)
@@ -250,7 +250,7 @@ module CBGP
     # underlying question class.
     #
     # Only meaningful for a genuinely new/blank record — callers that load an
-    # existing record (+load_from_primary_id+, +load_from_graph+) should keep
+    # existing record (+load_from_record_key+, +load_from_graph+) should keep
     # using plain +new+, since an existing record's real stored values (or
     # genuine blanks) must never be silently overwritten by a default.
     #
@@ -381,7 +381,7 @@ module CBGP
       end
     end
 
-    # The fields this form numbers automatically (local:numbers-field), as
+    # The fields this form numbers automatically (local:auto-increment-field), as
     # class fragments, e.g. ["member_cbgp_id"]. Empty on any failure.
     def self.form_numbered_fields(form:)
       get_form_numbered_fields_query(form_class: form).map { |row| row[:field].to_s.split('#').last }
@@ -402,13 +402,13 @@ module CBGP
     #
     # @param dataset [CBGP::Dataset] the record about to be written
     # @param form [String] the specific form class
-    # @param primary_id [String, nil] the record being edited, nil for a new one
-    def self.assign_numbers(dataset:, form:, primary_id:)
+    # @param record_key [String, nil] the record being edited, nil for a new one
+    def self.assign_numbers(dataset:, form:, record_key:)
       form_numbered_fields(form: form).each do |questionclass|
         field = dataset.fields.find { |f| f[:questionclass] == questionclass }
         next unless field
 
-        kept = primary_id && stored_field_value(database: storage_dbname_for(form), primary_id: primary_id,
+        kept = record_key && stored_field_value(database: storage_dbname_for(form), record_key: record_key,
                                                 questionclass: questionclass)
         value = kept.to_s.strip.empty? ? (highest_stored_number(questionclass: questionclass) + 1).to_s : kept
         dataset.public_send("#{field[:method]}=", value)
@@ -761,7 +761,7 @@ module CBGP
         # can have several internal codes - whose getter returns an Array. Each
         # key value is its own suggestion; stringifying the Array would store
         # the literal text ["ABC-1"] as the cross-reference.
-        keys = reference_values(ds, key_method) { ds.primary_id }
+        keys = reference_values(ds, key_method) { ds.record_key }
         label = reference_display_label(ds, target_form: target_form, label_questionclass: search_questionclass,
                                             label_method: search_method)
         keys.map { |value| { value: value, label: label.empty? ? value : label } }
@@ -900,19 +900,19 @@ module CBGP
     end
     private_class_method :assign_stored_values
 
-    # Loads a Dataset by its primary_id string, searching across all graphs.
+    # Loads a Dataset by its record_key string, searching across all graphs.
     #
-    # @param primary_id [String] the record's primary identifier value
+    # @param record_key [String] the record's record key
     # @param database   [String] form type, e.g. +"member"+
     # @return [CBGP::Dataset] populated dataset instance
-    # @raise [SystemExit] if primary_id is blank or no graph is found
-    def self.load_from_primary_id(primary_id:, database:)
+    # @raise [SystemExit] if record_key is blank or no graph is found
+    def self.load_from_record_key(record_key:, database:)
       dataset = new(type: database)
-      abort 'primary id cannot be empty - load from identifier ' if primary_id.empty?
-      dataset.primary_id = primary_id
+      abort 'record key cannot be empty - load from record key ' if record_key.empty?
+      dataset.record_key = record_key
 
-      graphuri_results = retrieve_dataset_graph_query(primary_id: primary_id)
-      abort "can't load record with primary id #{primary_id}" unless graphuri_results && graphuri_results.any?
+      graphuri_results = retrieve_dataset_graph_query(record_key: record_key)
+      abort "can't load record with record key #{record_key}" unless graphuri_results && graphuri_results.any?
 
       graphuri = graphuri_results.first[:g].to_s
 
@@ -934,16 +934,16 @@ module CBGP
     # @param database              [String]     form type, e.g. +"member"+
     # @param pre_fetched_details   [Hash, nil]  already-retrieved field hash
     #   keyed by questionclass symbol; re-fetched if nil
-    # @param pre_fetched_primary_id [String, nil] already-retrieved primary_id;
+    # @param pre_fetched_record_key [String, nil] already-retrieved record_key;
     #   queried from the graph if nil
     # @return [CBGP::Dataset] populated dataset instance
-    # @raise [SystemExit] if the primary_id cannot be determined
-    def self.load_from_graph(graph:, database:, pre_fetched_details: nil, pre_fetched_primary_id: nil)
+    # @raise [SystemExit] if the record_key cannot be determined
+    def self.load_from_graph(graph:, database:, pre_fetched_details: nil, pre_fetched_record_key: nil)
       dataset = new(type: database)
 
-      primary_id = pre_fetched_primary_id || retrieve_dataset_id_from_graph_query(graph: graph)
-      abort "Can't retrieve primary id for graph #{graph}" unless primary_id
-      dataset.primary_id = primary_id
+      record_key = pre_fetched_record_key || retrieve_dataset_id_from_graph_query(graph: graph)
+      abort "Can't retrieve record key for graph #{graph}" unless record_key
+      dataset.record_key = record_key
 
       # FIX: Handle new array return
       if pre_fetched_details
@@ -981,9 +981,9 @@ module CBGP
     # This is the single entry point for all HTML form submissions and bulk
     # loaders.  It handles both *new record* and *edit* paths:
     #
-    # * *New record*: the form's hidden +primary_id+ field is empty; a fresh
+    # * *New record*: the form's hidden +record_key+ field is empty; a fresh
     #   UUID is generated.
-    # * *Edit*: the hidden +primary_id+ field carries the existing UUID; the old
+    # * *Edit*: the hidden +record_key+ field carries the existing UUID; the old
     #   named graph is dropped and rewritten with the same UUID, preserving the
     #   graph URI across edits.
     # * *External primary key*: if a field is marked +local:is-primary-id true+
@@ -991,8 +991,8 @@ module CBGP
     #   existing records, and one that belongs to ANOTHER record is refused
     #   (admin forms) - see +identifier_clash_errors+.
     #
-    # primary_id (which record this save is) comes only from the form:
-    #   1. Hidden +primary_id+ form param (edit path)
+    # record_key (which record this save is) comes only from the form:
+    #   1. Hidden +record_key+ form param (edit path)
     #   2. Fresh +SecureRandom.uuid+ (new record)
     # Until 2026-12-14 an identifier match took priority over both, which
     # merged a new entry into the matched record (nothing deleted, every field
@@ -1005,7 +1005,7 @@ module CBGP
     # triple store if any field fails.
     #
     # @param params [Hash] Sinatra params hash from the POST request; must
-    #   include +'database'+ (form type) and +'primary_id'+ (may be empty)
+    #   include +'database'+ (form type) and +'record_key'+ (may be empty)
     # @return [CBGP::Dataset] the saved dataset instance
     # @raise [ValidationError] if one or more fields fail coercion/validation
     # rubocop:disable Metrics/MethodLength, Metrics/AbcSize, Metrics/CyclomaticComplexity, Metrics/PerceivedComplexity
@@ -1048,7 +1048,7 @@ module CBGP
           # as much a clash. A repeatable field (e.g. a project's internal
           # code) arrives as an Array: every value is checked.
           Array(value).map(&:to_s).map(&:strip).reject(&:empty?).each do |v|
-            ids = Array(CBGP::Dataset.get_primary_id(questionclass: field[:questionclass], questionvalue: v,
+            ids = Array(CBGP::Dataset.get_record_key(questionclass: field[:questionclass], questionvalue: v,
                                                      dataset_type: storage_dbname_for(effective_form), all: true))
             identifier_matches << { field: field, value: v, ids: ids } unless ids.empty?
           end
@@ -1073,7 +1073,7 @@ module CBGP
       # own read-only widget submitted.
       errors.concat(evaluate_calculated_fields(dataset: dataset, form: effective_form))
 
-      # A field this form numbers (local:numbers-field) never takes a value
+      # A field this form numbers (local:auto-increment-field) never takes a value
       # from the browser: blanked here, given its number just before the
       # write (assign_numbers).
       numbered = form_numbered_fields(form: effective_form)
@@ -1111,17 +1111,17 @@ module CBGP
       errors.concat(conditional_requirement_errors(dataset: dataset, form: effective_form))
 
       # Which record this save is comes ONLY from the form: the record it was
-      # opened on (the hidden primary_id, an edit), or a new one. A matching
+      # opened on (the hidden record_key, an edit), or a new one. A matching
       # identifier never decides it - adopting a match used to merge a new
       # entry into the existing record, and an edit into another record.
-      primary_id_param = params['primary_id'].to_s.strip
-      errors.concat(identifier_clash_errors(matches: identifier_matches, own_id: primary_id_param,
+      record_key_param = params['record_key'].to_s.strip
+      errors.concat(identifier_clash_errors(matches: identifier_matches, own_id: record_key_param,
                                             form: effective_form))
 
       raise ValidationError.new(errors: errors) if errors.any?
 
-      dataset.primary_id = primary_id_param.empty? ? SecureRandom.uuid : primary_id_param
-      oldid = primary_id_param.empty? ? nil : primary_id_param
+      dataset.record_key = record_key_param.empty? ? SecureRandom.uuid : record_key_param
+      oldid = record_key_param.empty? ? nil : record_key_param
       # form: effective_form, so the write path stamps dcterms:type with the
       # TRUE form (e.g. "personnel_project"), never the shared dbname - see
       # write_dataset_to_db_query's doc comment in lib/queries.rb.
@@ -1130,7 +1130,7 @@ module CBGP
                        write.call
                      else
                        NUMBERING_LOCK.synchronize do
-                         assign_numbers(dataset: dataset, form: effective_form, primary_id: oldid)
+                         assign_numbers(dataset: dataset, form: effective_form, record_key: oldid)
                          write.call
                        end
                      end
@@ -1153,8 +1153,8 @@ module CBGP
     # @return [CBGP::Dataset] dataset with raw submitted values, unvalidated
     def self.new_from_raw_params(type:, params:)
       dataset = new(type: type)
-      primary_id = params['primary_id'].to_s.strip
-      dataset.primary_id = primary_id unless primary_id.empty?
+      record_key = params['record_key'].to_s.strip
+      dataset.record_key = record_key unless record_key.empty?
 
       dataset.fields.each do |field|
         value = params[field[:questionclass]]
@@ -1176,7 +1176,7 @@ module CBGP
     end
 
     # Searches for an existing record whose +questionclass+ field has the given
-    # value, and returns its primary_id string.
+    # value, and returns its record_key string.
     #
     # Used by +load_from_params_and_write+ to detect duplicates when a field is
     # marked +local:is-primary-id true+ in the ontology (e.g. ORCiD for members).
@@ -1189,10 +1189,10 @@ module CBGP
     # "P-123". A value typed differently (case, spaces) is not found, which
     # at worst makes a separate record - never a merge.
     #
-    # @param all [Boolean] return every matching record's primary_id (an
+    # @param all [Boolean] return every matching record's record_key (an
     #   Array, empty if none) instead of the first one or nil
     # @return [String, nil, Array<String>] see +all+
-    def self.get_primary_id(questionclass:, questionvalue:, dataset_type:, all: false)
+    def self.get_record_key(questionclass:, questionvalue:, dataset_type:, all: false)
       graphuris = execute_search(search_params: { questionclass => questionvalue, "#{questionclass}__exact" => '1' },
                                  dataset_type: dataset_type)
       debug_log "Found GraphURIs #{graphuris.inspect}"
@@ -1209,7 +1209,7 @@ module CBGP
     # only a value this save would newly share is a clash.
     #
     # On a user-facing form a clash is no error: the submission is a request,
-    # saved as its own new record for an administrator to apply - a member of
+    # saved as its own new record for an administrator to accept or reject - a member of
     # the public is never told that a record exists, nor attached to it.
     #
     # @param matches [Array<Hash>] +{ field:, value:, ids: }+ per identifier value that matched
@@ -1228,18 +1228,18 @@ module CBGP
     end
 
     # Persists this instance to the triple store, generating a UUID if the
-    # record has no primary_id yet.  Always performs a plain INSERT (no delete
+    # record has no record_key yet.  Always performs a plain INSERT (no delete
     # of a prior graph).  Use +load_from_params_and_write+ for edit semantics.
     #
     # @return [Object] raw response from the SPARQL update endpoint
     def write_to_db
       debug_log 'WRITING DATASET TO DB'
-      self.primary_id = SecureRandom.uuid unless primary_id
+      self.record_key = SecureRandom.uuid unless record_key
       write_dataset_to_db(dataset: self)
     end
 
     # Class-level write helper.  Delegates to +write_dataset_to_db+ after
-    # ensuring a primary_id exists.  Prefer +load_from_params_and_write+ for
+    # ensuring a record_key exists.  Prefer +load_from_params_and_write+ for
     # form submissions, which handles edit/delete semantics correctly.
     #
     # @param dataset [CBGP::Dataset] the dataset to persist
@@ -1247,7 +1247,7 @@ module CBGP
     # @return [Object] raw response from the SPARQL update endpoint
     def self.write_to_db(dataset:, oldid: nil)
       debug_log 'WRITING DATASET TO DB'
-      dataset.primary_id = SecureRandom.uuid if dataset.primary_id.to_s.strip.empty?
+      dataset.record_key = SecureRandom.uuid if dataset.record_key.to_s.strip.empty?
       write_dataset_to_db(dataset: dataset, oldid: oldid)
     end
 

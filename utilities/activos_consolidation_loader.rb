@@ -8,7 +8,7 @@ require 'set'
 # snapshot - see memory 2026-10-15) onto the 941 member records already
 # loaded from personal_CBGP_FINAL_MERGED.csv. For each of the 225 active
 # people: if their normalized DNI already has a record (149 do), this
-# becomes their new CURRENT version (oldid: that primary_id) - the
+# becomes their new CURRENT version (oldid: that record_key) - the
 # chronological-last change-log row it previously had is pushed into
 # history automatically, same SCD mechanism as personnel_loader.rb. The
 # other 76 (never had a change logged, including the user himself) get a
@@ -38,7 +38,7 @@ def normalize_person_name(given, surname)
   unaccent("#{given} #{surname}").downcase.gsub(/[.-]/, ' ').gsub(/\s+/, ' ').strip
 end
 
-# ---- existing current-store identity (DNI -> primary_id, CBGP ID -> primary_ids) ----
+# ---- existing current-store identity (DNI -> record_key, CBGP ID -> record_keys) ----
 def load_current_identities
   graphs = execute_search(dataset_type: 'member', broad: true) || []
   return [{}, {}] if graphs.empty?
@@ -47,11 +47,11 @@ def load_current_identities
   by_dni = {}
   by_cbgp_id = Hash.new { |h, k| h[k] = [] }
   raw.each do |d|
-    primary_id = d[:dataset].to_s.split('/').last
+    record_key = d[:dataset].to_s.split('/').last
     dni = normalize_dni(d[:member_dni_nie_pas])
-    by_dni[dni] = primary_id unless dni.empty?
+    by_dni[dni] = record_key unless dni.empty?
     cbgp_id = Array(d[:member_cbgp_id]).first.to_s.strip
-    by_cbgp_id[cbgp_id] << primary_id unless cbgp_id.empty?
+    by_cbgp_id[cbgp_id] << record_key unless cbgp_id.empty?
   end
   [by_dni, by_cbgp_id]
 end
@@ -155,10 +155,10 @@ end
 
 CURATION = []
 
-dni_to_primary_id, cbgp_id_to_primary_ids = load_current_identities
+dni_to_record_key, cbgp_id_to_record_keys = load_current_identities
 confirmed_same_person = load_confirmed_same_person
 status_decisions = load_status_decisions
-warn "Existing current-store records indexed: #{dni_to_primary_id.size}; " \
+warn "Existing current-store records indexed: #{dni_to_record_key.size}; " \
      "same-person pairs confirmed: #{confirmed_same_person.size}"
 joined = 0
 status_overridden = 0
@@ -212,11 +212,11 @@ rows.each do |row|
   orcid = ORCID_NAME_TO_ORCID[name_key]
 
   ds = CBGP::Dataset.new(type: 'member')
-  existing_primary_id = dni_to_primary_id[dni]
-  if existing_primary_id.nil? && cbgp_id
-    holders = cbgp_id_to_primary_ids.fetch(cbgp_id, [])
+  existing_record_key = dni_to_record_key[dni]
+  if existing_record_key.nil? && cbgp_id
+    holders = cbgp_id_to_record_keys.fetch(cbgp_id, [])
     if holders.size == 1 && confirmed_same_person.include?(cbgp_id)
-      existing_primary_id = holders.first
+      existing_record_key = holders.first
       joined += 1
       puts "  joined #{dni} to the record with CBGP ID #{cbgp_id} (confirmed same person)"
     elsif !holders.empty?
@@ -224,7 +224,7 @@ rows.each do |row|
                     detail: "#{cbgp_id}: the same person? If so, add it to Curated/same_person_confirmed.csv and reload" }
     end
   end
-  ds.primary_id = existing_primary_id || SecureRandom.uuid
+  ds.record_key = existing_record_key || SecureRandom.uuid
 
   ds.name = row['Nombre'] unless row['Nombre'].to_s.strip.empty?
   ds.surname = row['Apellidos'] unless row['Apellidos'].to_s.strip.empty?
@@ -265,7 +265,7 @@ rows.each do |row|
   ds.cbgp_id = cbgp_id if cbgp_id
   ds.orcid = orcid if orcid
 
-  oldid = existing_primary_id
+  oldid = existing_record_key
   CBGP::Dataset.write_to_db(dataset: ds, oldid: oldid)
   oldid ? (updated += 1) : (created += 1)
 end

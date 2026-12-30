@@ -7,12 +7,12 @@ csv_data_uri = nil
 csv_filename = nil
 unless @datasets.empty?
   tsv_content = CSV.generate(col_sep: "\t", force_quotes: true) do |tsv|
-    # Header: Dataset ID first, then all field labels
-    tsv << ["Dataset ID", "Record type"] + @fields.map { |f| f[:label] }
+    # Header: the record key first, then all field labels
+    tsv << ["Record key", "Record type"] + @fields.map { |f| f[:label] }
 
     # Rows
     @datasets.each do |dataset|
-      row = [dataset.primary_id, record_type_label((@record_forms || {})[dataset.primary_id])]
+      row = [dataset.record_key, record_type_label((@record_forms || {})[dataset.record_key])]
       @fields.each do |field|
         if field[:method]
           value = dataset.send(field[:method])
@@ -102,18 +102,18 @@ end
             <% @datasets.each do |dataset| %>
               <tr>
                 <td class="dataset-id-cell">
-                  <% primary_id = dataset.primary_id %>
-                  <a href="/cbgp/dataset/<%= h(@database) %>/<%= h(primary_id) %>" class="dataset-link">
+                  <% record_key = dataset.record_key %>
+                  <a href="/cbgp/dataset/<%= h(@database) %>/<%= h(record_key) %>" class="dataset-link">
                     VIEW/EDIT
                   </a>
                   - -
-                  <a href="/cbgp/dataset/delete/<%= h(@database) %>/<%= h(primary_id) %>"
+                  <a href="/cbgp/dataset/delete/<%= h(@database) %>/<%= h(record_key) %>"
                      class="dataset-link delete-link"
                      onclick="return confirm('Really delete this record? This cannot be undone.');">
                     DELETE
                   </a>
                 </td>
-                <td><%= record_type_link_html((@record_forms || {})[dataset.primary_id]) %></td>
+                <td><%= record_type_link_html((@record_forms || {})[dataset.record_key]) %></td>
                 <% @fields.each do |field| %>
                   <td>
                     <% if field[:method] %>

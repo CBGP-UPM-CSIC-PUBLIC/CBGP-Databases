@@ -19,7 +19,7 @@ RSpec.describe 'the Record type column on search results', type: :request do
   # what the stamp (the +forms+ map below) says
   def record(_form, id)
     ds = CBGP::Dataset.new(type: 'project')
-    ds.primary_id = id
+    ds.record_key = id
     ds
   end
 
@@ -37,7 +37,7 @@ RSpec.describe 'the Record type column on search results', type: :request do
     post '/cbgp/login', username: 'test-admin', password: 'test'
     allow_any_instance_of(CBGP::DatabasesApp).to receive(:execute_search).and_return(records.keys)
     allow_any_instance_of(CBGP::DatabasesApp).to receive(:batch_retrieve_dataset_ids)
-      .and_return(records.transform_values(&:primary_id))
+      .and_return(records.transform_values(&:record_key))
     allow_any_instance_of(CBGP::DatabasesApp).to receive(:fetch_datasets_raw_data).and_return([])
     allow_any_instance_of(CBGP::DatabasesApp).to receive(:batch_retrieve_record_forms).and_return(forms)
     # |*args, **kw| (not |graph:, **|): rspec-mocks mishandles keyword args in stub blocks here
@@ -95,7 +95,7 @@ RSpec.describe 'the Record type column on search results', type: :request do
   it 'puts the type into the TSV download as plain text, no markup' do
     get '/cbgp/query-dataset/project'
     lines = tsv.lines.map { |l| l.chomp.split("\t").map { |c| c.delete('"') } }
-    expect(lines[0][0, 2]).to eq(['Dataset ID', 'Record type'])
+    expect(lines[0][0, 2]).to eq(['Record key', 'Record type'])
     expect(lines[1][0, 2]).to eq(['p-1', record_type_label('personnel_project')])
     expect(lines[3][0, 2]).to eq(['old-1', '-'])
     expect(tsv).not_to match(/<a |href|search-link/)

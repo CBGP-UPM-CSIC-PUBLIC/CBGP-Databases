@@ -15,22 +15,22 @@ module Mcp
         change since creation: say so. Current values are not repeated: use get_record. This reads the record's OWN
         versions; for connected records (projects, commitments, papers) use linked_records.
 
-        Example: record_history {"form":"member","id":"34c37c2f-e6ec-49ca-97d7-aab18e432f9a"}
+        Example: record_history {"form":"member","record_key":"34c37c2f-e6ec-49ca-97d7-aab18e432f9a"}
       TEXT
       param :form, type: 'string', required: true, description: 'Form name of the record'
-      param :id, type: 'string', required: true, description: 'The record id (a UUID) returned by search_records or linked_records. Never a name or a DNI.'
+      param :record_key, type: 'string', required: true, description: 'The record key (a UUID) returned by search_records or linked_records: the system-generated key in the record\'s IRI. Never a name, a CBGP ID or a DNI.'
 
       def self.run(args)
         ctx = Records::Context.new
         form = ctx.form!(args['form'])
-        id = validate_iri_component!(args['id'].to_s.strip, field: 'id')
-        versions = full_timeline(form_type: form.storage, primary_id: id)
-        raise ToolError, "No history for #{form.name} id '#{id}'. Check the id with search_records." if versions.empty?
+        record_key = validate_iri_component!(args['record_key'].to_s.strip, field: 'record_key')
+        versions = full_timeline(form_type: form.storage, record_key: record_key)
+        raise ToolError, "No history for #{form.name} record key '#{record_key}'. Check the record key with search_records." if versions.empty?
 
         states = versions.map { |v| fields_of(v[:triples]) }
         current = versions.last[:invalidated_at].nil? && versions.last[:graph_uri].include?('/context/')
-        record = ctx.build_records(form, [ctx.graph_uri(form, id)]).first if current
-        { record: record ? record.slice(:form, :id, :label) : { form: form.name, id: id, deleted: true },
+        record = ctx.build_records(form, [ctx.graph_uri(form, record_key)]).first if current
+        { record: record ? record.slice(:form, :record_key, :label) : { form: form.name, record_key: record_key, deleted: true },
           current: current, versions: build_versions(ctx, form, versions, states) }
       end
 

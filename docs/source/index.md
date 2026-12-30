@@ -10,8 +10,10 @@ code.
 :caption: Contents
 
 philosophy
+glossary
 data_model
 request_forms
+workflows
 installation
 configuration
 backup_and_migration
