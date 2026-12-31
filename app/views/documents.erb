@@ -25,8 +25,9 @@
               <td><%= CGI.escapeHTML(record_type_label(check[:form])) %></td>
               <td><code><%= CGI.escapeHTML(check[:document].template) %></code></td>
               <td>
-                <% case result[:status] %>
-                <% when :ok %>
+                <%# "case" and its first "when" share one tag: plain ERB (the production image) refuses text between them. %>
+                <% case result[:status]
+                   when :ok %>
                   <%= CGI.escapeHTML(ui_text('documents.status_ok', count: result[:count])) %>
                 <% when :unknown %>
                   <span class="flash-warning" style="display: inline-block;"><%= CGI.escapeHTML(ui_text('documents.status_unknown', names: result[:unknown].join(', '))) %></span>

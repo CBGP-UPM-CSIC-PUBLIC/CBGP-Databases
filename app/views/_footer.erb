@@ -1,5 +1,8 @@
-      <center>
+      <%# The deployment's own footer (SITE_FOOTER_FILE, lib/branding.rb), as it is; else the built-in one. %>
       <footer class="branding">
-        <small>Designed by Mark D Wilkinson and Sara Curiel Manzanas,  &copy; 2025 <strong>Center for Plant Biotechnology and Genomics, UPM-CSIC</strong></small><br/>
+        <% if (footer = CBGP::Branding.footer_html) %>
+          <%= footer %>
+        <% else %>
+          <small>Designed by Mark D Wilkinson and Sara Curiel Manzanas, &copy; 2025-2027 <strong>Center for Plant Biotechnology and Genomics, UPM-CSIC</strong></small>
+        <% end %>
       </footer>
-      </center>

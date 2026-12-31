@@ -12,6 +12,31 @@ here.
 
 ## [Unreleased]
 
+## [0.25.0] - 2026-12-31
+
+The *Printable documents* page works again in the Docker image, and the logo, footer and dashboard
+links can be set by each deployment.
+
+### Added
+- **Page branding from the deployment** (asked for by Mark Wilkinson): `SITE_LOGO` (an image file or
+  a web address), `SITE_FOOTER_FILE` (HTML for the foot of every page) and
+  `SITE_DASHBOARD_LINKS_FILE` (HTML for the administrators' dashboard only). See *Page branding* in
+  the configuration page.
+
+### Changed
+- The dashboard's links to the XML lists (active members, emails) are no longer in the code, since
+  they are particular to CBGP. **To keep them, copy `theme/dashboard-links.example.html` to
+  `theme/dashboard-links.html` and set `SITE_DASHBOARD_LINKS_FILE`.** The lists' addresses are unchanged.
+
+### Fixed
+- The *Printable documents* page (linked from the dashboard) failed with an error in the Docker
+  image. Its template had a line break between `case` and the first `when`, which plain ERB, used
+  in the image, refuses; development and the tests used `erubi`, which accepts it. Found by Mark
+  Wilkinson on the running server. The tests now render with plain ERB, as the image does, and
+  every view is compiled in a test.
+- The copyright notice is back (its absence was noticed by Mark Wilkinson): the dashboard had lost
+  its footer, and on the other pages it was black on dark green.
+
 ## [0.24.0] - 2026-12-30
 
 One vocabulary for identifiers and requests (breaking: run

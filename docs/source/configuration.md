@@ -258,6 +258,37 @@ The printed values are drawn onto the page and the form boxes are removed,
 so they cannot be edited afterwards. The application does not store the
 PDFs it produces; the browser is told not to keep a copy either.
 
+## Page branding
+
+```
+SITE_LOGO=theme/logo.png
+SITE_FOOTER_FILE=theme/footer.html
+SITE_DASHBOARD_LINKS_FILE=theme/dashboard-links.html
+```
+
+These optional settings give the pages an institution's own look:
+
+- `SITE_LOGO` is the logo at the top of each page: an image file (`.jpg`,
+  `.png`, `.gif`, `.webp` or `.svg`), or an `http(s)` address. It is shown
+  200 pixels wide.
+- `SITE_FOOTER_FILE` is an HTML file shown at the foot of every page, for
+  example a copyright notice. **The login page shows it too**, so put
+  nothing private in it.
+- `SITE_DASHBOARD_LINKS_FILE` is an HTML file shown on the administrators'
+  dashboard only, for links particular to this institution.
+
+Paths are relative to the application folder. `docker-compose.yml` mounts
+the `theme` folder there, so with Docker put the files in `theme/`, next to
+`docker-compose.yml`. Start from `theme/footer.example.html` and
+`theme/dashboard-links.example.html`. Each HTML file is a fragment (no
+`<html>` or `<body>`) and goes into the page exactly as written, so only
+people trusted with the server should be able to edit it.
+
+The files are read on every request, so an edit needs no restart; changing
+a setting in `.env` does. Without a setting, or if its file cannot be read
+(logged once), the page shows the built-in logo or footer, and no extra
+links.
+
 ## Failure alerts
 
 ```

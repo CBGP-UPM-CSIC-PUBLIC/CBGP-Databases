@@ -74,6 +74,12 @@ require 'cgi'
 require 'jsonpath'
 require 'sanitize'
 require 'rest-client'
+require 'tilt'
+require 'tilt/erb'
+# Render the views with plain ERB, as the production image does. Tilt picks
+# erubi when it is installed, and here it is, but only through a development
+# gem (rspec-openapi); erubi accepts templates that ERB refuses to compile.
+Tilt.prefer Tilt::ERBTemplate, 'erb'
 require_relative '../app/controllers/configuration'
 require_relative '../lib/core'
 require_relative '../lib/queries'

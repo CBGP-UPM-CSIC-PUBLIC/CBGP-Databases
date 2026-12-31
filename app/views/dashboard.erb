@@ -97,10 +97,15 @@
       <a href="/cbgp/documents"><%= CGI.escapeHTML(ui_text('dashboard.documents_link')) %></a>
     </div>
 
-    <div class="dashboard-links" style="clear: both;">
-      <b>Enlaces para Gonzalo para documentos XML</b><br/><br/>
-      <a href="/cbgp/active-emails">Listo de Email</a><br/>
-      <a href="/cbgp/active-members">Listo de Miembros</a>
+    <%# The deployment's own links (SITE_DASHBOARD_LINKS_FILE, lib/branding.rb): administrators only. %>
+    <% if (links = CBGP::Branding.dashboard_links_html) %>
+      <div class="dashboard-links" style="clear: both;">
+        <%= links %>
+      </div>
+    <% end %>
+
+    <div style="clear: both;">
+      <%= erb :_footer %>
     </div>
 
     <script src="http://ajax.googleapis.com/ajax/libs/jquery/1/jquery.min.js"></script>

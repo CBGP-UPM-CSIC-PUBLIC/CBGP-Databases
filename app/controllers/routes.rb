@@ -108,6 +108,7 @@ def set_routes
       '/cbgp/stylesheets/cbgp.css', # Login page
       '/logout', # Optional: logout route
       '/set_language', # Add the new route to public paths
+      CBGP::Branding::LOGO_ROUTE, # the logo is on the login page
       '/cbgp/active-emails', # emails
       '/cbgp/active-members' # Amembers
       # '/cbgp/user-dashboard' # Add the new route to public paths
@@ -194,6 +195,13 @@ def set_routes
 
   get '/cbgp' do
     redirect '/cbgp/dashboard'
+  end
+
+  # The deployment's own logo (SITE_LOGO, lib/branding.rb). Only ever that one file.
+  get CBGP::Branding::LOGO_ROUTE do
+    file = CBGP::Branding.logo_file
+    halt 404 unless file
+    send_file file, type: CBGP::Branding.logo_type(file)
   end
 
   get '/cbgp/dashboard' do

@@ -801,18 +801,24 @@ table th:first-child, table td:first-child {
   max-width: 100%;
 }
 
-/* Dashboard: the links below the cards sit on the dark green page */
+/* The links below the dashboard's cards, and every page's footer, sit on the
+   dark green page */
+footer.branding,
 .dashboard-links {
   text-align: center;
   margin: 12px auto;
   color: #fff;
 }
 
+footer.branding a,
+footer.branding a:visited,
 .dashboard-links a,
 .dashboard-links a:visited {
   color: #cfe9a8;
 }
 
+footer.branding a:hover,
+footer.branding a:focus,
 .dashboard-links a:hover,
 .dashboard-links a:focus {
   color: #fff;
